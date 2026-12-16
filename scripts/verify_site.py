@@ -94,7 +94,7 @@ def main():
 
         # Check untranslated prose & raw ~/= leaks in <p>, <li>, <dd>, headings
         for tag in soup.select("p, li, dd, h1, h2, h3, h4"):
-            if tag.find_parent(id="org-zh-topbar") or tag.find_parent("blockquote"):
+            if tag.find_parent(id="org-zh-topbar") or tag.find_parent(id="org-zh-footer") or tag.find_parent("blockquote"):
                 continue
             if "nav-panel" in (tag.get("class") or []):
                 continue

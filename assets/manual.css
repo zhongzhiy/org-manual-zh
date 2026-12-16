@@ -292,6 +292,46 @@ strong.def-name { font-family: ui-monospace, Menlo, Consolas, monospace; font-we
    background: #f8fafc;
    text-decoration: none !important;
 }
+.topbar-github {
+   display: inline-flex;
+   align-items: center;
+   justify-content: center;
+   padding: 0.3em 0.45em;
+   border: 1px solid #cbd5e1;
+   border-radius: 5px;
+   background: #fff;
+   color: #24292f !important;
+   line-height: 1;
+}
+.topbar-github:hover {
+   background: #f8fafc;
+   color: #000 !important;
+   text-decoration: none !important;
+}
+
+#org-zh-footer {
+   display: flex;
+   flex-wrap: wrap;
+   align-items: center;
+   justify-content: space-between;
+   gap: 0.75em;
+   margin-top: 2em;
+   padding-top: 0.9em;
+   border-top: 1px solid #e5e7eb;
+   font-size: 0.88em;
+   color: #64748b;
+}
+#org-zh-footer .footer-github {
+   display: inline-flex;
+   align-items: center;
+   gap: 0.4em;
+   color: #475569 !important;
+   text-decoration: none;
+}
+#org-zh-footer .footer-github:hover {
+   color: #0f172a !important;
+   text-decoration: underline;
+}
 
 @media (max-width: 42em) {
    body { padding: 0.5em 0.9em 1.5em; }
