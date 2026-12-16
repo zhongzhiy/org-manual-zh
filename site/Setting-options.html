@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>11.6.3 为自定义命令设置选项 (Org 手册)</title>
+<meta content="Setting options (Org 手册)" name="description"/>
+<meta content="Setting options (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Custom-Agenda-Views.html" rel="up" title="Custom Agenda Views"/>
+<link href="Block-agenda.html" rel="prev" title="Block agenda"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Setting-options.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="subsection-level-extent" id="Setting-options">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Block-agenda.html" rel="prev">块议程</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Custom-Agenda-Views.html" rel="up">自定义议程视图</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h4 class="subsection" id="g_t_4e3a_81ea_5b9a_4e49_547d_4ee4_8bbe_7f6e_9009_9879"><span>11.6.3 为自定义命令设置选项<a class="copiable-link" href="#g_t_4e3a_81ea_5b9a_4e49_547d_4ee4_8bbe_7f6e_9009_9879"> ¶</a></span></h4>
+<a class="index-entry-id" id="index-options_002c-for-custom-agenda-views"></a>
+<a class="index-entry-id" id="index-org_002dagenda_002dcustom_002dcommands-2"></a>
+<p>Org 模式包含多个用于控制议程构建与显示的变量。全局变量定义了所有议程命令（包括自定义命令）的行为。不过，如果你只想为单个自定义视图更改某些设置，也可以做到。设置选项需要在 <code class="code">org-agenda-custom-commands</code> 中的恰当位置插入一个由变量名和值组成的列表。例如：
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted">(setq org-agenda-custom-commands
+      '(("w" todo "WAITING"
+         ((org-agenda-sorting-strategy '(priority-down))
+          (org-agenda-prefix-format "  Mixed: ")))
+        ("U" tags-tree "+boss-urgent"
+         ((org-fold-show-context-detail 'minimal)))
+        ("N" search ""
+         ((org-agenda-files '("~org/notes.org"))
+          (org-agenda-text-search-extra-files nil)))))
+</pre></div>
+<p>现在，<kbd class="kbd">w</kbd> 命令仅按优先级对收集到的条目排序，并且前缀格式被修改为只显示 ‘<samp class="samp">Mixed:</samp>’，而不再给出条目的类别。<kbd class="kbd">U</kbd> 的稀疏标签树现在变得极其紧凑，因为匹配项上方的标题层级以及匹配项之后的标题都不会显示。命令 <kbd class="kbd">N</kbd> 则执行仅限于单个文件的文本搜索。
+</p>
+<p>对于创建块议程的命令集，<code class="code">org-agenda-custom-commands</code> 有两个不同的位置用于设置选项。你可以添加仅对集合中单个命令有效的选项，也可以添加对集合中所有命令都有效的选项。前者只需添加到命令条目内部；后者则必须放在命令条目列表之后。回到块议程示例（参见 <a class="ref" href="Block-agenda.html">块议程</a>），让我们将 <kbd class="kbd">h</kbd> 命令的排序策略更改为 <code class="code">priority-down</code>，但将 ‘<samp class="samp">garden</samp>’ 标签查询的结果按相反顺序 <code class="code">priority-up</code> 排序。结果如下所示：
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted">(setq org-agenda-custom-commands
+      '(("h" "Agenda and Home-related tasks"
+         ((agenda)
+          (tags-todo "home")
+          (tags "garden"
+                ((org-agenda-sorting-strategy '(priority-up)))))
+         ((org-agenda-sorting-strategy '(priority-down))))
+        ("o" "Agenda and Office-related tasks"
+         ((agenda)
+          (tags-todo "work")
+          (tags "office")))))
+</pre></div>
+<p>如你所见，值和括号的设置有些复杂。如有疑问，请使用定制（customize）界面来设置该变量——它完全支持其结构。只需注意一点：在此界面中设置选项时，其中的 <em class="emph">值</em> 只是 Lisp 表达式。因此，如果值是字符串，你需要自己在该值两侧加上双引号。
+</p>
+<a class="index-entry-id" id="index-org_002dagenda_002dcustom_002dcommands_002dcontexts"></a>
+<p>要控制某个议程命令是否应从特定上下文中访问，你可以定制 <code class="code">org-agenda-custom-commands-contexts</code>。例如，假设你有一个议程命令 <kbd class="kbd">o</kbd>，它显示一个你仅在阅读电子邮件时才需要的视图。那么你可以像这样配置该选项：
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted">(setq org-agenda-custom-commands-contexts
+      '(("o" (in-mode . "message-mode"))))
+</pre></div>
+<p>你也可以指定命令键 <kbd class="kbd">o</kbd> 应指向另一个命令键 <kbd class="kbd">r</kbd>。在这种情况下，请像这样添加该命令键：
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted">(setq org-agenda-custom-commands-contexts
+      '(("o" "r" (in-mode . "message-mode"))))
+</pre></div>
+<p>更多信息请参阅该变量的文档字符串（docstring）。
+</p>
+</div>
+<script defer="True" src="search.js"></script></body>
+</html>

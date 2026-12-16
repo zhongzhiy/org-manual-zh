@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>5.5 将任务拆分为子任务 (Org 手册)</title>
+<meta content="Breaking Down Tasks (Org 手册)" name="description"/>
+<meta content="Breaking Down Tasks (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="TODO-Items.html" rel="up" title="TODO Items"/>
+<link href="Checkboxes.html" rel="next" title="Checkboxes"/>
+<link href="Priorities.html" rel="prev" title="Priorities"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Breaking-Down-Tasks.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="section-level-extent" id="Breaking-Down-Tasks">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Checkboxes.html" rel="next">复选框</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Priorities.html" rel="prev">优先级</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="TODO-Items.html" rel="up">待办事项</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h3 class="section" id="g_t_5c06_4efb_52a1_62c6_5206_4e3a_5b50_4efb_52a1"><span>5.5 将任务拆分为子任务<a class="copiable-link" href="#g_t_5c06_4efb_52a1_62c6_5206_4e3a_5b50_4efb_52a1"> ¶</a></span></h3>
+<a class="index-entry-id" id="index-tasks_002c-breaking-down"></a>
+<a class="index-entry-id" id="index-statistics_002c-for-TODO-items"></a>
+<a class="index-entry-id" id="index-org_002dagenda_002dtodo_002dlist_002dsublevels"></a>
+<p>通常建议将大型任务拆分为更小、更易管理的子任务。你可以通过在待办事项下方创建大纲树并在树上列出详细子任务来实现这一点<a class="footnote" href="#FOOT48" id="DOCF48"><sup>48</sup></a>。为了概览已标记为完成的子任务比例，可以在标题的任意位置插入 ‘<samp class="samp">[/]</samp>’ 或 ‘<samp class="samp">[%]</samp>’。每当子项的 TODO 状态发生变化，或在统计标记上按 <kbd class="kbd">C-c C-c</kbd> 时，这些统计标记都会更新。例如：
+</p>
+<div class="example">
+<pre class="example-preformatted">* Organize Party [33%]
+** TODO Call people [1/2]
+*** TODO Peter
+*** DONE Sarah
+** TODO Buy food
+** DONE Talk to neighbor
+</pre></div>
+<a class="index-entry-id" id="index-COOKIE_005fDATA_002c-property"></a>
+<p>如果某个标题下方既有复选框又有 TODO 子项，统计标记的含义就会变得模棱两可。将属性 ‘<samp class="samp">COOKIE_DATA</samp>’ 设为 ‘<samp class="samp">checkbox</samp>’ 或 ‘<samp class="samp">todo</samp>’ 即可解决此问题。
+</p>
+<a class="index-entry-id" id="index-org_002dhierarchical_002dtodo_002dstatistics"></a>
+<p>如果你希望统计标记计入子树中的所有 TODO 条目（而不仅仅是直接子项），请配置变量 <code class="code">org-hierarchical-todo-statistics</code>。若要仅针对单个子树启用此行为，请将单词 ‘<samp class="samp">recursive</samp>’ 包含在 ‘<samp class="samp">COOKIE_DATA</samp>’ 属性的值中。
+</p>
+<div class="example">
+<pre class="example-preformatted">* Parent capturing statistics [2/20]
+  :PROPERTIES:
+  :COOKIE_DATA: todo recursive
+  :END:
+</pre></div>
+<p>如果你希望在所有子项都完成时，让 TODO 条目自动变为 DONE，可以使用如下设置：
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted">(defun org-summary-todo (n-done n-not-done)
+  "Switch entry to DONE when all subentries are done, to TODO otherwise."
+  (let (org-log-done org-todo-log-states)   ; turn off logging
+    (org-todo (if (= n-not-done 0) "DONE" "TODO"))))
+
+(add-hook 'org-after-todo-statistics-hook #'org-summary-todo)
+</pre></div>
+<p>另一种可行方式是使用复选框来标识子任务（或其层级结构）（参见 <a class="ref" href="Checkboxes.html">复选框</a>）。
+</p>
+</div>
+<div class="footnotes-segment">
+<hr/>
+<h4 class="footnotes-heading">Footnotes</h4>
+<h5 class="footnote-body-heading"><a href="#DOCF48" id="FOOT48">(48)</a></h5>
+<p>要将子任务排除在全局 TODO 列表之外，请参见选项 <code class="code">org-agenda-todo-list-sublevels</code>。</p>
+</div>
+<script defer="True" src="search.js"></script></body>
+</html>

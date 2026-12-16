@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>13 导出 (Org 手册)</title>
+<meta content="Exporting (Org 手册)" name="description"/>
+<meta content="Exporting (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="index.html" rel="up" title="Top"/>
+<link href="Publishing.html" rel="next" title="Publishing"/>
+<link href="Markup-for-Rich-Contents.html" rel="prev" title="Markup for Rich Contents"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+ul.mark-bullet {list-style-type: disc}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Exporting.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="chapter-level-extent" id="Exporting">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Publishing.html" rel="next">发布</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Markup-for-Rich-Contents.html" rel="prev">富文本内容标记语法</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="index.html" rel="up">Org 手册</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h2 class="chapter" id="g_t_5bfc_51fa"><span>13 导出<a class="copiable-link" href="#g_t_5bfc_51fa"> ¶</a></span></h2>
+<a class="index-entry-id" id="index-exporting"></a>
+<p>也许在某个时候，你想要打印笔记、将其发布到网页上，或者与不使用 Org 的人分享。Org 可以将文档转换并导出为多种其他格式，同时尽可能多地保留文档结构（参见 <a class="ref" href="Document-Structure.html">文档结构</a>）和标记语法（参见 <a class="ref" href="Markup-for-Rich-Contents.html">富文本内容标记语法</a>）。
+</p>
+<a class="index-entry-id" id="index-export-backend"></a>
+<a class="index-entry-id" id="index-export-back_002dend"></a>
+<p>负责将 Org 文件转换为其他格式的库称为 <em class="emph">后端</em>（backends）。Org 自带了对以下后端的支持：
+</p>
+<ul class="itemize mark-bullet">
+<li><em class="emph">ascii</em>（ASCII 格式）
+</li><li><em class="emph">beamer</em>（LaTeX Beamer 格式）
+</li><li><em class="emph">html</em>（HTML 格式）
+</li><li><em class="emph">icalendar</em>（iCalendar 格式）
+</li><li><em class="emph">latex</em>（LaTeX 格式）
+</li><li><em class="emph">md</em>（Markdown 格式）
+</li><li><em class="emph">odt</em>（OpenDocument 文本格式）
+</li><li><em class="emph">org</em>（Org 格式）
+</li><li><em class="emph">texinfo</em>（Texinfo 格式）
+</li><li><em class="emph">man</em>（Man 手册页格式）
+</li></ul>
+<p>用户可以通过 Emacs 包管理系统安装支持其他格式的库。为了方便查找，这些包采用统一的命名规则：<code class="code">ox-NAME</code>，其中 <var class="var">NAME</var> 表示一种格式。例如，<em class="emph">koma-letter</em> 后端对应的包为 <code class="code">ox-koma-letter</code>。更多库可以在 ‘<samp class="samp">org-contrib</samp>’ 仓库中找到（参见 <a class="ref" href="Installation.html">安装</a>）。
+</p>
+<a class="index-entry-id" id="index-org_002dexport_002dbackends"></a>
+<p>默认情况下，Org 仅加载以下格式的后端：ASCII、HTML、iCalendar、LaTeX 和 ODT。可以通过以下两种方式之一加载其他后端：配置 <code class="code">org-export-backends</code> 变量，或在 Emacs 初始化文件中通过 <code class="code">require</code> 加载相应的库。例如，要加载 Markdown 后端，请将以下代码添加到你的 Emacs 配置中：
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted">(require 'ox-md)
+</pre></div>
+<ul class="mini-toc">
+<li><a accesskey="1" href="The-Export-Dispatcher.html">导出调度器</a></li>
+<li><a accesskey="2" href="Export-Settings.html">导出设置</a></li>
+<li><a accesskey="3" href="Table-of-Contents.html">目录</a></li>
+<li><a accesskey="4" href="Include-Files.html">包含文件</a></li>
+<li><a accesskey="5" href="Macro-Replacement.html">宏替换</a></li>
+<li><a accesskey="6" href="Comment-Lines.html">注释行</a></li>
+<li><a accesskey="7" href="ASCII_002fLatin_002d1_002fUTF_002d8-export.html">ASCII/Latin-1/UTF-8 导出</a></li>
+<li><a accesskey="8" href="Beamer-Export.html">Beamer 导出</a></li>
+<li><a accesskey="9" href="HTML-Export.html">HTML 导出</a></li>
+<li><a href="LaTeX-Export.html">LaTeX 导出</a></li>
+<li><a href="Markdown-Export.html">Markdown 导出</a></li>
+<li><a href="OpenDocument-Text-Export.html">OpenDocument Text 导出</a></li>
+<li><a href="Org-Export.html">Org 导出</a></li>
+<li><a href="Texinfo-Export.html">Texinfo 导出</a></li>
+<li><a href="iCalendar-Export.html">iCalendar 导出</a></li>
+<li><a href="Other-Built_002din-Backends.html">其他内置后端</a></li>
+<li><a href="Advanced-Export-Configuration.html">高级导出配置</a></li>
+<li><a href="Export-Region.html">导出选区</a></li>
+</ul>
+</div>
+<hr/>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a href="Publishing.html">发布</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a href="Markup-for-Rich-Contents.html">富文本内容标记语法</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a href="index.html">Org 手册</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<script defer="True" src="search.js"></script></body>
+</html>

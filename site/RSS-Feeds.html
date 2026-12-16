@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>10.3 RSS 订阅源 (Org 手册)</title>
+<meta content="RSS Feeds (Org 手册)" name="description"/>
+<meta content="RSS Feeds (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Capture-and-Attachments.html" rel="up" title="Capture and Attachments"/>
+<link href="Attachments.html" rel="prev" title="Attachments"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/RSS-Feeds.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="section-level-extent" id="RSS-Feeds">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Attachments.html" rel="prev">附件</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Capture-and-Attachments.html" rel="up">捕获与附件</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h3 class="section" id="RSS-_8ba2_9605_6e90"><span>10.3 RSS 订阅源<a class="copiable-link" href="#RSS-_8ba2_9605_6e90"> ¶</a></span></h3>
+<a class="index-entry-id" id="index-RSS-feeds-1"></a>
+<a class="index-entry-id" id="index-Atom-feeds-1"></a>
+<p>Org 可以根据在 RSS 订阅源和 Atom 订阅源中找到的信息添加和修改条目。你可以用它来将播客订阅源中的每一期新播客变成一个任务，或者使用基于手机的网页笔记创建服务将任务导入 Org。要访问订阅源，请配置变量 <code class="code">org-feed-alist</code>。该变量的文档字符串中提供了详细信息。通过以下配置
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted">(setq org-feed-alist
+      '(("Slashdot"
+         "https://rss.slashdot.org/Slashdot/slashdot"
+         "~/txt/org/feeds.org" "Slashdot Entries")))
+</pre></div>
+<p>每当使用以下命令时，来自 ‘<samp class="samp">rss.slashdot.org</samp>’ 所提供订阅源的新条目都会在文件 ‘<samp class="samp">~/org/feeds.org</samp>’ 中的 ‘<samp class="samp">Slashdot Entries</samp>’ 标题下生成新条目：
+</p>
+<dl class="table">
+<dt><a id="index-C_002dc-C_002dx-g"></a><span><kbd class="kbd">C-c C-x g</kbd> (<code class="code">org-feed-update-all</code>)<a class="copiable-link" href="#index-C_002dc-C_002dx-g"> ¶</a></span></dt>
+<dd><p>从 <code class="code">org-feed-alist</code> 中配置的订阅源收集条目并对其进行处理。
+</p>
+</dd>
+<dt><a id="index-C_002dc-C_002dx-G"></a><span><kbd class="kbd">C-c C-x G</kbd> (<code class="code">org-feed-goto-inbox</code>)<a class="copiable-link" href="#index-C_002dc-C_002dx-G"> ¶</a></span></dt>
+<dd><p>提示输入订阅源名称并跳转到为该订阅源配置的收件箱（inbox）。
+</p></dd>
+</dl>
+<p>在同一个标题下，Org 会创建一个 ‘<samp class="samp">FEEDSTATUS</samp>’ 抽屉，在其中存储有关订阅源中条目状态的信息，以避免多次添加同一条目。
+</p>
+<p>有关更多信息（包括如何读取 Atom 订阅源），请参见 ‘<samp class="samp">org-feed.el</samp>’ 以及 <code class="code">org-feed-alist</code> 的文档字符串。
+</p>
+</div>
+<script defer="True" src="search.js"></script></body>
+</html>

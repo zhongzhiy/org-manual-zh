@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>5.3.2 追踪 TODO 状态变更 (Org 手册)</title>
+<meta content="Tracking TODO state changes (Org 手册)" name="description"/>
+<meta content="Tracking TODO state changes (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Progress-Logging.html" rel="up" title="Progress Logging"/>
+<link href="Tracking-your-habits.html" rel="next" title="Tracking your habits"/>
+<link href="Closing-items.html" rel="prev" title="Closing items"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+kbd.key {font-style: normal}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Tracking-TODO-state-changes.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="subsection-level-extent" id="Tracking-TODO-state-changes">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Tracking-your-habits.html" rel="next">追踪你的习惯</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Closing-items.html" rel="prev">关闭事项</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Progress-Logging.html" rel="up">进度记录</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h4 class="subsection" id="g_t_8ffd_8e2a-TODO-_72b6_6001_53d8_66f4"><span>5.3.2 追踪 TODO 状态变更<a class="copiable-link" href="#g_t_8ffd_8e2a-TODO-_72b6_6001_53d8_66f4"> ¶</a></span></h4>
+<a class="index-entry-id" id="index-drawer_002c-for-state-change-recording"></a>
+<a class="index-entry-id" id="index-org_002dlog_002dstates_002dorder_002dreversed"></a>
+<a class="index-entry-id" id="index-org_002dlog_002dinto_002ddrawer"></a>
+<a class="index-entry-id" id="index-LOG_005fINTO_005fDRAWER_002c-property"></a>
+<p>你可能希望自动追踪状态变更发生的时间，并可能针对此变更记一条备注。你可以只记录时间戳，也可以记录带时间戳的备注。这些记录会作为项目列表插入到标题下方，最新的排在最前面<a class="footnote" href="#FOOT44" id="DOCF44"><sup>44</sup></a>。当记录大量备注时，你可能希望把它们收进抽屉中以免占地方（参见 <a class="ref" href="Drawers.html">抽屉</a>）。自定义变量 <code class="code">org-log-into-drawer</code> 即可启用此行为——推荐用于此目的的抽屉名为 ‘<samp class="samp">LOGBOOK</samp>’<a class="footnote" href="#FOOT45" id="DOCF45"><sup>45</sup></a>。你也可以通过设置 ‘<samp class="samp">LOG_INTO_DRAWER</samp>’ 属性来覆盖某个子树的此变量设置。
+</p>
+<p>由于通常没必要为每个状态都记录备注，Org 模式期望你针对每个关键字进行配置。这通过在每个关键字后的括号中添加特殊标记 ‘<samp class="samp">!</samp>’（表示时间戳）或 ‘<samp class="samp">@</samp>’（表示带时间戳的备注）来实现。例如，使用如下设置
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted">(setq org-todo-keywords
+      '((sequence "TODO(t)" "WAIT(w@/!)" "|" "DONE(d!)" "CANCELED(c@)")))
+</pre></div>
+<a class="index-entry-id" id="index-org_002dlog_002ddone"></a>
+<p>你不仅定义了全局 TODO 关键字和快速访问键，还要求在条目设为 ‘<samp class="samp">DONE</samp>’ 时记录时间，并在切换到 ‘<samp class="samp">WAIT</samp>’ 或 ‘<samp class="samp">CANCELED</samp>’ 时记录备注<a class="footnote" href="#FOOT46" id="DOCF46"><sup>46</sup></a>。‘<samp class="samp">WAIT</samp>’ 的设置更加特殊：斜杠后的 ‘<samp class="samp">!</samp>’ 表示除了进入该状态时记录备注外，在 <em class="emph">离开</em> ‘<samp class="samp">WAIT</samp>’ 状态时也应记录一个时间戳，且仅当 <em class="emph">目标</em> 状态本身未配置进入时记录日志时才生效。因此从 ‘<samp class="samp">WAIT</samp>’ 切换到 ‘<samp class="samp">DONE</samp>’ 时它不起作用，因为 ‘<samp class="samp">DONE</samp>’ 已配置为仅记录时间戳。但当从 ‘<samp class="samp">WAIT</samp>’ 切回 ‘<samp class="samp">TODO</samp>’ 时，尽管 ‘<samp class="samp">TODO</samp>’ 未配置日志记录，‘<samp class="samp">WAIT</samp>’ 设置中的 ‘<samp class="samp">/!</samp>’ 此时就会触发时间戳记录。
+</p>
+<p>你可以使用完全相同的语法来设置仅作用于当前缓冲区的日志偏好：
+</p>
+<div class="example">
+<pre class="example-preformatted">#+TODO: TODO(t) WAIT(w@/!) | DONE(d!) CANCELED(c@)
+</pre></div>
+<p>对于配置了 ‘<samp class="samp">@</samp>’ 的 TODO 关键字，若只想记录时间戳而不写备注，只需在提示时按 <kbd class="kbd">C-c C-c</kbd> 输入空备注即可。
+</p>
+<a class="index-entry-id" id="index-LOGGING_002c-property"></a>
+<p>为了定义仅作用于某个子树或单个条目的日志设置，可以在该条目中定义一个 ‘<samp class="samp">LOGGING</samp>’ 属性。任何非空的 ‘<samp class="samp">LOGGING</samp>’ 属性都会将所有日志设置重置为 <code class="code">nil</code>。之后你可以利用 ‘<samp class="samp">STARTUP</samp>’ 关键字（如 ‘<samp class="samp">lognotedone</samp>’ 或 ‘<samp class="samp">logrepeat</samp>’）为该特定子树开启日志记录，也可以添加特定状态的设置（如 ‘<samp class="samp">TODO(!)</samp>’）。例如：
+</p>
+<div class="example">
+<pre class="example-preformatted">* TODO Log each state with only a time
+  :PROPERTIES:
+  :LOGGING: TODO(!) WAIT(!) DONE(!) CANCELED(!)
+  :END:
+* TODO Only log when switching to WAIT, and when repeating
+  :PROPERTIES:
+  :LOGGING: WAIT(@) logrepeat
+  :END:
+* TODO No logging at all
+  :PROPERTIES:
+  :LOGGING: nil
+  :END:
+</pre></div>
+</div>
+<div class="footnotes-segment">
+<hr/>
+<h4 class="footnotes-heading">Footnotes</h4>
+<h5 class="footnote-body-heading"><a href="#DOCF44" id="FOOT44">(44)</a></h5>
+<p>参见变量 <code class="code">org-log-states-order-reversed</code>。</p>
+<h5 class="footnote-body-heading"><a href="#DOCF45" id="FOOT45">(45)</a></h5>
+<p>请注意，在议程中按 <kbd class="kbd"><kbd class="key">SPC</kbd></kbd> 显示条目时，‘<samp class="samp">LOGBOOK</samp>’ 抽屉会自动展开——在此处使用 <kbd class="kbd">C-u <kbd class="key">SPC</kbd></kbd> 可使其保持折叠。</p>
+<h5 class="footnote-body-heading"><a href="#DOCF46" id="FOOT46">(46)</a></h5>
+<p>当你同时使用 <code class="code">org-log-done</code> 和状态变更记录时，Org 模式可能会记录两个时间戳。不过，它绝不会提示输入两段笔记：如果你同时配置了这两者，状态变更记录的笔记会优先并取消关闭笔记。</p>
+</div>
+<hr/>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a href="Tracking-your-habits.html">追踪你的习惯</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a href="Closing-items.html">关闭事项</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a href="Progress-Logging.html">进度记录</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<script defer="True" src="search.js"></script></body>
+</html>

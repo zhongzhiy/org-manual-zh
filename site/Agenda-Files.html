@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>11.1 议程文件 (Org 手册)</title>
+<meta content="Agenda Files (Org 手册)" name="description"/>
+<meta content="Agenda Files (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Agenda-Views.html" rel="up" title="Agenda Views"/>
+<link href="Agenda-Dispatcher.html" rel="next" title="Agenda Dispatcher"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Agenda-Files.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="section-level-extent" id="Agenda-Files">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Agenda-Dispatcher.html" rel="next">议程调度器</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Agenda-Views.html" rel="up">议程视图</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h3 class="section" id="g_t_8bae_7a0b_6587_4ef6"><span>11.1 议程文件<a class="copiable-link" href="#g_t_8bae_7a0b_6587_4ef6"> ¶</a></span></h3>
+<a class="index-entry-id" id="index-agenda-files"></a>
+<a class="index-entry-id" id="index-files-for-agenda"></a>
+<a class="index-entry-id" id="index-org_002dagenda_002dfiles"></a>
+<p>要显示的信息通常从所有 <em class="emph">议程文件</em>（agenda files）中收集，即变量 <code class="code">org-agenda-files</code> 中列出的文件<a class="footnote" href="#FOOT92" id="DOCF92"><sup>92</sup></a>。如果此列表中包含某个目录，则该目录中所有扩展名为 ‘<samp class="samp">.org</samp>’ 的文件都会成为该列表的一部分。
+</p>
+<p>因此，即使你只使用单个 Org 文件，也应该将该文件放入此列表中<a class="footnote" href="#FOOT93" id="DOCF93"><sup>93</sup></a>。你可以自定义 <code class="code">org-agenda-files</code>，但维护它的最简单方法是通过以下命令
+</p>
+<dl class="table">
+<dt><a class="index-entry-id" id="index-org_002dagenda_002dfile_002dto_002dfront"></a>
+<a class="index-entry-id" id="index-files_002c-adding-to-agenda-list"></a>
+<a id="index-C_002dc-_005b"></a><span><kbd class="kbd">C-c [</kbd> (<code class="code">org-agenda-file-to-front</code>)<a class="copiable-link" href="#index-C_002dc-_005b"> ¶</a></span></dt>
+<dd><p>将当前文件添加到议程文件列表中。该文件会被添加到列表的开头。如果它已在列表中，则会被移到开头。带有前缀参数时，文件会被添加或移动到列表末尾。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dremove_002dfile"></a>
+<a id="index-C_002dc-_005d"></a><span><kbd class="kbd">C-c ]</kbd> (<code class="code">org-remove-file</code>)<a class="copiable-link" href="#index-C_002dc-_005d"> ¶</a></span></dt>
+<dd><p>将当前文件从议程文件列表中移除。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-C_002d_002c"></a>
+<a class="index-entry-id" id="index-org_002dcycle_002dagenda_002dfiles"></a>
+<a class="index-entry-id" id="index-cycling_002c-of-agenda-files"></a>
+<a id="index-C_002d_0027"></a><span><kbd class="kbd">C-'</kbd> 和 <kbd class="kbd">C-,</kbd> (<code class="code">org-cycle-agenda-files</code>)<a class="copiable-link" href="#index-C_002d_0027"> ¶</a></span></dt>
+<dd><p>在议程文件列表中循环切换，逐一访问各个文件。
+</p>
+</dd>
+<dt><a id="index-org_002dswitchb"></a><span><kbd class="kbd">M-x org-switchb</kbd><a class="copiable-link" href="#index-org_002dswitchb"> ¶</a></span></dt>
+<dd><p>使用类似 Iswitchb 的界面切换到 Org 缓冲区或在 Org 缓冲区之间切换的命令。
+</p></dd>
+</dl>
+<p>Org 菜单包含当前的文件列表，可用于访问其中的任意文件。
+</p>
+<p>如果你想将议程暂时聚焦于不在此列表中的文件、列表中的某一个文件，甚至文件中的某棵子树，可以通过不同方式实现。对于单次议程命令，你可以在调度器中按一次或多次 <kbd class="kbd">&lt;</kbd>（参见 <a class="ref" href="Agenda-Dispatcher.html">议程调度器</a>）。要在较长时间内限制议程范围，请使用以下命令：
+</p>
+<dl class="table">
+<dt><a class="index-entry-id" id="index-org_002dagenda_002dset_002drestriction_002dlock"></a>
+<a id="index-C_002dc-C_002dx-_003c"></a><span><kbd class="kbd">C-c C-x &lt;</kbd> (<code class="code">org-agenda-set-restriction-lock</code>)<a class="copiable-link" href="#index-C_002dc-C_002dx-_003c"> ¶</a></span></dt>
+<dd><p>将议程限制到当前子树。如果光标位置（Point）处已有限制，则移除该限制。当使用通用前缀参数调用，或者光标位置位于文件中第一个标题之前时，将议程范围设置为整个文件。此限制将一直有效，直到通过 <kbd class="kbd">C-c C-x &gt;</kbd> 移除，或者在议程调度器中输入 <kbd class="kbd">&lt;</kbd> 或 <kbd class="kbd">&gt;</kbd>。如果已有窗口正在显示议程视图，新的限制会立即生效。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dagenda_002dremove_002drestriction_002dlock"></a>
+<a id="index-C_002dc-C_002dx-_003e"></a><span><kbd class="kbd">C-c C-x &gt;</kbd> (<code class="code">org-agenda-remove-restriction-lock</code>)<a class="copiable-link" href="#index-C_002dc-C_002dx-_003e"> ¶</a></span></dt>
+<dd><p>移除由 <kbd class="kbd">C-c C-x &lt;</kbd> 创建的限制。
+</p></dd>
+</dl>
+<p>在使用 Speedbar 时，你可以在 Speedbar 窗口中使用以下命令：
+</p>
+<dl class="table">
+<dt><a id="index-org_002dspeedbar_002dset_002dagenda_002drestriction"></a><span><kbd class="kbd">&lt;</kbd> (<code class="code">org-speedbar-set-agenda-restriction</code>)<a class="copiable-link" href="#index-org_002dspeedbar_002dset_002dagenda_002drestriction"> ¶</a></span></dt>
+<dd><p>将议程限制到 Speedbar 窗口中光标位置处的条目——可以是一个 Org 文件，也可以是该文件中的某棵子树。如果议程已被限制在那里，则移除该限制。如果已有窗口正在显示议程视图，新的限制会立即生效。
+</p>
+</dd>
+<dt><a id="index-org_002dagenda_002dremove_002drestriction_002dlock-1"></a><span><kbd class="kbd">&gt;</kbd> (<code class="code">org-agenda-remove-restriction-lock</code>)<a class="copiable-link" href="#index-org_002dagenda_002dremove_002drestriction_002dlock-1"> ¶</a></span></dt>
+<dd><p>移除限制。
+</p></dd>
+</dl>
+</div>
+<div class="footnotes-segment">
+<hr/>
+<h4 class="footnotes-heading">Footnotes</h4>
+<h5 class="footnote-body-heading"><a href="#DOCF92" id="FOOT92">(92)</a></h5>
+<p>如果该变量的值不是一个列表，而是单个文件名，那么议程文件列表将维护在该外部文件中。</p>
+<h5 class="footnote-body-heading"><a href="#DOCF93" id="FOOT93">(93)</a></h5>
+<p>使用调度器时，在选择命令之前按 <kbd class="kbd">&lt;</kbd> 实际上会将该命令限制在当前文件，并在下一个调度器命令之前忽略 <code class="code">org-agenda-files</code>。</p>
+</div>
+<hr/>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a href="Agenda-Dispatcher.html">议程调度器</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a href="Agenda-Views.html">议程视图</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<script defer="True" src="search.js"></script></body>
+</html>

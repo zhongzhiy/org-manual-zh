@@ -1,0 +1,348 @@
+** 目录
+:PROPERTIES:
+:DESCRIPTION: 是否生成目录以及在何处生成。
+:ALT_TITLE: Table of Contents
+:CUSTOM_ID: sec-table-of-contents
+:END:
+#+cindex: table of contents
+#+cindex: list of tables
+#+cindex: list of listings
+
+#+cindex: @samp{toc}, in @samp{OPTIONS} keyword
+#+vindex: org-export-with-toc
+目录包含文档中的所有标题。因此，其深度与文件中的标题层级相同。如果你需要使用不同的深度，或完全关闭目录，请相应地设置 ~org-export-with-toc~ 变量。你也可以针对单个文件，在 =OPTIONS= 关键字中使用如下 =toc= 项来达到相同效果：
+
+#+begin_example
+,#+OPTIONS: toc:2          (only include two levels in TOC)
+,#+OPTIONS: toc:nil        (no default TOC at all)
+#+end_example
+
+#+cindex: excluding entries from table of contents
+#+cindex: table of contents, exclude entries
+Org 会在目录中同时包含编号标题和未编号标题[fn:43]。如果你需要排除某个未编号标题及其所有子标题，请将 =UNNUMBERED= 属性设置为 =notoc= 值。
+
+#+begin_example
+,* Subtree not numbered, not in table of contents either
+  :PROPERTIES:
+  :UNNUMBERED: notoc
+  :END:
+#+end_example
+
+#+cindex: @samp{TOC}, keyword
+Org 通常会将目录插入到导出文档的开头。要将目录移动到其他位置，请先通过 ~org-export-with-toc~ 变量或 =#+OPTIONS: toc:nil= 关闭默认目录。然后在所需的位置插入 =#+TOC: headlines N=。
+
+#+begin_example
+,#+OPTIONS: toc:nil
+...
+,#+TOC: headlines 2
+#+end_example
+
+要为 Org 文档的特定章节调整目录深度，可以追加一个额外的 =local= 参数。该参数会成为相对于当前层级的深度。下面的示例插入一个仅包含直接子标题的局部目录。
+
+#+begin_example
+,* Section
+,#+TOC: headlines 1 local
+#+end_example
+
+请注意，为了让该功能在 LaTeX 导出中正常工作，Org 文件需要包含 titletoc 宏包。出于兼容性问题，titletoc 必须在 hyperref /之前/ 加载。请自定义 ~org-latex-default-packages-alist~ 变量。
+
+下面的示例插入一个链接到指定目标子标题的目录。
+
+#+begin_example
+,* Target
+  :PROPERTIES:
+  :CUSTOM_ID: TargetSection
+  :END:
+,** Heading A
+,** Heading B
+,* Another section
+,#+TOC: headlines 1 :target #TargetSection
+#+end_example
+
+=:target= 属性在 HTML、Markdown、ODT 和 ASCII 导出中受支持。
+
+使用 =TOC= 关键字来生成带有题注的表格目录（或分别生成所有代码清单目录）。
+
+#+begin_example
+,#+TOC: listings
+,#+TOC: tables
+#+end_example
+
+#+cindex: @samp{ALT_TITLE}, property
+通常情况下，Org 使用标题本身作为其在目录中的条目。但通过 =ALT_TITLE= 属性，可以为目录指定不同的条目名称。
+
+** 包含文件
+:PROPERTIES:
+:DESCRIPTION: 在文档中包含其他文件。
+:ALT_TITLE: Include Files
+:CUSTOM_ID: sec-include-files
+:END:
+#+cindex: include files, during export
+#+cindex: export, include files
+#+cindex: @samp{INCLUDE}, keyword
+
+[[#sec-summary-of-the-export-process][在导出过程中]]，你可以包含另一个文件的内容。例如，要包含你的 =.emacs= 文件，可以使用：
+
+: #+INCLUDE: "~/.emacs" src emacs-lisp
+
+#+texinfo: @noindent
+include 关键字后面有三个位置参数，分别是：
+1. 文件名，这是唯一必需的参数。Org 既不检查其正确性，也不会以任何方式验证其内容。
+2. 用于包裹文件内容的块名称。当其为 =example=、=export= 或 =src= 时，内容会由 ~org-escape-code-in-string~ 进行转义。可以指定任意块名称，但如果块名称以 =:= 开头，则必须加上引号，即 =":name"=。
+3. 用于格式化内容的源代码语言。这同时适用于 =export= 和 =src= 块类型。
+
+#+cindex: @samp{minlevel}, include
+如果被包含的文件未指定任何标记语言，Org 会假定它采用 Org 格式并照常处理，但有少数例外。Org 会使被包含文件中的脚注标签（参见 [[#sec-creating-footnotes]]）仅作用于该文件局部。被包含文件的内容属于包含 =INCLUDE= 关键字的同一结构（标题、列表项）。特别是，文件内的标题会成为当前章节的子标题。可以通过提供额外关键字参数 =:minlevel= 来改变这一行为。它会将被包含文件中的标题移动为最低层级。例如，以下语法会使被包含的文件成为当前顶级标题的同级标题：
+
+: #+INCLUDE: "~/my-book/chapter2.org" :minlevel 1
+
+#+cindex: @samp{lines}, include
+仅包含文件部分内容时，可使用 =:lines= 关键字的范围参数来指定。范围上限所在的行不会被包含。范围的起点和/或终点可以省略，以使用明显的默认值。
+
+| =#+INCLUDE: "~/.emacs" :lines "5-10"= | 包含第 5 到第 10 行，不含第 10 行 |
+| =#+INCLUDE: "~/.emacs" :lines "-10"=  | 包含第 1 到第 10 行，不含第 10 行 |
+| =#+INCLUDE: "~/.emacs" :lines "10-"=  | 包含从第 10 行到文件末尾          |
+
+包含语法可以指定一个文件链接，以提取由 ~org-link-search~[fn:44] 匹配的对象（参见 [[#sec-search-options]]）。=:lines= 关键字的行范围是相对于所请求元素的。因此，
+
+: #+INCLUDE: "./paper.org::*conclusion" :lines "1-20"
+
+#+texinfo: @noindent
+会包含名为 =conclusion= 的标题的前 20 行。
+
+#+cindex: @samp{only-contents}, include
+若要仅提取所匹配对象的内容，请将 =:only-contents= 属性设置为非 ~nil~ 值。这会省略任何计划行或属性抽屉。例如，要包含自定义 ID 为 =theory= 的标题正文，可以使用
+
+: #+INCLUDE: "./paper.org::#theory" :only-contents t
+
+以下命令可用于跳转到被包含的文档：
+
+- {{{kbd(C-c ')}}} (~org-edit-special~) ::
+  #+kindex: C-c '
+  #+findex: org-edit-special
+
+  访问光标位置处的被包含文件。
+
+** 宏替换
+:PROPERTIES:
+:DESCRIPTION: 使用宏创建模板。
+:ALT_TITLE: Macro Replacement
+:CUSTOM_ID: sec-macro-replacement
+:END:
+#+cindex: macro replacement, during export
+#+cindex: @samp{MACRO}, keyword
+
+#+vindex: org-export-global-macros
+#+vindex: org-export-replace-macros
+宏会在导出过程中替换文本片段[fn::可通过将 ~org-export-replace-macros~ 设置为 nil（默认值为 t）来禁用宏替换。]。宏可以在 ~org-export-global-macros~ 中全局定义，也可以在文档内按如下语法定义：
+
+: #+MACRO: name   replacement text; $1, $2 are arguments
+
+#+texinfo: @noindent
+然后可以使用 ={{{name(arg1, arg2)}}}=[fn:45] 来引用它。例如
+
+#+begin_example
+,#+MACRO: poem Rose is $1, violet's $2. Life's ordered: Org assists you.
+{{{poem(red,blue)}}}
+#+end_example
+
+#+texinfo: @noindent
+在导出后会变为
+
+: Rose is red, violet's blue.  Life's ordered: Org assists you.
+
+作为一种特殊情况，Org 会将任何以 =(eval= 开头的替换文本解析为 Emacs Lisp 表达式并相应求值。在这类模板中，参数会变成字符串。因此，下面的宏
+
+: #+MACRO: gnustamp (eval (concat "GNU/" (capitalize $1)))
+
+#+texinfo: @noindent
+会在导出期间将 ={{{gnustamp(linux)}}}= 转换为 =GNU/Linux=。
+
+Org 会在以下 Org 标记区域中识别宏引用：段落、标题、诗节块（verse block）、表格单元格和列表。Org 还会在关键字中识别宏引用，例如 =CAPTION=、=TITLE=、=AUTHOR=、=DATE=，以及某些特定于后端的导出选项。
+
+Org 自带以下预定义宏：
+
+#+attr_texinfo: :sep ;
+- ={{{keyword(NAME)}}}=; ={{{title}}}=; ={{{author}}}=; ={{{email}}}= ::
+
+  #+cindex: @samp{keyword}, macro
+  #+cindex: @samp{title}, macro
+  #+cindex: @samp{author}, macro
+  #+cindex: @samp{email}, macro
+  =keyword= 宏会收集整个缓冲区中所有 {{{var(NAME)}}} 关键字的值，并以空格分隔。=title=、=author= 和 =email= 宏分别是 ={{{keyword(TITLE)}}}=、={{{keyword(AUTHOR)}}}= 和 ={{{keyword(EMAIL)}}}= 的简写。
+
+- ={{{date}}}=; ={{{date(FORMAT)}}}= ::
+
+  #+cindex: @samp{date}, macro
+  该宏引用 =DATE= 关键字。{{{var(FORMAT)}}} 是 =date= 宏的可选参数，仅当 =DATE= 为单个时间戳时使用。{{{var(FORMAT)}}} 应为 ~format-time-string~ 所能理解的格式字符串。
+
+- ={{{time(FORMAT)}}}=; ={{{modification-time(FORMAT, VC)}}}= ::
+
+  #+cindex: @samp{time}, macro
+  #+cindex: @samp{modification-time}, macro
+  这些宏分别引用文档的导出日期时间和修改日期时间。{{{var(FORMAT)}}} 是 ~format-time-string~ 所能理解的字符串。如果 ~modification-time~ 宏的第二个参数为非 ~nil~ 值，Org 会使用 =vc.el= 从版本控制系统中获取文档的修改时间。否则，Org 会读取文件属性。
+
+- ={{{input-file}}}= ::
+
+  #+cindex: @samp{input-file}, macro
+  该宏引用被导出文件的文件名。
+
+- ={{{property(PROPERTY-NAME)}}}=; ={{{property(PROPERTY-NAME, SEARCH OPTION)}}}= ::
+
+  #+cindex: @samp{property}, macro
+  该宏返回当前条目中属性 {{{var(PROPERTY-NAME)}}} 的值。如果 {{{var(SEARCH-OPTION)}}}（参见 [[#sec-search-options]]）指向某个远程条目，则改为使用该条目。
+
+- ={{{n}}}=; ={{{n(NAME)}}}=; ={{{n(NAME, ACTION)}}}= ::
+
+  #+cindex: @samp{n}, macro
+  #+cindex: counter, macro
+  该宏通过返回导出缓冲区期间迄今为止该宏已被展开的次数，来实现自定义计数器。你可以使用不同的 {{{var(NAME)}}} 值来创建多个计数器。如果 {{{var(ACTION)}}} 为 =-=，则保留计数器的前一个值，即指定的计数器不递增。如果该值为数字，则将指定计数器设为该数值。如果它是任何其他非空字符串，则将指定计数器重置为 1。你可以将 {{{var(NAME)}}} 留空以重置默认计数器。
+
+#+cindex: @samp{results}, macro
+此外，行内代码块（参见 [[#sec-structure-of-code-blocks]]）使用特殊的 =results= 宏来标记其输出。因此，除非你清楚自己在做什么，否则不建议重新定义它。
+
+#+vindex: org-hide-macro-markers
+将 ~org-hide-macro-markers~ 设置为非 ~nil~ 值可以使宏外围的花括号不可见。
+
+Org 会在导出过程的最开始展开宏。
+
+** 注释行
+:PROPERTIES:
+:DESCRIPTION: 不会被导出的内容。
+:ALT_TITLE: Comment Lines
+:CUSTOM_ID: sec-comment-lines
+:END:
+#+cindex: exporting, not
+
+#+cindex: comment lines
+以零个或多个空白字符开头、后接一个 =#= 和一个空白字符的行会被视为注释，因此不会被导出。
+
+#+cindex: @samp{BEGIN_COMMENT}
+#+cindex: comment block
+同样地，注释块 =#+BEGIN_COMMENT= ... =#+END_COMMENT= 也不会被导出。[fn::与 [[#sec-literal-examples]] 中一样，你需要用 =,= 来转义行首的 =*=，以免它们被解析为标题。]
+
+#+cindex: comment trees
+最后，位于条目开头、但在任何其他关键字或优先级标记之后的 =COMMENT= 关键字会将整个子树注释掉。在这种情况下，该子树不会被导出，且其中的任何代码块都不会被执行或提取（Tangle）[fn::如需限制较少的导出控制，请考虑改用选择标签（参见 [[#sec-export-settings]]）。]。下面的命令有助于更改标题的注释状态。
+
+- {{{kbd(C-c ;)}}} (~org-toggle-comment~) ::
+  #+kindex: C-c ;
+  #+findex: org-toggle-comment
+
+  切换条目开头的 =COMMENT= 关键字。
+
+** ASCII/Latin-1/UTF-8 导出
+:PROPERTIES:
+:DESCRIPTION: 导出为指定编码的纯文本文件。
+:ALT_TITLE: ASCII/Latin-1/UTF-8 export
+:END:
+#+cindex: ASCII export
+#+cindex: Latin-1 export
+#+cindex: UTF-8 export
+
+ASCII 导出生成仅包含纯 ASCII 字符的输出文件。这是最简单、最直接的文本输出。它不包含任何 Org 标记语法。Latin-1 和 UTF-8 导出则使用这些编码标准中提供的额外字符和符号。这三种导出格式都能提供最基础的文本输出，以实现最大的可移植性。
+
+#+vindex: org-ascii-text-width
+在导出时，Org 会根据 ~org-ascii-text-width~ 中设置的文本宽度对文本进行换行填充和对齐。
+
+#+vindex: org-ascii-links-to-notes
+Org 使用类似脚注的风格导出链接，其中描述部分位于正文中，而链接本身位于下一个标题之前的注释中。详情请参见变量 ~org-ascii-links-to-notes~。
+
+*** ASCII 导出命令
+:PROPERTIES:
+:UNNUMBERED: notoc
+:ALT_TITLE: ASCII export commands
+:END:
+
+#+attr_texinfo: :sep ,
+- {{{kbd(C-c C-e t a)}}} (~org-ascii-export-to-ascii~), {{{kbd(C-c C-e t l)}}}, {{{kbd(C-c C-e t u)}}} ::
+  #+kindex: C-c C-e t a
+  #+kindex: C-c C-e t l
+  #+kindex: C-c C-e t u
+  #+findex: org-ascii-export-to-ascii
+
+  导出为扩展名为 =.txt= 的 ASCII 文件。对于 =myfile.org=，Org 会导出到 =myfile.txt=，并直接覆盖而不提示警告。对于 =myfile.txt=，Org 会导出到 =myfile.txt.txt= 以防止数据丢失。
+
+- {{{kbd(C-c C-e t A)}}} (~org-ascii-export-to-ascii~), {{{kbd(C-c C-e t L)}}}, {{{kbd(C-c C-e t U)}}} ::
+  #+kindex: C-c C-e t A
+  #+kindex: C-c C-e t L
+  #+kindex: C-c C-e t U
+  #+findex: org-ascii-export-as-ascii
+
+  导出到一个临时缓冲区。不会创建文件。
+
+*** ASCII 专用导出设置
+:PROPERTIES:
+:UNNUMBERED: notoc
+:ALT_TITLE: ASCII specific export settings
+:END:
+
+ASCII 导出后端有一个额外的关键字用于自定义 ASCII 输出。设置该关键字的方式与通用选项类似（参见 [[#sec-export-settings]]）。
+
+- =SUBTITLE= ::
+
+  #+cindex: @samp{SUBTITLE}, keyword
+  文档副标题。对于较长的副标题，可在 Org 文件中使用多行 =#+SUBTITLE=。Org 会将它们打印在连续的一行中，如有必要再自动换行到多行。
+
+*** 标题与章节结构
+:PROPERTIES:
+:UNNUMBERED: notoc
+:ALT_TITLE: Header and sectioning structure
+:END:
+
+在 ASCII 导出中，Org 会将前三级大纲层级转换为标题。其余层级会转换为列表。要更改层级转换为列表的这一分界点，请参见 [[#sec-export-settings]]。
+
+*** 引用 ASCII 文本
+:PROPERTIES:
+:UNNUMBERED: notoc
+:ALT_TITLE: Quoting ASCII text
+:END:
+
+要在 Org 文件中插入专供 ASCII 后端使用的文本，请使用以下结构之一——行内语法、关键字或导出块：
+
+#+cindex: @samp{ASCII}, keyword
+#+cindex: @samp{BEGIN_EXPORT ascii}
+#+begin_example
+Inline text @@ascii:and additional text@@ within a paragraph.
+
+,#+ASCII: Some text
+
+,#+BEGIN_EXPORT ascii
+Org exports text in this block only when using ASCII backend.
+,#+END_EXPORT
+#+end_example
+
+*** ASCII 专用属性
+:PROPERTIES:
+:UNNUMBERED: notoc
+:ALT_TITLE: ASCII specific attributes
+:END:
+#+cindex: @samp{ATTR_ASCII}, keyword
+#+cindex: horizontal rules, in ASCII export
+
+ASCII 后端仅识别一个属性 =:width=，用于以字符数为单位指定水平分隔线的宽度。指定宽度的关键字和语法为：
+
+#+begin_example
+,#+ATTR_ASCII: :width 10
+-----
+#+end_example
+
+*** ASCII 专用块
+:PROPERTIES:
+:UNNUMBERED: notoc
+:ALT_TITLE: ASCII special blocks
+:END:
+#+cindex: special blocks, in ASCII export
+#+cindex: @samp{BEGIN_JUSTIFYLEFT}
+#+cindex: @samp{BEGIN_JUSTIFYRIGHT}
+
+除了 =#+BEGIN_CENTER= 块（参见 [[#sec-paragraphs]]）之外，ASCII 后端还提供以下两种左对齐和右对齐块：
+
+#+begin_example
+,#+BEGIN_JUSTIFYLEFT
+It's just a jump to the left...
+,#+END_JUSTIFYLEFT
+
+,#+BEGIN_JUSTIFYRIGHT
+...and then a step to the right.
+,#+END_JUSTIFYRIGHT
+#+end_example

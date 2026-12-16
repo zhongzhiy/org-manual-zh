@@ -1,0 +1,384 @@
+** 导出选区
+:PROPERTIES:
+:DESCRIPTION: 用 Org 语法编写表格和列表。
+:ALT_TITLE: Export Region
+:END:
+
+某些导出后端包含将选区内的 Org 格式文本转换为其他格式（如 HTML 或 LaTeX）的命令。转换结果会替换原始内容。此类命令如下：
+
+- ~org-export-region-to-ascii~ ::
+
+  #+findex: org-ascii-convert-region-to-ascii
+  #+findex: org-export-region-to-ascii
+  将选中的选区转换为 ASCII。
+
+- ~org-export-region-to-utf8~ ::
+
+  #+findex: org-ascii-convert-region-to-utf8
+  #+findex: org-export-region-to-utf8
+  将选中的选区转换为 UTF-8。
+
+- ~org-export-region-to-html~ ::
+
+  #+findex: org-html-convert-region-to-html
+  #+findex: org-export-region-to-html
+  将选中的选区转换为 HTML。
+
+- ~org-export-region-to-latex~ ::
+
+  #+findex: org-latex-convert-region-to-latex
+  #+findex: org-export-region-to-latex
+  将选中的选区转换为 LaTeX。
+
+- ~org-export-region-to-texinfo~ ::
+
+  #+findex: org-texinfo-convert-region-to-texinfo
+  #+findex: org-export-region-to-texinfo
+  将选中的选区转换为 Texinfo。
+
+- ~org-export-region-to-md~ ::
+
+  #+findex: org-md-convert-region-to-md
+  #+findex: org-export-region-to-md
+  将选中的选区转换为 Markdown。
+
+就地转换在非 Org 缓冲区中快速转换表格和列表时尤其方便。例如，在 HTML 缓冲区中，用 Org 语法编写一个列表，选中它，然后使用 {{{kbd(M-x org-html-convert-region-to-html)}}} 将其转换为 HTML。
+
+* 发布
+:PROPERTIES:
+:DESCRIPTION: 创建由相互链接的 Org 文件构成的网站。
+:ALT_TITLE: Publishing
+:END:
+#+cindex: publishing
+
+Org 包含一个发布管理系统，允许你为由相互链接的 Org 文件组成的 /项目/ 配置自动 HTML 转换。你还可以配置 Org，将导出的 HTML 页面及相关附件（如图片和源代码文件）自动上传到 Web 服务器。
+
+你也可以使用 Org 将文件转换为 PDF，甚至结合 HTML 与 PDF 转换，使文件在服务器上同时提供这两种格式。
+
+发布功能由 David O'Toole 贡献给 Org。
+
+** 配置
+:PROPERTIES:
+:DESCRIPTION: 定义项目。
+:ALT_TITLE: Configuration
+:END:
+发布需要大量配置，以指定文件、目标位置以及项目的许多其他属性。
+
+*** 变量 ~org-publish-project-alist~
+:PROPERTIES:
+:DESCRIPTION: 核心配置变量。
+:ALT_TITLE: Project alist
+:END:
+#+cindex: projects, for publishing
+
+#+vindex: org-publish-project-alist
+发布几乎完全通过设置一个名为 ~org-publish-project-alist~ 的变量的值来配置。列表中的每个元素配置一个项目，并且可以采用以下两种形式之一：
+
+#+begin_src emacs-lisp
+("project-name" :property value :property value ...)
+#+end_src
+
+#+texinfo: @noindent
+即键与值交替排列、格式规范的属性列表，或者：
+
+#+begin_src emacs-lisp
+("project-name" :components ("project-name" "project-name" ...))
+#+end_src
+
+在这两种情况下，项目都是通过指定属性值来配置的。一个项目定义了要发布的文件集合，以及发布这些文件时使用的发布配置。当项目采用上述第二种形式时，~:components~ 属性的各个成员被视为子项目，用于将需要不同发布选项的文件分组到一起。当你发布这样一个“元项目”时，所有组件也会按给定的顺序一并发布。
+
+*** 文件的源目录与目标目录
+:PROPERTIES:
+:DESCRIPTION: 从源头到目标位置。
+:ALT_TITLE: Sources and destinations
+:END:
+#+cindex: directories, for publishing
+
+大多数属性都是可选的，但有些属性应当始终设置。特别是，Org 需要知道去哪里查找源文件，以及将发布后的文件放到哪里。
+
+- ~:base-directory~ ::
+
+  包含发布源文件的目录。
+
+- ~:publishing-directory~ ::
+
+  输出文件发布到的目录。你可以使用适用于 Emacs tramp 包的文件名语法直接发布到 Web 服务器。或者，你可以先发布到本地目录，再使用外部工具上传你的网站（参见 [[#sec-uploading-files]]）。
+
+- ~:preparation-function~ ::
+
+  在开始发布过程之前调用的函数或函数列表，例如运行 =make= 来更新要发布的文件。每个准备函数都会以单个参数（项目属性列表）被调用。
+
+- ~:completion-function~ ::
+
+  在完成发布过程之后调用的函数或函数列表，例如更改生成文件的权限。每个完成函数都会以单个参数（项目属性列表）被调用。
+
+*** 选择文件
+:PROPERTIES:
+:DESCRIPTION: 哪些文件属于该项目？
+:ALT_TITLE: Selecting files
+:END:
+#+cindex: files, selecting for publishing
+
+默认情况下，基础目录中所有扩展名为 =.org= 的文件都被视为项目的一部分。这可以通过设置以下属性来修改
+
+- ~:base-extension~ ::
+
+  源文件的扩展名——不含点号。这实际上是一个正则表达式。如果你想获取 ~:base-directory~ 中的所有文件（甚至包括无扩展名的文件），请将其设为符号 ~any~。
+
+- ~:exclude~ ::
+
+  用于匹配不应被发布的文件名的正则表达式，即使这些文件已根据扩展名被选中。
+
+- ~:include~ ::
+
+  无论 ~:base-extension~ 和 ~:exclude~ 如何设置都要包含的文件列表。
+
+- ~:recursive~ ::
+
+  非 ~nil~ 表示递归检查基础目录以查找要发布的文件。
+
+*** 发布动作
+:PROPERTIES:
+:DESCRIPTION: 设置执行发布的函数。
+:ALT_TITLE: Publishing action
+:END:
+#+cindex: action, for publishing
+
+发布意味着将文件复制到目标目录，并在过程中可能对其进行转换。默认转换是将 Org 文件导出为 HTML 文件，这由调用 HTML 导出器（参见 [[#sec-html-export]]）的函数 ~org-html-publish-to-html~ 完成。但你也可以使用 ~org-latex-publish-to-pdf~ 将内容发布为 PDF 文件，或使用相应的函数发布为 ASCII、Texinfo 等格式。
+
+如果你想将 Org 文件作为 =.org= 文件发布，但移除 /已归档/、/已注释/ 和 /按标签排除/ 的子树，请使用 ~org-org-publish-to-org~。这会生成 =file.org= 并将其放入发布目录。如果你想要此文件的 HTML 化版本，请将参数 ~:htmlized-source~ 设为 ~t~。它会在发布目录中生成 =file.org.html=[fn:: 如果发布目录与源目录相同，=file.org= 会被导出为 =file.org.org=，因此你可能不想这样做。]。
+
+图片等其他文件只需复制到发布目标位置即可；为此你可以使用 ~org-publish-attachment~。对于非 Org 文件，你始终需要指定发布函数：
+
+- ~:publishing-function~ ::
+
+  执行文件发布的函数。这也可以是一个函数列表，列表中的所有函数会依次被调用。
+
+- ~:htmlized-source~ ::
+
+  非 ~nil~ 表示发布源代码的 HTML 化版本。
+
+该函数必须接受三个参数：一个至少包含 ~:publishing-directory~ 属性的属性列表、要发布的文件名，以及输出文件的发布目录路径。它应当接收指定的文件，执行必要的转换（如果有），并将结果放入目标文件夹。
+
+*** 导出器选项
+:PROPERTIES:
+:DESCRIPTION: 调整 HTML/@LaTeX{} 导出。
+:ALT_TITLE: Publishing options
+:END:
+#+cindex: options, for publishing
+#+cindex: publishing options
+
+该属性列表可用于为 HTML 和 LaTeX 导出器设置许多导出选项。在大多数情况下，这些属性对应于 Org 中的用户变量。下表列出了这些属性及其所属的变量。有关详细信息，请参阅相应变量的文档字符串。
+
+#+vindex: org-publish-project-alist
+当在 ~org-publish-project-alist~ 中为某个属性赋值时，其设置在发布期间会覆盖对应用户变量的值（如果有）。然而，在文件内设置的选项（参见 [[#sec-export-settings]]）会覆盖一切。
+
+**** 通用属性
+:PROPERTIES:
+:UNNUMBERED: notoc
+:ALT_TITLE: Generic properties
+:END:
+
+#+NAME: org-manual-get-export-props-customizations
+#+begin_src emacs-lisp :exports none :results table
+(require 'ox)
+(let (result)
+  (dolist (spec alist)
+    (when (and (nth 3 spec) (symbolp (nth 3 spec))) ; has customization
+      (push (list (format "~%s~" (car spec)) (format "~%s~" (nth 3 spec))) result)))
+  (nreverse result))
+#+end_src
+
+#+begin_src emacs-lisp :exports results :results table :eval yes :noweb yes
+(require 'ox)
+(let ((alist org-export-options-alist))
+<<org-manual-get-export-props-customizations>>
+)
+#+end_src
+
+
+**** ASCII 专用属性
+:PROPERTIES:
+:UNNUMBERED: notoc
+:ALT_TITLE: ASCII specific properties
+:END:
+
+#+begin_src emacs-lisp :exports results :results table :eval yes :noweb yes
+(require 'ox-ascii)
+(let ((alist (org-export-backend-options (org-export-get-backend 'ascii))))
+<<org-manual-get-export-props-customizations>>
+)
+#+end_src
+
+**** Beamer 专用属性
+:PROPERTIES:
+:UNNUMBERED: notoc
+:ALT_TITLE: Beamer specific properties
+:END:
+
+#+begin_src emacs-lisp :exports results :results table :eval yes :noweb yes
+(require 'ox-beamer)
+(let ((alist (org-export-backend-options (org-export-get-backend 'beamer))))
+<<org-manual-get-export-props-customizations>>
+)
+#+end_src
+
+**** HTML 专用属性
+:PROPERTIES:
+:UNNUMBERED: notoc
+:ALT_TITLE: HTML specific properties
+:END:
+
+#+begin_src emacs-lisp :exports results :results table :eval yes :noweb yes
+(require 'ox-html)
+(let ((alist (org-export-backend-options (org-export-get-backend 'html))))
+<<org-manual-get-export-props-customizations>>
+)
+#+end_src
+
+**** LaTeX 专用属性
+:PROPERTIES:
+:UNNUMBERED: notoc
+:ALT_TITLE: LaTeX specific properties
+:END:
+
+#+begin_src emacs-lisp :exports results :results table :eval yes :noweb yes
+(require 'ox-latex)
+(let ((alist (org-export-backend-options (org-export-get-backend 'latex))))
+<<org-manual-get-export-props-customizations>>
+)
+#+end_src
+
+**** Markdown 专用属性
+:PROPERTIES:
+:UNNUMBERED: notoc
+:ALT_TITLE: Markdown specific properties
+:END:
+
+#+begin_src emacs-lisp :exports results :results table :eval yes :noweb yes
+(require 'ox-md)
+(let ((alist (org-export-backend-options (org-export-get-backend 'md))))
+<<org-manual-get-export-props-customizations>>
+)
+#+end_src
+
+**** ODT 专用属性
+:PROPERTIES:
+:UNNUMBERED: notoc
+:ALT_TITLE: ODT specific properties
+:END:
+
+#+begin_src emacs-lisp :exports results :results table :eval yes :noweb yes
+(require 'ox-odt)
+(let ((alist (org-export-backend-options (org-export-get-backend 'odt))))
+<<org-manual-get-export-props-customizations>>
+)
+#+end_src
+
+**** Texinfo 专用属性
+:PROPERTIES:
+:UNNUMBERED: notoc
+:ALT_TITLE: Texinfo specific properties
+:END:
+
+#+begin_src emacs-lisp :exports results :results table :eval yes :noweb yes
+(require 'ox-texinfo)
+(let ((alist (org-export-backend-options (org-export-get-backend 'texinfo))))
+<<org-manual-get-export-props-customizations>>
+)
+#+end_src
+
+*** 发布链接
+:PROPERTIES:
+:DESCRIPTION: 哪些链接在发布后仍然有效？
+:ALT_TITLE: Publishing links
+:CUSTOM_ID: sec-publishing-links
+:END:
+#+cindex: links, publishing
+
+要创建一个从一个 Org 文件指向另一个 Org 文件的链接，你可以使用类似 =[[file:foo.org][The foo]]= 或直接使用 =[[file:foo.org]]= 的写法（参见 [[#sec-external-links]]）。发布时，该链接会变成指向 =foo.html= 的链接。因此，你可以将“Org 网站”项目的页面相互链接，当你将它们发布为 HTML 时，这些链接都会按预期正常工作。如果你同时也发布了 Org 源文件并希望链接到它，请使用 =http= 链接而不是 =file:= 链接，因为 =file= 链接会被转换为指向对应的 =.html= 文件。
+
+也支持指向加密 Org 文件的链接，如 =[[file:foo.org.gpg]]=。
+
+你还可以链接到图片等相关文件。只要注意使用正确的相对文件名，并且也已配置 Org 上传这些相关文件，这些链接同样能够正常使用。有关此用法的示例，请参见 [[#sec-complex-example]]。
+
+已发布文档之间的链接可以包含一些搜索选项（参见 [[#sec-search-options]]），它们会被解析为所链接文件中的相应位置。例如，一旦发布为 HTML，以下链接都会指向 =foo.html= 中的专用锚点。
+
+#+begin_example
+[[file:foo.org::*heading]]
+[[file:foo.org::#custom-id]]
+[[file:foo.org::target]]
+#+end_example
+
+*** 生成站点地图
+:PROPERTIES:
+:DESCRIPTION: 生成所有页面的列表。
+:ALT_TITLE: Site map
+:END:
+#+cindex: sitemap, of published pages
+
+#+vindex: org-publish-project-alist
+以下属性可用于控制给定项目的文件地图的发布。
+
+- ~:auto-sitemap~ ::
+
+  非 ~nil~ 时，在执行 ~org-publish-current-project~ 或 ~org-publish-all~ 期间发布站点地图。
+
+- ~:sitemap-filename~ ::
+
+  站点地图输出的文件名。默认为 =sitemap.org=，发布后会变为 =sitemap.html=。
+
+- ~:sitemap-title~ ::
+
+  站点地图页面的标题。默认为文件名。
+
+- ~:sitemap-style~ ::
+
+  可以是 ~list~（站点地图仅为所涉及文件标题的分项列表）或 ~tree~（在站点地图中反映源文件的目录结构）。默认为 ~tree~。
+
+- ~:sitemap-format-entry~ ::
+
+  #+findex: org-publish-find-date
+  #+findex: org-publish-find-property
+  #+findex: org-publish-find-title
+  通过此选项可以指定站点地图中条目的格式化方式。它是一个接收三个参数的函数：相对于项目基础目录的文件或目录名、站点地图样式以及当前项目。它应当返回一个字符串。默认值会将文件名转换为链接，并使用文档标题作为描述。对于特定的格式化需求，可以使用 ~org-publish-find-date~、~org-publish-find-title~ 和 ~org-publish-find-property~ 来获取已发布文档的附加信息。
+
+- ~:sitemap-function~ ::
+
+  用于生成站点地图的插件函数。它接收两个参数：站点地图的标题，以及以嵌套列表表示的项目所涉及文件和目录的表示形式，该列表可以使用 ~org-list-to-generic~、~org-list-to-subtree~ 等进一步转换。默认值会生成指向项目中所有文件的普通链接列表。
+
+- ~:sitemap-sort-folders~ ::
+
+  文件夹在站点地图中出现的位置。将其设为 ~first~（默认）或 ~last~ 可分别将文件夹显示在最前或最后。设为 ~ignore~ 时则完全忽略文件夹。任何其他值都会将文件和文件夹混合排列。当站点地图样式为 ~tree~ 时，此变量无效。
+
+- ~:sitemap-sort-files~ ::
+
+  站点地图中文件的排序方式。将其设为 ~alphabetically~（默认）、~chronologically~ 或 ~anti-chronologically~。~chronologically~ 按日期从旧到新排序，而 ~anti-chronologically~ 按日期从新到旧排序。~alphabetically~ 按字母顺序对文件进行排序。文件的日期通过 ~org-publish-find-date~ 获取。
+
+- ~:sitemap-ignore-case~ ::
+
+  排序是否区分大小写？默认为 ~nil~。
+
+*** 生成索引
+:PROPERTIES:
+:DESCRIPTION: 跨页面的索引。
+:ALT_TITLE: Generating an index
+:END:
+#+cindex: index, in a publishing project
+
+Org 模式可以跨发布项目的文件生成索引。
+
+- ~:makeindex~ ::
+
+  非 ~nil~ 时，在文件 =theindex.org= 中生成索引，并将其发布为 =theindex.html=。
+
+首次发布设置了 ~:makeindex~ 的项目时会创建该文件。该文件仅包含一条语句 =#+INCLUDE: "theindex.inc"=。随后你可以围绕此包含语句添加标题、样式信息等内容。
+
+#+cindex: @samp{INDEX}, keyword
+索引条目通过 =INDEX= 关键字指定。包含感叹号的条目会创建一个子条目。
+
+#+begin_example
+,*** Curriculum Vitae
+,#+INDEX: CV
+,#+INDEX: Application!CV
+#+end_example

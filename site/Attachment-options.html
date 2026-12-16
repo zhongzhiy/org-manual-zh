@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>10.2.2 附件选项 (Org 手册)</title>
+<meta content="Attachment options (Org 手册)" name="description"/>
+<meta content="Attachment options (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Attachments.html" rel="up" title="Attachments"/>
+<link href="Attachment-links.html" rel="next" title="Attachment links"/>
+<link href="Attachment-defaults-and-dispatcher.html" rel="prev" title="Attachment defaults and dispatcher"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Attachment-options.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="subsection-level-extent" id="Attachment-options">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Attachment-links.html" rel="next">附件链接</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Attachment-defaults-and-dispatcher.html" rel="prev">附件默认设置与调度器</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Attachments.html" rel="up">附件</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h4 class="subsection" id="g_t_9644_4ef6_9009_9879"><span>10.2.2 附件选项<a class="copiable-link" href="#g_t_9644_4ef6_9009_9879"> ¶</a></span></h4>
+<p>有几个关于附件的选项值得一提。
+</p>
+<dl class="table">
+<dt><a id="index-org_002dattach_002did_002ddir"></a><span><code class="code">org-attach-id-dir</code><a class="copiable-link" href="#index-org_002dattach_002did_002ddir"> ¶</a></span></dt>
+<dd><p>使用 ‘<samp class="samp">ID</samp>’ 作为方法时，用于存储附件的目录。
+</p>
+</dd>
+<dt><a id="index-org_002dattach_002ddir_002drelative"></a><span><code class="code">org-attach-dir-relative</code><a class="copiable-link" href="#index-org_002dattach_002ddir_002drelative"> ¶</a></span></dt>
+<dd><p>当使用 <kbd class="kbd">C-c C-a s</kbd> (<code class="code">org-attach-set-directory</code>) 在节点上设置 ‘<samp class="samp">DIR</samp>’ 属性时，默认输入的是绝对链接。此选项可将其更改为相对链接。
+</p>
+</dd>
+<dt><a id="index-org_002dattach_002duse_002dinheritance"></a><span><code class="code">org-attach-use-inheritance</code><a class="copiable-link" href="#index-org_002dattach_002duse_002dinheritance"> ¶</a></span></dt>
+<dd><p>默认情况下，附加到标题的文件夹会根据 <code class="code">org-use-property-inheritance</code> 从父节点继承。如果你想专门为 Org 附件功能设置继承，可以使用 <code class="code">org-attach-use-inheritance</code>。在大多数情况下，通过节点层级继承文档非常合理，尤其是在使用附件链接时（参见 <a class="ref" href="Attachment-links.html">附件链接</a>）。下面的示例展示了附件继承的一个用例：
+</p>
+<div class="example">
+<pre class="example-preformatted">* Chapter A ...
+  :PROPERTIES:
+  :DIR: Chapter A/
+  :END:
+** Introduction
+Some text
+
+#+NAME: Image 1
+[[attachment:image 1.jpg]]
+</pre></div>
+<p>如果没有继承，就无法解析指向 ‘<samp class="samp">image 1.jpg</samp>’ 的链接，因为该链接位于 ‘<samp class="samp">Chapter A</samp>’ 的子标题内。
+</p>
+<p>继承对 ‘<samp class="samp">ID</samp>’ 和 ‘<samp class="samp">DIR</samp>’ 属性的工作方式相同。如果在同一标题上同时定义了这两个属性，则 ‘<samp class="samp">DIR</samp>’ 优先。即使启用了继承也是如此。如果 ‘<samp class="samp">DIR</samp>’ 是从大纲中的父节点继承的，该属性仍然优先于节点自身定义的 ‘<samp class="samp">ID</samp>’ 属性。
+</p>
+</dd>
+<dt><a id="index-org_002dattach_002dmethod-1"></a><span><code class="code">org-attach-method</code><a class="copiable-link" href="#index-org_002dattach_002dmethod-1"> ¶</a></span></dt>
+<dd><p>使用调度器 <kbd class="kbd">C-c C-a</kbd> 附加文件时，默认方式是复制文件。可以通过自定义 <code class="code">org-attach-method</code> 来更改此行为。可选方式包括复制（Copy）、移动/重命名（Move/Rename）、硬链接（Hard link）或符号链接（Symbolic link）。
+</p>
+</dd>
+<dt><a id="index-org_002dattach_002dpreferred_002dnew_002dmethod"></a><span><code class="code">org-attach-preferred-new-method</code><a class="copiable-link" href="#index-org_002dattach_002dpreferred_002dnew_002dmethod"> ¶</a></span></dt>
+<dd><p>此自定义选项允许你选择向尚未设置 ‘<samp class="samp">ID</samp>’ 和 ‘<samp class="samp">DIR</samp>’ 属性的节点添加附件时的默认方式。它默认为 <code class="code">id</code>，但也可以设置为 <code class="code">dir</code>、<code class="code">ask</code> 或 <code class="code">nil</code>。
+</p>
+</dd>
+<dt><a id="index-org_002dattach_002darchive_002ddelete"></a><span><code class="code">org-attach-archive-delete</code><a class="copiable-link" href="#index-org_002dattach_002darchive_002ddelete"> ¶</a></span></dt>
+<dd><p>配置此选项可决定在归档带有附件的子树时是否删除附件。
+</p>
+</dd>
+<dt><a id="index-org_002dattach_002dauto_002dtag"></a><span><code class="code">org-attach-auto-tag</code><a class="copiable-link" href="#index-org_002dattach_002dauto_002dtag"> ¶</a></span></dt>
+<dd><p>向标题附加文件时，系统会根据此处的设置向其分配一个标签。
+</p>
+</dd>
+<dt><a id="index-org_002dattach_002did_002dto_002dpath_002dfunction_002dlist"></a><span><code class="code">org-attach-id-to-path-function-list</code><a class="copiable-link" href="#index-org_002dattach_002did_002dto_002dpath_002dfunction_002dlist"> ¶</a></span></dt>
+<dd><p>当使用 ‘<samp class="samp">ID</samp>’ 进行附件管理时，ID 会被解析为目录路径的一部分。默认函数请参见 <code class="code">org-attach-id-uuid-folder-format</code>。如果你希望使用其他方式的文件夹结构，可以定义一个新函数并将其作为第一个元素添加到 <code class="code">org-attach-id-to-path-function-list</code> 中。在将现有 ID 解析为路径时，会尝试此列表中的所有函数，以保持与系统中现有文件夹的向后兼容性。
+</p>
+</dd>
+<dt><a id="index-org_002dattach_002dstore_002dlink_002dp"></a><span><code class="code">org-attach-store-link-p</code><a class="copiable-link" href="#index-org_002dattach_002dstore_002dlink_002dp"> ¶</a></span></dt>
+<dd><p>存储指向正在附加的文件的链接。该链接存储在 <code class="code">org-stored-links</code> 中，以便之后使用 <kbd class="kbd">C-c C-l</kbd> 插入（参见 <a class="ref" href="Handling-Links.html">处理链接</a>）。根据 <code class="code">org-attach-store-link-p</code> 中设置的选项，该链接会作为文件链接指向原始位置、作为附件链接指向附件位置，或作为文件链接指向附件位置进行存储。
+</p>
+</dd>
+<dt><a id="index-org_002dattach_002dcommands"></a><span><code class="code">org-attach-commands</code><a class="copiable-link" href="#index-org_002dattach_002dcommands"> ¶</a></span></dt>
+<dd><p>附件调度器中使用的所有命令的列表。
+</p>
+</dd>
+<dt><a id="index-org_002dattach_002dexpert"></a><span><code class="code">org-attach-expert</code><a class="copiable-link" href="#index-org_002dattach_002dexpert"> ¶</a></span></dt>
+<dd><p>当 <code class="code">org-attach-expert</code> 设置为非 <code class="code">nil</code> 时，不随附件调度器一起显示启动提示缓冲区（splash buffer）。
+</p></dd>
+</dl>
+<p>如果你想更改默认设置，请参见自定义组 ‘<samp class="samp">Org Attach</samp>’。
+</p>
+</div>
+<hr/>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a href="Attachment-links.html">附件链接</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a href="Attachment-defaults-and-dispatcher.html">附件默认设置与调度器</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a href="Attachments.html">附件</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<script defer="True" src="search.js"></script></body>
+</html>

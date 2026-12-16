@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>2.5 稀疏树 (Org 手册)</title>
+<meta content="Sparse Trees (Org 手册)" name="description"/>
+<meta content="Sparse Trees (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Document-Structure.html" rel="up" title="Document Structure"/>
+<link href="Plain-Lists.html" rel="next" title="Plain Lists"/>
+<link href="Structure-Editing.html" rel="prev" title="Structure Editing"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Sparse-Trees.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="section-level-extent" id="Sparse-Trees">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Plain-Lists.html" rel="next">普通列表</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Structure-Editing.html" rel="prev">结构编辑</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Document-Structure.html" rel="up">文档结构</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h3 class="section" id="g_t_7a00_758f_6811"><span>2.5 稀疏树<a class="copiable-link" href="#g_t_7a00_758f_6811"> ¶</a></span></h3>
+<a class="index-entry-id" id="index-sparse-trees"></a>
+<a class="index-entry-id" id="index-trees_002c-sparse"></a>
+<a class="index-entry-id" id="index-folding_002c-sparse-trees"></a>
+<a class="index-entry-id" id="index-occur_002c-command"></a>
+<a class="index-entry-id" id="index-org_002dfold_002dshow_002dcontext_002ddetail"></a>
+<a class="index-entry-id" id="index-org_002dshow_002dcontext_002ddetail"></a>
+<p>Org 模式的一项重要特性是能够为大纲树中选定的信息构建 <em class="emph">稀疏树</em>，从而尽可能折叠整个文档，但使选定信息及其上方的标题结构保持可见<a class="footnote" href="#FOOT7" id="DOCF7"><sup>7</sup></a>。只需亲手试一试，你就会立刻明白它的工作原理。
+</p>
+<p>Org 模式包含多个创建此类稀疏树的命令，所有这些命令都可以通过调度器访问：
+</p>
+<dl class="table">
+<dt><a class="index-entry-id" id="index-org_002dsparse_002dtree"></a>
+<a id="index-C_002dc-_002f"></a><span><kbd class="kbd">C-c /</kbd> (<code class="code">org-sparse-tree</code>)<a class="copiable-link" href="#index-C_002dc-_002f"> ¶</a></span></dt>
+<dd><p>提示输入一个额外按键以选择创建稀疏树的命令。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-C_002dc-_002f-_002f"></a>
+<a class="index-entry-id" id="index-org_002doccur"></a>
+<a class="index-entry-id" id="index-org_002dremove_002dhighlights_002dwith_002dchange"></a>
+<a id="index-C_002dc-_002f-r"></a><span><kbd class="kbd">C-c / r</kbd> 或 <kbd class="kbd">C-c / /</kbd> (<code class="code">org-occur</code>)<a class="copiable-link" href="#index-C_002dc-_002f-r"> ¶</a></span></dt>
+<dd><p>提示输入一个正则表达式（参见 <a class="ref" href="Regular-Expressions.html">正则表达式</a>），并显示包含所有匹配项的稀疏树。如果匹配项位于标题中，则该标题变为可见。如果匹配项位于条目的正文中，则该标题和正文都会变为可见。为了提供最基本的上下文，匹配项上方的完整标题层级以及紧随匹配项之后的标题也会一同显示。每个匹配项还会被高亮显示；当缓冲区被编辑命令修改，或按下 <kbd class="kbd">C-c C-c</kbd> 时，高亮显示就会消失<a class="footnote" href="#FOOT8" id="DOCF8"><sup>8</sup></a>。如果使用 <kbd class="kbd">C-u</kbd> 前缀参数调用，则会保留先前的高亮显示，因此可以多次叠加调用此命令。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-M_002dg-M_002dn"></a>
+<a class="index-entry-id" id="index-next_002derror"></a>
+<a id="index-M_002dg-n"></a><span><kbd class="kbd">M-g n</kbd> 或 <kbd class="kbd">M-g M-n</kbd> (<code class="code">next-error</code>)<a class="copiable-link" href="#index-M_002dg-n"> ¶</a></span></dt>
+<dd><p>跳转到当前缓冲区中的下一个稀疏树匹配项。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-M_002dg-M_002dp"></a>
+<a class="index-entry-id" id="index-previous_002derror"></a>
+<a id="index-M_002dg-p"></a><span><kbd class="kbd">M-g p</kbd> 或 <kbd class="kbd">M-g M-p</kbd> (<code class="code">previous-error</code>)<a class="copiable-link" href="#index-M_002dg-p"> ¶</a></span></dt>
+<dd><p>跳转到当前缓冲区中的上一个稀疏树匹配项。
+</p></dd>
+</dl>
+<a class="index-entry-id" id="index-org_002dagenda_002dcustom_002dcommands"></a>
+<p>对于针对特定搜索字符串的常用稀疏树，你可以使用变量 <code class="code">org-agenda-custom-commands</code> 为特定稀疏树定义快捷键盘访问。这些命令随后可通过议程调度器（参见 <a class="ref" href="Agenda-Dispatcher.html">议程调度器</a>）访问。例如：
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted">(setq org-agenda-custom-commands
+      '(("f" occur-tree "FIXME")))
+</pre></div>
+<p>将按键 <kbd class="kbd">f</kbd> 定义为创建匹配字符串 ‘<samp class="samp">FIXME</samp>’ 的稀疏树的快捷键。
+</p>
+<p>其他稀疏树命令会根据 TODO 关键字、标签或属性来选择标题，这些内容将在本手册后续部分讨论。
+</p>
+<a class="index-entry-id" id="index-C_002dc-C_002de-C_002dv"></a>
+<a class="index-entry-id" id="index-printing-sparse-trees"></a>
+<a class="index-entry-id" id="index-visible-text_002c-printing"></a>
+<p>要打印稀疏树，你可以使用 Emacs 命令 <code class="code">ps-print-buffer-with-faces</code>，该命令不会打印文档中不可见的部分。或者你也可以使用命令 <kbd class="kbd">C-c C-e C-v</kbd> 仅导出文档的可见部分并打印生成的文件。
+</p>
+</div>
+<div class="footnotes-segment">
+<hr/>
+<h4 class="footnotes-heading">Footnotes</h4>
+<h5 class="footnote-body-heading"><a href="#DOCF7" id="FOOT7">(7)</a></h5>
+<p>另请参阅变量 <code class="code">org-fold-show-context-detail</code>，以决定每个匹配项周围显示多少上下文。</p>
+<h5 class="footnote-body-heading"><a href="#DOCF8" id="FOOT8">(8)</a></h5>
+<p>这取决于选项 <code class="code">org-remove-highlights-with-change</code>。</p>
+</div>
+<hr/>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a href="Plain-Lists.html">普通列表</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a href="Structure-Editing.html">结构编辑</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a href="Document-Structure.html">文档结构</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<script defer="True" src="search.js"></script></body>
+</html>

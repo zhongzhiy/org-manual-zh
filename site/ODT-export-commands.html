@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>13.12.2 ODT 导出命令 (Org 手册)</title>
+<meta content="ODT export commands (Org 手册)" name="description"/>
+<meta content="ODT export commands (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="OpenDocument-Text-Export.html" rel="up" title="OpenDocument Text Export"/>
+<link href="ODT-specific-export-settings.html" rel="next" title="ODT specific export settings"/>
+<link href="Pre_002drequisites-for-ODT-export.html" rel="prev" title="Pre-requisites for ODT export"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/ODT-export-commands.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="subsection-level-extent" id="ODT-export-commands">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="ODT-specific-export-settings.html" rel="next">ODT 专用导出设置</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Pre_002drequisites-for-ODT-export.html" rel="prev">ODT 导出的前置条件</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="OpenDocument-Text-Export.html" rel="up">OpenDocument Text 导出</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h4 class="subsection" id="ODT-_5bfc_51fa_547d_4ee4"><span>13.12.2 ODT 导出命令<a class="copiable-link" href="#ODT-_5bfc_51fa_547d_4ee4"> ¶</a></span></h4>
+<dl class="table">
+<dt><a class="index-entry-id" id="index-org_002dodt_002dexport_002dto_002dodt"></a>
+<a id="index-C_002dc-C_002de-o-o"></a><span><kbd class="kbd">C-c C-e o o</kbd>（<code class="code">org-odt-export-to-odt</code>）<a class="copiable-link" href="#index-C_002dc-C_002de-o-o"> ¶</a></span></dt>
+<dd><p>导出为 OpenDocument Text 文件。
+</p>
+<a class="index-entry-id" id="index-EXPORT_005fFILE_005fNAME_002c-property"></a>
+<a class="index-entry-id" id="index-org_002dodt_002dpreferred_002doutput_002dformat"></a>
+<p>如果指定了 <code class="code">org-odt-preferred-output-format</code> ，ODT 导出后端会自动将导出的文件转换为该格式。
+</p>
+<p>对于 ‘<samp class="samp">myfile.org</samp>’ ，Org 会导出为 ‘<samp class="samp">myfile.odt</samp>’ ，覆盖时不作警告。仅当选区（Region）处于激活状态时，ODT 导出后端才会导出选区。
+</p>
+<p>如果选中的选区是一棵单独的子树，ODT 导出后端会将该子树的标题作为文档标题。顺带一提，<kbd class="kbd">C-c @</kbd> 可以选中当前子树。如果子树顶层条目拥有或继承了 ‘<samp class="samp">EXPORT_FILE_NAME</samp>’ 属性，ODT 导出后端会将其用作文件名。
+</p>
+</dd>
+<dt><a id="index-C_002dc-C_002de-o-O"></a><span><kbd class="kbd">C-c C-e o O</kbd><a class="copiable-link" href="#index-C_002dc-C_002de-o-O"> ¶</a></span></dt>
+<dd><p>导出为 OpenDocument Text 文件并打开生成的文件。
+</p>
+<a class="index-entry-id" id="index-org_002dexport_002dodt_002dpreferred_002doutput_002dformat"></a>
+<p>如果指定了 <code class="code">org-export-odt-preferred-output-format</code> ，则改为打开转换后的文件。参见 <a class="ref" href="Extending-ODT-export.html#Automatically-exporting-to-other-formats">自动导出为其他格式</a>。
+</p></dd>
+</dl>
+</div>
+<script defer="True" src="search.js"></script></body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>3.5.5 字段公式与范围公式 (Org 手册)</title>
+<meta content="Field and range formulas (Org 手册)" name="description"/>
+<meta content="Field and range formulas (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="The-Spreadsheet.html" rel="up" title="The Spreadsheet"/>
+<link href="Column-formulas.html" rel="next" title="Column formulas"/>
+<link href="Durations-and-time-values.html" rel="prev" title="Durations and time values"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+kbd.kbd {font-style: oblique}
+kbd.key {font-style: normal}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Field-and-range-formulas.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="subsection-level-extent" id="Field-and-range-formulas">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Column-formulas.html" rel="next">列公式</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Durations-and-time-values.html" rel="prev">时长与时间值</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="The-Spreadsheet.html" rel="up">电子表格</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h4 class="subsection" id="g_t_5b57_6bb5_516c_5f0f_4e0e_8303_56f4_516c_5f0f"><span>3.5.5 字段公式与范围公式<a class="copiable-link" href="#g_t_5b57_6bb5_516c_5f0f_4e0e_8303_56f4_516c_5f0f"> ¶</a></span></h4>
+<a class="index-entry-id" id="index-field-formula"></a>
+<a class="index-entry-id" id="index-range-formula"></a>
+<a class="index-entry-id" id="index-formula_002c-for-individual-table-field"></a>
+<a class="index-entry-id" id="index-formula_002c-for-range-of-fields"></a>
+<p>要为特定字段指定公式，请将其直接输入到该字段中，并在前面加上 ‘<samp class="samp">:=</samp>’，例如 ‘<samp class="samp">vsum(@II..III)</samp>’。当光标仍在字段内时，按 <kbd class="kbd"><kbd class="key">TAB</kbd></kbd>、<kbd class="kbd"><kbd class="key">RET</kbd></kbd> 或 <kbd class="kbd">C-c C-c</kbd>，公式就会被保存为该字段的公式并求值，当前字段会被替换为计算结果。
+</p>
+<a class="index-entry-id" id="index-TBLFM_002c-keyword"></a>
+<p>公式存储在紧接表格下方的一个特殊 ‘<samp class="samp">TBLFM</samp>’ 关键字中。如果您在表格第三行数据行的第四个字段中输入该等式，公式就会形如 ‘<samp class="samp">@3$4=$1+$2</samp>’。当使用相应的命令插入、删除或交换列和行时，已存储公式中的 <em class="emph">绝对引用</em> （但不包括相对引用）会被相应修改，以便仍然指向同一个字段。为了避免这种情况发生（尤其是在范围引用中），请将范围锚定在表格边界上（使用 ‘<samp class="samp">@&lt;</samp>’、‘<samp class="samp">@&gt;</samp>’、‘<samp class="samp">$&lt;</samp>’、‘<samp class="samp">$&gt;</samp>’），或者使用 ‘<samp class="samp">@I</samp>’ 记号锚定在水平分隔线上。如果您使用普通编辑命令修改表格结构，字段引用不会自动调整——您必须自行修正公式。
+</p>
+<p>除了在字段中直接输入等式外，您还可以使用以下命令
+</p>
+<dl class="table">
+<dt><a class="index-entry-id" id="index-org_002dtable_002deval_002dformula"></a>
+<a id="index-C_002du-C_002dc-_003d"></a><span><kbd class="kbd">C-u C-c =</kbd> (<code class="code">org-table-eval-formula</code>)<a class="copiable-link" href="#index-C_002du-C_002dc-_003d"> ¶</a></span></dt>
+<dd><p>为当前字段安装一个新公式。该命令会提示输入公式（默认取自 ‘<samp class="samp">TBLFM</samp>’ 关键字），将其应用于当前字段并保存。
+</p></dd>
+</dl>
+<p>公式的左侧也可以是一个特殊表达式，以便将该公式分配给多个不同的字段。没有键盘快捷键可以直接输入此类范围公式。要添加它们，请使用公式编辑器（参见 <a class="ref" href="Editing-and-debugging-formulas.html">编辑和调试公式</a>）或直接编辑 ‘<samp class="samp">TBLFM</samp>’ 关键字。
+</p>
+<dl class="table">
+<dt>‘<samp class="samp">$2=</samp>’</dt>
+<dd><p>列公式，对整列有效。由于这种用法非常普遍，Org 对这类公式进行了特殊处理，参见 <a class="ref" href="Column-formulas.html">列公式</a>。
+</p>
+</dd>
+<dt>‘<samp class="samp">@3=</samp>’</dt>
+<dd><p>行公式，应用于指定行中的所有字段。‘<samp class="samp">@&gt;=</samp>’ 表示最后一行。
+</p>
+</dd>
+<dt>‘<samp class="samp">@1$2..@4$3=</samp>’</dt>
+<dd><p>范围公式，应用于给定矩形范围内的所有字段。这也可以用于将公式分配给某一行中的部分而非全部字段。
+</p>
+</dd>
+<dt>‘<samp class="samp">$NAME=</samp>’</dt>
+<dd><p>命名字段，参见 <a class="ref" href="Advanced-features.html">高级特性</a>。
+</p></dd>
+</dl>
+</div>
+<script defer="True" src="search.js"></script></body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>2.1 标题 (Org 手册)</title>
+<meta content="Headlines (Org 手册)" name="description"/>
+<meta content="Headlines (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Document-Structure.html" rel="up" title="Document Structure"/>
+<link href="Visibility-Cycling.html" rel="next" title="Visibility Cycling"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Headlines.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="section-level-extent" id="Headlines">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Visibility-Cycling.html" rel="next">可见性循环</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Document-Structure.html" rel="up">文档结构</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h3 class="section" id="g_t_6807_9898"><span>2.1 标题<a class="copiable-link" href="#g_t_6807_9898"> ¶</a></span></h3>
+<a class="index-entry-id" id="index-headlines"></a>
+<a class="index-entry-id" id="index-outline-tree"></a>
+<a class="index-entry-id" id="index-org_002dspecial_002dctrl_002da_002fe"></a>
+<a class="index-entry-id" id="index-org_002dspecial_002dctrl_002dk"></a>
+<a class="index-entry-id" id="index-org_002dctrl_002dk_002dprotect_002dsubtree"></a>
+<p>标题定义了大纲树的结构。Org 标题从左边界<a class="footnote" href="#FOOT3" id="DOCF3"><sup>3</sup></a>开始，由一个或多个星号后跟一个空格组成。例如：
+</p>
+<div class="example">
+<pre class="example-preformatted">* First (top) level headline
+** Second level
+*** Third level
+    some text
+*** Third level
+    more text
+* Another first (top) level headline
+</pre></div>
+<a class="index-entry-id" id="index-org_002dfootnote_002dsection"></a>
+<p><code class="code">org-footnote-section</code> 中定义的名称是保留名称。请勿将其用作你自己标题的名称。
+</p>
+<p>有些人觉得过多的星号显得杂乱，更希望用空白字符后跟单个星号作为标题标记。这可以通过使用 Org 缩进（Org Indent）次模式来实现。详情参见 <a class="ref" href="Clean-View.html">更整洁的大纲视图</a>。
+</p>
+<p>标题默认不编号。不过，你也可以动态地为部分或全部标题编号。参见 <a class="ref" href="Dynamic-Headline-Numbering.html">动态标题编号</a>。
+</p>
+<a class="index-entry-id" id="index-org_002dcycle_002dseparator_002dlines"></a>
+<p>子树末尾的空行被视为该子树的一部分，在折叠该子树时会被隐藏。不过，如果你至少保留两个空行，折叠子树后仍会保留一个空行可见，以便让折叠后的视图结构更清晰。参见变量 <code class="code">org-cycle-separator-lines</code> 来修改此行为。
+</p>
+</div>
+<div class="footnotes-segment">
+<hr/>
+<h4 class="footnotes-heading">Footnotes</h4>
+<h5 class="footnote-body-heading"><a href="#DOCF3" id="FOOT3">(3)</a></h5>
+<p>请参阅变量 <code class="code">org-special-ctrl-a/e</code>、<code class="code">org-special-ctrl-k</code> 和 <code class="code">org-ctrl-k-protect-subtree</code>，以配置 <kbd class="kbd">C-a</kbd>、<kbd class="kbd">C-e</kbd> 和 <kbd class="kbd">C-k</kbd> 在标题中的特殊行为。此外请注意，计时仅对缩进少于 30 个星号的标题有效。</p>
+</div>
+<script defer="True" src="search.js"></script></body>
+</html>

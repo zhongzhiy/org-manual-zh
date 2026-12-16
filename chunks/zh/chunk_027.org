@@ -1,0 +1,357 @@
+* 导出
+:PROPERTIES:
+:DESCRIPTION: 分享和发布笔记。
+:ALT_TITLE: Exporting
+:CUSTOM_ID: sec-exporting
+:END:
+#+cindex: exporting
+
+也许在某个时候，你想要打印笔记、将其发布到网页上，或者与不使用 Org 的人分享。Org 可以将文档转换并导出为多种其他格式，同时尽可能多地保留文档结构（参见 [[#sec-document-structure]]）和标记语法（参见 [[#sec-markup-for-rich-contents]]）。
+
+#+cindex: export backend
+#+cindex: export back-end
+负责将 Org 文件转换为其他格式的库称为 /后端/（backends）。Org 自带了对以下后端的支持：
+
+- /ascii/（ASCII 格式）
+- /beamer/（LaTeX Beamer 格式）
+- /html/（HTML 格式）
+- /icalendar/（iCalendar 格式）
+- /latex/（LaTeX 格式）
+- /md/（Markdown 格式）
+- /odt/（OpenDocument 文本格式）
+- /org/（Org 格式）
+- /texinfo/（Texinfo 格式）
+- /man/（Man 手册页格式）
+
+用户可以通过 Emacs 包管理系统安装支持其他格式的库。为了方便查找，这些包采用统一的命名规则：~ox-NAME~，其中 {{{var(NAME)}}} 表示一种格式。例如，/koma-letter/ 后端对应的包为 ~ox-koma-letter~。更多库可以在 =org-contrib= 仓库中找到（参见 [[#sec-installation]]）。
+
+#+vindex: org-export-backends
+默认情况下，Org 仅加载以下格式的后端：ASCII、HTML、iCalendar、LaTeX 和 ODT。可以通过以下两种方式之一加载其他后端：配置 ~org-export-backends~ 变量，或在 Emacs 初始化文件中通过 ~require~ 加载相应的库。例如，要加载 Markdown 后端，请将以下代码添加到你的 Emacs 配置中：
+
+#+begin_src emacs-lisp
+(require 'ox-md)
+#+end_src
+
+** 导出调度器
+:PROPERTIES:
+:DESCRIPTION: 主界面。
+:ALT_TITLE: The Export Dispatcher
+:CUSTOM_ID: sec-the-export-dispatcher
+:END:
+#+cindex: dispatcher, for export commands
+#+cindex: export, dispatcher
+
+导出调度器是 Org 导出的主界面。层级菜单会展示当前已配置的导出格式。各选项以直观的切换开关形式显示在同一屏幕上。
+
+#+vindex: org-export-dispatch-use-expert-ui
+Org 还为导出调度器提供了一个极简的提示界面。当变量 ~org-export-dispatch-use-expert-ui~ 设为非 ~nil~ 值时，Org 会在迷你缓冲区中显示提示。要切换回层级菜单，请按 {{{kbd(?)}}}。
+
+- {{{kbd(C-c C-e)}}} (~org-export-dispatch~) ::
+  #+kindex: C-c C-e
+  #+findex: org-export-dispatch
+
+  调用导出调度器界面。选项会显示默认设置。使用 {{{kbd(C-u)}}} 前缀参数可以保留上一次导出的选项，包括任何子树选择。
+
+默认情况下，Org 会导出整个缓冲区。如果 Org 缓冲区中存在活动选区，则 Org 只导出该选区。
+
+在调度器界面中，以下按键组合可以进一步改变导出的内容和导出方式。
+
+- {{{kbd(C-a)}}} ::
+  #+kindex: C-c C-e C-a
+
+  切换异步导出。异步导出会使用一个外部 Emacs 进程以及专门配置的初始化文件，在后台完成导出过程，而不会阻塞当前 Emacs。这在导出长文档时尤其有用。
+
+  异步导出的输出保存在 /导出栈/（export stack）中。要查看此栈，请使用双重 {{{kbd(C-u)}}} 前缀参数调用导出调度器。如果已经在导出调度器菜单中，按 {{{kbd(&)}}} 即可显示该栈。
+
+  #+vindex: org-export-in-background
+  你可以通过设置 ~org-export-in-background~ 将异步导出设为默认行为。
+
+  #+vindex: org-export-async-init-file
+  你可以通过设置 ~org-export-async-init-file~ 来指定后台进程使用的初始化文件。
+
+- {{{kbd(C-b)}}} ::
+  #+kindex: C-c C-e C-b
+
+  切换仅正文导出。用于在导出时排除页眉和页脚。仅影响具有类似 HTML 中 =<head>...</head>= 区块的后端格式。
+
+  #+vindex: org-export-body-only
+  要将仅正文导出设为默认行为，请自定义变量 ~org-export-body-only~。
+
+- {{{kbd(C-f)}}} ::
+  #+kindex: C-c C-e C-f
+
+  切换强制发布导出。发布函数通常只发布已更改的文件（参见 [[#sec-triggering-publication]]）。强制发布会使文件即使其时间戳未表明已更改时也被发布。
+
+  #+vindex: org-export-force-publishing
+  要将强制发布设为默认行为，请自定义变量 ~org-export-force-publishing~。（这与 ~org-publish-use-timestamps-flag~ 类似，但仅影响导出调度器。）
+
+- {{{kbd(C-s)}}} ::
+  #+kindex: C-c C-e C-s
+
+  切换子树导出。开启后，Org 仅导出从调用导出调度器时所在光标位置开始的子树。Org 会使用该子树的顶级标题作为文档标题。如果光标位置不在标题上，Org 会使用最近的外层标题。如果光标位置位于文档序言部分，Org 会报错并中止导出。
+
+  #+vindex: org-export-initial-scope
+  要将子树导出设为默认行为，请自定义变量 ~org-export-initial-scope~。
+
+- {{{kbd(C-v)}}} ::
+  #+kindex: C-c C-e C-v
+
+  切换仅可见部分导出。通过调整特定标题的可见性，这在仅导出 Org 文档的某些部分时非常有用。另见 [[#sec-sparse-trees]]。
+
+  #+vindex: org-export-visible-only
+  要将仅可见部分导出设为默认行为，请自定义变量 ~org-export-visible-only~。
+
+** 导出设置
+:PROPERTIES:
+:DESCRIPTION: 常用导出设置。
+:ALT_TITLE: Export Settings
+:CUSTOM_ID: sec-export-settings
+:END:
+#+cindex: options, for export
+#+cindex: Export, settings
+
+#+cindex: @samp{OPTIONS}, keyword
+导出选项可以通过以下方式设置：使用变量进行全局设置；通过缓冲区内设置将变量设为缓冲区局部变量以针对单个文件进行设置（参见 [[#sec-in-buffer-settings]]）；通过设置单个关键字，或使用 =OPTIONS= 关键字以紧凑形式指定；或者通过设置属性针对某一棵树进行设置（参见 [[#sec-properties-and-columns]]）。在更具体层级设置的选项会覆盖在更通用层级设置的选项。
+
+#+cindex: @samp{SETUPFILE}, keyword
+缓冲区内设置可以出现在文件中的任何位置，既可以直接写入，也可以通过 =#+SETUPFILE: filename or URL= 语法包含的文件间接引入。针对特定后端定制的选项关键字集合，可以在导出调度器（参见 [[#sec-the-export-dispatcher]]）中按 {{{kbd(#)}}} 使用 =Insert template= 命令插入。若要逐个插入关键字，确保关键字拼写正确的好方法是输入 =#+=，然后使用 {{{kbd(M-TAB)}}}[fn:6] 进行补全。
+
+适用于所有后端的导出关键字及其对应的全局变量包括：
+
+- =AUTHOR= ::
+
+  #+cindex: @samp{AUTHOR}, keyword
+  #+vindex: user-full-name
+  文档作者（~user-full-name~）。
+
+- =CREATOR= ::
+
+  #+cindex: @samp{CREATOR}, keyword
+  #+vindex: org-expot-creator-string
+  负责生成输出的实体（~org-export-creator-string~）。
+
+- =DATE= ::
+
+  #+cindex: @samp{DATE}, keyword
+  #+vindex: org-export-date-timestamp-format
+  日期或时间戳[fn:: 变量 ~org-export-date-timestamp-format~ 定义了此时间戳的导出格式。]。
+
+- =EMAIL= ::
+
+  #+cindex: @samp{EMAIL}, keyword
+  #+vindex: user-mail-address
+  电子邮件地址（~user-mail-address~）。
+
+- =LANGUAGE= ::
+
+  #+cindex: @samp{LANGUAGE}, keyword
+  #+vindex: org-export-default-language
+  用于翻译某些字符串的语言（~org-export-default-language~）。例如，使用 =#+LANGUAGE: fr= 时，Org 会将 =Table of contents= 翻译为法语 =Table des matières=[fn:42]。
+
+- =SELECT_TAGS= ::
+
+  #+cindex: @samp{SELECT_TAGS}, keyword
+  #+vindex: org-export-select-tags
+  标签列表；如果存在这些标签，则选中对应内容进行导出。默认值为 ~org-export-select-tags~ =("export")=。当一棵树带有 =export= 标签时，Org 会选择该树及其子树进行导出，忽略所有不带有 =export= 标签的其他部分。
+
+  当使用 =export= 标签进行选择性文件导出时，Org 不会导出出现在第一个标题之前的任何文本。
+
+  请注意，不包含 =export= 标签的文件将会导出其所有章节。
+
+  要选择非默认标签进行导出，请自定义 ~org-export-select-tags~（全局），或在文档中添加 =#+SELECT_TAGS: tag1 tag2=。
+
+- =EXCLUDE_TAGS= ::
+
+  #+cindex: @samp{EXCLUDE_TAGS}, keyword
+  #+vindex: org-export-exclude-tags
+  将被排除在导出之外的标签列表。默认值为 ~org-export-exclude-tags~ =("noexport")=。当一棵树带有 =noexport= 标签时，Org 会将该树及其子树排除在导出之外。
+
+  带有 =noexport= 标签的条目会无条件地被排除在导出之外，即使它们同时带有 =export= 标签也是如此。即使某棵子树未被导出，Org 仍会执行其中包含的所有代码块。
+
+  要选择非默认标签进行排除，请自定义 ~org-export-exclude-tags~（全局），或在文档中添加 =#+EXCLUDE_TAGS: tag1 tag2=。
+
+- =TITLE= ::
+
+  #+cindex: @samp{TITLE}, keyword
+  #+cindex: document title
+  Org 显示此标题。对于较长的标题，请使用多行 =#+TITLE=。
+
+- =EXPORT_FILE_NAME= ::
+
+  #+cindex: @samp{EXPORT_FILE_NAME}, keyword
+  要生成的输出文件名。否则，Org 会根据缓冲区名称和后端格式对应的扩展名生成文件名。
+
+=OPTIONS= 关键字是一种紧凑形式。要配置多个选项，请使用多行 =OPTIONS=。=OPTIONS= 识别以下参数。
+
+- ~'~ ::
+
+  #+vindex: org-export-with-smart-quotes
+  切换智能引号（~org-export-with-smart-quotes~）。启用后，根据所用语言的不同，Org 会将成对的双引号视为主要引号，将成对的单引号视为次要引号，并将单个单引号视为撇号。
+
+- ~*~ ::
+
+  #+vindex: org-export-with-emphasize
+  切换强调文本（~org-export-with-emphasize~）。
+
+- ~-~ ::
+
+  #+vindex: org-export-with-special-strings
+  切换特殊字符串的转换（~org-export-with-special-strings~）。
+
+- ~:~ ::
+
+  #+vindex: org-export-with-fixed-width
+  切换固定宽度区块（~org-export-with-fixed-width~）。
+
+- ~<~ ::
+
+  #+vindex: org-export-with-timestamps
+  切换是否包含活动/非活动日期时间标记（~org-export-with-timestamps~）。
+
+- ~\n~ ::
+
+  #+vindex: org-export-preserve-breaks
+  切换是否保留换行符（~org-export-preserve-breaks~）。
+
+- ~^~ ::
+
+  #+vindex: org-export-with-sub-superscripts
+  切换类 TeX 的上下标语法。如果写成 =^:{}=，则会解析 =a_{b}=，而简单的 =a_b= 会保持原样（~org-export-with-sub-superscripts~）。
+
+- ~arch~ ::
+
+  #+vindex: org-export-with-archived-trees
+  配置已归档树的导出方式。当设为 ~headline~ 时，导出过程会跳过内容，仅处理标题（~org-export-with-archived-trees~）。
+
+- ~author~ ::
+
+  #+vindex: org-export-with-author
+  切换是否在导出文件中包含作者姓名（~org-export-with-author~）。
+
+- ~expand-links~ ::
+
+  #+vindex: org-export-expand-links
+  切换是否展开文件路径中的环境变量（~org-export-expand-links~）。
+
+- ~broken-links~ ::
+
+  #+vindex: org-export-with-broken-links
+  切换 Org 在遇到损坏的内部链接时是否继续导出。当设为 ~mark~ 时，Org 会在输出中清晰标出有问题的链接（~org-export-with-broken-links~）。
+
+- ~c~ ::
+
+  #+vindex: org-export-with-clocks
+  切换是否包含 =CLOCK= 关键字（~org-export-with-clocks~）。
+
+- ~creator~ ::
+
+  #+vindex: org-export-with-creator
+  切换是否在导出文件中包含创建者信息（~org-export-with-creator~）。
+
+- ~d~ ::
+
+  #+vindex: org-export-with-drawers
+  切换是否包含抽屉，或者指定要包含的抽屉列表，或要排除的抽屉列表（~org-export-with-drawers~）。
+
+- ~date~ ::
+
+  #+vindex: org-export-with-date
+  切换是否在导出文件中包含日期（~org-export-with-date~）。
+
+- ~e~ ::
+
+  #+vindex: org-export-with-entities
+  切换是否包含实体（~org-export-with-entities~）。
+
+- ~email~ ::
+
+  #+vindex: org-export-with-email
+  切换是否在导出文件中包含作者的电子邮件（~org-export-with-email~）。
+
+- ~f~ ::
+
+  #+vindex: org-export-with-footnotes
+  切换是否包含脚注（~org-export-with-footnotes~）。
+
+- ~H~ ::
+
+  #+vindex: org-export-headline-levels
+  设置作为标题导出的最深标题层级（~org-export-headline-levels~）。对于该层级的子级，标题会以不同方式处理。在大多数后端中，它们会变成列表项。
+
+- ~inline~ ::
+
+  #+vindex: org-export-with-inlinetasks
+  切换是否包含内联任务（~org-export-with-inlinetasks~）。
+
+- ~num~ ::
+
+  #+vindex: org-export-with-section-numbers
+  #+cindex: @samp{UNNUMBERED}, property
+  切换章节编号（~org-export-with-section-numbers~）。当设为数字 N 时，Org 仅对第 N 级及以上的标题进行编号。将 =UNNUMBERED= 属性设为非 ~nil~ 可完全禁用标题及其子标题的编号。此外，当值为 =notoc= 时，该标题及其所有子标题也不会出现在目录中（参见 [[#sec-table-of-contents]]）。
+
+- ~p~ ::
+
+  #+vindex: org-export-with-planning
+  切换计划信息的导出（~org-export-with-planning~）。“计划信息”来自紧跟在标题之后、并包含以下任意关键字组合的行：=SCHEDULED=、=DEADLINE= 或 =CLOSED=。
+
+- ~pri~ ::
+
+  #+vindex: org-export-with-priority
+  切换是否包含优先级标记（~org-export-with-priority~）。
+
+- ~prop~ ::
+
+  #+vindex: org-export-with-properties
+  切换是否包含属性抽屉，或列出要包含的属性（~org-export-with-properties~）。
+
+- ~stat~ ::
+
+  #+vindex: org-export-with-statistics-cookies
+  切换是否包含统计标记（~org-export-with-statistics-cookies~）。
+
+- ~tags~ ::
+
+  #+vindex: org-export-with-tags
+  切换是否包含标签，也可设为 ~not-in-toc~（~org-export-with-tags~）。
+
+- ~tasks~ ::
+
+  #+vindex: org-export-with-tasks
+  切换是否包含任务（待办事项）；或者设为 ~nil~ 以移除所有任务；或设为 ~todo~ 以移除已完成任务；或列出要保留的关键字（~org-export-with-tasks~）。
+
+- ~tex~ ::
+
+  #+vindex: org-export-with-latex
+  ~nil~ 表示不导出；~t~ 表示导出；~verbatim~ 表示将所有内容保留为原样文本（~org-export-with-latex~）。
+
+- ~timestamp~ ::
+
+  #+vindex: org-export-time-stamp-file
+  #+vindex: org-export-timestamp-file
+  切换是否在导出文件中包含创建时间（~org-export-timestamp-file~）。
+
+- ~title~ ::
+
+  #+vindex: org-export-with-title
+  切换是否包含标题（~org-export-with-title~）。
+
+- ~toc~ ::
+
+  #+vindex: org-export-with-toc
+  切换是否包含目录，或设置层级限制（~org-export-with-toc~）。
+
+- ~todo~ ::
+
+  #+vindex: org-export-with-todo-keywords
+  切换是否在导出文本中包含 TODO 关键字（~org-export-with-todo-keywords~）。
+
+- ~|~ ::
+
+  #+vindex: org-export-with-tables
+  切换是否包含表格（~org-export-with-tables~）。
+
+导出子树时，特殊的节点属性可以覆盖上述关键字。这些属性带有 =EXPORT_= 前缀。例如，用于特定子树时，=DATE= 会变成 =EXPORT_DATE=。除 =SETUPFILE= 外，上面列出的所有其他关键字都有对应的 =EXPORT_= 属性。
+
+#+cindex: @samp{BIND}, keyword
+#+vindex: org-export-allow-bind-keywords
+如果 ~org-export-allow-bind-keywords~ 为非 ~nil~，则可以使用 =BIND= 关键字在导出期间将 Emacs 变量设为缓冲区局部变量。其语法为 =#+BIND: variable value=。这对于无法通过关键字修改的缓冲区内设置尤其有用。

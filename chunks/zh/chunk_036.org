@@ -1,0 +1,336 @@
+** 上传文件
+:PROPERTIES:
+:DESCRIPTION: 如何将文件上传到服务器。
+:ALT_TITLE: Uploading Files
+:CUSTOM_ID: sec-uploading-files
+:END:
+#+cindex: rsync
+#+cindex: unison
+
+对于已经在使用 Rsync 或 Unison 等第三方同步工具的用户来说，不使用 Org 模式内置的远程发布功能或许更为合适，因为内置功能高度依赖 Tramp。Tramp 虽然非常有用且功能强大，但在传输多个文件时往往效率不高，而且在重度使用时已知会出现问题。
+
+专用同步工具具有多项优势。除了时间戳比较之外，它们还会进行内容以及权限/属性检查。因此，你可能更倾向于将网站发布到本地目录——甚至可能 /就地/ 发布在 Org 文件所在目录——然后再使用 Unison 或 Rsync 与远程主机同步。
+
+例如，由于 Unison 可以配置要将哪些文件传输到特定的远程目标，它可以极大地简化项目发布定义。只需将所有文件保存在正确的位置，用 ~org-publish~ 处理你的 Org 文件，其余的交给同步工具完成即可。在这种情况下，你不需要在项目定义中包含 JPG、CSS 或 PNG 等附件文件，因为第三方工具会负责同步它们。
+
+发布到本地目录也比发布到远程目录快得多，因此你可以更轻松地重新发布整个项目。如果你将 ~org-publish-use-timestamps-flag~ 设置为 ~nil~，就能获得重新包含所有已更改外部文件的主要好处，例如通过 =INCLUDE= 关键字包含的源码示例文件。Org 中的时间戳机制还不足以智能到检测被包含的文件是否已被修改。
+
+** 配置示例
+:PROPERTIES:
+:DESCRIPTION: 示例项目。
+:ALT_TITLE: Sample Configuration
+:END:
+
+下面我们提供两个配置示例。第一个是只发布一组 Org 文件的简单项目。第二个示例则更为复杂，是一个多组件项目。
+
+*** 示例：简单的发布配置
+:PROPERTIES:
+:DESCRIPTION: 单组件发布。
+:ALT_TITLE: Simple example
+:END:
+
+此示例将一组 Org 文件发布到本地计算机上的 =public_html= 目录。
+
+#+begin_src emacs-lisp
+(setq org-publish-project-alist
+      '(("org"
+         :base-directory "~/org/"
+         :publishing-function org-html-publish-to-html
+         :publishing-directory "~/public_html"
+         :section-numbers nil
+         :with-toc nil
+         :html-head "<link rel=\"stylesheet\"
+                    href=\"../other/mystyle.css\"
+                    type=\"text/css\"/>")))
+#+end_src
+
+*** 示例：复杂的发布配置
+:PROPERTIES:
+:DESCRIPTION: 多组件发布示例。
+:ALT_TITLE: Complex example
+:CUSTOM_ID: sec-complex-example
+:END:
+
+这个更复杂的示例将发布整个网站，包括转换为 HTML 的 Org 文件、图片文件、Emacs Lisp 源代码以及样式表。发布目录位于远程，并排除了私有文件。
+
+为了确保链接得以保留，应注意在 Web 服务器上复制你的目录结构，并使用相对文件路径。例如，如果你的 Org 文件保存在 =~/org/= 中，可发布的图片保存在 =~/images/= 中，你可以这样链接图片：
+
+: file:../images/myimage.png
+
+在 Web 服务器上，图片的相对路径应该相同。你可以在 Web 服务器上的正确位置设置一个 =images/= 文件夹，并将图片发布到其中来实现这一点。
+
+#+begin_src emacs-lisp
+(setq org-publish-project-alist
+      `(("orgfiles"
+         :base-directory "~/org/"
+         :base-extension "org"
+         :publishing-directory "/ssh:user@host:~/html/notebook/"
+         :publishing-function org-html-publish-to-html
+         :exclude ,(rx (or "PrivateFile.org" (seq line-start "private/"))) ;; regexp
+         :headline-levels 3
+         :section-numbers nil
+         :with-toc nil
+         :html-head "<link rel=\"stylesheet\"
+                  href=\"../other/mystyle.css\" type=\"text/css\"/>"
+         :html-preamble t)
+
+        ("images"
+         :base-directory "~/images/"
+         :base-extension "jpg\\|gif\\|png"
+         :publishing-directory "/ssh:user@host:~/html/images/"
+         :publishing-function org-publish-attachment)
+
+        ("other"
+         :base-directory "~/other/"
+         :base-extension "css\\|el"
+         :publishing-directory "/ssh:user@host:~/html/other/"
+         :publishing-function org-publish-attachment)
+        ("website" :components ("orgfiles" "images" "other"))))
+#+end_src
+
+** 触发发布
+:PROPERTIES:
+:DESCRIPTION: 发布命令。
+:ALT_TITLE: Triggering Publication
+:CUSTOM_ID: sec-triggering-publication
+:END:
+
+正确配置后，Org 可以使用以下命令进行发布：
+
+- {{{kbd(C-c C-e P x)}}} (~org-publish~) ::
+
+  #+kindex: C-c C-e P x
+  #+findex: org-publish
+  提示输入特定项目并发布属于该项目的所有文件。
+
+- {{{kbd(C-c C-e P p)}}} (~org-publish-current-project~) ::
+
+  #+kindex: C-c C-e P p
+  #+findex: org-publish-current-project
+  发布包含当前文件的项目。
+
+- {{{kbd(C-c C-e P f)}}} (~org-publish-current-file~) ::
+
+  #+kindex: C-c C-e P f
+  #+findex: org-publish-current-file
+  仅发布当前文件。
+
+- {{{kbd(C-c C-e P a)}}} (~org-publish-all~) ::
+
+  #+kindex: C-c C-e P a
+  #+findex: org-publish-all
+  发布所有项目。
+
+#+vindex: org-publish-use-timestamps-flag
+Org 使用时间戳来跟踪文件何时发生更改。上述函数通常只发布已更改的文件。你可以通过向上述任意命令传递前缀参数，或者自定义变量 ~org-publish-use-timestamps-flag~ 来覆盖此行为，强制发布所有文件。特别是当文件通过 =SETUPFILE= 或 =INCLUDE= 关键字包含其他文件时，这可能是必要的。
+
+* 引文处理
+:PROPERTIES:
+:DESCRIPTION: 创建、跟踪和导出引文。
+:ALT_TITLE: Citation handling
+:END:
+#+cindex: citation
+#+cindex: citation processor
+
+虽然链接（参见 [[#sec-hyperlinks]]）通常足以从 Org 引用外部或内部信息，但在引用多个目标或排版印刷出版物时，它们有其局限性。
+
+Org 模式提供了一种更精细的标记语法来“引用”外部资源。例如，请看以下 Org 模式片段：
+
+: #+bibliography: citationdata.bib
+:
+: Org mode is used by various communities [cite:teaching: @orgteaching;
+: and TeX: @orgtex].  [cite/author/caps:@orgtex] uses Org mode to simplify
+: writing scientific publications, while [cite/author/caps:@orgteaching]
+: experiments with Org babel to improve teaching.
+:
+: #+print_bibliography:
+
+Org 模式将从 =#+bibliography= 数据库中收集引文元数据，并用它以任意格式排版导出的文档。例如，下面的片段展示了 ASCII 导出输出。
+
+: Org mode is used by various communities (teaching: Birkenkrahe, Marcus,
+: 2023, and TeX: Somma, Emmanuele F, 2023).  Somma, Emmanuele F uses Org
+: mode to simplify writing scientific publications, while Birkenkrahe,
+: Marcus experiment with Org babel to improve teaching.
+:
+: Birkenkrahe, Marcus (2023). /Teaching Data Science with Literate
+: Programming Tools/, MDPI.
+:
+: Somma, Emmanuele F (2023). /Simplifying LaTeX with ORG-mode in Emacs/,
+: TUGboat volume.
+
+除了导出之外，用户还可以使用补全功能从参考文献中搜索并插入引文（通过 ~org-cite-insert~）。引文也像普通链接一样工作，当使用 ~org-open-at-point~ “跟踪”它们时，会跳转到引文元数据。
+
+你可以使用内置或外部的 /引文处理器/ 来自定义引文处理的各个方面（/能力/）。
+
+Org 模式自带了几个内置引文处理器，专门用于配合 LaTeX 导出和 BibTeX 参考文献（=bibtex=、=biblatex= 和 =natbib= 处理器），或者用于以 [[https://citationstyles.org/][引文样式语言（Citation Style Language）]] 描述的更通用格式（=csl= 处理器）。默认的引文处理器是 =basic= ——它可以用于任意导出格式，并同时识别 BibTeX 和 CSL 参考文献。更多引文处理器以 Emacs 软件包的形式发布。
+
+#+vindex: org-cite-activate-processor
+#+vindex: org-cite-follow-processor
+#+vindex: org-cite-insert-processor
+#+vindex: org-cite-export-processor
+可以混合使用多个引文处理器以满足你的偏好。配置 ~org-cite-activate-processor~、~org-cite-follow-processor~、~org-cite-insert-processor~ 和 ~org-cite-export-processors~，即可为每种引文能力选择要使用的处理器：
+
+- activate（激活） :: 字体高亮、工具提示预览等。
+- follow（跟踪） :: 通过 ~org-open-at-point~ 在光标位置对引文执行操作。
+- insert（插入） :: 通过 ~org-cite-insert~ 添加和编辑引文。
+- export（导出） :: 通过不同的库导出为不同的目标格式。
+
+** 引文
+:PROPERTIES:
+:ALT_TITLE: Citations
+:CUSTOM_ID: sec-citations
+:END:
+
+#+cindex: bibliography
+
+#+vindex: org-cite-global-bibliography
+在添加引文之前，先设置一个或多个参考文献文件，既可以通过 ~org-cite-global-bibliography~ 进行全局设置，也可以使用一个或多个“bibliography”关键字进行局部设置。
+
+#+cindex: @samp{BIBLIOGRAPHY}, keyword
+#+begin_example
+#+bibliography: SomeFile.bib
+#+bibliography: /some/other/file.json
+#+bibliography: "/some/file/with spaces/in its name.bib"
+#+end_example
+
+Org 模式会结合使用所有的局部和全局参考文献来搜索引文键。
+
+#+kindex: C-c C-x @@
+#+findex: org-cite-insert
+然后你可以使用通过 {{{kbd(C-c C-x @)}}} 调用的 ~org-cite-insert~ 来插入和编辑引文。
+
+一条 /引文/ 需要一个或多个引文 /键/，这些元素用于标识参考文献中的某条文献。
+
+- 每条引文都用方括号括起，并使用 =cite= 类型。
+
+- 每个键都以字符 =@= 开头。
+
+  : [cite:@key]
+
+- 每个键都可以由 /前缀/（例如 "see "）和（或） /后缀/（例如 "p.\nbsp{}123"）修饰，提供有助于理解引文或为理解引文所必需、但未包含在参考文献中的信息。
+
+  : [cite:see @key p. 123]
+
+- 单条引文可以引用多个文献；各键之间用分号分隔；此类引文组的格式由样式指定。
+
+  : [cite:@key1;@key2;@key3]
+
+- 也可以在 =cite= 关键字和冒号之间插入一个 =/= 和样式名称来指定引文的样式变体；这通常仅对作者-年份样式有意义。
+
+  : [cite/style:common prefix ;prefix @key suffix; ... ; common suffix]
+
+  当未指定 =style= 时，将使用以下两种默认样式之一：
+
+  + 要么使用 =CITE_EXPORT= 关键字中指定的默认样式（参见 [[#sec-citation-export-processors]]）
+
+    : #+cite_export: basic numeric noauthor/bare
+    : [cite:@key] is the same as [cite/noauthor/bare:@key]
+
+  + 要么如果未设置 =CITE_EXPORT=，则使用默认的 =nil= 样式
+
+    : [cite:@key] is the same as [cite/nil:@key]
+
+
+唯一的必需元素是：
+
+- =cite= 关键字和冒号。
+- 紧邻每个键之前的 =@= 字符。
+- 包围引文（组）的方括号。
+
+** 引文导出处理器
+:PROPERTIES:
+:ALT_TITLE: Citation export processors
+:CUSTOM_ID: sec-citation-export-processors
+:END:
+
+Org 目前包含以下导出处理器：
+
+- 有两个处理器可以导出为多种格式，包括 =latex=（以及由此生成的 =pdf=）、=html=、=odt= 和纯文本（UTF8）：
+
+  - basic :: 基础导出处理器，非常适合不要求向后兼容且格式需求最简的场景；
+
+  - csl :: 该导出处理器通过 [[https://github.com/andras-simonyi/citeproc-el][citeproc-el]] 使用以 [[https://en.wikipedia.org/wiki/Citation_Style_Language][引文样式语言（Citation Style Language）]] 编写的格式文件；
+
+- 相比之下，另外三个处理器专门针对 LaTeX 及 LaTeX 衍生格式：
+
+  - bibtex :: 该导出处理器使用 BibTeX（与 LaTeX 配合使用的历史悠久的参考文献处理器），从而允许使用与该处理器兼容的数据和样式文件（包括大量出版商的样式）。它仅支持 LaTeX 的 =\cite= 和 =\nocite= 命令。
+
+  - natbib :: 与 =bibtex= 处理器类似，但使用 LaTeX 宏包 =natbib=，从而支持比 LaTeX 的 =\cite= 命令更多的样式变体。
+
+  - biblatex :: 该后端允许使用为 BibLaTeX 准备的数据和格式。BibLaTeX 是另一种用于 LaTeX 的参考文献处理器，克服了 BibTeX 的一些严重局限，但尚未（暂时？）被出版商广泛采用。
+
+#+cindex: @samp{CITE_EXPORT}, keyword
+=CITE_EXPORT= 关键字用于指定导出处理器、引文样式和参考文献样式；例如（所有参数均可选）
+
+: #+cite_export: [export processor name] [bibliography style] [default citation style]
+: #+cite_export: basic author-year author
+
+#+texinfo: @noindent
+指定 =basic= 导出处理器，引文以作者姓名形式插入，参考文献按作者姓名和年份索引；
+
+: #+cite_export: csl /some/path/to/vancouver-brackets.csl
+
+#+texinfo: @noindent
+指定 =csl= 处理器和 CSL 样式，在此例中根据 =Vancouver= 规范（许多医学期刊使用的样式）定义数字引文和数字参考文献，并采用将引文放在方括号中的排版变体；
+
+: #+cite_export: natbib kluwer
+
+#+texinfo: @noindent
+指定 =natbib= 导出处理器，采用符合哈佛样式以及 Wolkers-Kluwer 出版商规范的标签引文样式；由于它依赖于你 LaTeX 安装环境中的 ~bibtex~ 处理器，因此只能导出为 PDF。
+
+: #+cite_export: biblatex numeric,backend=bibtex
+
+#+vindex: org-cite-biblatex-options
+#+texinfo: @noindent
+指定 =biblatex= 导出处理器，采用默认的 =numeric= 样式和 =bibtex= 后端。务必先定义样式，然后再定义 =biblatex= 宏包的其余加载时选项。或者，你也可以使用 =biblatex= 宏包文档中记录的 ~key=val,key=val~ 格式来指定选项：
+
+: #+cite_export: biblatex backend=bibtex,style=numeric
+
+你的 Emacs 配置中的 ~org-cite-biblatex-options~ 变量就使用这种格式。它只会导出为 PDF，因为它依赖于你 LaTeX 安装环境中的 ~biblatex~ 处理器。
+
+** 打印参考文献
+:PROPERTIES:
+:ALT_TITLE: Bibliography printing
+:END:
+
+#+cindex: @samp{PRINT_BIBLIOGRAPHY}, keyword
+=PRINT_BIBLIOGRAPHY= 关键字用于指定应在何处打印参考文献（注意冒号）：
+
+: #+print_bibliography:
+
+由基于 LaTeX 的导出处理器 =bibtex=、=natbib= 和 =biblatex= 打印的参考文献默认带有章或节标题，而 =basic= 和 =csl= 处理器打印的参考文献条目列表则不带标题。
+
+一个文档可以包含多个 =PRINT_BIBLIOGRAPHY= 关键字。每个关键字都会触发打印参考文献。
+
+该关键字可以带或不带附加选项使用。例如，选项可用于仅打印属于特定类别的条目或控制格式。受支持的 =PRINT_BIBLIOGRAPHY= 选项集合及其解释因不同的引文导出处理器而异。有些导出处理器不支持传递选项。
+
+*** =biblatex= 和 =csl= 导出处理器中的参考文献选项
+:PROPERTIES:
+:ALT_TITLE: Bibliography options in the biblatex and csl export processors
+:END:
+
+=biblatex= 和 =csl= 导出处理器通过附加到 =PRINT_BIBLIOGRAPHY= 关键字的属性列表来支持参考文献选项。例如，
+
+: #+print_bibliography: :keyword algebra :type book
+
+包含空格的值必须用双引号括起来。如果需要多次使用某个键，可以用逗号分隔其值，但中间不能有任何空格：
+
+: #+print_bibliography: :keyword "algebraic logic" :nottype article,book
+
+=biblatex= 导出处理器接受 BibLaTeX 的 ~\printbibliography~ 命令所支持的所有选项。
+
+=csl= 处理器接受以下选项：
+
+- =:keyword <keyword(,keyword2...)>= :: 仅打印 keyword 字段包含所有给定关键字的条目。
+
+- =:notkeyword <keyword(,keyword2...)>= :: 仅打印 keyword 字段不包含任何给定关键字的条目。
+
+- =:type <entrytype>= :: 仅打印类型为 =<entrytype>= 的条目。如果条目类型信息可用（条目是从 BibTeX/BibLaTeX 参考文献读取的），则条目类型为 BibTeX/BibLaTeX 条目类型，否则为 CSL 条目类型。
+
+- =:nottype <entrytype(,entrytype2...)>= :: 仅打印类型不在给定条目类型之列中的条目。条目类型的确定方式与 =:type= 相同。
+
+- =:csltype <entrytype>= :: 仅打印其 CSL 条目类型（可能基于从 BibTeX/BibLaTeX 到 CSL 的转换）为 =<entrytype>= 的条目。
+
+- =:notcsltype <entrytype(,entrytype2...)>= :: 仅打印其 CSL 条目类型（可能基于从 BibTeX/BibLaTeX 到 CSL 的转换）不在所列条目类型之中的条目。
+
+- =:filter <predicate>= :: 仅打印给定 Emacs Lisp 谓词返回非 ~nil~ 值的条目。

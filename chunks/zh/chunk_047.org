@@ -1,0 +1,368 @@
+** 动态块
+:PROPERTIES:
+:DESCRIPTION: 自动填充内容的块。
+:ALT_TITLE: Dynamic Blocks
+:CUSTOM_ID: sec-dynamic-blocks
+:END:
+#+cindex: dynamic blocks
+
+Org 支持在 Org 文档中使用 /动态块/。动态块像其他代码块一样通过起止标记插入，但其中的内容会由用户函数自动更新。
+
+#+kindex: C-c C-x x
+#+findex: org-dynamic-block-insert-dblock
+你可以使用 ~org-dynamic-block-insert-dblock~ 插入动态块，该命令默认绑定到 {{{kbd(C-c C-x x)}}}。例如，按 {{{kbd(C-c C-x x c l o c k t a b l e RET)}}} 会插入一个用于更新工作时间的表格（参见 [[#sec-clocking-work-time]]）。
+
+动态块可以具有名称和函数参数。其语法类似于代码块的写法：
+
+#+begin_example
+,#+BEGIN: myblock :parameter1 value1 :parameter2 value2 ...
+  ...
+,#+END:
+#+end_example
+
+以下命令用于更新动态块：
+
+- {{{kbd(C-c C-x C-u)}}} (~org-dblock-update~) ::
+
+  #+kindex: C-c C-x C-u
+  #+findex: org-dblock-update
+  更新光标位置处的动态块。
+
+- {{{kbd(C-u C-c C-x C-u)}}} ::
+
+  #+kindex: C-u C-c C-x C-u
+  更新当前文件中的所有动态块。
+
+在更新动态块之前，Org 会移除 =BEGIN= 和 =END= 标记之间的内容。随后，Org 会读取 =BEGIN= 行上的参数，并将其作为属性列表（plist）传递给写入函数。动态块原先的内容会从缓冲区中清除，并作为 ~:content~ 键的值追加到该属性列表中。
+
+对于名为 =myblock= 的动态块，其写入函数的命名语法为：~org-dblock-write:myblock~。
+
+下面是一个动态块及其写入函数的示例，用于更新该函数上次运行的时间：
+
+#+begin_example
+,#+BEGIN: block-update-time :format "on %m/%d/%Y at %H:%M"
+  ...
+,#+END:
+#+end_example
+
+#+texinfo: @noindent
+该动态块的写入函数如下：
+
+#+begin_src emacs-lisp
+(defun org-dblock-write:block-update-time (params)
+  (let ((fmt (or (plist-get params :format) "%d. %m. %Y")))
+    (insert "Last block update at: "
+            (format-time-string fmt))))
+#+end_src
+
+要使 Org 文件中的动态块保持最新状态，可以在钩子（例如 ~before-save-hook~）中调用 ~org-update-all-dblocks~ 函数。如果文件不处于 Org 模式，~org-update-all-dblocks~ 函数不会运行。
+
+#+findex: org-narrow-to-block
+与其他块一样，动态块也可以使用 ~org-narrow-to-block~ 进行窄化（narrow）显示。
+
+** 特殊议程视图
+:PROPERTIES:
+:DESCRIPTION: 自定义视图。
+:ALT_TITLE: Special Agenda Views
+:END:
+#+cindex: agenda views, user-defined
+
+#+vindex: org-agenda-skip-function
+#+vindex: org-agenda-skip-function-global
+Org 提供了一个特殊的钩子来进一步筛选议程视图中的条目，支持的视图包括：~agenda~、~agenda*~[fn:: ~agenda*~ 视图与 ~agenda~ 相同，但它只考虑 /预约/（appointments），即时间戳中带有 =[h]h:mm= 时间说明的计划事项和截止事项。]、~todo~、~alltodo~、~tags~、~tags-todo~、~tags-tree~。你可以指定一个自定义函数，用来检测每个匹配条目是否包含在视图中。该函数还可以按需跳过任意范围的内容。
+
+若要为议程视图设置全局筛选条件，请使用 ~org-agenda-skip-function-global~ 变量。Org 会将该全局条件与 ~org-agenda-skip-function~ 结合用于自定义搜索。
+
+下面这个示例定义了一个函数，用于实现只显示处于 =waiting= 状态的待办事项的自定义视图。手动操作需要多步搜索，而借助自定义视图可以按如下方式自动完成：
+
+这个自定义函数会在子树中搜索 =waiting= 标签，并在匹配时返回 ~nil~；否则返回搜索应继续的位置。
+
+#+begin_src emacs-lisp
+(defun my-skip-unless-waiting ()
+  "Skip trees that are not waiting"
+  (let ((subtree-end (save-excursion (org-end-of-subtree t))))
+    (if (re-search-forward ":waiting:" subtree-end t)
+        nil          ; tag found, do not skip
+      subtree-end))) ; tag not found, continue after end of subtree
+#+end_src
+
+要在自定义议程命令中使用这个自定义函数：
+
+#+begin_src emacs-lisp
+(org-add-agenda-custom-command
+ '("b" todo "PROJECT"
+   ((org-agenda-skip-function 'my-skip-unless-waiting)
+    (org-agenda-overriding-header "Projects waiting for something: "))))
+#+end_src
+
+#+vindex: org-agenda-overriding-header
+请注意，这还将 ~org-agenda-overriding-header~ 绑定为了一个更符合该议程视图语境的描述性标题字符串。
+
+#+vindex: org-odd-levels-only
+#+vindex: org-agenda-skip-function
+#+findex: org-agenda-skip-entry-if
+#+findex: org-agenda-skip-subtree-if
+在自定义搜索中通过限制层级来查找条目，这是在 Org 中创建自定义搜索的通用方法。若要包含所有层级，请使用 =LEVEL>0=[fn:: 请注意，启用 ~org-odd-levels-only~ 时，层级编号对应的是大纲层级中的顺序，而不是星号的数量。]。接着，为了有选择地筛选匹配到的条目，可以使用 ~org-agenda-skip-function~，它也接受 Lisp 表达式，例如 ~org-agenda-skip-entry-if~ 和 ~org-agenda-skip-subtree-if~。例如：
+
+- =(org-agenda-skip-entry-if 'scheduled)= ::
+
+  如果当前条目已设置计划时间，则跳过。
+
+- =(org-agenda-skip-entry-if 'notscheduled)= ::
+
+  如果当前条目未设置计划时间，则跳过。
+
+- =(org-agenda-skip-entry-if 'deadline)= ::
+
+  如果当前条目已设置截止时间，则跳过。
+
+- =(org-agenda-skip-entry-if 'scheduled 'deadline)= ::
+
+  如果当前条目已设置截止时间或计划时间，则跳过。
+
+- =(org-agenda-skip-entry-if 'todo '("TODO" "WAITING"))= ::
+
+  如果当前条目的 TODO 关键字为 TODO 或 WAITING，则跳过。
+
+- =(org-agenda-skip-entry-if 'todo 'done)= ::
+
+  如果当前条目的 TODO 关键字表示 DONE 状态，则跳过。
+
+- =(org-agenda-skip-entry-if 'timestamp)= ::
+
+  如果当前条目包含任何时间戳（也可能是截止时间或计划时间），则跳过。
+
+- =(org-agenda-skip-entry-if 'regexp "regular expression")= ::
+
+  如果当前条目中匹配到该正则表达式，则跳过。
+
+- =(org-agenda-skip-entry-if 'notregexp "regular expression")= ::
+
+  除非当前条目中匹配到该正则表达式，否则跳过。
+
+- =(org-agenda-skip-subtree-if 'regexp "regular expression")= ::
+
+  与上面相同，但检查并跳过整个子树。
+
+下面是不使用专门辅助函数来搜索 =waiting= 的示例：
+
+#+begin_src emacs-lisp
+(org-add-agenda-custom-command
+ '("b" todo "PROJECT"
+   ((org-agenda-skip-function '(org-agenda-skip-subtree-if
+                                'regexp ":waiting:"))
+    (org-agenda-overriding-header "Projects waiting for something: "))))
+#+end_src
+
+** 加速议程
+:PROPERTIES:
+:DESCRIPTION: 关于如何加速议程的技巧。
+:ALT_TITLE: Speeding Up Your Agendas
+:CUSTOM_ID: sec-speeding-up-your-agendas
+:END:
+#+cindex: agenda views, optimization
+
+当 Org 文件体积增大或数量增多时，某些议程命令会变慢。以下是提高速度的建议：
+
+- 减少 Org 议程文件的数量，以避免因磁盘访问导致的减速。
+
+- 减少 DONE 状态和已归档标题的数量，使需要跳过这些条目的议程操作能更快完成。
+
+- 不要淡化显示被阻塞的任务：
+  #+vindex: org-agenda-dim-blocked-tasks
+
+  #+begin_src emacs-lisp
+  (setq org-agenda-dim-blocked-tasks nil)
+  #+end_src
+
+- 不要在启动时预先准备议程缓冲区：
+  #+vindex: org-startup-folded
+  #+vindex: org-agenda-inhibit-startup
+
+  #+begin_src emacs-lisp
+  (setq org-agenda-inhibit-startup t)
+  #+end_src
+
+- 在议程中禁用标签继承：
+  #+vindex: org-agenda-show-inherited-tags
+  #+vindex: org-agenda-use-tag-inheritance
+
+  #+begin_src emacs-lisp
+  (setq org-agenda-use-tag-inheritance nil)
+  #+end_src
+
+  #+vindex: org-agenda-ignore-properties
+- 禁用部分属性的解析：
+
+  #+begin_src emacs-lisp
+  (setq org-agenda-ignore-properties '(stats))
+  #+end_src
+
+  这将禁用统计小饼干（statistic cookies）的解析与更新。
+
+这些选项可以应用到选定的议程视图中。关于议程视图生成的更多细节，请参阅相关变量的文档字符串，以及这个 [[https://orgmode.org/worg/agenda-optimization.html][Worg 专题页面]]中关于议程优化的内容。
+
+** 提取议程信息
+:PROPERTIES:
+:DESCRIPTION: 对议程信息进行后处理。
+:ALT_TITLE: Extracting Agenda Information
+:CUSTOM_ID: sec-extracting-agenda-information
+:END:
+#+cindex: agenda, pipe
+#+cindex: scripts, for agenda processing
+
+Org 提供了在 Emacs 批处理模式（batch mode）下访问议程的命令。通过该命令行接口，可以自动生成议程以便进一步处理或打印。
+
+#+vindex: org-agenda-custom-commands
+#+findex: org-batch-agenda
+~org-batch-agenda~ 会生成 ASCII 格式的议程视图并输出到标准输出。该命令接受一个字符串参数。当字符串仅由单个字符组成时，Org 会将其作为 ~org-agenda-custom-commands~ 中的按键。这与通过议程调度器可用的按键相同（参见 [[#sec-agenda-dispatcher]]）。
+
+下面的命令行示例会将 TODO 列表直接发送到打印机打印：
+
+: emacs -batch -l ~/.emacs -eval '(org-batch-agenda "t")' | lpr
+
+当字符串参数的长度为两个或更多字符时，Org 会将其与标签/TODO 字符串进行匹配。例如，以下命令行示例会打印带有 =shop= 标签的条目，但排除带有 =NewYork= 标签的条目：
+
+#+begin_example
+emacs -batch -l ~/.emacs                                      \
+      -eval '(org-batch-agenda "+shop-NewYork")' | lpr
+#+end_example
+
+#+texinfo: @noindent
+一个演示动态修改参数的示例：
+
+#+begin_example
+emacs -batch -l ~/.emacs                                      \
+   -eval '(org-batch-agenda "a"                               \
+           org-agenda-span (quote month)                      \
+           org-agenda-include-diary nil                       \
+           org-agenda-files (quote ("~/org/project.org")))'   \
+   | lpr
+#+end_example
+
+#+texinfo: @noindent
+该命令将仅基于 =~/org/projects.org= 文件生成未来 30 天的议程。
+
+#+findex: org-batch-agenda-csv
+若要对议程输出进行结构化处理，请使用 ~org-batch-agenda-csv~，其输出包含以下字段：
+
+- category :: 条目的分类
+- head :: 标题文本，不含 TODO 关键字、标签和优先级
+- type :: 议程条目的类型，可为以下值：
+
+  | ~todo~              | 在 TODO 匹配中选中         |
+  | ~tagsmatch~         | 在标签匹配中选中           |
+  | ~diary~             | 从日记（diary）导入        |
+  | ~deadline~          | 截止时间（deadline）       |
+  | ~scheduled~         | 计划时间（scheduled）      |
+  | ~timestamp~         | 预约，通过时间戳选中       |
+  | ~closed~            | 条目在该日期已关闭         |
+  | ~upcoming-deadline~ | 临近截止时间的警告         |
+  | ~past-scheduled~    | 延后处理的已计划事项       |
+  | ~block~             | 条目包含涵盖该日期的日期块 |
+
+- todo :: TODO 关键字（如有）
+- tags :: 所有标签（包括继承的标签），以冒号分隔
+- date :: 相关日期，例如 =2007-2-14=
+- time :: 时间，例如 =15:00-16:50=
+- extra :: 包含额外规划信息的字符串
+- priority-l :: 优先级字母（如有指定）
+- priority-n :: 计算得到的数字优先级
+
+如果议程条目是根据时间戳选出的（包括带有 =DEADLINE= 和 =SCHEDULED= 关键字的条目），那么 Org 会在输出中包含日期和时间。
+
+如果议程条目是根据时间戳（或截止时间/计划时间）选出的，那么 Org 会在输出中包含日期和时间。
+
+下面是一个用 Perl 编写的后处理脚本示例。它读取 Emacs 的 CSV 输出，并在每条前加上复选框打印出来：
+
+#+begin_src perl
+#!/usr/bin/perl
+
+# define the Emacs command to run
+$cmd = "emacs -batch -l ~/.emacs -eval '(org-batch-agenda-csv \"t\")'";
+
+# run it and capture the output
+$agenda = qx{$cmd 2>/dev/null};
+
+# loop over all lines
+foreach $line (split(/\n/,$agenda)) {
+    # get the individual values
+    ($category,$head,$type,$todo,$tags,$date,$time,$extra,
+     $priority_l,$priority_n) = split(/,/,$line);
+    # process and print
+    print "[ ] $head\n";
+}
+#+end_src
+
+** 使用属性 API
+:PROPERTIES:
+:DESCRIPTION: 编写使用条目属性的程序。
+:ALT_TITLE: Using the Property API
+:CUSTOM_ID: sec-using-the-property-api
+:END:
+#+cindex: API, for properties
+#+cindex: properties, API
+
+以下是可用于操作属性的函数说明。
+
+#+attr_texinfo: :options org-entry-properties &optional pom which
+#+begin_defun
+获取光标或标记位置（point-or-marker）{{{var(POM)}}} 处条目的所有属性。这包括 TODO 关键字、标签、截止时间、计划时间和计时的时间字符串，以及条目中定义的任何其他属性。返回值为一个关联列表（alist）。如果某个属性键被多次使用，则该键可能会多次出现。{{{var(POM)}}} 也可以为 ~nil~，此时使用当前条目。如果 {{{var(WHICH)}}} 为 ~nil~ 或 ~all~，则获取所有属性；如果 {{{var(WHICH)}}} 为 ~special~ 或 ~standard~，则仅获取对应的子类属性。
+#+end_defun
+
+#+vindex: org-use-property-inheritance
+#+findex: org-insert-property-drawer
+#+attr_texinfo: :options org-entry-get pom property &optional inherit
+#+begin_defun
+获取光标或标记位置 {{{var(POM)}}} 处条目的 {{{var(PROPERTY)}}} 值。默认情况下，只查找条目本地定义的属性。如果 {{{var(INHERIT)}}} 为非 ~nil~ 且当前条目没有该属性，则会继续检查层级中更高级别的条目。如果 {{{var(INHERIT)}}} 为符号 ~selective~，则当且仅当 ~org-use-property-inheritance~ 的设置选择了 {{{var(PROPERTY)}}} 进行继承时，才使用继承。
+#+end_defun
+
+#+attr_texinfo: :options org-entry-delete pom property
+#+begin_defun
+从光标或标记位置 {{{var(POM)}}} 处的条目中删除属性 {{{var(PROPERTY)}}}。
+#+end_defun
+
+#+attr_texinfo: :options org-entry-put pom property value
+#+begin_defun
+为光标或标记位置 POM 处的条目将 {{{var(PROPERTY)}}} 设为 {{{var(VALUES)}}}。
+#+end_defun
+
+#+attr_texinfo: :options org-buffer-property-keys &optional include-specials
+#+begin_defun
+获取当前缓冲区中的所有属性键。
+#+end_defun
+
+#+attr_texinfo: :options org-insert-property-drawer
+#+begin_defun
+为当前条目插入一个属性抽屉。
+#+end_defun
+
+#+attr_texinfo: :options org-entry-put-multivalued-property pom property &rest values
+#+begin_defun
+在光标或标记位置 {{{var(POM)}}} 处将 {{{var(PROPERTY)}}} 设为 {{{var(VALUES)}}}。{{{var(VALUES)}}} 应当是一个字符串列表，它们会以空格作为分隔符拼接在一起。
+#+end_defun
+
+#+attr_texinfo: :options org-entry-get-multivalued-property pom property
+#+begin_defun
+将属性 {{{var(PROPERTY)}}} 的值视为以空白字符分隔的值列表，并以字符串列表的形式返回这些值。
+#+end_defun
+
+#+attr_texinfo: :options org-entry-add-to-multivalued-property pom property value
+#+begin_defun
+将属性 {{{var(PROPERTY)}}} 的值视为以空白字符分隔的值列表，并确保 {{{var(VALUE)}}} 在该列表中。
+#+end_defun
+
+#+attr_texinfo: :options org-entry-remove-from-multivalued-property pom property value
+#+begin_defun
+将属性 {{{var(PROPERTY)}}} 的值视为以空白字符分隔的值列表，并确保 {{{var(VALUE)}}} /不/ 在该列表中。
+#+end_defun
+
+#+attr_texinfo: :options org-entry-member-in-multivalued-property pom property value
+#+begin_defun
+将属性 {{{var(PROPERTY)}}} 的值视为以空白字符分隔的值列表，并检查 {{{var(VALUE)}}} 是否在该列表中。
+#+end_defun
+
+#+attr_texinfo: :options org-property-allowed-value-functions
+#+begin_defopt
+用于为特定属性提供允许值列表的函数的钩子。这些函数必须只接受一个参数（即属性名称），并返回一个扁平的允许值列表。如果 =:ETC= 是返回值之一，则将这些值用作补全提示，同时也允许输入其他值。如果某个函数不负责处理该属性，则必须返回 ~nil~。
+#+end_defopt

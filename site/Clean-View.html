@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>17.4 更整洁的大纲视图 (Org 手册)</title>
+<meta content="Clean View (Org 手册)" name="description"/>
+<meta content="Clean View (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Miscellaneous.html" rel="up" title="Miscellaneous"/>
+<link href="Execute-commands-in-the-active-region.html" rel="next" title="Execute commands in the active region"/>
+<link href="Speed-Keys.html" rel="prev" title="Speed Keys"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Clean-View.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="section-level-extent" id="Clean-View">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Execute-commands-in-the-active-region.html" rel="next">在激活的选区中执行命令</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Speed-Keys.html" rel="prev">快捷单键</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Miscellaneous.html" rel="up">杂项</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h3 class="section" id="g_t_66f4_6574_6d01_7684_5927_7eb2_89c6_56fe"><span>17.4 更整洁的大纲视图<a class="copiable-link" href="#g_t_66f4_6574_6d01_7684_5927_7eb2_89c6_56fe"> ¶</a></span></h3>
+<a class="index-entry-id" id="index-hiding-leading-stars"></a>
+<a class="index-entry-id" id="index-dynamic-indentation"></a>
+<a class="index-entry-id" id="index-odd_002dlevels_002donly-outlines"></a>
+<a class="index-entry-id" id="index-clean-outline-view"></a>
+<p>在较短的文档中，带有星号且缺乏缩进的 Org 大纲可能会显得杂乱。对于 <em class="emph">书籍类</em> 的长文档，这种影响则不那么明显。Org 提供了另一种星号与缩进方案，如下表右侧所示。它只显示一个星号，并将文本缩进以与标题对齐：
+</p>
+<div class="example">
+<pre class="example-preformatted">* Top level headline             |    * Top level headline
+** Second level                  |      * Second level
+*** Third level                  |        * Third level
+some text                        |          some text
+*** Third level                  |        * Third level
+more text                        |          more text
+* Another top level headline     |    * Another top level headline
+</pre></div>
+<p>Org 可以通过两种方式实现这一效果：(1) 仅以这种方式显示缓冲区而不改变其实际内容，或者 (2) 实际使用硬空格对每一行进行所需数量的缩进，并隐藏前导星号。
+</p>
+<ul class="mini-toc">
+<li><a accesskey="1" href="Org-Indent-Mode.html">Org 缩进模式</a></li>
+<li><a accesskey="2" href="Hard-indentation.html">硬缩进</a></li>
+</ul>
+</div>
+<script defer="True" src="search.js"></script></body>
+</html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>A.12 使用映射 API (Org 手册)</title>
+<meta content="Using the Mapping API (Org 手册)" name="description"/>
+<meta content="Using the Mapping API (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Hacking.html" rel="up" title="Hacking"/>
+<link href="Using-the-Property-API.html" rel="prev" title="Using the Property API"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+dt.def-line {font-size: 1rem}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+strong.def-name {font-family: monospace; font-weight: bold}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Using-the-Mapping-API.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="appendixsec-level-extent" id="Using-the-Mapping-API">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Using-the-Property-API.html" rel="prev">使用属性 API</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Hacking.html" rel="up">定制与扩展（Hacking）</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h3 class="appendixsec" id="g_t_4f7f_7528_6620_5c04-API"><span>A.12 使用映射 API<a class="copiable-link" href="#g_t_4f7f_7528_6620_5c04-API"> ¶</a></span></h3>
+<a class="index-entry-id" id="index-API_002c-for-mapping"></a>
+<a class="index-entry-id" id="index-mapping-entries_002c-API"></a>
+<p>Org 拥有强大的映射功能，可用于查找满足特定条件的所有条目。在内部，该功能用于生成议程视图，但同时也提供了一个 API，可用于对每个或选定的条目执行任意函数。该 API 的主要入口点是：
+</p>
+<dl class="first-deffn first-defun-alias-first-deffn def-block">
+<dt class="deffn defun-alias-deffn def-line" id="index-org_002dmap_002dentries"><span class="category-def">Function: </span><span><strong class="def-name">org-map-entries</strong> <var class="def-var-arguments">func &amp;optional match scope &amp;rest skip</var><a class="copiable-link" href="#index-org_002dmap_002dentries"> ¶</a></span></dt>
+<dd><p>对 <var class="var">SCOPE</var> 中由 <var class="var">MATCH</var> 选出的每个标题调用 <var class="var">FUNC</var>。
+</p>
+<p><var class="var">FUNC</var> 是一个函数或一个 Lisp 表达式。在光标位置位于标题开头时，不带参数调用该函数。Org 会返回由各次函数调用的返回值组成的列表。
+</p>
+<p>为避免保留光标位置，Org 将对 <var class="var">FUNC</var> 的调用包裹在 <code class="code">save-excursion</code> 形式中。求值完成后，Org 会将光标位置移动到刚刚处理完的那一行的行尾，并从该位置继续向前搜索。在某些情况下，这可能不会按预期工作，例如当前子树已被先前的归档操作移除。在这种罕见情况下，Org 会在本不应跳过时完全跳过下一个条目。要阻止 Org 发生此类跳过，可让 <var class="var">FUNC</var> 将变量 <code class="code">org-map-continue-from</code> 设置为特定的缓冲区位置。
+</p>
+<p><var class="var">MATCH</var> 是一个标签/属性/TODO 匹配条件。Org 仅遍历匹配的标题。当 <var class="var">MATCH</var> 为 <code class="code">nil</code> 或 <code class="code">t</code> 时，Org 遍历所有标题。
+</p>
+<p><var class="var">SCOPE</var> 决定此命令的作用范围。它可以是以下任意值之一：
+</p>
+<dl class="table">
+<dt><code class="code">nil</code></dt>
+<dd><p>当前缓冲区（若存在窄化限制，则遵守该限制）。
+</p>
+</dd>
+<dt><code class="code">tree</code></dt>
+<dd><p>以当前光标所在条目开头的子树。
+</p>
+</dd>
+<dt><code class="code">region</code></dt>
+<dd><p>活动选区内的条目（如果存在活动选区）。
+</p>
+</dd>
+<dt><code class="code">file</code></dt>
+<dd><p>当前缓冲区，忽略任何窄化限制。
+</p>
+</dd>
+<dt><code class="code">file-with-archives</code></dt>
+<dd><p>当前缓冲区及其关联的任何归档文件。
+</p>
+</dd>
+<dt><code class="code">agenda</code></dt>
+<dd><p>所有议程文件。
+</p>
+</dd>
+<dt><code class="code">agenda-with-archives</code></dt>
+<dd><p>所有议程文件及其关联的任何归档文件。
+</p>
+</dd>
+<dt>文件名列表</dt>
+<dd><p>如果这是一个列表，则会扫描列表中的所有文件。
+</p></dd>
+</dl>
+<p>其余参数将作为扫描器跳过功能的设置。有效参数包括：
+</p>
+<dl class="table">
+<dt><code class="code">archive</code></dt>
+<dd><p>跳过带有 ‘<samp class="samp">ARCHIVE</samp>’ 标签的树。
+</p>
+</dd>
+<dt><code class="code">comment</code></dt>
+<dd><p>跳过带有 COMMENT 关键字的树。
+</p>
+</dd>
+<dt><a id="index-org_002dagenda_002dskip_002dfunction-2"></a><span>函数或 Lisp 表达式<a class="copiable-link" href="#index-org_002dagenda_002dskip_002dfunction-2"> ¶</a></span></dt>
+<dd><p>用作 <code class="code">org-agenda-skip-function</code> 的值，因此每当该函数返回 <code class="code">t</code> 时，就会对该条目调用 <var class="var">FUNC</var>，并从该函数退出时所处的位置继续搜索。
+</p></dd>
+</dl>
+</dd></dl>
+<p>映射例程可以调用任何任意函数，甚至是可以修改元数据或查询属性 API 的函数（参见 <a class="ref" href="Using-the-Property-API.html">使用属性 API</a>）。以下是一些实用函数：
+</p>
+<dl class="first-deffn first-defun-alias-first-deffn def-block">
+<dt class="deffn defun-alias-deffn def-line" id="index-org_002dtodo-1"><span class="category-def">Function: </span><span><strong class="def-name">org-todo</strong> <var class="def-var-arguments">&amp;optional arg</var><a class="copiable-link" href="#index-org_002dtodo-1"> ¶</a></span></dt>
+<dd><p>更改条目的 TODO 状态。有关参数 <var class="var">ARG</var> 的多种可能取值，请参阅该函数的文档字符串。
+</p></dd></dl>
+<dl class="first-deffn first-defun-alias-first-deffn def-block">
+<dt class="deffn defun-alias-deffn def-line" id="index-org_002dpriority-1"><span class="category-def">Function: </span><span><strong class="def-name">org-priority</strong> <var class="def-var-arguments">&amp;optional action</var><a class="copiable-link" href="#index-org_002dpriority-1"> ¶</a></span></dt>
+<dd><p>更改条目的优先级。有关 <var class="var">ACTION</var> 的可能取值，请参阅此函数的文档字符串。
+</p></dd></dl>
+<dl class="first-deffn first-defun-alias-first-deffn def-block">
+<dt class="deffn defun-alias-deffn def-line" id="index-org_002dtoggle_002dtag"><span class="category-def">Function: </span><span><strong class="def-name">org-toggle-tag</strong> <var class="def-var-arguments">tag &amp;optional onoff</var><a class="copiable-link" href="#index-org_002dtoggle_002dtag"> ¶</a></span></dt>
+<dd><p>切换当前条目中的标签 <var class="var">TAG</var>。将 <var class="var">ONOFF</var> 设为 <code class="code">on</code> 或 <code class="code">off</code> 不会切换标签，而是确保其处于开启或关闭状态。
+</p></dd></dl>
+<dl class="first-deffn first-defun-alias-first-deffn def-block">
+<dt class="deffn defun-alias-deffn def-line" id="index-org_002dpromote"><span class="category-def">Function: </span><span><strong class="def-name">org-promote</strong><a class="copiable-link" href="#index-org_002dpromote"> ¶</a></span></dt>
+<dd><p>提升当前条目的层级。
+</p></dd></dl>
+<dl class="first-deffn first-defun-alias-first-deffn def-block">
+<dt class="deffn defun-alias-deffn def-line" id="index-org_002ddemote"><span class="category-def">Function: </span><span><strong class="def-name">org-demote</strong><a class="copiable-link" href="#index-org_002ddemote"> ¶</a></span></dt>
+<dd><p>降低当前条目的层级。
+</p></dd></dl>
+<p>以下示例将所有带有 ‘<samp class="samp">TOMORROW</samp>’ 标签的条目转换为带有 ‘<samp class="samp">UPCOMING</samp>’ 关键字的 TODO 条目。Org 会忽略注释树和归档树中的条目。
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted">(org-map-entries '(org-todo "UPCOMING")
+                 "+TOMORROW" 'file 'archive 'comment)
+</pre></div>
+<p>以下示例统计所有议程文件中带有 TODO 关键字 ‘<samp class="samp">WAITING</samp>’ 的条目数量。
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted">(length (org-map-entries t "/+WAITING" 'agenda))
+</pre></div>
+</div>
+<hr/>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a href="Using-the-Property-API.html">使用属性 API</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a href="Hacking.html">定制与扩展（Hacking）</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<script defer="True" src="search.js"></script></body>
+</html>

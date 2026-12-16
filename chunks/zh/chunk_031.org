@@ -1,0 +1,686 @@
+** LaTeX 导出
+:PROPERTIES:
+:DESCRIPTION: 导出为 @LaTeX{} 并处理为 PDF。
+:ALT_TITLE: LaTeX Export
+:CUSTOM_ID: sec-latex-export
+:END:
+#+cindex: @LaTeX{} export
+#+cindex: PDF export
+
+LaTeX 导出后端能够处理复杂文档，整合标准或自定义的 LaTeX 文档类，使用不同的 LaTeX 引擎生成文档，并生成带有索引、参考文献和目录且包含完整链接的 PDF 文件，既可用于交互式在线浏览，也可用于高质量印刷出版。
+
+尽管本节会深入介绍各项细节，但这里为急于上手的读者提供几个变量速查参考：关于引擎，请参阅 ~org-latex-compiler~；关于构建流程，请参阅 ~org-latex-pdf-process~；关于宏包，请参阅 ~org-latex-default-packages-alist~ 和 ~org-latex-packages-alist~。
+
+关于 LaTeX 导出后端有一点非常重要：它对 Org 文档中的空行非常敏感。这是因为 LaTeX 本身依赖空行来区分段落等语法元素。
+
+后续章节假定用户熟悉常见的 LaTeX 术语。你可以参考 https://tug.org/begin.html 来了解 LaTeX 基础知识。已安装 LaTeX 的用户也可以在终端中运行 =texdoc latex= 来打开 LaTeX 简介[fn:: 该命令会打开一个 PDF 文件，也可从 https://mirrors.ctan.org/info/latex-doc-ptr/latex-doc-ptr.pdf 下载]。
+
+*** LaTeX/PDF 导出命令
+:PROPERTIES:
+:DESCRIPTION: 用于生成 @LaTeX{} 和 PDF 文档。
+:ALT_TITLE: LaTeX/PDF export commands
+:END:
+
+- {{{kbd(C-c C-e l l)}}} (~org-latex-export-to-latex~) ::
+
+  #+kindex: C-c C-e l l
+  #+findex: org-latex-export-to-latex~
+  导出为扩展名为 =.tex= 的 LaTeX 文件。对于 =myfile.org=，Org 会导出为 =myfile.tex=，且直接覆盖而不发出警告。
+
+- {{{kbd(C-c C-e l L)}}} (~org-latex-export-as-latex~) ::
+
+  #+kindex: C-c C-e l L
+  #+findex: org-latex-export-as-latex
+  导出到临时缓冲区，不创建文件。
+
+- {{{kbd(C-c C-e l p)}}} (~org-latex-export-to-pdf~) ::
+
+  #+kindex: C-c C-e l p
+  #+findex: org-latex-export-to-pdf
+  导出为 LaTeX 文件并将其转换为 PDF 文件。
+
+- {{{kbd(C-c C-e l o)}}} ::
+
+  #+kindex: C-c C-e l o
+  导出为 LaTeX 文件并转换为 PDF，然后使用默认查看器打开该 PDF。
+
+- {{{kbd(M-x org-export-region-as-latex)}}} ::
+
+  在假定选区原先采用 Org 模式语法的前提下，将该选区转换为 LaTeX。这是一个全局命令，可在任意缓冲区中调用。
+
+#+vindex: org-latex-compiler
+#+vindex: org-latex-bib-compiler
+#+vindex: org-latex-default-packages-alist
+#+cindex: pdflatex
+#+cindex: xelatex
+#+cindex: lualatex
+#+cindex: @samp{LATEX_COMPILER}, keyword
+LaTeX 导出后端可以使用以下任意一种 LaTeX 引擎：=pdflatex=、=xelatex= 和 =lualatex=。这些引擎使用不同的编译器、宏包和输出选项来编译 LaTeX 文件。LaTeX 导出后端会从 ~org-latex-compiler~ 变量或 Org 文件中的 =#+LATEX_COMPILER= 关键字获取要使用的编译器版本。关于配合特定编译器加载宏包，请参阅 ~org-latex-default-packages-alist~ 的文档字符串。另请参阅 ~org-latex-bib-compiler~ 以设置参考文献编译器[fn:48]。
+
+*** LaTeX 专用导出设置
+:PROPERTIES:
+:DESCRIPTION: 专属于此 @LaTeX{} 后端的设置。
+:ALT_TITLE: LaTeX specific export settings
+:CUSTOM_ID: sec-latex-specific-export-settings
+:END:
+
+LaTeX 导出后端提供了若干额外的关键字，用于自定义 LaTeX 输出。这些关键字的设置方式与通用选项类似（参见 [[#sec-export-settings]]）。
+
+#+attr_texinfo: :sep ,
+- =DESCRIPTION= ::
+  #+cindex: @samp{DESCRIPTION}, keyword
+  #+vindex: org-latex-hyperref-template
+  #+vindex: org-latex-title-command
+  文档的描述。该描述连同作者姓名、关键字以及相关文件元数据会由 hyperref 宏包插入到输出文件中。有关自定义元数据项，请参阅 ~org-latex-hyperref-template~。有关将描述排版到文档前导部分（front matter），请参阅 ~org-latex-title-command~。对于较长的描述，可使用多个 =DESCRIPTION= 关键字。
+
+- =LANGUAGE= ::
+  #+cindex: @samp{LANGUAGE}, keyword
+  #+vindex: org-latex-packages-alist
+  #+vindex: org-latex-language-alist
+  #+vindex: org-export-default-language
+
+  文档主要语言的语言代码。未指定 =LANGUAGE= 关键字时，使用 ~org-export-default-language~ 的值（默认为 =en=，美式英语）。
+
+  Org 支持的语言代码列表存储在变量 ~org-latex-language-alist~ 中。
+
+  为了使语言设置生效，必须根据所使用的 LaTeX 编译器，将相应的语言作为参数来加载 =babel= 或 =polyglossia= 宏包。这可以通过修改 ~org-latex-packages-alist~ 变量来实现，例如使用以下代码片段（注意 =polyglossia= 不适用于 pdfLaTeX）：
+
+  #+begin_src emacs-lisp
+  (add-to-list 'org-latex-packages-alist
+               '("AUTO" "babel" t ("pdflatex" "xelatex" "lualatex")))
+  (add-to-list 'org-latex-packages-alist
+               '("AUTO" "polyglossia" t ("xelatex" "lualatex")))
+  #+end_src
+
+- =LATEX_CLASS= ::
+
+  #+cindex: @samp{LATEX_CLASS}, keyword
+  #+vindex: org-latex-default-class
+  #+vindex: org-latex-classes
+  这是 LaTeX 文档类，例如 /article/、/report/、/book/ 等，其中包含了 LaTeX 导出后端所需的预定义导言区和标题层级映射。该后端从 ~org-latex-default-class~ 变量读取默认类名。Org 默认采用 /article/ 类。有效的默认类必须是 ~org-latex-classes~ 的一个元素。
+
+- =LATEX_CLASS_OPTIONS= ::
+
+  #+cindex: @samp{LATEX_CLASS_OPTIONS}, keyword
+  LaTeX 导出后端在调用 LaTeX 文档类时使用的选项。
+
+- =LATEX_COMPILER= ::
+
+  #+cindex: @samp{LATEX_COMPILER}, keyword
+  #+vindex: org-latex-compiler
+  用于生成 PDF 的编译器，例如 =pdflatex=、=xelatex=、=lualatex=。请参阅 ~org-latex-compiler~。
+
+- =LATEX_HEADER=, =LATEX_HEADER_EXTRA= ::
+
+  #+cindex: @samp{LATEX_HEADER}, keyword
+  #+cindex: @samp{LATEX_HEADER_EXTRA}, keyword
+  #+vindex: org-latex-classes
+  添加到文档导言区中、位于 hyperref 设置之前的任意文本行。有关调整 LaTeX 头文件结构和顺序的信息，请参阅 ~org-latex-classes~。
+
+- =LATEX_CLASS_PRE= ::
+
+  #+cindex: @samp{LATEX_CLASS_PRE}, keyword
+  添加到 LaTeX 导言区之前的任意文本行。
+
+- =KEYWORDS= ::
+
+  #+cindex: @samp{KEYWORDS}, keyword
+  #+vindex: org-latex-hyperref-template
+  #+vindex: org-latex-title-command
+  文档的关键字。描述连同作者姓名、关键字以及相关文件元数据会由 hyperref 宏包插入到输出文件中。有关自定义元数据项，请参阅 ~org-latex-hyperref-template~。有关将描述排版到文档前导部分，请参阅 ~org-latex-title-command~。如有需要，可使用多个 =KEYWORDS= 行。
+
+- =SUBTITLE= ::
+
+  #+cindex: @samp{SUBTITLE}, keyword
+  #+vindex: org-latex-subtitle-separate
+  #+vindex: org-latex-subtitle-format
+  文档的副标题。它按照 ~org-latex-subtitle-format~ 进行排版。如果 ~org-latex-subtitle-separate~ 为非 ~nil~ 值，它会在 ~\title~ 宏之外排版。有关自定义元数据项，请参阅 ~org-latex-hyperref-template~。有关将描述排版到文档前导部分，请参阅 ~org-latex-title-command~。
+
+以下各节包含更多详细信息。
+
+*** LaTeX 头文件与章节结构
+:PROPERTIES:
+:DESCRIPTION: 设置导出文件结构。
+:ALT_TITLE: LaTeX header and sectioning
+:END:
+#+cindex: @LaTeX{} class
+#+cindex: @LaTeX{} sectioning structure
+#+cindex: @LaTeX{} header
+#+cindex: header, for @LaTeX{} files
+#+cindex: sectioning structure, for @LaTeX{} export
+
+LaTeX 导出后端会将 Org 的前三级大纲层级转换为 LaTeX 标题，其余的 Org 层级则导出为列表。若要全局更改大纲层级与列表之间的分界点，请参阅 [[#sec-export-settings]]。
+
+默认情况下，LaTeX 导出后端使用 /article/ 类。
+
+#+vindex: org-latex-default-class
+#+vindex: org-latex-classes
+#+vindex: org-latex-default-packages-alist
+#+vindex: org-latex-packages-alist
+要全局更改默认类，请编辑 ~org-latex-default-class~。要在单个 Org 文件中局部更改默认类，请添加选项行 =#+LATEX_CLASS: myclass=。若仅对 Org 文件中的某一部分更改默认类，请设置子树属性 =EXPORT_LATEX_CLASS=。此处输入的类名必须是 ~org-latex-classes~ 中的有效成员。该变量为每个文档类定义了一个头文件模板，导出器会将 ~org-latex-default-packages-alist~ 和 ~org-latex-packages-alist~ 的值拼接到其中。你可以使用同样的三个变量来定义自定义章节结构或自定义文档类。
+
+#+cindex: @samp{LATEX_CLASS}, keyword
+#+cindex: @samp{LATEX_CLASS_OPTIONS}, keyword
+#+cindex: @samp{EXPORT_LATEX_CLASS}, property
+#+cindex: @samp{EXPORT_LATEX_CLASS_OPTIONS}, property
+LaTeX 导出后端会将 =LATEX_CLASS_OPTIONS= 关键字和 =EXPORT_LATEX_CLASS_OPTIONS= 属性作为选项传递给 LaTeX 的 ~\documentclass~ 宏。这些选项及其指定语法（包括用方括号括起）均遵循 LaTeX 惯例。
+
+: #+LATEX_CLASS_OPTIONS: [a4paper,11pt,twoside,twocolumn]
+
+#+cindex: @samp{LATEX_HEADER}, keyword
+#+cindex: @samp{LATEX_HEADER_EXTRA}, keyword
+LaTeX 导出后端会将 =LATEX_HEADER= 和 =LATEX_HEADER_EXTRA= 关键字的值追加到 LaTeX 头文件末尾。~org-latex-classes~ 的文档字符串对此有更详细的说明。另请注意，在预览 LaTeX 片段时，LaTeX 导出后端不会将 =LATEX_HEADER_EXTRA= 追加到头文件中（参见 [[#sec-previewing-latex-fragments]]）。
+
+包含上述头设置的 Org 文件示例：
+
+#+begin_example
+,#+LATEX_CLASS: article
+,#+LATEX_CLASS_OPTIONS: [a4paper]
+,#+LATEX_HEADER: \usepackage{xyz}
+
+,* Headline 1
+  some text
+,* Headline 2
+  some more text
+#+end_example
+
+#+cindex: @samp{LATEX_CLASS_PRE}, keyword
+LaTeX 导出后端会将 =LATEX_CLASS_PRE= 关键字的值添加到 LaTeX 导言区之前。当你希望设置传递给文档类所包含宏包的值时，可使用此选项。例如，要为 ~xcolor~ 宏包使用扩展颜色名称，可使用
+
+#+begin_example
+,#+LATEX_CLASS_PRE: \PassOptionsToPackage{dvipsnames}{xcolor}
+#+end_example
+
+#+cindex: @samp{LANGUAGE}, keyword
+#+vindex: org-export-default-language
+也可以在文档中加载 LaTeX 宏包 =babel= 或 =polyglossia=。在这两种情况下，字符串 "AUTO" 都会被替换为文档中 =LANGUAGE= 关键字对应的恰当值（如果存在），否则替换为 ~org-export-default-language~ 的值。下面分别看一些示例。
+
+=Babel= 既支持经典语法，也支持使用 =\babelprovide= 命令的新语法来通过新的 =INI= 文件流程加载语言。请记住，有许多语言在 babel 中仅通过 =INI= 文件提供，因此无法使用经典语法声明，只能使用 =\babelprovide= 命令（参见 https://mirrors.ctan.org/macros/latex/required/babel/base/babel.pdf）。有效的用法示例如下：
+
+#+begin_example
+,#+LATEX_HEADER: \usepackage[french,italian,AUTO]{babel}
+#+end_example
+
+其中 "AUTO" 是主语言。但也可以使用 =\babelprovide= 命令来加载：
+
+#+begin_example
+,#+LATEX_HEADER: \usepackage[french,italian]{babel}
+,#+LATEX_HEADER: \babelprovide[import, main]{AUTO}
+#+end_example
+
+要使这一流程对 =Polyglossia= 生效，必须使用与 =babel= 相同的经典语法来加载它（但请注意，/这并不是/ 实际的 polyglossia 语法）。例如，假设某篇文档声明多调希腊语（Polytonic Greek）为主语言，法语为次要语言。此时应写作：
+
+#+begin_example
+,#+LANGUAGE: el-polyton
+,#+LATEX_HEADER: \usepackage[french,AUTO]{polyglossia}
+#+end_example
+
+这会在 LaTeX 中生成（采用实际的 =polyglossia= 语法）：
+
+#+begin_example
+\usepackage{polyglossia}
+\setmainlanguage[variant=polytonic]{greek}
+\setotherlanguage{french}
+#+end_example
+
+#+vindex: org-latex-use-sans
+LaTeX 后端通常使用文档类中或用户在 =LATEX_HEADER= 中指定的 Roman（衬线）字体族进行导出。将选项 ~org-latex-use-sans~ 设为 =t= 会强制 LaTeX 编译器默认使用 Sans（无衬线）字体。你也可以通过以下方式将其包含在文档选项中：
+
+#+begin_example
+#+OPTIONS: latex-use-sans:t
+#+end_example
+
+
+*** 引用原生 LaTeX 代码
+:PROPERTIES:
+:DESCRIPTION: 嵌入原样 @LaTeX{} 代码。
+:ALT_TITLE: Quoting LaTeX code
+:END:
+
+当可用的 LaTeX 导出自定义选项不足以精细调整期望的输出时，可以插入任意 LaTeX 代码（参见 [[#sec-embedded-latex]]）。在 Org 文件中有三种嵌入此类代码的方式，各自使用不同的引用语法。
+
+#+cindex: inline, in @LaTeX{} export
+使用 @ 符号进行行内引用插入：
+
+: Code embedded in-line @@latex:any arbitrary LaTeX code@@ in a paragraph.
+
+#+cindex: @samp{LATEX}, keyword
+作为 Org 文件中的一个或多个关键字行插入：
+
+: #+LATEX: any arbitrary LaTeX code
+
+#+cindex: @samp{BEGIN_EXPORT latex}
+作为导出块插入到 Org 文件中，后端会原样导出开始与结束标记之间的任意代码：
+
+#+begin_example
+,#+BEGIN_EXPORT latex
+  any arbitrary LaTeX code
+,#+END_EXPORT
+#+end_example
+
+*** LaTeX 导出中的表格
+:PROPERTIES:
+:DESCRIPTION: 将表格导出为 @LaTeX{} 的选项。
+:ALT_TITLE: Tables in LaTeX export
+:END:
+#+cindex: tables, in @LaTeX{} export
+
+LaTeX 导出后端可以为表格内容和布局传递多种 LaTeX 属性。除了指定标签（参见 [[#sec-internal-links]]）和题注（参见 [[#sec-captions]]）之外，其他有效的 LaTeX 属性还包括：
+
+#+attr_texinfo: :sep ,
+- =:mode= ::
+
+  #+vindex: org-latex-default-table-mode
+  LaTeX 导出后端会根据模式以不同方式包装表格，以便准确渲染数学符号。模式可以是 =table=、=math=、=inline-math=、=verbatim= 或 =tabbing=。
+
+  对于 =math= 或 =inline-math= 模式，LaTeX 导出后端会将表格包装在数学环境中，但其中的每个单元格都按原样导出。对于 =tabbing=，则使用 LaTeX tabbing 环境，并使用正确的制表分隔符 =\>=。LaTeX 导出后端从 ~org-latex-default-table-mode~ 确定默认模式。LaTeX 导出后端会将相同模式的连续表格合并到同一个环境中。
+
+- =:environment= ::
+
+  #+vindex: org-latex-default-table-environment
+  设置 LaTeX 导出后端在导出 Org 表格时使用的默认 LaTeX 表格环境。常见的 LaTeX 表格环境由以下宏包提供：tabularx、longtable、array、tabu 和 bmatrix。对于 tabularx 和 tabu 等宏包或任何较新的替代宏包，请将它们包含在 ~org-latex-packages-alist~ 变量中，以便 LaTeX 导出后端能在转换后的 LaTeX 文件中插入相应的宏包加载头。如果需要在 LaTeX 片段预览中配置这些宏包，请查阅 ~org-latex-packages-alist~ 变量的文档字符串。
+
+- =:caption= ::
+
+  使用 =CAPTION= 关键字可为表格设置简单题注（参见 [[#sec-captions]]）。对于自定义题注，请使用 =:caption= 属性，它接受原始 LaTeX 代码。=:caption= 的值会覆盖 =CAPTION= 的值。
+
+- =:float=, =:placement= ::
+
+  默认情况下，LaTeX 中的表格环境不是浮动体。要使其成为浮动对象，请将 =:float= 设为以下选项之一：=t=（使用默认的 =table= 环境）、=sideways=（使用 =sidewaystable= 环境）、=multicolumn=（使用 =table*= 环境使表格跨越多栏页面）以及 =nil=。除了这几个值之外，=:float= 还可以透传任意值，例如通过 =float= LaTeX 宏包自定义的用户浮动体类型。
+
+  LaTeX 浮动体还可以拥有额外的布局 =:placement= 属性。这些是通常放在方括号中的 =[h t b p ! H]= 位置权限。请注意，对于 =:float sideways= 的表格，LaTeX 导出后端会忽略 =:placement= 属性。
+
+- =:align=, =:font=, =:width= ::
+
+  LaTeX 导出后端将这三个属性用于常规表格，分别设置其对齐方式、字体和宽度。
+
+- =:options= ::
+
+  =:options= 属性允许添加一个包含各种表格选项列表的可选参数（在 LaTeX 导出中置于方括号内），因为某些表格环境（例如 tabularray LaTeX 宏包的 longtblr）提供了这种结构。例如：=:options remark{Note}={note},remark{Source}={source}=。
+
+- =:spread= ::
+
+  当 =:spread= 为非 ~nil~ 值时，对于 tabu 和 longtabu 环境，LaTeX 导出后端会按 =:width= 扩展或收缩表格。如果未设置 =:width=，=:spread= 不起作用。
+
+- =:booktabs=, =:center=, =:rmlines= ::
+
+  #+vindex: org-latex-tables-booktabs
+  #+vindex: org-latex-tables-centered
+  这三个命令都是开关。=:booktabs= 为常规表格引入现代排版增强效果。除非你的文档类已经包含 =booktabs= 宏包[fn:: 例如 [[https://authors.acm.org/proceedings/production-information/preparing-your-article-with-latex][ACM 文章模板]]。]，否则需要通过 ~org-latex-packages-alist~ 加载它。=:center= 用于将表格居中。=:rmlines= 仅针对 "table.el" 表格，删除除最顶行以外所有由 ASCII 字符构成的横线。
+
+- =:math-prefix=, =:math-suffix=, =:math-arguments= ::
+
+  LaTeX 导出后端会在数学环境中的表格之前插入 =:math-prefix= 字符串值，在数学环境中的表格之后插入 =:math-suffix= 字符串值，并在宏名与表格内容之间插入 =:math-arguments= 字符串值。=:math-arguments= 适用于需要多个参数的矩阵宏，例如 =qbordermatrix=。
+
+LaTeX 表格属性有助于针对各种场景格式化表格，例如矩阵乘积或跨多页显示：
+
+#+begin_example
+,#+ATTR_LATEX: :environment longtable :align l|lp{3cm}r|l
+| ... | ... |
+| ... | ... |
+
+,#+ATTR_LATEX: :mode math :environment bmatrix :math-suffix \times
+| a | b |
+| c | d |
+,#+ATTR_LATEX: :mode math :environment bmatrix
+| 1 | 2 |
+| 3 | 4 |
+#+end_example
+
+使用 LaTeX 命令 =\bicaption{HeadingA}{HeadingB}= 设置题注：
+
+#+begin_example
+,#+ATTR_LATEX: :caption \bicaption{HeadingA}{HeadingB}
+| ... | ... |
+| ... | ... |
+#+end_example
+
+#+vindex: org-latex-table-scientific-notation
+#+vindex: org-latex-packages-alist
+如果你的表格包含科学记数法数字，可以通过变量 ~org-latex-table-scientific-notation~ 控制它们的显示方式。例如：
+
+#+begin_src emacs-lisp
+(setq org-latex-table-scientific-notation "\\num{%se%s}")
+#+end_src
+
+#+texinfo: @noindent
+会将你的数字打印为 \(m x 10^{exp}\)，而不是使用工程格式 =m.mmmEnn=。~org-latex-table-scientific-notation~ 中的第一个字符串占位符（=%s=）将被替换为尾数，第二个则替换为指数。*注意*，要使用上述示例，你需要将 ~siunitx~ 宏包添加到 ~org-latex-packages-alist~ 中。
+
+*** LaTeX 导出中的图像
+:PROPERTIES:
+:DESCRIPTION: 如何将图形插入 @LaTeX{} 输出。
+:ALT_TITLE: Images in LaTeX export
+:END:
+#+cindex: images, inline in LaTeX
+#+cindex: inlining images in LaTeX
+#+cindex: @samp{ATTR_LATEX}, keyword
+
+LaTeX 导出后端会将 Org 文件中不带描述的图像链接（例如 =[[file:img.jpg]]= 或 =[[./img.jpg]]=）处理为直接插入最终 PDF 输出中的图像。在 PDF 中，它们不再是链接，而是嵌入页面上的实际图像。LaTeX 导出后端使用 =\includegraphics= 宏来插入图像。但对于 TikZ（https://sourceforge.net/projects/pgf/）图像，该后端会使用包装在 ~tikzpicture~ 环境中的 ~\input~ 宏。
+
+要指定图像的 =:width=、=:height=、=:scale= 和其他 =:options=，请使用如下语法：
+
+#+begin_example
+,#+ATTR_LATEX: :width 5cm :options angle=90
+[[./img/sed-hr4049.pdf]]
+#+end_example
+
+=:scale= 属性会同时覆盖 =:width= 和 =:height= 属性。
+
+要为题注使用自定义命令，请使用 =:caption= 属性。它会覆盖默认的 =#+CAPTION= 值：
+
+#+begin_example
+,#+ATTR_LATEX: :caption \bicaption{HeadingA}{HeadingB}
+[[./img/sed-hr4049.pdf]]
+#+end_example
+
+当按照 [[#sec-captions]] 中所述的方法使用题注时，LaTeX 导出后端会将图片包装在浮动的 =figure= 环境中。要在不指定题注的情况下使图像浮动，可将 =:float= 属性设为以下值之一：
+
+- =t= ::
+
+  使用默认的 =figure= 环境。
+
+- =multicolumn= ::
+
+  使图像跨越多栏页面；后端会将图像包装在 =figure*= 环境中。
+
+- =wrap= ::
+
+  使文本在图像右侧绕排；图形占据页面左半部分。
+
+- =sideways= ::
+
+  使图像另起一页并横向旋转九十度，置于 =sidewaysfigure= 环境中；这会覆盖 =:placement= 设置。
+
+- =nil= ::
+
+  即使使用了题注也避免使用 =:float=。
+
+- 任意其他值 ::
+
+  例如，通过 =float= LaTeX 宏包自定义的用户浮动体类型。
+
+
+使用 =placement= 属性修改浮动环境的放置位置。
+
+#+begin_example
+,#+ATTR_LATEX: :float wrap :width 0.38\textwidth :placement {r}{0.4\textwidth}
+[[./img/hst.png]]
+#+end_example
+
+#+vindex: org-latex-images-centered
+#+cindex: center image in LaTeX export
+#+cindex: image, centering in LaTeX export
+LaTeX 导出后端默认将所有图像居中。将 =:center= 设为 =nil= 可禁用居中。若要全局禁用居中，请将 ~org-latex-images-centered~ 设为 =nil=。
+
+将 =:comment-include= 属性设为非 ~nil~ 值，可让 LaTeX 导出后端注释掉 =\includegraphics= 宏。
+
+*** LaTeX 导出中的普通列表
+:PROPERTIES:
+:DESCRIPTION: 列表专用的属性。
+:ALT_TITLE: Plain lists in LaTeX export
+:END:
+
+#+cindex: plain lists, in @LaTeX{} export
+#+cindex: @samp{ATTR_LATEX}, keyword
+LaTeX 导出后端对普通列表接受 =environment= 和 =options= 属性。这两个属性协同工作以自定义列表，如下例所示：
+
+#+begin_example
+,#+LATEX_HEADER: \usepackage[inline]{enumitem}
+Some ways to say "Hello":
+,#+ATTR_LATEX: :environment itemize*
+,#+ATTR_LATEX: :options [label={}, itemjoin={,}, itemjoin*={, and}]
+- Hola
+- Bonjour
+- Guten Tag.
+#+end_example
+
+由于 LaTeX 仅支持四层列表嵌套，对于超过四层的嵌套，请使用外部宏包（例如 LaTeX 中的 =enumitem=）：
+
+#+begin_example
+,#+LATEX_HEADER: \usepackage{enumitem}
+,#+LATEX_HEADER: \renewlist{itemize}{itemize}{9}
+,#+LATEX_HEADER: \setlist[itemize]{label=$\circ$}
+- One
+  - Two
+    - Three
+      - Four
+        - Five
+#+end_example
+
+*** LaTeX 导出中的代码块
+:PROPERTIES:
+:DESCRIPTION: 代码块专用的属性。
+:ALT_TITLE: Source blocks in LaTeX export
+:END:
+#+cindex: source blocks, in @LaTeX{} export
+#+cindex: @samp{ATTR_LATEX}, keyword
+
+#+vindex: org-latex-src-block-backend
+LaTeX 导出后端根据 ~org-latex-src-block-backend~ 的值提供多种在 LaTeX 中渲染代码块的方式。默认值 =verbatim= 会按原样渲染源代码，不带任何额外样式。其他值允许更丰富多彩的样式，但需要额外的 LaTeX 宏包（=listings=、=minted=）、系统软件（=minted=）或 Emacs 宏包（=engraved=）。更多详情请参阅 ~org-latex-src-block-backend~ 的文档字符串。
+
+LaTeX 导出后端可以通过 =:float= 和 =:options= 属性将代码块设为浮动对象。对于 =:float=：
+
+- =t= ::
+
+  使代码块浮动；默认情况下，任何带题注的代码块都会浮动。
+
+- =multicolumn= ::
+
+  使代码块跨越多栏页面。
+
+- =nil= ::
+
+  即使使用题注也避免使用 =:float=；适用于一页可能放不下的代码块。
+
+#+begin_example
+,#+ATTR_LATEX: :float nil
+,#+BEGIN_SRC emacs-lisp
+  Lisp code that may not fit in a single page.
+,#+END_SRC
+#+end_example
+
+#+vindex: org-latex-listings-options
+#+vindex: org-latex-minted-options
+#+vindex: org-latex-engraved-options
+LaTeX 导出后端会将 =:options= 中的字符串值传递给 LaTeX 宏包，以自定义该特定代码块。在下面的示例中，=:options= 是为 Engraved 或 Minted 设置的。Minted 是一个具有许多可配置选项的代码高亮 LaTeX 宏包[fn:: Minted 使用外部 Python 包进行代码高亮，这需要在 ~org-latex-pdf-process~ 中添加 =-shell-escape= 标志。]。Minted 和 Engraved 都构建在 [[https://www.ctan.org/pkg/fvextra][fvextra]] 之上，因此支持许多相同的选项。
+
+#+begin_example
+,#+ATTR_LATEX: :options mathescape
+,#+BEGIN_SRC emacs-lisp
+  (defun Fib (n) ; $n_i = n_{i-2} + n_{i-1}$
+    (if (< n 2) n (+ (Fib (- n 1)) (Fib (- n 2)))))
+,#+END_SRC
+#+end_example
+
+若要对文件中的所有代码块应用类似的配置选项，请使用 ~org-latex-listings-options~、~org-latex-engraved-options~ 和 ~org-latex-minted-options~ 变量。
+
+*** LaTeX 导出中的示例块
+:PROPERTIES:
+:DESCRIPTION: 示例块专用的属性。
+:ALT_TITLE: Example blocks in LaTeX export
+:END:
+#+cindex: example blocks, in @LaTeX{} export
+#+cindex: verbatim blocks, in @LaTeX{} export
+#+cindex: @samp{ATTR_LATEX}, keyword
+
+LaTeX 导出后端会将示例块的内容包装在 =verbatim= 环境中。若要全局更改此行为以使用其他环境，请指定相应的导出过滤器（参见 [[#sec-advanced-export-configuration]]）。若要为每个块单独更改为其他环境，请使用 =:environment= 参数指定自定义环境。
+
+#+begin_example
+,#+ATTR_LATEX: :environment myverbatim
+,#+BEGIN_EXAMPLE
+  This sentence is false.
+,#+END_EXAMPLE
+#+end_example
+
+*** LaTeX 导出中的特殊块
+:PROPERTIES:
+:DESCRIPTION: 特殊块专用的属性。
+:ALT_TITLE: Special blocks in LaTeX export
+:END:
+
+#+cindex: special blocks, in @LaTeX{} export
+#+cindex: abstract, in @LaTeX{} export
+#+cindex: proof, in @LaTeX{} export
+#+cindex: @samp{ATTR_LATEX}, keyword
+
+对于 Org 文件中的其他特殊块，LaTeX 导出后端会创建一个同名的特殊环境。如果存在 =:options=，后端还会将其原样追加到该环境的起始字符串之后。例如：
+
+#+begin_example
+,#+BEGIN_abstract
+  We demonstrate how to solve the Syracuse problem.
+,#+END_abstract
+
+,#+ATTR_LATEX: :options [Proof of important theorem]
+,#+BEGIN_proof
+  ...
+  Therefore, any even number greater than 2 is the sum of two primes.
+,#+END_proof
+#+end_example
+
+#+texinfo: @noindent
+导出为
+
+#+begin_example
+\begin{abstract}
+  We demonstrate how to solve the Syracuse problem.
+\end{abstract}
+
+\begin{proof}[Proof of important theorem]
+  ...
+  Therefore, any even number greater than 2 is the sum of two primes.
+\end{proof}
+#+end_example
+
+如果需要插入特定的题注命令，请使用 =:caption= 属性。如果存在标准的 =CAPTION= 值，它会将其覆盖。例如：
+
+#+begin_example
+,#+ATTR_LATEX: :caption \MyCaption{HeadingA}
+,#+BEGIN_proof
+  ...
+,#+END_proof
+#+end_example
+
+*** LaTeX 导出中的水平分隔线
+:PROPERTIES:
+:DESCRIPTION: 水平分隔线专用的属性。
+:ALT_TITLE: Horizontal rules in LaTeX export
+:END:
+#+cindex: horizontal rules, in @LaTeX{} export
+#+cindex: @samp{ATTR_LATEX}, keyword
+
+LaTeX 导出后端会根据指定的 =:width= 和 =:thickness= 属性转换水平分隔线。例如：
+
+#+begin_example
+,#+ATTR_LATEX: :width .6\textwidth :thickness 0.8pt
+-----
+#+end_example
+
+*** LaTeX 导出中的诗歌块
+:PROPERTIES:
+:DESCRIPTION: 特殊块专用的属性。
+:ALT_TITLE: Verse blocks in LaTeX export
+:END:
+
+#+cindex: verse blocks, in @LaTeX{} export
+#+cindex: @samp{ATTR_LATEX}, keyword
+
+LaTeX 导出后端对诗歌块（Verse blocks）接受五个属性：=:lines=、=:center=、=:versewidth=、=:latexcode= 和 =:literal=。前三个属性需要外部 LaTeX 宏包 =verse.sty=，它是标准 LaTeX 环境的扩展。
+
+- =:lines= :: 添加边栏诗行编号。其值为一个整数，表示诗行应当按此步长进行编号。
+- =:center= :: 值为 =t= 时，页面上的所有诗句都会采用视觉居中（诗歌排版惯例），并以最长的一行诗作为参考，该行必须由 =:versewidth= 属性指明。
+- =:versewidth= :: 其值为包含最长诗句的原样文本字符串。
+- =:latexcode= :: 接受可包含在 LaTeX =verse= 环境内的任意 LaTeX 代码。
+- =:literal= :: 值为 t 时，保留所有空行并将其导出为 =\vspace*{\baselineskip}=，包括内容前后的空行。请注意，如果不使用 =:literal= 属性，诗节之间的一个或多个空行会被导出为单个空行，内容前后的空行则会被移除，这更符合 LaTeX 原生 `verse' 环境以及 =verse= 宏包所提供环境的语法。如果加载了 =verse= 宏包，所有诗节之间的垂直间距都可以通过全局长度 =\stanzaskip= 来控制（参见 https://www.ctan.org/pkg/verse）。
+
+使用莎士比亚第一首十四行诗的完整示例：
+
+#+begin_src org
+,#+ATTR_LATEX: :center t :latexcode \color{red} :lines 5
+,#+ATTR_LATEX: :versewidth Feed’st thy light’s flame with self-substantial fuel,
+,#+BEGIN_VERSE
+From fairest creatures we desire increase,
+That thereby beauty’s rose might never die,
+But as the riper should by time decease
+His tender heir might bear his memory
+But thou, contracted to thine own bright eyes,
+Feed’st thy light’s flame with self-substantial fuel,
+Making a famine where abundance lies,
+Thyself thy foe, to thy sweet self too cruel.
+Thou that art now the world’s fresh ornament,
+And only herald to the gaudy spring,
+Within thine own bud buriest thy content,
+And, tender churl, mak’st waste in niggardly.
+Pity the world, or else this glutton be,
+To eat the world’s due, by the grave and thee.
+,#+END_VERSE
+#+end_src
+
+*** LaTeX 导出中的引用块
+:PROPERTIES:
+:DESCRIPTION: 引用块专用的属性。
+:ALT_TITLE: Quote blocks in LaTeX export
+:END:
+
+#+cindex: quote blocks, in @LaTeX{} export
+#+cindex: @samp{ATTR_LATEX}, keyword
+#+cindex: org-latex-default-quote-environment
+
+LaTeX 导出后端对引用块接受两个属性：=:environment=（用于指定任意引用环境，默认值为 ~org-latex-default-quote-environment~ 的值，即 ~"quote"~）和 =:options=。例如，要选择标准 LaTeX 文档类中作为 =quote= 替代方案的 =quotation= 环境：
+
+#+begin_example
+,#+ATTR_LATEX: :environment quotation
+,#+BEGIN_QUOTE
+some text...
+,#+END_QUOTE
+#+end_example
+
+要选择 LaTeX 宏包 =csquotes= 中的 =foreigndisplayquote= 环境并带有 =german= 选项，请使用以下语法：
+
+#+begin_example
+,#+LATEX_HEADER:\usepackage[autostyle=true]{csquotes}
+,#+ATTR_LATEX: :environment foreigndisplayquote :options {german}
+,#+BEGIN_QUOTE
+some text in German...
+,#+END_QUOTE
+#+end_example
+
+#+texinfo: @noindent
+它导出为 LaTeX 后为
+
+#+begin_example
+\begin{foreigndisplayquote}{german}
+some text in German...
+\end{foreigndisplayquote}
+#+end_example
+
+*** 控制目录的生成方式
+:PROPERTIES:
+:ALT_TITLE: Controlling the way the table of contents is generated
+:END:
+#+cindex: LaTeX ToC export
+
+将文档导出为 LaTeX 时，只有带编号的章节才会被包含在目录中。这更贴近 LaTeX 的习惯，与其他导出器的行为不同（参见 [[#sec-table-of-contents]]）。如果你需要让一个不带编号的章节出现在目录中，请使用 =UNNUMBERED= 属性并将其设为 =toc=：
+
+#+begin_example
+:PROPERTIES:
+:UNNUMBERED: toc
+:END:
+#+end_example
+
+#+cindex: LaTeX ToC export a la ~org~
+#+cindex: @samp{org-latex-toc-include-unnumbered}
+如果你希望 LaTeX 导出器的行为与其他导出器一致，请自定义变量 ~org-latex-toc-include-unnumbered~ 并将其设为 ~t~：
+
+#+begin_example
+(setq org-latex-toc-include-unnumbered t)
+#+end_example
+
+或者在局部变量中添加此设置。
+
+在这种情况下，未编号的章节都会被包含在目录中，除非你将 =UNNUMBERED= 属性设为 =notoc=：
+
+#+begin_example
+:PROPERTIES:
+:UNNUMBERED: notoc
+:END:
+#+end_example

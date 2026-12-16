@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>16.8 提取源代码 (Org 手册)</title>
+<meta content="Extracting Source Code (Org 手册)" name="description"/>
+<meta content="Extracting Source Code (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Working-with-Source-Code.html" rel="up" title="Working with Source Code"/>
+<link href="Languages.html" rel="next" title="Languages"/>
+<link href="Exporting-Code-Blocks.html" rel="prev" title="Exporting Code Blocks"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Extracting-Source-Code.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="section-level-extent" id="Extracting-Source-Code">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Languages.html" rel="next">语言</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Exporting-Code-Blocks.html" rel="prev">导出代码块</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Working-with-Source-Code.html" rel="up">处理源代码</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h3 class="section" id="g_t_63d0_53d6_6e90_4ee3_7801"><span>16.8 提取源代码<a class="copiable-link" href="#g_t_63d0_53d6_6e90_4ee3_7801"> ¶</a></span></h3>
+<a class="index-entry-id" id="index-tangling"></a>
+<a class="index-entry-id" id="index-source-code_002c-extracting"></a>
+<a class="index-entry-id" id="index-code-block_002c-extracting-source-code"></a>
+<p>从代码块中提取源代码是文学编程中的一项基本任务。Org 提供了相关特性，使这一过程变得简单。用文学编程的术语来说，文档在创建时是将代码和文档 <em class="emph">编织（woven）</em> 在一起，而在导出时则将代码提取（Tangling）出来供计算机执行。Org 支持编织（Weaving）和代码提取（Tangling），以用于编写、维护、共享和导出文学编程文档。Org 为提取源代码提供了丰富的自定义选项。
+</p>
+<p>当 Org 对代码块执行代码提取时，它会展开、合并并转换这些代码块，然后根据选项配置将它们重新组合到一个或多个独立文件中。在这一代码提取过程中，Org 会展开源代码中的变量，并解析所有 Noweb 风格的引用（参见 <a class="ref" href="Noweb-Reference-Syntax.html">Noweb 引用语法</a>）。
+</p>
+<a class="anchor" id="Header-arguments"></a><h4 class="subheading" id="g_t_5934_53c2_6570"><span>头参数<a class="copiable-link" href="#g_t_5934_53c2_6570"> ¶</a></span></h4>
+<a class="index-entry-id" id="index-tangle_002c-header-argument"></a>
+<p>‘<samp class="samp">tangle</samp>’ 头参数用于指定是否将代码块导出到一个或多个源文件。
+</p>
+<dl class="table">
+<dt>‘<samp class="samp">yes</samp>’</dt>
+<dd><p>将代码块导出到源文件。源文件的文件名由 Org 文件的名称派生，文件扩展名由源代码语言标识符派生。示例：‘<samp class="samp">:tangle yes</samp>’。
+</p>
+</dd>
+<dt>‘<samp class="samp">no</samp>’</dt>
+<dd><p>默认值。不将代码提取到源代码文件中。示例：‘<samp class="samp">:tangle no</samp>’。
+</p>
+</dd>
+<dt><var class="var">FILENAME</var></dt>
+<dd><p>将代码块导出到源文件，其文件名由传递给 ‘<samp class="samp">tangle</samp>’ 头参数的任意字符串确定。Org 会将该文件名视为相对于 Org 文件所在目录的路径。示例：‘<samp class="samp">:tangle FILENAME</samp>’。
+</p></dd>
+</dl>
+<a class="index-entry-id" id="index-comment-trees-1"></a>
+<p>此外，已注释子树（参见 <a class="ref" href="Comment-Lines.html">注释行</a>）中的代码块绝不会被导出。
+</p>
+<a class="index-entry-id" id="index-mkdirp_002c-header-argument-1"></a>
+<p>‘<samp class="samp">mkdirp</samp>’ 头参数用于在父目录不存在时为提取出的文件创建父目录。值 ‘<samp class="samp">yes</samp>’ 启用目录创建，而 ‘<samp class="samp">no</samp>’ 则禁止创建。
+</p>
+<a class="index-entry-id" id="index-comments_002c-header-argument"></a>
+<p>‘<samp class="samp">comments</samp>’ 头参数控制是否向提取出的文件中插入注释。这些注释是在代码块中原有注释之外额外添加的。
+</p>
+<dl class="table">
+<dt>‘<samp class="samp">no</samp>’</dt>
+<dd><p>默认值。在代码提取过程中不插入任何额外注释。
+</p>
+</dd>
+<dt>‘<samp class="samp">link</samp>’</dt>
+<dd><p>用注释包裹代码块。包含指回 Org 文件中代码提取来源位置的链接。
+</p>
+<a class="index-entry-id" id="index-org_002dstore_002dlink-2"></a>
+<a class="index-entry-id" id="index-org_002did_002dlink_002dto_002dorg_002duse_002did-1"></a>
+<p>请注意，Org 会使用 <code class="code">org-store-link</code> （<a class="ref" href="Handling-Links.html">处理链接</a>）来存储指向代码块的链接。如果父标题的名称与之前的标题重复，或在代码提取后发生更改，此类链接可能不唯一。我们建议将 <code class="code">org-id-link-to-org-use-id</code> 设置为 t，以确保链接指向正确的标题。
+</p>
+</dd>
+<dt>‘<samp class="samp">yes</samp>’</dt>
+<dd><p>为向后兼容而保留；与 ‘<samp class="samp">link</samp>’ 相同。
+</p>
+</dd>
+<dt>‘<samp class="samp">org</samp>’</dt>
+<dd><p>将 Org 文件中最近的标题文本作为注释插入。插入的确切文本取自代码块的前导上下文。
+</p>
+</dd>
+<dt>‘<samp class="samp">both</samp>’</dt>
+<dd><p>同时包含 ‘<samp class="samp">link</samp>’ 和 ‘<samp class="samp">org</samp>’ 选项。
+</p>
+</dd>
+<dt>‘<samp class="samp">noweb</samp>’</dt>
+<dd><p>包含 ‘<samp class="samp">link</samp>’ 选项，展开 Noweb 引用（参见 <a class="ref" href="Noweb-Reference-Syntax.html">Noweb 引用语法</a>），并在代码块主体内部用链接注释将其包裹。
+</p></dd>
+</dl>
+<a class="index-entry-id" id="index-padline_002c-header-argument"></a>
+<p>‘<samp class="samp">padline</samp>’ 头参数控制在提取出的文件中是否插入换行符以填充源代码。
+</p>
+<dl class="table">
+<dt>‘<samp class="samp">yes</samp>’</dt>
+<dd><p>默认值。在提取出的文件中每个代码块的前后各插入一个换行符。
+</p>
+</dd>
+<dt>‘<samp class="samp">no</samp>’</dt>
+<dd><p>不插入换行符来填充提取出的代码块。
+</p></dd>
+</dl>
+<a class="index-entry-id" id="index-shebang_002c-header-argument"></a>
+<p>‘<samp class="samp">shebang</samp>’ 头参数可以将结果变成可执行脚本文件。将其设置为一个字符串值——例如 ‘<samp class="samp">:shebang "#!/bin/bash"</samp>’——后，Org 会将该字符串作为第一行插入到代码块所提取到的目标文件中。随后 Org 会开启该提取文件的可执行权限。
+</p>
+<a class="index-entry-id" id="index-tangle_002dmode_002c-header-argument"></a>
+<p>‘<samp class="samp">tangle-mode</samp>’ 头参数指定由 <code class="code">set-file-modes</code> 为提取出的文件设置何种权限。权限以八进制值给出，可以通过对 Elisp 八进制值调用 <code class="code">identity</code> 函数来提供。例如，要创建只读文件，可以使用 ‘<samp class="samp">:tangle-mode (identity #o444)</samp>’。为了减少所需的冗长写法，定义了一种八进制简写 ‘<samp class="samp">oXXX</samp>’ （‘<samp class="samp">o</samp>’ 表示八进制）。使用这种写法，我们的只读示例即为 ‘<samp class="samp">:tangle-mode o444</samp>’。省略 ‘<samp class="samp">o</samp>’ 前缀会导致该参数被解释为整数，从而可能产生意料之外的结果（‘<samp class="samp">444</samp>’ 等同于 ‘<samp class="samp">o674</samp>’）。另外还支持两种简写格式：类似 ‘<samp class="samp">rw-r--r--</samp>’ 的 ls 风格字符串，以及类似 ‘<samp class="samp">g+w</samp>’ 的 chmod 风格权限。请注意，chmod 风格权限基于 <code class="code">org-babel-tangle-default-file-mode</code>，其默认值为 ‘<samp class="samp">#o644</samp>’。
+</p>
+<p>当同时指定 ‘<samp class="samp">:tangle-mode</samp>’ 和 ‘<samp class="samp">:shebang</samp>’ 时，所提供的 ‘<samp class="samp">:tangle-mode</samp>’ 将覆盖 ‘<samp class="samp">:shebang</samp>’ 设置的权限。当多个代码块提取到同一个文件且带有相互冲突的 ‘<samp class="samp">:tangle-mode</samp>’ 头参数时，Org 的行为是未定义的。
+</p>
+<a class="index-entry-id" id="index-no_002dexpand_002c-header-argument"></a>
+<p>默认情况下，Org 在代码提取期间会展开代码块。‘<samp class="samp">no-expand</samp>’ 头参数会关闭此类展开。请注意，由 <code class="code">org-babel-expand-src-block</code> 进行展开的一个副作用还会给变量赋值（参见 <a class="ref" href="Environment-of-a-Code-Block.html">代码块的环境</a>）。展开还会将 Noweb 引用替换为它们的目标内容（参见 <a class="ref" href="Noweb-Reference-Syntax.html">Noweb 引用语法</a>）。其中某些展开可能会导致过早赋值，因此提供了该选项。此选项仅对代码提取产生影响。在导出时它不起作用，因为用于执行的代码块无论如何都必须经过展开。
+</p>
+<a class="anchor" id="Functions"></a><h4 class="subheading" id="g_t_51fd_6570"><span>函数<a class="copiable-link" href="#g_t_51fd_6570"> ¶</a></span></h4>
+<dl class="table">
+<dt><a class="index-entry-id" id="index-C_002dc-C_002dv-t"></a>
+<a id="index-org_002dbabel_002dtangle"></a><span><code class="code">org-babel-tangle</code><a class="copiable-link" href="#index-org_002dbabel_002dtangle"> ¶</a></span></dt>
+<dd><p>对当前文件执行代码提取。绑定到 <kbd class="kbd">C-c C-v t</kbd>。
+</p>
+<p>使用前缀参数时，仅提取当前代码块。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-C_002dc-C_002dv-f"></a>
+<a id="index-org_002dbabel_002dtangle_002dfile"></a><span><code class="code">org-babel-tangle-file</code><a class="copiable-link" href="#index-org_002dbabel_002dtangle_002dfile"> ¶</a></span></dt>
+<dd><p>选择一个文件执行代码提取。绑定到 <kbd class="kbd">C-c C-v f</kbd>。
+</p></dd>
+</dl>
+<a class="anchor" id="Tangle-hooks"></a><h4 class="subheading" id="g_t_4ee3_7801_63d0_53d6_94a9_5b50"><span>代码提取钩子<a class="copiable-link" href="#g_t_4ee3_7801_63d0_53d6_94a9_5b50"> ¶</a></span></h4>
+<dl class="table">
+<dt><a id="index-org_002dbabel_002dpre_002dtangle_002dhook"></a><span><code class="code">org-babel-pre-tangle-hook</code><a class="copiable-link" href="#index-org_002dbabel_002dpre_002dtangle_002dhook"> ¶</a></span></dt>
+<dd><p>此钩子（Hook）在代码提取过程开始前运行。活动缓冲区是要进行代码提取的缓冲区。
+</p>
+</dd>
+<dt><a id="index-org_002dbabel_002dtangle_002dbody_002dhook"></a><span><code class="code">org-babel-tangle-body-hook</code><a class="copiable-link" href="#index-org_002dbabel_002dtangle_002dbody_002dhook"> ¶</a></span></dt>
+<dd><p>此钩子在一个包含每个已提取代码块展开后代码的临时缓冲区中运行。该钩子可以根据需要修改展开后的代码。当前缓冲区的内容将用作实际的代码块展开结果。
+</p>
+</dd>
+<dt><a id="index-org_002dbabel_002dpost_002dtangle_002dhook"></a><span><code class="code">org-babel-post-tangle-hook</code><a class="copiable-link" href="#index-org_002dbabel_002dpost_002dtangle_002dhook"> ¶</a></span></dt>
+<dd><p>此钩子在由 <code class="code">org-babel-tangle</code> 提取出的代码文件内部运行，因此适用于对提取出的文件中的代码进行后处理、编译和求值。
+</p>
+</dd>
+<dt><a id="index-org_002dbabel_002dtangle_002dfinished_002dhook"></a><span><code class="code">org-babel-tangle-finished-hook</code><a class="copiable-link" href="#index-org_002dbabel_002dtangle_002dfinished_002dhook"> ¶</a></span></dt>
+<dd><p>此钩子在 post-tangle 钩子之后于原始缓冲区中运行。
+</p></dd>
+</dl>
+<a class="anchor" id="Jumping-between-code-and-Org"></a><h4 class="subheading" id="g_t_5728_4ee3_7801_4e0e-Org-_4e4b_95f4_8df3_8f6c"><span>在代码与 Org 之间跳转<a class="copiable-link" href="#g_t_5728_4ee3_7801_4e0e-Org-_4e4b_95f4_8df3_8f6c"> ¶</a></span></h4>
+<a class="index-entry-id" id="index-org_002dbabel_002dtangle_002djump_002dto_002dorg"></a>
+<p>调试器通常会将错误和消息链接回源代码。但对于提取出的文件，我们希望链接回 Org 文件，而不是提取出的源文件。为了实现这一额外跳转，Org 使用 <code class="code">org-babel-tangle-jump-to-org</code> 函数并配合另外两个代码块头参数：
+</p>
+<ol class="enumerate">
+<li> 将 ‘<samp class="samp">padline</samp>’ 设置为真值——这是默认设置。
+</li><li> 将 ‘<samp class="samp">comments</samp>’ 设置为 ‘<samp class="samp">link</samp>’，使 Org 插入指向 Org 文件的链接。
+</li></ol>
+</div>
+<hr/>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a href="Languages.html">语言</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a href="Exporting-Code-Blocks.html">导出代码块</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a href="Working-with-Source-Code.html">处理源代码</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<script defer="True" src="search.js"></script></body>
+</html>

@@ -1,0 +1,126 @@
+** 在 Org 之外使用链接
+:PROPERTIES:
+:DESCRIPTION: 从我的 C 源代码中建立链接？
+:ALT_TITLE: Using Links Outside Org
+:END:
+
+#+findex: org-insert-link-global
+#+findex: org-open-at-point-global
+你不仅可以在 Org 中，还可以在任何 Emacs 缓冲区中插入和打开符合 Org 语法的链接。为此，Org 提供了两个函数：~org-insert-link-global~ 和 ~org-open-at-point-global~。
+
+你可能希望将它们绑定到全局可用的按键上。请参阅 [[#sec-activation]] 获取一些建议。
+
+** 链接缩写
+:PROPERTIES:
+:DESCRIPTION: 编写复杂链接的快捷方式。
+:ALT_TITLE: Link Abbreviations
+:CUSTOM_ID: sec-link-abbreviations
+:END:
+#+cindex: link abbreviations
+#+cindex: abbreviation, links
+
+冗长的 URL 输入起来可能很繁琐，而且文档中往往需要许多相似的链接。为此，你可以使用链接缩写。缩写链接的格式如下所示
+
+: [[linkword:tag][description]]
+
+#+texinfo: @noindent
+#+vindex: org-link-abbrev-alist
+其中 tag 是可选的。/linkword/ 必须是一个单词，以字母开头，后跟字母、数字、=-= 和 =_=。缩写会根据变量 ~org-link-abbrev-alist~ 中的信息进行解析，该变量将链接词关联到替换文本。下面是一个示例：
+
+#+begin_src emacs-lisp
+(setq org-link-abbrev-alist
+      '(("bugzilla"        . "https://10.1.2.9/bugzilla/show_bug.cgi?id=")
+        ("Nu Html Checker" . "https://validator.w3.org/nu/?doc=%h")
+        ("duckduckgo"      . "https://duckduckgo.com/?q=%s")
+        ("omap"            . "https://nominatim.openstreetmap.org/search?q=%s&polygon=1")
+        ("ads"             . "https://ui.adsabs.harvard.edu/search/q=%20author%3A\"%s\"")))
+#+end_src
+
+如果替换文本包含字符串 =%s=，它会被替换为 tag。使用 =%h= 代替 =%s= 会对 tag 进行百分号编码（参见上面的示例，其中我们需要对 URL 参数进行编码）。使用 =%(my-function)= 会将 tag 传递给自定义的 Lisp 函数，并用返回的字符串替换它。
+
+如果替换文本不包含任何说明符，它会被直接附加到字符串末尾以创建链接。
+
+除了字符串之外，你还可以指定一个 Lisp 函数来创建链接。调用该函数时，tag 将作为其唯一参数。
+
+借助上述设置，你可以用 =[[bugzilla:129]]= 链接到特定的 bug，用 =[[duckduckgo:OrgMode]]= 在网上搜索 =OrgMode=，用 =[[omap:31 Milk Street, Boston]]= 显示自由软件基金会的地图位置，或用 =[[omap:Science Park 904, Amsterdam, The Netherlands]]= 显示 Carsten 办公室的地图位置，还可以用 =[[ads:Dominik,C]]= 查找 Org 作者在编写 Emacs 代码之外还在做些什么。
+
+如果你只需要为单个 Org 缓冲区使用特殊的缩写，可以在文件中用如下方式定义：
+
+#+cindex: @samp{LINK}, keyword
+#+begin_example
+,#+LINK: bugzilla  https://10.1.2.9/bugzilla/show_bug.cgi?id=
+,#+LINK: duckduckgo https://duckduckgo.com/?q=%s
+,#+LINK: "Nu Html Checker" https://validator.w3.org/nu/?doc=%h
+#+end_example
+
+包含空格的缩写必须用引号括起来。
+
+在输入 =[= 之后，可以使用缓冲区内补全（参见 [[#sec-completion]]）来补全链接缩写。你还可以定义一个 Lisp 函数，为使用 {{{kbd(C-c C-l)}}} 插入此类链接提供特殊支持（例如补全支持）。该函数不应接受任何参数，并应返回带前缀的完整链接。你可以像这样设置链接补全函数：
+
+#+begin_src emacs-lisp
+(org-link-set-parameter "type" :complete #'some-completion-function)
+#+end_src
+
+** 文件链接中的搜索选项
+:PROPERTIES:
+:DESCRIPTION: 链接到特定位置。
+:ALT_TITLE: Search Options
+:CUSTOM_ID: sec-search-options
+:END:
+#+cindex: search option in file links
+#+cindex: search option in id links
+#+cindex: file links, searching
+#+cindex: id links, searching
+#+cindex: attachment links, searching
+
+文件链接可以包含额外信息，使 Emacs 在打开链接时跳转到文件中的特定位置。这可以是双冒号后面的行号或搜索选项[fn:: 为了向后兼容，行号也可以跟在单冒号后面。]。例如，当命令 ~org-store-link~ 创建指向文件的链接时（参见 [[#sec-handling-links]]），它会将当前行中的词编码为搜索字符串，以便日后使用 {{{kbd(C-c C-o)}}} 打开该链接时重新找到这一行。
+
+请注意，所有搜索选项对附件（Attachment）链接和 ID 链接的适用方式与对文件链接完全相同。
+
+下面列出了在文件链接中附加搜索的不同语法形式及其各自说明：
+
+#+begin_example
+[[file:~/code/main.c::255]]
+[[file:~/xx.org::My Target]]
+[[file:~/xx.org::*My Target]]
+[[file:~/xx.org::#my-custom-id]]
+[[file:~/xx.org::/regexp/]]
+[[attachment:main.c::255]]
+#+end_example
+
+- =255= ::
+
+  跳转到第 255 行。
+
+- =My Target= ::
+
+  搜索链接目标 =<<My Target>>=，或者对 =my target= 执行文本搜索，类似于内部链接中的搜索，参见 [[#sec-internal-links]]。在 HTML 导出（参见 [[#sec-html-export]]）中，此类文件链接会成为指向被链接文件中相应命名锚点的 HTML 引用。
+
+- =*My Target= ::
+
+  在 Org 文件中，将搜索范围限制在标题内。
+
+- =#my-custom-id= ::
+
+  链接到带有 =CUSTOM_ID= 属性的标题。
+
+- =/REGEXP/= ::
+
+  对 {{{var(REGEXP)}}} 执行正则表达式搜索（参见 [[#sec-regular-expressions]]）。这会使用 Emacs 命令 ~occur~ 在单独的窗口中列出所有匹配项。如果目标文件处于 Org 模式，则会使用 ~org-occur~ 创建包含匹配项的稀疏树。
+
+作为一种退化情况，带有空文件名的文件链接可用于搜索当前文件。例如，=[[file:::find me]]= 会在当前文件中搜索 =find me=，效果与 =[[find me]]= 相同。
+
+** 自定义搜索
+:PROPERTIES:
+:DESCRIPTION: 当默认搜索不够用时。
+:ALT_TITLE: Custom Searches
+:CUSTOM_ID: sec-custom-searches
+:END:
+#+cindex: custom search strings
+#+cindex: search strings, custom
+
+与文件链接相关的用于创建搜索字符串和执行实际搜索的默认机制，并非在所有情况下都能正常工作。例如，BibTeX 数据库文件中包含许多诸如 ~year="1993"~ 的条目，它们无法生成良好的搜索字符串，因为 BibTeX 条目的唯一标识是引文键（citation key）。
+
+#+vindex: org-create-file-search-functions
+#+vindex: org-execute-file-search-functions
+如果你遇到此类问题，可以编写自定义函数来为特定文件类型设置正确的搜索字符串，并在文件中搜索该字符串。需要使用 ~add-hook~ 将这些函数添加到钩子变量 ~org-create-file-search-functions~ 和 ~org-execute-file-search-functions~ 中。有关更多信息，请参阅这些变量的文档字符串。Org 实际上对 BibTeX 数据库文件就使用了这种机制，你可以将相应的代码作为实现示例。请参阅文件 =ol-bibtex.el=。

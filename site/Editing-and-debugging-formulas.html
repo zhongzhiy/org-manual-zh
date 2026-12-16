@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>3.5.8 编辑和调试公式 (Org 手册)</title>
+<meta content="Editing and debugging formulas (Org 手册)" name="description"/>
+<meta content="Editing and debugging formulas (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="The-Spreadsheet.html" rel="up" title="The Spreadsheet"/>
+<link href="Updating-the-table.html" rel="next" title="Updating the table"/>
+<link href="Lookup-functions.html" rel="prev" title="Lookup functions"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+kbd.key {font-style: normal}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Editing-and-debugging-formulas.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="subsection-level-extent" id="Editing-and-debugging-formulas">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Updating-the-table.html" rel="next">更新表格</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Lookup-functions.html" rel="prev">查找函数</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="The-Spreadsheet.html" rel="up">电子表格</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h4 class="subsection" id="g_t_7f16_8f91_548c_8c03_8bd5_516c_5f0f"><span>3.5.8 编辑和调试公式<a class="copiable-link" href="#g_t_7f16_8f91_548c_8c03_8bd5_516c_5f0f"> ¶</a></span></h4>
+<a class="index-entry-id" id="index-formula-editing"></a>
+<a class="index-entry-id" id="index-editing_002c-of-table-formulas"></a>
+<a class="index-entry-id" id="index-org_002dtable_002duse_002dstandard_002dreferences"></a>
+<p>您可以在迷你缓冲区中或直接在字段内编辑单个公式。Org 还可以准备一个包含表格所有活动公式的特殊缓冲区。在提供公式进行编辑时，Org 会尽可能将引用转换为标准格式（如 ‘<samp class="samp">B3</samp>’ 或 ‘<samp class="samp">D&amp;</samp>’）。如果您更喜欢只使用内部格式（如 ‘<samp class="samp">@3$2</samp>’ 或 ‘<samp class="samp">$4</samp>’），请配置变量 <code class="code">org-table-use-standard-references</code>。
+</p>
+<dl class="table">
+<dt><a class="index-entry-id" id="index-C_002du-C_002dc-_003d-1"></a>
+<a class="index-entry-id" id="index-org_002dtable_002deval_002dformula-2"></a>
+<a id="index-C_002dc-_003d-1"></a><span><kbd class="kbd">C-c =</kbd> 或 <kbd class="kbd">C-u C-c =</kbd> (<code class="code">org-table-eval-formula</code>)<a class="copiable-link" href="#index-C_002dc-_003d-1"> ¶</a></span></dt>
+<dd><p>在迷你缓冲区中编辑与当前列/字段关联的公式。参见 <a class="ref" href="Column-formulas.html">列公式</a> 和 <a class="ref" href="Field-and-range-formulas.html">字段公式与范围公式</a>。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dtable_002deval_002dformula-3"></a>
+<a id="index-C_002du-C_002du-C_002dc-_003d"></a><span><kbd class="kbd">C-u C-u C-c =</kbd> (<code class="code">org-table-eval-formula</code>)<a class="copiable-link" href="#index-C_002du-C_002du-C_002dc-_003d"> ¶</a></span></dt>
+<dd><p>将当前活动公式（字段公式或列公式）重新插入当前字段中，以便您可以直接在字段内编辑它。相比在迷你缓冲区中编辑，其优势在于您可以使用 <kbd class="kbd">C-c ?</kbd> 命令。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dtable_002dfield_002dinfo"></a>
+<a id="index-C_002dc-_003f"></a><span><kbd class="kbd">C-c ?</kbd> (<code class="code">org-table-field-info</code>)<a class="copiable-link" href="#index-C_002dc-_003f"> ¶</a></span></dt>
+<dd><p>在表格字段中编辑公式时，高亮显示公式中光标位置（Point）处的引用所指向的字段。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dtable_002dtoggle_002dcoordinate_002doverlays"></a>
+<a id="index-C_002dc-_007d"></a><span><kbd class="kbd">C-c }</kbd> (<code class="code">org-table-toggle-coordinate-overlays</code>)<a class="copiable-link" href="#index-C_002dc-_007d"> ¶</a></span></dt>
+<dd><p>使用覆盖层（Overlay）切换表格行号和列号的显示。每次对齐表格时这些覆盖层都会更新；您也可以使用 <kbd class="kbd">C-c C-c</kbd> 强制更新。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dtable_002dtoggle_002dformula_002ddebugger"></a>
+<a id="index-C_002dc-_007b"></a><span><kbd class="kbd">C-c {</kbd> (<code class="code">org-table-toggle-formula-debugger</code>)<a class="copiable-link" href="#index-C_002dc-_007b"> ¶</a></span></dt>
+<dd><p>开启和关闭公式调试器。见下文。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dtable_002dedit_002dformulas"></a>
+<a id="index-C_002dc-_0027"></a><span><kbd class="kbd">C-c '</kbd> (<code class="code">org-table-edit-formulas</code>)<a class="copiable-link" href="#index-C_002dc-_0027"> ¶</a></span></dt>
+<dd><p>在一个特殊缓冲区中编辑当前表格的所有公式，公式按每行一个的方式显示。如果当前字段有活动公式，公式编辑器中的光标位置会标记它。在该特殊缓冲区中时，Org 会自动高亮显示光标位置处的任何字段或范围引用。您可以编辑、删除和添加公式，并使用以下命令：
+</p>
+<dl class="table">
+<dt><a class="index-entry-id" id="index-C_002dc-C_002dc-3"></a>
+<a class="index-entry-id" id="index-org_002dtable_002dfedit_002dfinish"></a>
+<a id="index-C_002dx-C_002ds"></a><span><kbd class="kbd">C-c C-c</kbd> 或 <kbd class="kbd">C-x C-s</kbd> (<code class="code">org-table-fedit-finish</code>)<a class="copiable-link" href="#index-C_002dx-C_002ds"> ¶</a></span></dt>
+<dd><p>退出公式编辑器并保存修改后的公式。若带有 <kbd class="kbd">C-u</kbd> 前缀参数，还会将新公式应用于整个表格。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dtable_002dfedit_002dabort"></a>
+<a id="index-C_002dc-C_002dq"></a><span><kbd class="kbd">C-c C-q</kbd> (<code class="code">org-table-fedit-abort</code>)<a class="copiable-link" href="#index-C_002dc-C_002dq"> ¶</a></span></dt>
+<dd><p>退出公式编辑器而不应用更改。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dtable_002dfedit_002dtoggle_002dref_002dtype"></a>
+<a id="index-C_002dc-C_002dr-1"></a><span><kbd class="kbd">C-c C-r</kbd> (<code class="code">org-table-fedit-toggle-ref-type</code>)<a class="copiable-link" href="#index-C_002dc-C_002dr-1"> ¶</a></span></dt>
+<dd><p>在公式编辑器中切换所有引用在标准格式（如 ‘<samp class="samp">B3</samp>’）和内部格式（如 ‘<samp class="samp">@3$2</samp>’）之间的表示。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dtable_002dfedit_002dlisp_002dindent"></a>
+<a id="index-TAB-4"></a><span><kbd class="kbd"><kbd class="key">TAB</kbd></kbd> (<code class="code">org-table-fedit-lisp-indent</code>)<a class="copiable-link" href="#index-TAB-4"> ¶</a></span></dt>
+<dd><p>美化打印或缩进光标位置处的 Lisp 公式。在包含 Lisp 公式的行中时，按 Emacs Lisp 规则格式化该公式。再按一次 <kbd class="kbd"><kbd class="key">TAB</kbd></kbd> 会再次折叠该公式。在展开的公式中，<kbd class="kbd"><kbd class="key">TAB</kbd></kbd> 会像在 Emacs Lisp 模式中一样重新缩进。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-lisp_002dcomplete_002dsymbol"></a>
+<a id="index-M_002dTAB"></a><span><kbd class="kbd">M-<kbd class="key">TAB</kbd></kbd> (<code class="code">lisp-complete-symbol</code>)<a class="copiable-link" href="#index-M_002dTAB"> ¶</a></span></dt>
+<dd><p>补全 Lisp 符号，与在 Emacs Lisp 模式中一样。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-S_002dDOWN-2"></a>
+<a class="index-entry-id" id="index-S_002dLEFT-2"></a>
+<a class="index-entry-id" id="index-S_002dRIGHT-2"></a>
+<a class="index-entry-id" id="index-org_002dtable_002dfedit_002dref_002dup"></a>
+<a class="index-entry-id" id="index-org_002dtable_002dfedit_002dref_002ddown"></a>
+<a class="index-entry-id" id="index-org_002dtable_002dfedit_002dref_002dleft"></a>
+<a class="index-entry-id" id="index-org_002dtable_002dfedit_002dref_002dright"></a>
+<a id="index-S_002dUP-2"></a><span><kbd class="kbd">S-<kbd class="key">UP</kbd></kbd>, <kbd class="kbd">S-<kbd class="key">DOWN</kbd></kbd>, <kbd class="kbd">S-<kbd class="key">LEFT</kbd></kbd>, <kbd class="kbd">S-<kbd class="key">RIGHT</kbd></kbd><a class="copiable-link" href="#index-S_002dUP-2"> ¶</a></span></dt>
+<dd><p>移动光标位置处的引用。例如，如果引用是 ‘<samp class="samp">B3</samp>’ 而您按 <kbd class="kbd">S-<kbd class="key">RIGHT</kbd></kbd>，它会变成 ‘<samp class="samp">C3</samp>’。这同样适用于相对引用和水平分隔线引用。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dtable_002dfedit_002dline_002dup"></a>
+<a id="index-M_002dS_002dUP-1"></a><span><kbd class="kbd">M-S-<kbd class="key">UP</kbd></kbd> (<code class="code">org-table-fedit-line-up</code>)<a class="copiable-link" href="#index-M_002dS_002dUP-1"> ¶</a></span></dt>
+<dd><p>在 Org 缓冲区中将列公式的测试行向上移动。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dtable_002dfedit_002dline_002ddown"></a>
+<a id="index-M_002dS_002dDOWN-1"></a><span><kbd class="kbd">M-S-<kbd class="key">DOWN</kbd></kbd> (<code class="code">org-table-fedit-line-down</code>)<a class="copiable-link" href="#index-M_002dS_002dDOWN-1"> ¶</a></span></dt>
+<dd><p>在 Org 缓冲区中将列公式的测试行向下移动。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dtable_002dfedit_002dscroll_002dup"></a>
+<a id="index-M_002dUP-3"></a><span><kbd class="kbd">M-<kbd class="key">UP</kbd></kbd> (<code class="code">org-table-fedit-scroll-up</code>)<a class="copiable-link" href="#index-M_002dUP-3"> ¶</a></span></dt>
+<dd><p>向上滚动显示表格的窗口。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dtable_002dfedit_002dscroll_002ddown"></a>
+<a id="index-M_002dDOWN-3"></a><span><kbd class="kbd">M-<kbd class="key">DOWN</kbd></kbd> (<code class="code">org-table-fedit-scroll-down</code>)<a class="copiable-link" href="#index-M_002dDOWN-3"> ¶</a></span></dt>
+<dd><p>向下滚动显示表格的窗口。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dtable_002dtoggle_002dcoordinate_002doverlays-1"></a>
+<a id="index-C_002dc-_007d-1"></a><span><kbd class="kbd">C-c }</kbd><a class="copiable-link" href="#index-C_002dc-_007d-1"> ¶</a></span></dt>
+<dd><p>开启和关闭表格中的坐标网格。
+</p></dd>
+</dl>
+</dd>
+</dl>
+<p>清空表格字段并不会移除与该字段关联的公式，因为公式存储在另一行——即 ‘<samp class="samp">TBLFM</samp>’ 关键字行中。在下次重新计算时，该字段会再次被填充。要从字段中移除公式，您必须在提示输入公式时给出空响应，或者编辑 ‘<samp class="samp">TBLFM</samp>’ 关键字。
+</p>
+<a class="index-entry-id" id="index-C_002dc-C_002dc-4"></a>
+<p>您可以直接编辑 ‘<samp class="samp">TBLFM</samp>’ 关键字，并在该行按 <kbd class="kbd">C-c C-c</kbd> 或在表格中使用常规的重新计算命令来重新应用修改后的等式。
+</p>
+<a class="anchor" id="Using-multiple-TBLFM-lines"></a><h4 class="subsubheading" id="g_t_4f7f_7528_591a_4e2a-TBLFM-_884c"><span>使用多个 ‘<samp class="samp">TBLFM</samp>’ 行<a class="copiable-link" href="#g_t_4f7f_7528_591a_4e2a-TBLFM-_884c"> ¶</a></span></h4>
+<a class="index-entry-id" id="index-multiple-formula-lines"></a>
+<a class="index-entry-id" id="index-TBLFM-keywords_002c-multiple"></a>
+<a class="index-entry-id" id="index-TBLFM_002c-switching"></a>
+<a class="index-entry-id" id="index-C_002dc-C_002dc-5"></a>
+<p>您可以临时应用某个公式。当您想要切换应用于表格的公式时，这非常有用。在表格紧下方放置多个 ‘<samp class="samp">TBLFM</samp>’ 关键字，然后在要应用的公式上按 <kbd class="kbd">C-c C-c</kbd>。下面是一个示例：
+</p>
+<div class="example">
+<pre class="example-preformatted">| x | y |
+|---+---|
+| 1 |   |
+| 2 |   |
+#+TBLFM: $2=$1*1
+#+TBLFM: $2=$1*2
+</pre></div>
+<p>在 ‘<samp class="samp">#+TBLFM: $2=$1*2</samp>’ 所在行按 <kbd class="kbd">C-c C-c</kbd> 会得到：
+</p>
+<div class="example">
+<pre class="example-preformatted">| x | y |
+|---+---|
+| 1 | 2 |
+| 2 | 4 |
+#+TBLFM: $2=$1*1
+#+TBLFM: $2=$1*2
+</pre></div>
+<p>如果您重新计算此表格（例如使用 <kbd class="kbd">C-u C-c *</kbd>），您将得到仅应用第一个 ‘<samp class="samp">TBLFM</samp>’ 关键字的结果。
+</p>
+<div class="example">
+<pre class="example-preformatted">| x | y |
+|---+---|
+| 1 | 1 |
+| 2 | 2 |
+#+TBLFM: $2=$1*1
+#+TBLFM: $2=$1*2
+</pre></div>
+<a class="anchor" id="Debugging-formulas"></a><h4 class="subsubheading" id="g_t_8c03_8bd5_516c_5f0f"><span>调试公式<a class="copiable-link" href="#g_t_8c03_8bd5_516c_5f0f"> ¶</a></span></h4>
+<a class="index-entry-id" id="index-formula-debugging"></a>
+<a class="index-entry-id" id="index-debugging_002c-of-table-formulas"></a>
+<p>当公式求值导致错误时，字段内容会变成字符串 ‘<samp class="samp">#ERROR</samp>’。如果您想查看变量替换和计算过程中发生了什么以找出错误，请在 Tbl 菜单中开启公式调试功能并重复计算，例如在字段中按 <kbd class="kbd">C-u C-u C-c = <kbd class="key">RET</kbd></kbd>。系统会显示详细信息。
+</p>
+</div>
+<hr/>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a href="Updating-the-table.html">更新表格</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a href="Lookup-functions.html">查找函数</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a href="The-Spreadsheet.html">电子表格</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<script defer="True" src="search.js"></script></body>
+</html>

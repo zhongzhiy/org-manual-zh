@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>17.17 Org 加密（Org Crypt） (Org 手册)</title>
+<meta content="Org Crypt (Org 手册)" name="description"/>
+<meta content="Org Crypt (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Miscellaneous.html" rel="up" title="Miscellaneous"/>
+<link href="Org-Mobile.html" rel="next" title="Org Mobile"/>
+<link href="Protocols.html" rel="prev" title="Protocols"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Org-Crypt.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="section-level-extent" id="Org-Crypt">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Org-Mobile.html" rel="next">移动端同步（Org Mobile）</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Protocols.html" rel="prev">用于外部访问的协议</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Miscellaneous.html" rel="up">杂项</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h3 class="section" id="Org-_52a0_5bc6_ff08Org-Crypt_ff09"><span>17.17 Org 加密（Org Crypt）<a class="copiable-link" href="#Org-_52a0_5bc6_ff08Org-Crypt_ff09"> ¶</a></span></h3>
+<p>Org Crypt 会加密条目的正文，但不会加密标题或属性。在底层，它使用
+<a data-manual="epa" href="https://www.gnu.org/software/emacs/manual/html_node/epa/index.html#Top">Emacs EasyPG 库</a> 来加密和解密文件，而 EasyPG 需要正确配置
+<a data-manual="gnupg" href="https://www.gnupg.org/documentation/manuals/gnupg/index.html#Top">GnuPG</a>。
+</p>
+<a class="index-entry-id" id="index-org_002dcrypt_002dtag_002dmatcher"></a>
+<p>任何带有 ‘<samp class="samp">crypt</samp>’ 标签的标题下方的正文，都会在保存文件时自动加密。如需使用其他标签，请自定义
+<code class="code">org-crypt-tag-matcher</code> 设置。
+</p>
+<p>以下是在 Emacs 初始化文件中配置 Org Crypt 的建议设置：
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted">(require 'org-crypt)
+(org-crypt-use-before-save-magic)
+(setq org-tags-exclude-from-inheritance '("crypt"))
+
+(setq org-crypt-key nil)
+;; GPG key to use for encryption.
+;; nil means  use symmetric encryption unconditionally.
+;; "" means use symmetric encryption unless heading sets CRYPTKEY property.
+
+(setq auto-save-default nil)
+;; Auto-saving does not cooperate with org-crypt.el: so you need to
+;; turn it off if you plan to use org-crypt.el quite often.  Otherwise,
+;; you'll get an (annoying) message each time you start Org.
+
+;; To turn it off only locally, you can insert this:
+;;
+;; # -*- buffer-auto-save-file-name: nil; -*-
+</pre></div>
+<p>可以通过在属性 ‘<samp class="samp">CRYPTKEY</samp>’ 中指定各自的密钥，为不同的标题使用不同的密钥，例如：
+</p>
+<div class="example">
+<pre class="example-preformatted">* Totally secret :crypt:
+  :PROPERTIES:
+  :CRYPTKEY: 0x0123456789012345678901234567890123456789
+  :END:
+</pre></div>
+<p>注意，‘<samp class="samp">CRYPTKEY</samp>’ 属性仅在 <code class="code">org-crypt-key</code> 为非 <code class="code">nil</code> 值时才有效。如果
+<code class="code">org-crypt-key</code> 为 <code class="code">nil</code>，Org 会无条件使用对称加密。
+</p>
+<p>将 ‘<samp class="samp">crypt</samp>’ 标签排除在标签继承之外，可以防止已经加密的正文被再次加密。
+</p>
+</div>
+<hr/>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a href="Org-Mobile.html">移动端同步（Org Mobile）</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a href="Protocols.html">用于外部访问的协议</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a href="Miscellaneous.html">杂项</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<script defer="True" src="search.js"></script></body>
+</html>

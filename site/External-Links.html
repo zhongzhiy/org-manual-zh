@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>4.4 外部链接 (Org 手册)</title>
+<meta content="External Links (Org 手册)" name="description"/>
+<meta content="External Links (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Hyperlinks.html" rel="up" title="Hyperlinks"/>
+<link href="Handling-Links.html" rel="next" title="Handling Links"/>
+<link href="Radio-Targets.html" rel="prev" title="Radio Targets"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/External-Links.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="section-level-extent" id="External-Links">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Handling-Links.html" rel="next">处理链接</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Radio-Targets.html" rel="prev">广播目标</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Hyperlinks.html" rel="up">超链接</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h3 class="section" id="g_t_5916_90e8_94fe_63a5"><span>4.4 外部链接<a class="copiable-link" href="#g_t_5916_90e8_94fe_63a5"> ¶</a></span></h3>
+<a class="index-entry-id" id="index-links_002c-external"></a>
+<a class="index-entry-id" id="index-external-links"></a>
+<a class="index-entry-id" id="index-attachment-links"></a>
+<a class="index-entry-id" id="index-BBDB-links"></a>
+<a class="index-entry-id" id="index-Elisp-links"></a>
+<a class="index-entry-id" id="index-file-links"></a>
+<a class="index-entry-id" id="index-Gnus-links"></a>
+<a class="index-entry-id" id="index-Help-links"></a>
+<a class="index-entry-id" id="index-IRC-links"></a>
+<a class="index-entry-id" id="index-Info-links"></a>
+<a class="index-entry-id" id="index-MH_002dE-links"></a>
+<a class="index-entry-id" id="index-Rmail-links"></a>
+<a class="index-entry-id" id="index-shell-links"></a>
+<a class="index-entry-id" id="index-URL-links"></a>
+<a class="index-entry-id" id="index-Usenet-links"></a>
+<p>Org 支持指向文件、网站、Usenet 和电子邮件消息、BBDB 数据库条目以及 IRC 会话和聊天记录的链接。外部链接是类似 URL 的定位符。它们以一个简短的识别字符串开头，后跟一个冒号。冒号后面不能有空格。
+</p>
+<p>以下是内置链接类型的完整列表：
+</p>
+<dl class="table">
+<dt>‘<samp class="samp">file</samp>’</dt>
+<dd><p>文件链接。文件名可以是远程路径、绝对路径或相对路径。
+</p>
+<p>作为一种特殊情况，如果文件名是完整的（例如以 ‘<samp class="samp">./</samp>’ 或 ‘<samp class="samp">/</samp>’ 开头），则可以省略 "file" 前缀。
+</p>
+</dd>
+<dt>‘<samp class="samp">attachment</samp>’</dt>
+<dd><p>与文件链接相同，但用于附加到当前节点的文件和文件夹（参见 <a class="ref" href="Attachments.html">附件</a>）。附件链接旨在像文件链接一样工作，只不过其中的文件是相对于附件目录而言的。
+</p>
+</dd>
+<dt>‘<samp class="samp">bbdb</samp>’</dt>
+<dd><p>指向 BBDB 记录的链接，支持使用正则表达式补全。
+</p>
+</dd>
+<dt>‘<samp class="samp">docview</samp>’</dt>
+<dd><p>指向用 DocView 模式打开的文档的链接。你可以指定页码。
+</p>
+</dd>
+<dt>‘<samp class="samp">doi</samp>’</dt>
+<dd><p>通过句柄（handle）指向电子资源的链接。
+</p>
+</dd>
+<dt>‘<samp class="samp">elisp</samp>’</dt>
+<dd><p>激活时执行一条 Elisp 命令。
+</p>
+</dd>
+<dt>‘<samp class="samp">gnus</samp>’, ‘<samp class="samp">rmail</samp>’, ‘<samp class="samp">mhe</samp>’</dt>
+<dd><p>指向指定 Emacs 邮件客户端（MUA）中的邮件或文件夹的链接。
+</p>
+</dd>
+<dt>‘<samp class="samp">help</samp>’</dt>
+<dd><p>在 ‘<samp class="samp">*Help*</samp>’ 缓冲区中显示符号的文档。
+</p>
+</dd>
+<dt>‘<samp class="samp">http</samp>’, ‘<samp class="samp">https</samp>’</dt>
+<dd><p>网页链接。
+</p>
+</dd>
+<dt>‘<samp class="samp">id</samp>’</dt>
+<dd><p>通过 ID 属性指向 Org 文件中特定标题的链接。
+</p>
+</dd>
+<dt>‘<samp class="samp">info</samp>’</dt>
+<dd><p>指向 Info 手册或特定节点的链接。
+</p>
+</dd>
+<dt>‘<samp class="samp">irc</samp>’</dt>
+<dd><p>指向 IRC 频道的链接。
+</p>
+</dd>
+<dt>‘<samp class="samp">mailto</samp>’</dt>
+<dd><p>指向撰写邮件界面的链接。
+</p>
+</dd>
+<dt>‘<samp class="samp">news</samp>’</dt>
+<dd><p>Usenet 链接。
+</p>
+</dd>
+<dt>‘<samp class="samp">shell</samp>’</dt>
+<dd><p>激活时执行一条 shell 命令。
+</p>
+</dd>
+<dt>‘<samp class="samp">shortdoc</samp>’</dt>
+<dd><p>指向 Emacs Lisp 函数组简明文档摘要的链接。<a class="footnote" href="#FOOT28" id="DOCF28"><sup>28</sup></a>
+</p>
+<p>欲了解更多信息，请参见 <a data-manual="emacs" href="https://www.gnu.org/software/emacs/manual/html_node/emacs/Name-Help.html#Name-Help">名称帮助</a> 和 <a data-manual="elisp" href="https://www.gnu.org/software/emacs/manual/html_node/elisp/Documentation-Groups.html#Documentation-Groups">文档组</a>。
+</p></dd>
+</dl>
+<p>对于 ‘<samp class="samp">file:</samp>’ 和 ‘<samp class="samp">id:</samp>’ 链接，你还可以额外指定行号或文本搜索字符串，并用 ‘<samp class="samp">::</samp>’ 分隔。在 Org 文件中，你还可以改为链接到标题名称、自定义 ID 或代码引用。
+</p>
+<p>下表展示了上述链接类型及其选项：
+</p>
+<table class="multitable">
+<thead><tr><th>链接类型</th><th>示例</th></tr></thead>
+<tbody><tr><td>http</td><td>‘<samp class="samp">http://orgmode.org/</samp>’</td></tr>
+<tr><td>https</td><td>‘<samp class="samp">https://orgmode.org/</samp>’</td></tr>
+<tr><td>doi</td><td>‘<samp class="samp">doi:10.1000/182</samp>’</td></tr>
+<tr><td>file</td><td>‘<samp class="samp">file:/home/dominik/images/jupiter.jpg</samp>’</td></tr>
+<tr><td></td><td>‘<samp class="samp">/home/dominik/images/jupiter.jpg</samp>’ （同上）</td></tr>
+<tr><td></td><td>‘<samp class="samp">file:papers/last.pdf</samp>’</td></tr>
+<tr><td></td><td>‘<samp class="samp">./papers/last.pdf</samp>’ （同上）</td></tr>
+<tr><td></td><td>‘<samp class="samp">file:/ssh:me@some.where:papers/last.pdf</samp>’ （远程）</td></tr>
+<tr><td></td><td>‘<samp class="samp">/ssh:me@some.where:papers/last.pdf</samp>’ （同上）</td></tr>
+<tr><td></td><td>‘<samp class="samp">file:sometextfile::NNN</samp>’ （跳转到行号）</td></tr>
+<tr><td></td><td>‘<samp class="samp">file:projects.org</samp>’</td></tr>
+<tr><td></td><td>‘<samp class="samp">file:projects.org::some words</samp>’ （文本搜索）<a class="footnote" href="#FOOT29" id="DOCF29"><sup>29</sup></a></td></tr>
+<tr><td></td><td>‘<samp class="samp">file:projects.org::*task title</samp>’ （标题搜索）</td></tr>
+<tr><td></td><td>‘<samp class="samp">file:projects.org::#custom-id</samp>’ （标题搜索）</td></tr>
+<tr><td>attachment</td><td>‘<samp class="samp">attachment:projects.org</samp>’</td></tr>
+<tr><td></td><td>‘<samp class="samp">attachment:projects.org::some words</samp>’ （文本搜索）</td></tr>
+<tr><td>docview</td><td>‘<samp class="samp">docview:papers/last.pdf::NNN</samp>’</td></tr>
+<tr><td>id</td><td>‘<samp class="samp">id:B7423F4D-2E8A-471B-8810-C40F074717E9</samp>’</td></tr>
+<tr><td></td><td>‘<samp class="samp">id:B7423F4D-2E8A-471B-8810-C40F074717E9::*task</samp>’ （标题搜索）</td></tr>
+<tr><td>news</td><td>‘<samp class="samp">news:comp.emacs</samp>’</td></tr>
+<tr><td>mailto</td><td>‘<samp class="samp">mailto:adent@galaxy.net</samp>’</td></tr>
+<tr><td>mhe</td><td>‘<samp class="samp">mhe:folder</samp>’ （文件夹链接）</td></tr>
+<tr><td></td><td>‘<samp class="samp">mhe:folder#id</samp>’ （邮件链接）</td></tr>
+<tr><td>rmail</td><td>‘<samp class="samp">rmail:folder</samp>’ （文件夹链接）</td></tr>
+<tr><td></td><td>‘<samp class="samp">rmail:folder#id</samp>’ （邮件链接）</td></tr>
+<tr><td>gnus</td><td>‘<samp class="samp">gnus:group</samp>’ （新闻组链接）</td></tr>
+<tr><td></td><td>‘<samp class="samp">gnus:group#id</samp>’ （文章链接）</td></tr>
+<tr><td>bbdb</td><td>‘<samp class="samp">bbdb:R.*Stallman</samp>’ （使用正则表达式匹配的记录）</td></tr>
+<tr><td>irc</td><td>‘<samp class="samp">irc:/irc.com/#emacs/bob</samp>’</td></tr>
+<tr><td>help</td><td>‘<samp class="samp">help:org-store-link</samp>’</td></tr>
+<tr><td>info</td><td>‘<samp class="samp">info:org#External links</samp>’</td></tr>
+<tr><td>shortdoc</td><td>‘<samp class="samp">shortdoc:text-properties</samp>’</td></tr>
+<tr><td></td><td>‘<samp class="samp">shortdoc:text-properties::#get-pos-property</samp>’</td></tr>
+<tr><td>shell</td><td>‘<samp class="samp">shell:ls *.org</samp>’ （同步），‘<samp class="samp">shell:inkscape&amp;</samp>’ （异步）</td></tr>
+<tr><td>elisp</td><td>‘<samp class="samp">elisp:(find-file "Elisp.org")</samp>’ （要求值的 Elisp 表达式）</td></tr>
+<tr><td></td><td>‘<samp class="samp">elisp:org-agenda</samp>’ （交互式 Elisp 命令）</td></tr>
+</tbody>
+</table>
+<a class="index-entry-id" id="index-VM-links"></a>
+<a class="index-entry-id" id="index-Wanderlust-links"></a>
+<p>除了这些内置链接类型外，还可以通过 ‘<samp class="samp">org-contrib</samp>’ 仓库获取更多链接类型（参见 <a class="ref" href="Installation.html">安装</a>）。例如，当你从 ‘<samp class="samp">org-contrib</samp>’ 仓库加载相应的库时，即可使用以下指向 VM 或 Wanderlust 邮件的链接：
+</p>
+<table class="multitable">
+<tbody><tr><td>‘<samp class="samp">vm:folder</samp>’</td><td>VM 文件夹链接</td></tr>
+<tr><td>‘<samp class="samp">vm:folder#id</samp>’</td><td>VM 邮件链接</td></tr>
+<tr><td>‘<samp class="samp">vm://myself@some.where.org/folder#id</samp>’</td><td>远程主机上的 VM 邮件</td></tr>
+<tr><td>‘<samp class="samp">vm-imap:account:folder</samp>’</td><td>VM IMAP 文件夹链接</td></tr>
+<tr><td>‘<samp class="samp">vm-imap:account:folder#id</samp>’</td><td>VM IMAP 邮件链接</td></tr>
+<tr><td>‘<samp class="samp">wl:folder</samp>’</td><td>Wanderlust 文件夹链接</td></tr>
+<tr><td>‘<samp class="samp">wl:folder#id</samp>’</td><td>Wanderlust 邮件链接</td></tr>
+</tbody>
+</table>
+<p>有关自定义 Org 以添加新链接类型的信息，参见 <a class="ref" href="Adding-Hyperlink-Types.html">添加超链接类型</a>。
+</p>
+<p>链接应当包裹在双方括号中，并可以包含用于替代 URL 显示的描述文本（参见 <a class="ref" href="Link-Format.html">链接格式</a>），例如：
+</p>
+<div class="example">
+<pre class="example-preformatted">[[https://www.gnu.org/software/emacs/][GNU Emacs]]
+</pre></div>
+<p>如果描述是一个指向图像的文件名或 URL，HTML 导出（参见 <a class="ref" href="HTML-Export.html">HTML 导出</a>）会将该图像内联为一个可点击的按钮。如果完全没有描述且链接指向图像，则该图像会直接内联到导出的 HTML 文件中。
+</p>
+<a class="index-entry-id" id="index-square-brackets_002c-around-links"></a>
+<a class="index-entry-id" id="index-angular-brackets_002c-around-links"></a>
+<a class="index-entry-id" id="index-plain-text-external-links"></a>
+<p>Org 也能识别夹杂在普通文本中的外部链接并将其激活为链接。如果空格必须成为链接的一部分（例如在 ‘<samp class="samp">bbdb:R.*Stallman</samp>’ 中），或者需要消除链接结束位置的歧义，请用方括号或尖括号将链接括起来。
+</p>
+</div>
+<div class="footnotes-segment">
+<hr/>
+<h4 class="footnotes-heading">Footnotes</h4>
+<h5 class="footnote-body-heading"><a href="#DOCF28" id="FOOT28">(28)</a></h5>
+<p>你可以运行 ‘<samp class="samp">M-x shortdoc-display-group</samp>’ 来列出所有已知的文档组。</p>
+<h5 class="footnote-body-heading"><a href="#DOCF29" id="FOOT29">(29)</a></h5>
+<p>搜索的实际行为取决于变量 <code class="code">org-link-search-must-match-exact-headline</code> 的值。如果其值为 <code class="code">nil</code>，则执行模糊文本搜索。如果为 <code class="code">t</code>，则仅精确匹配标题（忽略空格和统计标志）。如果该值为 <code class="code">query-to-create</code>，则会搜索精确匹配的标题；若未找到，则询问用户是否创建该标题。</p>
+</div>
+<hr/>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a href="Handling-Links.html">处理链接</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a href="Radio-Targets.html">广播目标</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a href="Hyperlinks.html">超链接</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<script defer="True" src="search.js"></script></body>
+</html>

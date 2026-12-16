@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>8.3.1 插入截止时间或计划时间 (Org 手册)</title>
+<meta content="Inserting deadline/schedule (Org 手册)" name="description"/>
+<meta content="Inserting deadline/schedule (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Deadlines-and-Scheduling.html" rel="up" title="Deadlines and Scheduling"/>
+<link href="Repeated-tasks.html" rel="next" title="Repeated tasks"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Inserting-deadline_002fschedule.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="subsection-level-extent" id="Inserting-deadline_002fschedule">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Repeated-tasks.html" rel="next">重复任务</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Deadlines-and-Scheduling.html" rel="up">截止时间与计划时间</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h4 class="subsection" id="g_t_63d2_5165_622a_6b62_65f6_95f4_6216_8ba1_5212_65f6_95f4"><span>8.3.1 插入截止时间或计划时间<a class="copiable-link" href="#g_t_63d2_5165_622a_6b62_65f6_95f4_6216_8ba1_5212_65f6_95f4"> ¶</a></span></h4>
+<p>以下命令可让你快速插入截止时间或为事项设置计划时间：<a class="footnote" href="#FOOT67" id="DOCF67"><sup>67</sup></a>
+</p>
+<dl class="table">
+<dt><a class="index-entry-id" id="index-org_002ddeadline"></a>
+<a class="index-entry-id" id="index-org_002dlog_002dredeadline"></a>
+<a id="index-C_002dc-C_002dd"></a><span><kbd class="kbd">C-c C-d</kbd> (<code class="code">org-deadline</code>)<a class="copiable-link" href="#index-C_002dc-C_002dd"> ¶</a></span></dt>
+<dd><p>插入 ‘<samp class="samp">DEADLINE</samp>’ 关键字及一个时间戳。插入位置在紧跟标题的下一行。移除任何 ‘<samp class="samp">CLOSED</samp>’ 时间戳。使用前缀参数调用时，还会从该条目中移除任何现有的截止时间。根据变量 <code class="code">org-log-redeadline</code> 的设置，在更改现有截止时间时记录一条笔记<a class="footnote" href="#FOOT68" id="DOCF68"><sup>68</sup></a>。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dschedule"></a>
+<a class="index-entry-id" id="index-org_002dlog_002dreschedule"></a>
+<a id="index-C_002dc-C_002ds"></a><span><kbd class="kbd">C-c C-s</kbd> (<code class="code">org-schedule</code>)<a class="copiable-link" href="#index-C_002dc-C_002ds"> ¶</a></span></dt>
+<dd><p>插入 ‘<samp class="samp">SCHEDULED</samp>’ 关键字及一个时间戳。插入位置在紧跟标题的下一行。移除任何 ‘<samp class="samp">CLOSED</samp>’ 时间戳。使用前缀参数调用时，还会从该条目中移除计划日期。根据变量 <code class="code">org-log-reschedule</code> 的设置，在更改现有计划时间时记录一条笔记<a class="footnote" href="#FOOT69" id="DOCF69"><sup>69</sup></a>。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dcheck_002ddeadlines"></a>
+<a class="index-entry-id" id="index-sparse-tree_002c-for-deadlines"></a>
+<a class="index-entry-id" id="index-org_002ddeadline_002dwarning_002ddays-1"></a>
+<a id="index-C_002dc-_002f-d"></a><span><kbd class="kbd">C-c / d</kbd> (<code class="code">org-check-deadlines</code>)<a class="copiable-link" href="#index-C_002dc-_002f-d"> ¶</a></span></dt>
+<dd><p>创建一个稀疏树，包含所有已逾期或将在 <code class="code">org-deadline-warning-days</code> 天内到期的截止时间。使用 <kbd class="kbd">C-u</kbd> 前缀时，显示文件中的所有截止时间。使用数字前缀时，检查对应天数内的截止时间。例如，<kbd class="kbd">C-1 C-c / d</kbd> 会显示所有明天到期的截止时间。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dcheck_002dbefore_002ddate"></a>
+<a id="index-C_002dc-_002f-b"></a><span><kbd class="kbd">C-c / b</kbd> (<code class="code">org-check-before-date</code>)<a class="copiable-link" href="#index-C_002dc-_002f-b"> ¶</a></span></dt>
+<dd><p>为给定日期之前的截止时间和计划事项生成稀疏树。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dcheck_002dafter_002ddate"></a>
+<a id="index-C_002dc-_002f-a"></a><span><kbd class="kbd">C-c / a</kbd> (<code class="code">org-check-after-date</code>)<a class="copiable-link" href="#index-C_002dc-_002f-a"> ¶</a></span></dt>
+<dd><p>为给定日期之后的截止时间和计划事项生成稀疏树。
+</p></dd>
+</dl>
+<p>请注意，<code class="code">org-schedule</code> 和 <code class="code">org-deadline</code> 支持通过指明相对时间来设置日期，例如，‘<samp class="samp">+1d</samp>’ 将日期设为今天之后的下一天，而 ‘<samp class="samp">--1w</samp>’ 将日期设为当前任意时间戳之前的一周。
+</p>
+</div>
+<div class="footnotes-segment">
+<hr/>
+<h4 class="footnotes-heading">Footnotes</h4>
+<h5 class="footnote-body-heading"><a href="#DOCF67" id="FOOT67">(67)</a></h5>
+<p>‘<samp class="samp">SCHEDULED</samp>’ 和 ‘<samp class="samp">DEADLINE</samp>’ 日期会插入在标题正下方的那一行。请勿在该行与标题之间放入任何文本。</p>
+<h5 class="footnote-body-heading"><a href="#DOCF68" id="FOOT68">(68)</a></h5>
+<p>注意相应的 ‘<samp class="samp">STARTUP</samp>’ 选项 ‘<samp class="samp">logredeadline</samp>’、‘<samp class="samp">lognoteredeadline</samp>’ 和 ‘<samp class="samp">nologredeadline</samp>’。</p>
+<h5 class="footnote-body-heading"><a href="#DOCF69" id="FOOT69">(69)</a></h5>
+<p>注意相应的 ‘<samp class="samp">STARTUP</samp>’ 选项 ‘<samp class="samp">logreschedule</samp>’、‘<samp class="samp">lognotereschedule</samp>’ 和 ‘<samp class="samp">nologreschedule</samp>’。</p>
+</div>
+<script defer="True" src="search.js"></script></body>
+</html>

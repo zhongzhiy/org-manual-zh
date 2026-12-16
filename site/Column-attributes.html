@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>7.5.1.2 列属性 (Org 手册)</title>
+<meta content="Column attributes (Org 手册)" name="description"/>
+<meta content="Column attributes (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Defining-columns.html" rel="up" title="Defining columns"/>
+<link href="Scope-of-column-definitions.html" rel="prev" title="Scope of column definitions"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Column-attributes.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="subsubsection-level-extent" id="Column-attributes">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Scope-of-column-definitions.html" rel="prev">列定义的作用域</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Defining-columns.html" rel="up">定义列</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h4 class="subsubsection" id="g_t_5217_5c5e_6027"><span>7.5.1.2 列属性<a class="copiable-link" href="#g_t_5217_5c5e_6027"> ¶</a></span></h4>
+<p>列定义用于设置列的属性。通用定义格式如下：
+</p>
+<div class="example">
+<pre class="example-preformatted">%[WIDTH]PROPERTY[(TITLE)][{SUMMARY-TYPE}]
+</pre></div>
+<p>除了百分号和属性名之外，所有项都是可选的。各部分的含义如下：
+</p>
+<dl class="table">
+<dt><var class="var">WIDTH</var></dt>
+<dd><p>一个整数，用于指定列宽（以字符数为单位）。如果省略，宽度将自动确定。
+</p>
+</dd>
+<dt><var class="var">PROPERTY</var></dt>
+<dd><p>该列中要编辑的属性。此处也允许使用表示元数据的特殊属性（参见 <a class="ref" href="Special-Properties.html">特殊属性</a>）。
+</p>
+</dd>
+<dt><var class="var">TITLE</var></dt>
+<dd><p>该列的表头文本。如果省略，则使用属性名。
+</p>
+</dd>
+<dt><var class="var">SUMMARY-TYPE</var></dt>
+<dd><p>汇总类型。如果指定了该项，父标题的列值将根据其直接子标题计算得出。如果父节点原本定义了该属性，在计算中也不会使用它。
+</p>
+<p>当父标题中已存在该属性时，Org 不仅会在列视图中覆盖显示计算出的值，还会覆写父节点属性抽屉中的属性值<a class="footnote" href="#FOOT56" id="DOCF56"><sup>56</sup></a>。
+</p>
+<p>对于特殊属性，汇总类型会被忽略。
+</p>
+<p>支持的汇总类型有：
+</p>
+<table class="multitable">
+<tbody><tr><td>‘<samp class="samp">+</samp>’</td><td>对此列中的数值求和。</td></tr>
+<tr><td>‘<samp class="samp">+;%.1f</samp>’</td><td>与 ‘<samp class="samp">+</samp>’ 类似，但使用 ‘<samp class="samp">%.1f</samp>’ 格式化结果。</td></tr>
+<tr><td>‘<samp class="samp">$</samp>’</td><td>货币格式，是 ‘<samp class="samp">+;%.2f</samp>’ 的简写。</td></tr>
+<tr><td>‘<samp class="samp">min</samp>’</td><td>列中的最小值。</td></tr>
+<tr><td>‘<samp class="samp">max</samp>’</td><td>列中的最大值。</td></tr>
+<tr><td>‘<samp class="samp">mean</samp>’</td><td>数值的算术平均值。</td></tr>
+<tr><td>‘<samp class="samp">X</samp>’</td><td>复选框状态，若所有子项均为 ‘<samp class="samp">[X]</samp>’ 则为 ‘<samp class="samp">[X]</samp>’。</td></tr>
+<tr><td>‘<samp class="samp">X/</samp>’</td><td>复选框状态，‘<samp class="samp">[n/m]</samp>’。</td></tr>
+<tr><td>‘<samp class="samp">X%</samp>’</td><td>复选框状态，‘<samp class="samp">[n%]</samp>’。</td></tr>
+<tr><td>‘<samp class="samp">:</samp>’</td><td>对时间求和（HH:MM），纯数字视为分钟。</td></tr>
+<tr><td>‘<samp class="samp">:min</samp>’</td><td>列中的最小时间值。</td></tr>
+<tr><td>‘<samp class="samp">:max</samp>’</td><td>最大时间值。</td></tr>
+<tr><td>‘<samp class="samp">:mean</samp>’</td><td>时间值的算术平均值。</td></tr>
+<tr><td>‘<samp class="samp">@min</samp>’</td><td>最小时长（age）<a class="footnote" href="#FOOT57" id="DOCF57"><sup>57</sup></a>（以天/小时/分/秒为单位）。</td></tr>
+<tr><td>‘<samp class="samp">@max</samp>’</td><td>最大时长（age）（以天/小时/分/秒为单位）。</td></tr>
+<tr><td>‘<samp class="samp">@mean</samp>’</td><td>时长（age）的算术平均值（以天/小时/分/秒为单位）。</td></tr>
+<tr><td>‘<samp class="samp">est+</samp>’</td><td>合并低-高范围预估。</td></tr>
+</tbody>
+</table>
+<a class="index-entry-id" id="index-org_002dcolumns_002dsummary_002dtypes"></a>
+<p>你也可以通过设置 <code class="code">org-columns-summary-types</code> 来定义自定义汇总类型。
+</p></dd>
+</dl>
+<p>‘<samp class="samp">est+</samp>’ 汇总类型需要进一步说明。它用于合并以低-高范围表示的预估。例如，与其预估某项特定任务需要 5 天，如果你对所需工作量相当有把握，可以预估为 5–6 天；如果你不太确定具体需要做什么，则可以预估为 1–10 天。这两个范围的平均值都是 5.5 天，但前者代表交付更具可预测性。
+</p>
+<p>在合并一组此类预估时，简单地将下限和上限各自相加会产生不切实际的宽泛结果。相反，‘<samp class="samp">est+</samp>’ 会对子任务的统计均值和方差进行求和，并根据总和生成最终预估。例如，假设你有十项任务，每项任务预估需要 0.5 到 2 天的工作量。直接相加会得出 5 到 20 天的预估，这代表的是所有事情要么极其顺利、要么极其糟糕时的极端情况。相比之下，‘<samp class="samp">est+</samp>’ 会更切合实际地将整项工作预估为 10–15 天。
+</p>
+<p>下面是一个完整列定义及其允许值的示例<a class="footnote" href="#FOOT58" id="DOCF58"><sup>58</sup></a>。
+</p>
+<div class="example">
+<pre class="example-preformatted">:COLUMNS:  %25ITEM %9Approved(Approved?){X} %Owner %11Status \
+                   %10Time_Estimate{:}
+:Owner_ALL:    Tammy Mark Karl Lisa Don
+:Status_ALL:   "In progress" "Not started yet" "Finished" ""
+:Approved_ALL: "[ ]" "[X]"
+</pre></div>
+<p>第一列 ‘<samp class="samp">%25ITEM</samp>’ 表示条目本身（即标题）的前 25 个字符。通常你应该始终以 ‘<samp class="samp">ITEM</samp>’ 说明符作为列定义的开头。其余说明符分别创建了以下列：以人名列表作为允许值的 ‘<samp class="samp">Owner</samp>’ 列、具有四种可能值的 ‘<samp class="samp">Status</samp>’ 列，以及复选框字段 ‘<samp class="samp">Approved</samp>’ 列。当 ‘<samp class="samp">%</samp>’ 字符后未指定宽度时，列宽将恰好宽到足以完整显示所有值。‘<samp class="samp">Approved</samp>’ 列还修改了表头标题（‘<samp class="samp">Approved?</samp>’，带有一个问号）。‘<samp class="samp">Time_Estimate</samp>’ 列的汇总通过将诸如 HH:MM 之类的时长表达式相加来生成；而 ‘<samp class="samp">Approved</samp>’ 列的汇总则是在所有子项均已勾选时提供 ‘<samp class="samp">[X]</samp>’ 状态。
+</p>
+<p>‘<samp class="samp">CLOCKSUM</samp>’ 和 ‘<samp class="samp">CLOCKSUM_T</samp>’ 列属性比较特殊，它们列出了子树中 ‘<samp class="samp">CLOCK:</samp>’ 时间段的总和，分别统计所有计时（‘<samp class="samp">CLOCKSUM</samp>’）或仅统计今天的计时（‘<samp class="samp">CLOCKSUM_T</samp>’）。与忽略父标题中属性值的 ‘<samp class="samp">:</samp>’ 汇总类型不同，所有 ‘<samp class="samp">CLOCK:</samp>’ 时间段都会被汇总，包括父标题内部的 ‘<samp class="samp">CLOCK:</samp>’ 行。
+</p>
+<ol class="enumerate">
+<li> <a class="anchor" id="Summaries-in-deeply-nested-hierarchy"></a>深层嵌套结构中的汇总
+
+
+<p>计算深层嵌套标题的汇总时，汇总会从最深层到最浅层递归计算。下面是一个示例：
+</p>
+<div class="example">
+<pre class="example-preformatted">#+BEGIN: columnview :indent t :format "%ITEM %EFFORT{:mean}" :id global
+| ITEM               | EFFORT  |
+|--------------------+---------|
+| Top level          | 3h 0min |
+| \_  Intermediate 1 | 1h 0min |
+| \_        Leaf 1   | 1h      |
+| \_    Leaf 2       | 1h      |
+| \_    Leaf 3       | 1h      |
+| \_  Intermediate 2 | 5h      |
+#+END:
+
+* Top level
+** Intermediate 1
+:PROPERTIES:
+:EFFORT:   *unused*, will be set to 1h 0min (mean of the leaf nodes)
+:END:
+***** Leaf 1
+:PROPERTIES:
+:EFFORT: 1h
+:END:
+*** Leaf 2
+:PROPERTIES:
+:EFFORT: 1h
+:END:
+*** Leaf 3
+:PROPERTIES:
+:EFFORT: 1h
+:END:
+** Intermediate 2
+:PROPERTIES:
+:EFFORT: 5h
+:END:
+</pre></div>
+</li></ol>
+</div>
+<div class="footnotes-segment">
+<hr/>
+<h4 class="footnotes-heading">Footnotes</h4>
+<h5 class="footnote-body-heading"><a href="#DOCF56" id="FOOT56">(56)</a></h5>
+<p>如果为同一个属性指定了多个列定义，则只有第一个定义会触发写入属性抽屉。例如，‘<samp class="samp">%EFFORT{mean} %EFFORT(Sum){:}</samp>’ 会写入 ‘<samp class="samp">EFFORT</samp>’ 属性的平均值，而不是总和。如果第一个列定义没有汇总类型（‘<samp class="samp">%EFFORT %EFFORT{mean}</samp>’），则不会向属性抽屉写入任何内容</p>
+<h5 class="footnote-body-heading"><a href="#DOCF57" id="FOOT57">(57)</a></h5>
+<p>年龄（age）可以定义为持续时间，使用 <code class="code">org-duration-units</code> 中定义的单位，例如 ‘<samp class="samp">3d 1h</samp>’。如果列中的任何值采用这种形式，汇总结果也会以持续时间表示。</p>
+<h5 class="footnote-body-heading"><a href="#DOCF58" id="FOOT58">(58)</a></h5>
+<p>请注意，‘<samp class="samp">COLUMNS</samp>’ 定义必须写在同一行上；此处仅因排版限制而换行。</p>
+</div>
+<hr/>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a href="Scope-of-column-definitions.html">列定义的作用域</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a href="Defining-columns.html">定义列</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<script defer="True" src="search.js"></script></body>
+</html>

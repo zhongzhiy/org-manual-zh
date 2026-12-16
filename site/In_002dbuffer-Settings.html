@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>17.8 缓冲区内设置摘要 (Org 手册)</title>
+<meta content="In-buffer Settings (Org 手册)" name="description"/>
+<meta content="In-buffer Settings (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Miscellaneous.html" rel="up" title="Miscellaneous"/>
+<link href="Regular-Expressions.html" rel="next" title="Regular Expressions"/>
+<link href="The-Very-Busy-C_002dc-C_002dc-Key.html" rel="prev" title="The Very Busy C-c C-c Key"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/In_002dbuffer-Settings.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="section-level-extent" id="In_002dbuffer-Settings">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Regular-Expressions.html" rel="next">正则表达式</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="The-Very-Busy-C_002dc-C_002dc-Key.html" rel="prev">极其忙碌的 <kbd class="kbd">C-c C-c</kbd> 键</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Miscellaneous.html" rel="up">杂项</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h3 class="section" id="g_t_7f13_51b2_533a_5185_8bbe_7f6e_6458_8981"><span>17.8 缓冲区内设置摘要<a class="copiable-link" href="#g_t_7f13_51b2_533a_5185_8bbe_7f6e_6458_8981"> ¶</a></span></h3>
+<a class="index-entry-id" id="index-in_002dbuffer-settings"></a>
+<a class="index-entry-id" id="index-special-keywords"></a>
+<p>缓冲区内设置以 ‘<samp class="samp">#+</samp>’ 开头，后跟一个关键字、一个冒号、一个或多个空格，然后是对应各个设置的词。Org 允许在同一行中写入多个设置，也允许为同一关键字使用多行。本手册在各章节中分别介绍了这些设置，此处给出摘要汇总。
+</p>
+<a class="index-entry-id" id="index-refresh-set_002dup"></a>
+<p>按 <kbd class="kbd">C-c C-c</kbd> 可使缓冲区内设置的任何更改立即生效。在 Emacs 中关闭并重新打开该 Org 文件同样可以使更改生效。
+</p>
+<dl class="table">
+<dt><a class="index-entry-id" id="index-org_002darchive_002dlocation-1"></a>
+<a id="index-ARCHIVE_002c-keyword-1"></a><span>‘<samp class="samp">#+ARCHIVE: %s_done::</samp>’<a class="copiable-link" href="#index-ARCHIVE_002c-keyword-1"> ¶</a></span></dt>
+<dd><p>设置议程文件的归档位置。对应的变量为 <code class="code">org-archive-location</code>。
+</p>
+</dd>
+<dt><a id="index-CATEGORY_002c-keyword-1"></a><span>‘<samp class="samp">#+CATEGORY</samp>’<a class="copiable-link" href="#index-CATEGORY_002c-keyword-1"> ¶</a></span></dt>
+<dd><p>设置议程文件的类别，该设置应用于整个文档。
+</p>
+</dd>
+<dt><a id="index-COLUMNS_002c-property-1"></a><span>‘<samp class="samp">#+COLUMNS: %25ITEM ...</samp>’<a class="copiable-link" href="#index-COLUMNS_002c-property-1"> ¶</a></span></dt>
+<dd><p>设置列视图的默认格式。当在没有适用 ‘<samp class="samp">COLUMNS</samp>’ 属性的位置调用列视图时，将应用此格式。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dtable_002dformula_002dconstants-1"></a>
+<a class="index-entry-id" id="index-org_002dtable_002dformula"></a>
+<a id="index-CONSTANTS_002c-keyword-1"></a><span>‘<samp class="samp">#+CONSTANTS: name1=value1 ...</samp>’<a class="copiable-link" href="#index-CONSTANTS_002c-keyword-1"> ¶</a></span></dt>
+<dd><p>为表格公式可使用的常量设置文件局部值。此行会设置局部变量 <code class="code">org-table-formula-constants-local</code>。该变量的全局版本为 <code class="code">org-table-formula-constants</code>。
+</p>
+</dd>
+<dt><a id="index-FILETAGS_002c-keyword-1"></a><span>‘<samp class="samp">#+FILETAGS: :tag1:tag2:tag3:</samp>’<a class="copiable-link" href="#index-FILETAGS_002c-keyword-1"> ¶</a></span></dt>
+<dd><p>设置文件中所有条目（包括顶层条目）继承的标签。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dlink_002dabbrev_002dalist-1"></a>
+<a id="index-LINK_002c-keyword-1"></a><span>‘<samp class="samp">#+LINK: linkword replace</samp>’<a class="copiable-link" href="#index-LINK_002c-keyword-1"> ¶</a></span></dt>
+<dd><p>每一行指定一个链接的缩写。若要定义多个缩写，请使用多个 ‘<samp class="samp">LINK</samp>’ 关键字，参见 <a class="ref" href="Link-Abbreviations.html">链接缩写</a>。对应的变量为 <code class="code">org-link-abbrev-alist</code>。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dpriority_002dhighest-1"></a>
+<a class="index-entry-id" id="index-org_002dpriority_002dlowest-1"></a>
+<a class="index-entry-id" id="index-org_002dpriority_002ddefault-1"></a>
+<a id="index-PRIORITIES_002c-keyword-1"></a><span>‘<samp class="samp">#+PRIORITIES: highest lowest default</samp>’<a class="copiable-link" href="#index-PRIORITIES_002c-keyword-1"> ¶</a></span></dt>
+<dd><p>此行设置优先级的范围限制和默认值。这三个值必须同为字母 A–Z 或同为数字 0–64。最高优先级的 ASCII 码值必须小于最低优先级。
+</p>
+</dd>
+<dt><a id="index-PROPERTY_002c-keyword-1"></a><span>‘<samp class="samp">#+PROPERTY: Property_Name Value</samp>’<a class="copiable-link" href="#index-PROPERTY_002c-keyword-1"> ¶</a></span></dt>
+<dd><p>此行设置当前缓冲区中条目的默认继承值，最常用于指定某属性的允许值。
+</p>
+</dd>
+<dt><a id="index-SETUPFILE_002c-keyword-1"></a><span>‘<samp class="samp">#+SETUPFILE: file</samp>’<a class="copiable-link" href="#index-SETUPFILE_002c-keyword-1"> ¶</a></span></dt>
+<dd><p>setup 文件（或指向此类文件的 URL）用于提供额外的缓冲区内设置。当 Org 打开主文件时，会加载该文件并解析其中的所有设置。如果指定了 URL，则会下载其内容并缓存在临时文件中。在设置行上按 <kbd class="kbd">C-c C-c</kbd> 会重新解析并重新加载该文件，同时重置临时文件缓存。
+</p>
+<p>在常规导出过程中，Org 也会从 setup 文件中解析并加载 <em class="emph">缓冲区内设置</em>。Org 会将这些 <em class="emph">缓冲区内设置</em> 视为包含在所在 Org 缓冲区中一样进行解析。setup 文件中的其余内容将被忽略。
+</p>
+<p>要访问 setup 文件（非 URL），请在光标位于包含 setup 文件名的行上时使用 <kbd class="kbd">C-c '</kbd>。
+</p>
+</dd>
+<dt><a id="index-STARTUP_002c-keyword-2"></a><span>‘<samp class="samp">#+STARTUP:</samp>’<a class="copiable-link" href="#index-STARTUP_002c-keyword-2"> ¶</a></span></dt>
+<dd><p>Org 首次访问文件时使用的启动选项。
+</p>
+<a class="index-entry-id" id="index-org_002dstartup_002dfolded-1"></a>
+<p>第一组选项用于处理大纲树的初始可见性。对应的全局默认设置变量为 <code class="code">org-startup-folded</code>，其默认值为 <code class="code">showeverything</code>。
+</p>
+<table class="multitable">
+<tbody><tr><td>‘<samp class="samp">overview</samp>’</td><td>仅显示顶层标题。</td></tr>
+<tr><td>‘<samp class="samp">content</samp>’</td><td>显示所有标题。</td></tr>
+<tr><td>‘<samp class="samp">showall</samp>’</td><td>不折叠任何条目。</td></tr>
+<tr><td>‘<samp class="samp">show2levels</samp>’</td><td>显示 1-2 级标题。</td></tr>
+<tr><td>‘<samp class="samp">show3levels</samp>’</td><td>显示 1-3 级标题。</td></tr>
+<tr><td>‘<samp class="samp">show4levels</samp>’</td><td>显示 1-4 级标题。</td></tr>
+<tr><td>‘<samp class="samp">show5levels</samp>’</td><td>显示 1-5 级标题。</td></tr>
+<tr><td>‘<samp class="samp">showeverything</samp>’</td><td>甚至显示抽屉内容。</td></tr>
+</tbody>
+</table>
+<a class="index-entry-id" id="index-org_002dstartup_002dindented-1"></a>
+<p>动态虚拟缩进由变量 <code class="code">org-startup-indented</code><a class="footnote" href="#FOOT166" id="DOCF166"><sup>166</sup></a> 控制。
+</p>
+<table class="multitable">
+<tbody><tr><td>‘<samp class="samp">indent</samp>’</td><td>启动时开启 Org Indent 模式。</td></tr>
+<tr><td>‘<samp class="samp">noindent</samp>’</td><td>启动时关闭 Org Indent 模式。</td></tr>
+</tbody>
+</table>
+<a class="index-entry-id" id="index-org_002dstartup_002dnumerated-1"></a>
+<p>标题的动态虚拟编号由变量 <code class="code">org-startup-numerated</code> 控制。
+</p>
+<table class="multitable">
+<tbody><tr><td>‘<samp class="samp">num</samp>’</td><td>启动时开启 Org num 模式。</td></tr>
+<tr><td>‘<samp class="samp">nonum</samp>’</td><td>启动时关闭 Org num 模式。</td></tr>
+</tbody>
+</table>
+<a class="index-entry-id" id="index-org_002dstartup_002dalign_002dall_002dtables-1"></a>
+<p>在访问文件时统一对齐表格。对应的变量为 <code class="code">org-startup-align-all-tables</code>，默认值为 <code class="code">nil</code>。
+</p>
+<table class="multitable">
+<tbody><tr><td>‘<samp class="samp">align</samp>’</td><td>对齐所有表格。</td></tr>
+<tr><td>‘<samp class="samp">noalign</samp>’</td><td>启动时不对齐表格。</td></tr>
+</tbody>
+</table>
+<a class="index-entry-id" id="index-org_002dstartup_002dshrink_002dall_002dtables-1"></a>
+<p>根据宽度标记（width cookie）收缩表格列。对应的变量为 <code class="code">org-startup-shrink-all-tables</code>，默认值为 <code class="code">nil</code>。
+</p>
+<a class="index-entry-id" id="index-org_002dstartup_002dwith_002dinline_002dimages"></a>
+<p>访问文件时，可以自动显示内联图片。对应的变量为 <code class="code">org-startup-with-inline-images</code>，默认值为 <code class="code">nil</code>，以避免打开文件时产生延迟。
+</p>
+<table class="multitable">
+<tbody><tr><td>‘<samp class="samp">inlineimages</samp>’</td><td>显示内联图片。</td></tr>
+<tr><td>‘<samp class="samp">noinlineimages</samp>’</td><td>启动时不显示内联图片。</td></tr>
+</tbody>
+</table>
+<a class="index-entry-id" id="index-org_002dlink_002ddescriptive"></a>
+<p>Org 缓冲区中的方括号链接在显示时会隐藏链接路径和方括号。例如，‘<samp class="samp">[[https://orgmode.org][Org Website]]</samp>’ 默认显示为 "Org Website"，隐藏了链接本身而仅显示其描述。也可以选择完整显示链接。对应的变量为 <code class="code">org-link-descriptive</code>。
+</p>
+<table class="multitable">
+<tbody><tr><td>‘<samp class="samp">descriptivelinks</samp>’</td><td>隐藏链接中的路径和方括号。</td></tr>
+<tr><td>‘<samp class="samp">literallinks</samp>’</td><td>不隐藏任何内容。</td></tr>
+</tbody>
+</table>
+<a class="index-entry-id" id="index-org_002dlog_002ddone-2"></a>
+<a class="index-entry-id" id="index-org_002dlog_002dnote_002dclock_002dout-1"></a>
+<a class="index-entry-id" id="index-org_002dlog_002drepeat-1"></a>
+<p>可以使用以下选项配置关闭和重新打开 TODO 事项以及计时区间的进度记录（参见变量 <code class="code">org-log-done</code>、<code class="code">org-log-note-clock-out</code> 和 <code class="code">org-log-repeat</code>）。
+</p>
+<table class="multitable">
+<tbody><tr><td>‘<samp class="samp">logdone</samp>’</td><td>当事项标记为完成时记录时间戳。</td></tr>
+<tr><td>‘<samp class="samp">lognotedone</samp>’</td><td>标记为 DONE 时记录时间戳和备注。</td></tr>
+<tr><td>‘<samp class="samp">nologdone</samp>’</td><td>事项标记为完成时不进行记录。</td></tr>
+<tr><td>‘<samp class="samp">logrepeat</samp>’</td><td>重置重复事项时记录时间。</td></tr>
+<tr><td>‘<samp class="samp">lognoterepeat</samp>’</td><td>重置重复事项时记录备注。</td></tr>
+<tr><td>‘<samp class="samp">nologrepeat</samp>’</td><td>重置重复事项时不进行记录。</td></tr>
+<tr><td>‘<samp class="samp">lognoteclock-out</samp>’</td><td>停止计时（clocking out）时记录备注。</td></tr>
+<tr><td>‘<samp class="samp">nolognoteclock-out</samp>’</td><td>停止计时（clocking out）时不记录备注。</td></tr>
+<tr><td>‘<samp class="samp">logreschedule</samp>’</td><td>更改计划时间时记录时间戳。</td></tr>
+<tr><td>‘<samp class="samp">lognotereschedule</samp>’</td><td>更改计划时间时记录备注。</td></tr>
+<tr><td>‘<samp class="samp">nologreschedule</samp>’</td><td>更改计划日期时不进行记录。</td></tr>
+<tr><td>‘<samp class="samp">logredeadline</samp>’</td><td>更改截止时间时记录时间戳。</td></tr>
+<tr><td>‘<samp class="samp">lognoteredeadline</samp>’</td><td>更改截止时间时记录备注。</td></tr>
+<tr><td>‘<samp class="samp">nologredeadline</samp>’</td><td>更改截止日期时不进行记录。</td></tr>
+<tr><td>‘<samp class="samp">logrefile</samp>’</td><td>归类（Refile）时记录时间戳。</td></tr>
+<tr><td>‘<samp class="samp">lognoterefile</samp>’</td><td>归类（Refile）时记录备注。</td></tr>
+<tr><td>‘<samp class="samp">nologrefile</samp>’</td><td>归类（Refile）时不进行记录。</td></tr>
+</tbody>
+</table>
+<a class="index-entry-id" id="index-org_002dhide_002dleading_002dstars-1"></a>
+<a class="index-entry-id" id="index-org_002dodd_002dlevels_002donly-2"></a>
+<p>以下是用于隐藏大纲标题前导星号以及缩进大纲的选项。对应的变量为 <code class="code">org-hide-leading-stars</code> 和 <code class="code">org-odd-levels-only</code>，两者的默认设置均为 <code class="code">nil</code>（即表示 ‘<samp class="samp">showstars</samp>’ 和 ‘<samp class="samp">oddeven</samp>’）。
+</p>
+<table class="multitable">
+<tbody><tr><td>‘<samp class="samp">hidestars</samp>’</td><td>使标题开头除最后一个以外的所有星号不可见。</td></tr>
+<tr><td>‘<samp class="samp">showstars</samp>’</td><td>显示标题开头的所有星号。</td></tr>
+<tr><td>‘<samp class="samp">indent</samp>’</td><td>根据大纲层级进行虚拟缩进。</td></tr>
+<tr><td>‘<samp class="samp">noindent</samp>’</td><td>不根据大纲层级进行虚拟缩进。</td></tr>
+<tr><td>‘<samp class="samp">odd</samp>’</td><td>仅允许奇数大纲层级（1, 3, …）。</td></tr>
+<tr><td>‘<samp class="samp">oddeven</samp>’</td><td>允许所有大纲层级。</td></tr>
+</tbody>
+</table>
+<a class="index-entry-id" id="index-org_002ddisplay_002dcustom_002dtimes-1"></a>
+<a class="index-entry-id" id="index-org_002dtimestamp_002dcustom_002dformats-1"></a>
+<a class="index-entry-id" id="index-org_002dtime_002dstamp_002dcustom_002dformats-1"></a>
+<p>要开启在时间戳上覆盖自定义格式（变量 <code class="code">org-display-custom-times</code> 和 <code class="code">org-timestamp-custom-formats</code>），请使用：
+</p>
+<table class="multitable">
+<tbody><tr><td>‘<samp class="samp">customtime</samp>’</td><td>覆盖显示自定义时间格式。</td></tr>
+</tbody>
+</table>
+<a class="index-entry-id" id="index-constants_002dunit_002dsystem-1"></a>
+<p>以下选项影响表格电子表格（变量 <code class="code">constants-unit-system</code>）。
+</p>
+<table class="multitable">
+<tbody><tr><td>‘<samp class="samp">constcgs</samp>’</td><td>‘<samp class="samp">constants.el</samp>’ 应使用 c-g-s 单位制。</td></tr>
+<tr><td>‘<samp class="samp">constSI</samp>’</td><td>‘<samp class="samp">constants.el</samp>’ 应使用 SI 单位制。</td></tr>
+</tbody>
+</table>
+<a class="index-entry-id" id="index-org_002dfootnote_002ddefine_002dinline-1"></a>
+<a class="index-entry-id" id="index-org_002dfootnote_002dauto_002dlabel-1"></a>
+<a class="index-entry-id" id="index-org_002dfootnote_002dauto_002dadjust-1"></a>
+<p>要影响脚注设置，请使用以下关键字。对应的变量为 <code class="code">org-footnote-define-inline</code>、<code class="code">org-footnote-auto-label</code> 和 <code class="code">org-footnote-auto-adjust</code>。
+</p>
+<table class="multitable">
+<tbody><tr><td>‘<samp class="samp">fninline</samp>’</td><td>内联定义脚注。</td></tr>
+<tr><td>‘<samp class="samp">fnnoinline</samp>’</td><td>在单独的小节中定义脚注。</td></tr>
+<tr><td>‘<samp class="samp">fnlocal</samp>’</td><td>在首次引用附近定义脚注，但不内联。</td></tr>
+<tr><td>‘<samp class="samp">fnprompt</samp>’</td><td>提示输入脚注标签。</td></tr>
+<tr><td>‘<samp class="samp">fnauto</samp>’</td><td>自动创建形如 ‘<samp class="samp">[fn:1]</samp>’ 的标签（默认）。</td></tr>
+<tr><td>‘<samp class="samp">fnconfirm</samp>’</td><td>提供自动生成的标签供编辑或确认。</td></tr>
+<tr><td>‘<samp class="samp">fnadjust</samp>’</td><td>自动对脚注重新编号并排序。</td></tr>
+<tr><td>‘<samp class="samp">nofnadjust</samp>’</td><td>不自动重新编号和排序。</td></tr>
+<tr><td>‘<samp class="samp">fnanon</samp>’</td><td>使用 <code class="code">org-footnote-new</code> 创建匿名脚注。</td></tr>
+</tbody>
+</table>
+<a class="index-entry-id" id="index-org_002dhide_002dblock_002dstartup-1"></a>
+<a class="index-entry-id" id="index-org_002dhide_002ddrawer_002dstartup"></a>
+<p>要在启动时隐藏块或抽屉，请使用这些关键字。对应的变量为 <code class="code">org-hide-block-startup</code> 和 <code class="code">org-hide-drawer-startup</code>。
+</p>
+<table class="multitable">
+<tbody><tr><td>‘<samp class="samp">hideblocks</samp>’</td><td>启动时隐藏所有 begin/end 块。</td></tr>
+<tr><td>‘<samp class="samp">nohideblocks</samp>’</td><td>启动时不隐藏块。</td></tr>
+<tr><td>‘<samp class="samp">hidedrawers</samp>’</td><td>启动时隐藏所有 begin/end 块。</td></tr>
+<tr><td>‘<samp class="samp">nohidedrawers</samp>’</td><td>启动时不隐藏块。</td></tr>
+</tbody>
+</table>
+</dd>
+</dl>
+<a class="index-entry-id" id="index-org_002dpretty_002dentities-1"></a>
+<p>实体以 UTF-8 字符显示由变量 <code class="code">org-pretty-entities</code> 以及以下关键字控制
+</p>
+<table class="multitable">
+<tbody><tr><td>‘<samp class="samp">entitiespretty</samp>’</td><td>尽可能将实体显示为 UTF-8 字符。</td></tr>
+<tr><td>‘<samp class="samp">entitiesplain</samp>’</td><td>保持实体为纯文本。</td></tr>
+</tbody>
+</table>
+<dl class="table">
+<dt><a class="index-entry-id" id="index-org_002dtag_002dalist-1"></a>
+<a id="index-TAGS_002c-keyword-1"></a><span>‘<samp class="samp">#+TAGS: TAG1(c1) TAG2(c2)</samp>’<a class="copiable-link" href="#index-TAGS_002c-keyword-1"> ¶</a></span></dt>
+<dd><p>这些行（允许有多行此类设置）指定此文件中的有效标签，以及（可选的）对应的 <em class="emph">快速标签选择</em>（fast tag selection）按键。对应的变量为 <code class="code">org-tag-alist</code>。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-TODO_002c-keyword-1"></a>
+<a class="index-entry-id" id="index-TYP_005fTODO_002c-keyword-1"></a>
+<a class="index-entry-id" id="index-org_002dtodo_002dkeywords-3"></a>
+<a id="index-SEQ_005fTODO_002c-keyword-1"></a><span>‘<samp class="samp">#+TODO:</samp>’, ‘<samp class="samp">#+SEQ_TODO:</samp>’, ‘<samp class="samp">#+TYP_TODO:</samp>’<a class="copiable-link" href="#index-SEQ_005fTODO_002c-keyword-1"> ¶</a></span></dt>
+<dd><p>这些行设置当前文件中的 TODO 关键字及其含义。对应的变量为 <code class="code">org-todo-keywords</code>。
+</p></dd>
+</dl>
+</div>
+<div class="footnotes-segment">
+<hr/>
+<h4 class="footnotes-heading">Footnotes</h4>
+<h5 class="footnote-body-heading"><a href="#DOCF166" id="FOOT166">(166)</a></h5>
+<p>请注意，Org Indent 模式还会设置 <code class="code">wrap-prefix</code> 属性，从而使 Visual Line 模式（或仅设置 <code class="code">word-wrap</code>）能够以正确的缩进折行长行（包括标题）。</p>
+</div>
+<hr/>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a href="Regular-Expressions.html">正则表达式</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a href="The-Very-Busy-C_002dc-C_002dc-Key.html">极其忙碌的 <kbd class="kbd">C-c C-c</kbd> 键</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a href="Miscellaneous.html">杂项</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<script defer="True" src="search.js"></script></body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>12.5.2 预览 LaTeX 片段 (Org 手册)</title>
+<meta content="Previewing LaTeX fragments (Org 手册)" name="description"/>
+<meta content="Previewing LaTeX fragments (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Embedded-LaTeX.html" rel="up" title="Embedded LaTeX"/>
+<link href="CDLaTeX-mode.html" rel="next" title="CDLaTeX mode"/>
+<link href="LaTeX-fragments.html" rel="prev" title="LaTeX fragments"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Previewing-LaTeX-fragments.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="subsection-level-extent" id="Previewing-LaTeX-fragments">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="CDLaTeX-mode.html" rel="next">使用 CDLaTeX 输入数学公式</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="LaTeX-fragments.html" rel="prev">LaTeX 片段</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Embedded-LaTeX.html" rel="up">嵌入 LaTeX</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h4 class="subsection" id="g_t_9884_89c8-LaTeX-_7247_6bb5"><span>12.5.2 预览 LaTeX 片段<a class="copiable-link" href="#g_t_9884_89c8-LaTeX-_7247_6bb5"> ¶</a></span></h4>
+<a class="index-entry-id" id="index-LaTeX-fragments_002c-preview"></a>
+<a class="index-entry-id" id="index-org_002dpreview_002dlatex_002ddefault_002dprocess"></a>
+<p>如果你拥有可用的 LaTeX 环境，并且安装了 ‘<samp class="samp">dvipng</samp>’ 、 ‘<samp class="samp">dvisvgm</samp>’ 或 ‘<samp class="samp">convert</samp>’ <a class="footnote" href="#FOOT115" id="DOCF115"><sup>115</sup></a>，就可以将 LaTeX 片段处理为排版后的表达式图片，用于在导出到 HTML 时嵌入（参见 <a class="ref" href="LaTeX-fragments.html">LaTeX 片段</a>），或在 Org 模式中进行行内预览。
+</p>
+<a class="index-entry-id" id="index-org_002dformat_002dlatex_002doptions"></a>
+<a class="index-entry-id" id="index-org_002dformat_002dlatex_002dheader-1"></a>
+<p>你可以自定义变量 <code class="code">org-format-latex-options</code> 和 <code class="code">org-format-latex-header</code> 来控制预览的某些方面。特别是前者的 <code class="code">:scale</code> （以及用于 HTML 导出的 <code class="code">:html-scale</code> ）属性，可用于调整预览图片的尺寸。
+</p>
+<dl class="table">
+<dt><a class="index-entry-id" id="index-org_002dlatex_002dpreview"></a>
+<a id="index-C_002dc-C_002dx-C_002dl"></a><span><kbd class="kbd">C-c C-x C-l</kbd> (<code class="code">org-latex-preview</code>)<a class="copiable-link" href="#index-C_002dc-C_002dx-C_002dl"> ¶</a></span></dt>
+<dd>
+<p>为光标位置（Point）处的 LaTeX 片段生成预览图片，并将其覆盖显示在源代码之上。如果光标位置没有片段，则处理当前条目（即两个标题之间）中的所有片段。
+</p>
+<p>带单个前缀参数调用时，清除当前条目中的所有图片。带两个前缀参数时，为缓冲区中的所有片段生成预览图片；而带三个前缀参数时，则清除该缓冲区中的所有图片。
+</p></dd>
+</dl>
+<a class="index-entry-id" id="index-org_002dstartup_002dwith_002dlatex_002dpreview"></a>
+<p>你可以使用以下设置在文件中开启所有 LaTeX 片段的预览：
+</p>
+<div class="example">
+<pre class="example-preformatted">#+STARTUP: latexpreview
+</pre></div>
+<p>要禁用它，只需使用：
+</p>
+<div class="example">
+<pre class="example-preformatted">#+STARTUP: nolatexpreview
+</pre></div>
+</div>
+<div class="footnotes-segment">
+<hr/>
+<h4 class="footnotes-heading">Footnotes</h4>
+<h5 class="footnote-body-heading"><a href="#DOCF115" id="FOOT115">(115)</a></h5>
+<p>它们分别可从 <a class="uref" href="https://sourceforge.net/projects/dvipng/">https://sourceforge.net/projects/dvipng/</a>、<a class="uref" href="http://dvisvgm.bplaced.net/">http://dvisvgm.bplaced.net/</a> 以及 ImageMagick 套件中获取。请相应地设置变量 <code class="code">org-preview-latex-default-process</code> 来选择转换器。</p>
+</div>
+<script defer="True" src="search.js"></script></body>
+</html>

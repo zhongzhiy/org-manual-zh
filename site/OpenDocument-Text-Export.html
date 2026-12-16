@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>13.12 OpenDocument Text 导出 (Org 手册)</title>
+<meta content="OpenDocument Text Export (Org 手册)" name="description"/>
+<meta content="OpenDocument Text Export (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Exporting.html" rel="up" title="Exporting"/>
+<link href="Org-Export.html" rel="next" title="Org Export"/>
+<link href="Markdown-Export.html" rel="prev" title="Markdown Export"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/OpenDocument-Text-Export.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="section-level-extent" id="OpenDocument-Text-Export">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Org-Export.html" rel="next">Org 导出</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Markdown-Export.html" rel="prev">Markdown 导出</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Exporting.html" rel="up">导出</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h3 class="section" id="OpenDocument-Text-_5bfc_51fa"><span>13.12 OpenDocument Text 导出<a class="copiable-link" href="#OpenDocument-Text-_5bfc_51fa"> ¶</a></span></h3>
+<a class="index-entry-id" id="index-ODT"></a>
+<a class="index-entry-id" id="index-OpenDocument"></a>
+<a class="index-entry-id" id="index-export_002c-OpenDocument"></a>
+<a class="index-entry-id" id="index-LibreOffice"></a>
+<p>ODT 导出后端负责创建 OpenDocument Text（ODT）格式文档。此导出器创建的文档遵循 <cite class="cite">OpenDocument-v1.2 specification</cite><a class="footnote" href="#FOOT145" id="DOCF145"><sup>145</sup></a>，并与 LibreOffice 3.4 兼容。
+</p>
+<ul class="mini-toc">
+<li><a accesskey="1" href="Pre_002drequisites-for-ODT-export.html">ODT 导出的前置条件</a></li>
+<li><a accesskey="2" href="ODT-export-commands.html">ODT 导出命令</a></li>
+<li><a accesskey="3" href="ODT-specific-export-settings.html">ODT 专用导出设置</a></li>
+<li><a accesskey="4" href="Extending-ODT-export.html">扩展 ODT 导出</a></li>
+<li><a accesskey="5" href="Applying-custom-styles.html">应用自定义样式</a></li>
+<li><a accesskey="6" href="Links-in-ODT-export.html">ODT 导出中的链接</a></li>
+<li><a accesskey="7" href="Tables-in-ODT-export.html">ODT 导出中的表格</a></li>
+<li><a accesskey="8" href="Images-in-ODT-export.html">ODT 导出中的图片</a></li>
+<li><a accesskey="9" href="Math-formatting-in-ODT-export.html">ODT 导出中的数学公式格式化</a></li>
+<li><a href="Labels-and-captions-in-ODT-export.html">ODT 导出中的标签与题注</a></li>
+<li><a href="Literal-examples-in-ODT-export.html">ODT 导出中的原样示例</a></li>
+<li><a href="Advanced-topics-in-ODT-export.html">ODT 导出中的高级主题</a></li>
+</ul>
+</div>
+<div class="footnotes-segment">
+<hr/>
+<h4 class="footnotes-heading">Footnotes</h4>
+<h5 class="footnote-body-heading"><a href="#DOCF145" id="FOOT145">(145)</a></h5>
+<p>参见 <a class="uref" href="https://docs.oasis-open.org/office/v1.2/OpenDocument-v1.2.html">办公应用开放文档格式（OpenDocument）1.2 版</a>。</p>
+</div>
+<script defer="True" src="search.js"></script></body>
+</html>

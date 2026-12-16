@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>13.7 ASCII/Latin-1/UTF-8 导出 (Org 手册)</title>
+<meta content="ASCII/Latin-1/UTF-8 export (Org 手册)" name="description"/>
+<meta content="ASCII/Latin-1/UTF-8 export (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Exporting.html" rel="up" title="Exporting"/>
+<link href="Beamer-Export.html" rel="next" title="Beamer Export"/>
+<link href="Comment-Lines.html" rel="prev" title="Comment Lines"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/ASCII_002fLatin_002d1_002fUTF_002d8-export.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="section-level-extent" id="ASCII_002fLatin_002d1_002fUTF_002d8-export">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Beamer-Export.html" rel="next">Beamer 导出</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Comment-Lines.html" rel="prev">注释行</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Exporting.html" rel="up">导出</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h3 class="section" id="ASCII_002fLatin_002d1_002fUTF_002d8-_5bfc_51fa"><span>13.7 ASCII/Latin-1/UTF-8 导出<a class="copiable-link" href="#ASCII_002fLatin_002d1_002fUTF_002d8-_5bfc_51fa"> ¶</a></span></h3>
+<a class="index-entry-id" id="index-ASCII-export"></a>
+<a class="index-entry-id" id="index-Latin_002d1-export"></a>
+<a class="index-entry-id" id="index-UTF_002d8-export"></a>
+<p>ASCII 导出生成仅包含纯 ASCII 字符的输出文件。这是最简单、最直接的文本输出。它不包含任何 Org 标记语法。Latin-1 和 UTF-8 导出则使用这些编码标准中提供的额外字符和符号。这三种导出格式都能提供最基础的文本输出，以实现最大的可移植性。
+</p>
+<a class="index-entry-id" id="index-org_002dascii_002dtext_002dwidth"></a>
+<p>在导出时，Org 会根据 <code class="code">org-ascii-text-width</code> 中设置的文本宽度对文本进行换行填充和对齐。
+</p>
+<a class="index-entry-id" id="index-org_002dascii_002dlinks_002dto_002dnotes"></a>
+<p>Org 使用类似脚注的风格导出链接，其中描述部分位于正文中，而链接本身位于下一个标题之前的注释中。详情请参见变量 <code class="code">org-ascii-links-to-notes</code>。
+</p>
+<a class="anchor" id="ASCII-export-commands"></a><h4 class="subheading" id="ASCII-_5bfc_51fa_547d_4ee4"><span>ASCII 导出命令<a class="copiable-link" href="#ASCII-_5bfc_51fa_547d_4ee4"> ¶</a></span></h4>
+<dl class="table">
+<dt><a class="index-entry-id" id="index-C_002dc-C_002de-t-l"></a>
+<a class="index-entry-id" id="index-C_002dc-C_002de-t-u"></a>
+<a class="index-entry-id" id="index-org_002dascii_002dexport_002dto_002dascii"></a>
+<a id="index-C_002dc-C_002de-t-a"></a><span><kbd class="kbd">C-c C-e t a</kbd> (<code class="code">org-ascii-export-to-ascii</code>), <kbd class="kbd">C-c C-e t l</kbd>, <kbd class="kbd">C-c C-e t u</kbd><a class="copiable-link" href="#index-C_002dc-C_002de-t-a"> ¶</a></span></dt>
+<dd>
+<p>导出为扩展名为 ‘<samp class="samp">.txt</samp>’ 的 ASCII 文件。对于 ‘<samp class="samp">myfile.org</samp>’，Org 会导出到 ‘<samp class="samp">myfile.txt</samp>’，并直接覆盖而不提示警告。对于 ‘<samp class="samp">myfile.txt</samp>’，Org 会导出到 ‘<samp class="samp">myfile.txt.txt</samp>’ 以防止数据丢失。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-C_002dc-C_002de-t-L"></a>
+<a class="index-entry-id" id="index-C_002dc-C_002de-t-U"></a>
+<a class="index-entry-id" id="index-org_002dascii_002dexport_002das_002dascii"></a>
+<a id="index-C_002dc-C_002de-t-A"></a><span><kbd class="kbd">C-c C-e t A</kbd> (<code class="code">org-ascii-export-to-ascii</code>), <kbd class="kbd">C-c C-e t L</kbd>, <kbd class="kbd">C-c C-e t U</kbd><a class="copiable-link" href="#index-C_002dc-C_002de-t-A"> ¶</a></span></dt>
+<dd>
+<p>导出到一个临时缓冲区。不会创建文件。
+</p></dd>
+</dl>
+<a class="anchor" id="ASCII-specific-export-settings"></a><h4 class="subheading" id="ASCII-_4e13_7528_5bfc_51fa_8bbe_7f6e"><span>ASCII 专用导出设置<a class="copiable-link" href="#ASCII-_4e13_7528_5bfc_51fa_8bbe_7f6e"> ¶</a></span></h4>
+<p>ASCII 导出后端有一个额外的关键字用于自定义 ASCII 输出。设置该关键字的方式与通用选项类似（参见 <a class="ref" href="Export-Settings.html">导出设置</a>）。
+</p>
+<dl class="table">
+<dt><a id="index-SUBTITLE_002c-keyword"></a><span>‘<samp class="samp">SUBTITLE</samp>’<a class="copiable-link" href="#index-SUBTITLE_002c-keyword"> ¶</a></span></dt>
+<dd><p>文档副标题。对于较长的副标题，可在 Org 文件中使用多行 ‘<samp class="samp">#+SUBTITLE</samp>’。Org 会将它们打印在连续的一行中，如有必要再自动换行到多行。
+</p></dd>
+</dl>
+<a class="anchor" id="Header-and-sectioning-structure"></a><h4 class="subheading" id="g_t_6807_9898_4e0e_7ae0_8282_7ed3_6784-1"><span>标题与章节结构<a class="copiable-link" href="#g_t_6807_9898_4e0e_7ae0_8282_7ed3_6784-1"> ¶</a></span></h4>
+<p>在 ASCII 导出中，Org 会将前三级大纲层级转换为标题。其余层级会转换为列表。要更改层级转换为列表的这一分界点，请参见 <a class="ref" href="Export-Settings.html">导出设置</a>。
+</p>
+<a class="anchor" id="Quoting-ASCII-text"></a><h4 class="subheading" id="g_t_5f15_7528-ASCII-_6587_672c"><span>引用 ASCII 文本<a class="copiable-link" href="#g_t_5f15_7528-ASCII-_6587_672c"> ¶</a></span></h4>
+<p>要在 Org 文件中插入专供 ASCII 后端使用的文本，请使用以下结构之一——行内语法、关键字或导出块：
+</p>
+<a class="index-entry-id" id="index-ASCII_002c-keyword"></a>
+<a class="index-entry-id" id="index-BEGIN_005fEXPORT-ascii"></a>
+<div class="example">
+<pre class="example-preformatted">Inline text @@ascii:and additional text@@ within a paragraph.
+
+#+ASCII: Some text
+
+#+BEGIN_EXPORT ascii
+Org exports text in this block only when using ASCII backend.
+#+END_EXPORT
+</pre></div>
+<a class="anchor" id="ASCII-specific-attributes"></a><h4 class="subheading" id="ASCII-_4e13_7528_5c5e_6027"><span>ASCII 专用属性<a class="copiable-link" href="#ASCII-_4e13_7528_5c5e_6027"> ¶</a></span></h4>
+<a class="index-entry-id" id="index-ATTR_005fASCII_002c-keyword"></a>
+<a class="index-entry-id" id="index-horizontal-rules_002c-in-ASCII-export"></a>
+<p>ASCII 后端仅识别一个属性 ‘<samp class="samp">:width</samp>’，用于以字符数为单位指定水平分隔线的宽度。指定宽度的关键字和语法为：
+</p>
+<div class="example">
+<pre class="example-preformatted">#+ATTR_ASCII: :width 10
+-----
+</pre></div>
+<a class="anchor" id="ASCII-special-blocks"></a><h4 class="subheading" id="ASCII-_4e13_7528_5757"><span>ASCII 专用块<a class="copiable-link" href="#ASCII-_4e13_7528_5757"> ¶</a></span></h4>
+<a class="index-entry-id" id="index-special-blocks_002c-in-ASCII-export"></a>
+<a class="index-entry-id" id="index-BEGIN_005fJUSTIFYLEFT"></a>
+<a class="index-entry-id" id="index-BEGIN_005fJUSTIFYRIGHT"></a>
+<p>除了 ‘<samp class="samp">#+BEGIN_CENTER</samp>’ 块（参见 <a class="ref" href="Paragraphs.html">段落</a>）之外，ASCII 后端还提供以下两种左对齐和右对齐块：
+</p>
+<div class="example">
+<pre class="example-preformatted">#+BEGIN_JUSTIFYLEFT
+It's just a jump to the left...
+#+END_JUSTIFYLEFT
+
+#+BEGIN_JUSTIFYRIGHT
+...and then a step to the right.
+#+END_JUSTIFYRIGHT
+</pre></div>
+</div>
+<hr/>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a href="Beamer-Export.html">Beamer 导出</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a href="Comment-Lines.html">注释行</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a href="Exporting.html">导出</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<script defer="True" src="search.js"></script></body>
+</html>

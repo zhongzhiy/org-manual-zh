@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>A.11 使用属性 API (Org 手册)</title>
+<meta content="Using the Property API (Org 手册)" name="description"/>
+<meta content="Using the Property API (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Hacking.html" rel="up" title="Hacking"/>
+<link href="Using-the-Mapping-API.html" rel="next" title="Using the Mapping API"/>
+<link href="Extracting-Agenda-Information.html" rel="prev" title="Extracting Agenda Information"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+dt.def-line {font-size: 1rem}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+strong.def-name {font-family: monospace; font-weight: bold}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Using-the-Property-API.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="appendixsec-level-extent" id="Using-the-Property-API">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Using-the-Mapping-API.html" rel="next">使用映射 API</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Extracting-Agenda-Information.html" rel="prev">提取议程信息</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Hacking.html" rel="up">定制与扩展（Hacking）</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h3 class="appendixsec" id="g_t_4f7f_7528_5c5e_6027-API"><span>A.11 使用属性 API<a class="copiable-link" href="#g_t_4f7f_7528_5c5e_6027-API"> ¶</a></span></h3>
+<a class="index-entry-id" id="index-API_002c-for-properties"></a>
+<a class="index-entry-id" id="index-properties_002c-API"></a>
+<p>以下是可用于操作属性的函数说明。
+</p>
+<dl class="first-deffn first-defun-alias-first-deffn def-block">
+<dt class="deffn defun-alias-deffn def-line" id="index-org_002dentry_002dproperties"><span class="category-def">Function: </span><span><strong class="def-name">org-entry-properties</strong> <var class="def-var-arguments">&amp;optional pom which</var><a class="copiable-link" href="#index-org_002dentry_002dproperties"> ¶</a></span></dt>
+<dd><p>获取光标或标记位置（point-or-marker）<var class="var">POM</var> 处条目的所有属性。这包括 TODO 关键字、标签、截止时间、计划时间和计时的时间字符串，以及条目中定义的任何其他属性。返回值为一个关联列表（alist）。如果某个属性键被多次使用，则该键可能会多次出现。<var class="var">POM</var> 也可以为 <code class="code">nil</code>，此时使用当前条目。如果 <var class="var">WHICH</var> 为 <code class="code">nil</code> 或 <code class="code">all</code>，则获取所有属性；如果 <var class="var">WHICH</var> 为 <code class="code">special</code> 或 <code class="code">standard</code>，则仅获取对应的子类属性。
+</p></dd></dl>
+<a class="index-entry-id" id="index-org_002duse_002dproperty_002dinheritance-2"></a>
+<a class="index-entry-id" id="index-org_002dinsert_002dproperty_002ddrawer"></a>
+<dl class="first-deffn first-defun-alias-first-deffn def-block">
+<dt class="deffn defun-alias-deffn def-line" id="index-org_002dentry_002dget"><span class="category-def">Function: </span><span><strong class="def-name">org-entry-get</strong> <var class="def-var-arguments">pom property &amp;optional inherit</var><a class="copiable-link" href="#index-org_002dentry_002dget"> ¶</a></span></dt>
+<dd><p>获取光标或标记位置 <var class="var">POM</var> 处条目的 <var class="var">PROPERTY</var> 值。默认情况下，只查找条目本地定义的属性。如果 <var class="var">INHERIT</var> 为非 <code class="code">nil</code> 且当前条目没有该属性，则会继续检查层级中更高级别的条目。如果 <var class="var">INHERIT</var> 为符号 <code class="code">selective</code>，则当且仅当 <code class="code">org-use-property-inheritance</code> 的设置选择了 <var class="var">PROPERTY</var> 进行继承时，才使用继承。
+</p></dd></dl>
+<dl class="first-deffn first-defun-alias-first-deffn def-block">
+<dt class="deffn defun-alias-deffn def-line" id="index-org_002dentry_002ddelete"><span class="category-def">Function: </span><span><strong class="def-name">org-entry-delete</strong> <var class="def-var-arguments">pom property</var><a class="copiable-link" href="#index-org_002dentry_002ddelete"> ¶</a></span></dt>
+<dd><p>从光标或标记位置 <var class="var">POM</var> 处的条目中删除属性 <var class="var">PROPERTY</var>。
+</p></dd></dl>
+<dl class="first-deffn first-defun-alias-first-deffn def-block">
+<dt class="deffn defun-alias-deffn def-line" id="index-org_002dentry_002dput"><span class="category-def">Function: </span><span><strong class="def-name">org-entry-put</strong> <var class="def-var-arguments">pom property value</var><a class="copiable-link" href="#index-org_002dentry_002dput"> ¶</a></span></dt>
+<dd><p>为光标或标记位置 POM 处的条目将 <var class="var">PROPERTY</var> 设为 <var class="var">VALUES</var>。
+</p></dd></dl>
+<dl class="first-deffn first-defun-alias-first-deffn def-block">
+<dt class="deffn defun-alias-deffn def-line" id="index-org_002dbuffer_002dproperty_002dkeys"><span class="category-def">Function: </span><span><strong class="def-name">org-buffer-property-keys</strong> <var class="def-var-arguments">&amp;optional include-specials</var><a class="copiable-link" href="#index-org_002dbuffer_002dproperty_002dkeys"> ¶</a></span></dt>
+<dd><p>获取当前缓冲区中的所有属性键。
+</p></dd></dl>
+<dl class="first-deffn first-defun-alias-first-deffn def-block">
+<dt class="deffn defun-alias-deffn def-line" id="index-org_002dinsert_002dproperty_002ddrawer-1"><span class="category-def">Function: </span><span><strong class="def-name">org-insert-property-drawer</strong><a class="copiable-link" href="#index-org_002dinsert_002dproperty_002ddrawer-1"> ¶</a></span></dt>
+<dd><p>为当前条目插入一个属性抽屉。
+</p></dd></dl>
+<dl class="first-deffn first-defun-alias-first-deffn def-block">
+<dt class="deffn defun-alias-deffn def-line" id="index-org_002dentry_002dput_002dmultivalued_002dproperty"><span class="category-def">Function: </span><span><strong class="def-name">org-entry-put-multivalued-property</strong> <var class="def-var-arguments">pom property &amp;rest values</var><a class="copiable-link" href="#index-org_002dentry_002dput_002dmultivalued_002dproperty"> ¶</a></span></dt>
+<dd><p>在光标或标记位置 <var class="var">POM</var> 处将 <var class="var">PROPERTY</var> 设为 <var class="var">VALUES</var>。<var class="var">VALUES</var> 应当是一个字符串列表，它们会以空格作为分隔符拼接在一起。
+</p></dd></dl>
+<dl class="first-deffn first-defun-alias-first-deffn def-block">
+<dt class="deffn defun-alias-deffn def-line" id="index-org_002dentry_002dget_002dmultivalued_002dproperty"><span class="category-def">Function: </span><span><strong class="def-name">org-entry-get-multivalued-property</strong> <var class="def-var-arguments">pom property</var><a class="copiable-link" href="#index-org_002dentry_002dget_002dmultivalued_002dproperty"> ¶</a></span></dt>
+<dd><p>将属性 <var class="var">PROPERTY</var> 的值视为以空白字符分隔的值列表，并以字符串列表的形式返回这些值。
+</p></dd></dl>
+<dl class="first-deffn first-defun-alias-first-deffn def-block">
+<dt class="deffn defun-alias-deffn def-line" id="index-org_002dentry_002dadd_002dto_002dmultivalued_002dproperty"><span class="category-def">Function: </span><span><strong class="def-name">org-entry-add-to-multivalued-property</strong> <var class="def-var-arguments">pom property value</var><a class="copiable-link" href="#index-org_002dentry_002dadd_002dto_002dmultivalued_002dproperty"> ¶</a></span></dt>
+<dd><p>将属性 <var class="var">PROPERTY</var> 的值视为以空白字符分隔的值列表，并确保 <var class="var">VALUE</var> 在该列表中。
+</p></dd></dl>
+<dl class="first-deffn first-defun-alias-first-deffn def-block">
+<dt class="deffn defun-alias-deffn def-line" id="index-org_002dentry_002dremove_002dfrom_002dmultivalued_002dproperty"><span class="category-def">Function: </span><span><strong class="def-name">org-entry-remove-from-multivalued-property</strong> <var class="def-var-arguments">pom property value</var><a class="copiable-link" href="#index-org_002dentry_002dremove_002dfrom_002dmultivalued_002dproperty"> ¶</a></span></dt>
+<dd><p>将属性 <var class="var">PROPERTY</var> 的值视为以空白字符分隔的值列表，并确保 <var class="var">VALUE</var> <em class="emph">不</em> 在该列表中。
+</p></dd></dl>
+<dl class="first-deffn first-defun-alias-first-deffn def-block">
+<dt class="deffn defun-alias-deffn def-line" id="index-org_002dentry_002dmember_002din_002dmultivalued_002dproperty"><span class="category-def">Function: </span><span><strong class="def-name">org-entry-member-in-multivalued-property</strong> <var class="def-var-arguments">pom property value</var><a class="copiable-link" href="#index-org_002dentry_002dmember_002din_002dmultivalued_002dproperty"> ¶</a></span></dt>
+<dd><p>将属性 <var class="var">PROPERTY</var> 的值视为以空白字符分隔的值列表，并检查 <var class="var">VALUE</var> 是否在该列表中。
+</p></dd></dl>
+<dl class="first-defvr first-defopt-alias-first-defvr def-block">
+<dt class="defvr defopt-alias-defvr def-line" id="index-org_002dproperty_002dallowed_002dvalue_002dfunctions"><span class="category-def">User Option: </span><span><strong class="def-name">org-property-allowed-value-functions</strong><a class="copiable-link" href="#index-org_002dproperty_002dallowed_002dvalue_002dfunctions"> ¶</a></span></dt>
+<dd><p>用于为特定属性提供允许值列表的函数的钩子。这些函数必须只接受一个参数（即属性名称），并返回一个扁平的允许值列表。如果 ‘<samp class="samp">:ETC</samp>’ 是返回值之一，则将这些值用作补全提示，同时也允许输入其他值。如果某个函数不负责处理该属性，则必须返回 <code class="code">nil</code>。
+</p></dd></dl>
+</div>
+<hr/>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a href="Using-the-Mapping-API.html">使用映射 API</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a href="Extracting-Agenda-Information.html">提取议程信息</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a href="Hacking.html">定制与扩展（Hacking）</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<script defer="True" src="search.js"></script></body>
+</html>

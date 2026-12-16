@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>13.11 Markdown 导出 (Org 手册)</title>
+<meta content="Markdown Export (Org 手册)" name="description"/>
+<meta content="Markdown Export (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Exporting.html" rel="up" title="Exporting"/>
+<link href="OpenDocument-Text-Export.html" rel="next" title="OpenDocument Text Export"/>
+<link href="LaTeX-Export.html" rel="prev" title="LaTeX Export"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Markdown-Export.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="section-level-extent" id="Markdown-Export">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="OpenDocument-Text-Export.html" rel="next">OpenDocument Text 导出</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="LaTeX-Export.html" rel="prev">LaTeX 导出</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Exporting.html" rel="up">导出</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h3 class="section" id="Markdown-_5bfc_51fa"><span>13.11 Markdown 导出<a class="copiable-link" href="#Markdown-_5bfc_51fa"> ¶</a></span></h3>
+<a class="index-entry-id" id="index-Markdown-export"></a>
+<p>Markdown 导出后端“md”将 Org 文件转换为 Markdown 格式，该格式定义于 <a class="uref" href="https://daringfireball.net/projects/markdown/%e3%80%82%e8%bf%99%e6%98%af%e7%94%b1">https://daringfireball.net/projects/markdown/。这是由</a> John Gruber 和 Aaron Swartz 开发的原始 Markdown 规范。
+</p>
+<p>由于“md”后端构建在 HTML 后端之上（参见 <a class="ref" href="HTML-Export.html">HTML 导出</a>），它会将所有未在 Markdown 语法中定义的 Org 结构（例如表格）转换为 HTML。
+</p>
+<p>请注意，原始 Markdown 语法与其他常用的 Markdown 方言存在差异。详情请参见 <a class="uref" href="https://en.wikipedia.org/wiki/Markdown">https://en.wikipedia.org/wiki/Markdown</a>。
+</p>
+<a class="anchor" id="Markdown-export-commands"></a><h4 class="subheading" id="Markdown-_5bfc_51fa_547d_4ee4"><span>Markdown 导出命令<a class="copiable-link" href="#Markdown-_5bfc_51fa_547d_4ee4"> ¶</a></span></h4>
+<dl class="table">
+<dt><a class="index-entry-id" id="index-org_002dmd_002dexport_002dto_002dmarkdown"></a>
+<a id="index-C_002dc-C_002dc-m-m"></a><span><kbd class="kbd">C-c C-e m m</kbd>（<code class="code">org-md-export-to-markdown</code>）<a class="copiable-link" href="#index-C_002dc-C_002dc-m-m"> ¶</a></span></dt>
+<dd><p>导出为采用 Markdown 语法的文本文件。对于 ‘<samp class="samp">myfile.org</samp>’ ，Org 会导出为 ‘<samp class="samp">myfile.md</samp>’ ，且覆盖时不作警告。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dmd_002dexport_002das_002dmarkdown"></a>
+<a id="index-C_002dc-C_002dc-m-M"></a><span><kbd class="kbd">C-c C-e m M</kbd>（<code class="code">org-md-export-as-markdown</code>）<a class="copiable-link" href="#index-C_002dc-C_002dc-m-M"> ¶</a></span></dt>
+<dd><p>导出到临时缓冲区，不创建文件。
+</p>
+</dd>
+<dt><a id="index-C_002dc-C_002de-m-o"></a><span><kbd class="kbd">C-c C-e m o</kbd><a class="copiable-link" href="#index-C_002dc-C_002de-m-o"> ¶</a></span></dt>
+<dd><p>导出为采用 Markdown 语法的文本文件，然后将其打开。
+</p></dd>
+</dl>
+<a class="anchor" id="Header-and-sectioning-structure-_00281_0029"></a><h4 class="subheading" id="g_t_6807_9898_548c_5206_8282_7ed3_6784"><span>标题和分节结构<a class="copiable-link" href="#g_t_6807_9898_548c_5206_8282_7ed3_6784"> ¶</a></span></h4>
+<a class="index-entry-id" id="index-org_002dmd_002dheadline_002dstyle"></a>
+<p>根据 <code class="code">org-md-headline-style</code> 的设置，Markdown 导出可以生成 <em class="emph">atx</em> 和 <em class="emph">setext</em> 两种类型的标题。<em class="emph">setext</em> 将标题层级限制为两级，而 <em class="emph">atx</em> 将标题层级限制为六级。<em class="emph">mixed</em> 会以 <em class="emph">setext</em> 风格导出第一级和第二级标题，并将第三级到第六级标题导出为 <em class="emph">atx</em> 风格的标题。超出这些限制后，导出后端会将标题转换为列表。要在绝对上限之前限制标题层级，参见 <a class="ref" href="Export-Settings.html">导出设置</a>。
+</p>
+</div>
+<hr/>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a href="OpenDocument-Text-Export.html">OpenDocument Text 导出</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a href="LaTeX-Export.html">LaTeX 导出</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a href="Exporting.html">导出</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<script defer="True" src="search.js"></script></body>
+</html>

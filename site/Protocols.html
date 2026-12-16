@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>17.16 用于外部访问的协议 (Org 手册)</title>
+<meta content="Protocols (Org 手册)" name="description"/>
+<meta content="Protocols (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Miscellaneous.html" rel="up" title="Miscellaneous"/>
+<link href="Org-Crypt.html" rel="next" title="Org Crypt"/>
+<link href="TTY-Keys.html" rel="prev" title="TTY Keys"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Protocols.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="section-level-extent" id="Protocols">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Org-Crypt.html" rel="next">Org 加密（Org Crypt）</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="TTY-Keys.html" rel="prev">在 TTY 终端上使用 Org</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Miscellaneous.html" rel="up">杂项</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h3 class="section" id="g_t_7528_4e8e_5916_90e8_8bbf_95ee_7684_534f_8bae"><span>17.16 用于外部访问的协议<a class="copiable-link" href="#g_t_7528_4e8e_5916_90e8_8bbf_95ee_7684_534f_8bae"> ¶</a></span></h3>
+<a class="index-entry-id" id="index-protocols_002c-for-external-access-1"></a>
+<p>Org 协议（Org protocol）是一种从外部应用程序触发 Emacs 自定义动作的工具。任何支持以 URL 作为参数调用外部程序的应用程序都可以使用该功能。例如，你可以在网页浏览器中配置书签，将当前页面的链接发送给 Org，并使用捕获（Capture）功能据此创建一条笔记（参见 <a class="ref" href="Capture.html">捕获</a>）。你也可以创建一个书签，指示 Emacs 打开你正在浏览的远程网站对应的本地源文件。
+</p>
+<a class="index-entry-id" id="index-Org-protocol_002c-set_002dup"></a>
+<a class="index-entry-id" id="index-Installing-Org-protocol"></a>
+<p>为了在应用程序中使用 Org 协议，你需要将 ‘<samp class="samp">org-protocol://</samp>’ 注册为有效的协议处理程序（scheme-handler）。外部调用通过 ‘<samp class="samp">emacsclient</samp>’ 命令传递给 Emacs，因此你还需要确保 Emacs 服务器正在运行。更确切地说，当应用程序调用
+</p>
+<div class="example">
+<pre class="example-preformatted">emacsclient "org-protocol://PROTOCOL?key1=val1&amp;key2=val2"
+</pre></div>
+<p>Emacs 会使用参数 ‘<samp class="samp">(:key1 val1 :key2 val2)</samp>’ 调用与 <var class="var">PROTOCOL</var> 关联的处理程序。
+</p>
+<a class="index-entry-id" id="index-protocol_002c-new-protocol"></a>
+<a class="index-entry-id" id="index-defining-new-protocols"></a>
+<p>Org 协议自带三个预定义协议，将在后续小节中详细介绍。配置 <code class="code">org-protocol-protocol-alist</code> 即可定义你自己的协议。
+</p>
+<ul class="mini-toc">
+<li><a accesskey="1" href="The-store_002dlink-protocol.html"><code class="code">store-link</code> 协议</a></li>
+<li><a accesskey="2" href="The-capture-protocol.html"><code class="code">capture</code> 协议</a></li>
+<li><a accesskey="3" href="The-open_002dsource-protocol.html"><code class="code">open-source</code> 协议</a></li>
+</ul>
+</div>
+<script defer="True" src="search.js"></script></body>
+</html>

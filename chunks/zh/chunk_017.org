@@ -1,0 +1,298 @@
+** 工作量预估
+:PROPERTIES:
+:DESCRIPTION: 提前规划工作量。
+:ALT_TITLE: Effort Estimates
+:CUSTOM_ID: sec-effort-estimates
+:END:
+#+cindex: effort estimates
+#+cindex: @samp{EFFORT}, property
+#+vindex: org-effort-property
+
+如果你想非常细致地规划工作，或者需要提供包含预估工作量报价的方案，你可能需要为条目分配工作量预估。如果你同时还对工作进行计时，之后就可以将计划的工作量与实际工作时间进行对比，这是改进规划预估的绝佳方式。
+
+工作量预估存储在特殊属性 =EFFORT= 中。支持多种格式，例如 =3:12=、=1:23:45= 或 =1d3h5min=；有关格式的详细信息，请参阅文件 =org-duration.el=。
+
+你可以使用以下命令为条目设置工作量：
+
+- {{{kbd(C-c C-x e)}}}  (~org-set-effort~) ::
+
+  #+kindex: C-c C-x e
+  #+findex: org-set-effort
+  为当前条目设置工作量预估。如果带有前缀参数，则将其设置为下一个允许的值——见下文。该命令也可以在议程中按 {{{kbd(e)}}} 键调用。
+
+- {{{kbd(C-c C-x C-e)}}} (~org-clock-modify-effort-estimate~) ::
+
+  #+kindex: C-c C-x C-e
+  #+findex: org-clock-modify-effort-estimate
+  修改当前正在计时的条目的工作量预估。
+
+显然，处理工作量预估的最佳方式是通过列视图（参见 [[#sec-column-view]]）。你应该首先为工作量预估设置一组离散值，并配置一个 =COLUMNS= 格式，将这些值与计时总和（如果你需要对时间进行计时）一起显示。对于特定的缓冲区，你可以使用：
+
+#+begin_example
+,#+PROPERTY: Effort_ALL 0 0:10 0:30 1:00 2:00 3:00 4:00 5:00 6:00 7:00
+,#+COLUMNS: %40ITEM(Task) %17Effort(Estimated Effort){:} %CLOCKSUM
+#+end_example
+
+#+texinfo: @noindent
+#+vindex: org-global-properties
+#+vindex: org-columns-default-format
+或者，更好的做法是通过自定义变量 ~org-global-properties~ 和 ~org-columns-default-format~ 来全局设置这些值。特别是如果你也想在议程中使用此设置，建议采用全局设置。
+
+之后，为各个项目分配预估值的方法是切换到列模式，并使用 {{{kbd(S-RIGHT)}}} 和 {{{kbd(S-LEFT)}}} 来更改值。你输入的值会立即在层级结构中汇总求和。在相邻的列中，会显示已计时的时间。
+
+#+vindex: org-agenda-columns-add-appointments-to-effort-sum
+如果你在每日/每周议程中切换到列视图，工作量列会汇总每一天的预估工作量[fn:: 请注意在扁平列表中汇总层级数据的陷阱（参见 [[#sec-agenda-column-view]]）。]，你可以利用它来在日程中寻找可用空档。为了了解当天已安排的全部时段概览，你可以设置选项 ~org-agenda-columns-add-appointments-to-effort-sum~。这样一来，当天在指定时间间隔内发生的约会也会被计入当天的负荷预估中。
+
+工作量预估还可用于通过议程中的 {{{kbd(/)}}} 键触发的二次议程过滤（参见 [[#sec-agenda-commands]]）。如果你统一定义了这些工作量预估，只需按两三下键即可将列表缩小到适合某个可用时间段的事项。
+
+** 使用相对计时器做笔记
+:PROPERTIES:
+:DESCRIPTION: 配合运行中的计时器做笔记。
+:ALT_TITLE: Timers
+:END:
+#+cindex: relative timer
+#+cindex: countdown timer
+
+Org 提供两种类型的计时器。一种是正向计数的相对计时器，例如在会议或观看视频期间做笔记时非常有用。另一种是倒计时器。
+
+相对计时器和倒计时器分别通过不同的命令启动。
+
+- {{{kbd(C-c C-x 0)}}} (~org-timer-start~) ::
+
+  #+kindex: C-c C-x 0
+  #+findex: org-timer-start
+  启动或重置相对计时器。默认情况下，计时器设为 0。当带有 {{{kbd(C-u)}}} 前缀参数调用时，会提示用户输入一个起始偏移量。提示默认值将采用光标位置处的计时器字符串（如果有），从而提供了一种在过程中断后重新开始做笔记的便捷方式。当带有双重前缀参数 {{{kbd(C-u C-u)}}} 调用时，会将活动选区内的所有计时器字符串按一定数值进行调整。如果计时器未能在完全正确的时刻启动，可用此功能修正计时器字符串。
+
+- {{{kbd(C-c C-x ;)}}} (~org-timer-set-timer~) ::
+
+  #+kindex: C-c C-x ;
+  #+findex: org-timer-set-timer
+  #+vindex: org-timer-default-timer
+  启动倒计时器。系统会提示用户输入持续时间。~org-timer-default-timer~ 用于设置默认的倒计时值。提供数字前缀参数可以覆盖此默认值。在议程缓冲区中，该命令也可通过 {{{kbd(;)}}} 键使用。
+
+一旦启动，相对计时器和倒计时器均通过相同的命令进行控制。
+
+- {{{kbd(C-c C-x .)}}} (~org-timer~) ::
+
+  #+kindex: C-c C-x .
+  #+findex: org-timer
+  向缓冲区插入一个相对时间。第一次使用此命令时，计时器会启动。使用前缀参数则会重启计时器。
+
+- {{{kbd(C-c C-x -)}}} (~org-timer-item~) ::
+
+  #+kindex: C-c C-x -
+  #+findex: org-timer-item
+  插入一个带有当前相对时间的描述列表项。如果带有前缀参数，会先将计时器重置为 0。
+
+- {{{kbd(M-RET)}}} (~org-insert-heading~) ::
+
+  #+kindex: M-RET
+  #+findex: org-insert-heading
+  一旦计时器列表开始，你也可以使用 {{{kbd(M-RET)}}} 插入新的计时器列表项。
+
+- {{{kbd(C-c C-x \,)}}} (~org-timer-pause-or-continue~) ::
+
+  #+kindex: C-c C-x ,
+  #+findex: org-timer-pause-or-continue
+  暂停计时器，如果计时器已暂停则继续计时。
+
+- {{{kbd(C-c C-x _)}}} (~org-timer-stop~) ::
+
+  #+kindex: C-c C-x _
+  #+findex: org-timer-stop
+  停止计时器。在此之后，你只能启动一个新的计时器，而不能继续旧的计时器。此命令还会将计时器从模式行中移除。
+
+* 归类（Refile）与归档
+:PROPERTIES:
+:DESCRIPTION: 轻松移动和复制信息。
+:ALT_TITLE: Refiling and Archiving
+:END:
+#+cindex: refiling notes
+#+cindex: copying notes
+#+cindex: archiving
+
+一旦信息进入系统中，就可能需要对其进行移动整理。Org 为此提供了归类（Refile）、复制（Copy）和归档（Archive）命令。归类和复制有助于移动和复制大纲。归档则有助于保持系统的精简与快速。
+
+** 归类与复制
+:PROPERTIES:
+:DESCRIPTION: 将树从一个位置移动或复制到另一个位置。
+:ALT_TITLE: Refile and Copy
+:CUSTOM_ID: sec-refile-and-copy
+:END:
+#+cindex: refiling notes
+#+cindex: copying notes
+
+在审阅捕获的数据时，你可能希望将某些条目归类（Refile）或复制到不同的列表中，例如放入某个项目里。剪切、查找正确位置然后再粘贴笔记非常繁琐。为了简化这一过程，你可以使用以下专用命令：
+
+- {{{kbd(C-c C-w)}}} (~org-refile~) ::
+
+  #+kindex: C-c C-w
+  #+findex: org-refile
+  #+vindex: org-reverse-note-order
+  #+vindex: org-refile-targets
+  #+vindex: org-refile-use-outline-path
+  #+vindex: org-outline-path-complete-in-steps
+  #+vindex: org-refile-allow-creating-parent-nodes
+  #+vindex: org-log-refile
+  归类光标位置（Point）处的条目或选区。该命令会提供可供归类的目标位置，并让你通过补全进行选择。该条目（或选区中的所有条目）会作为子条目归类到目标标题之下。根据 ~org-reverse-note-order~ 的设置，它会成为第一个或最后一个子条目。
+
+  默认情况下，当前缓冲区中的所有一级标题都会被视为目标，但你也可以跨多个文件进行更复杂的定义。有关详情，请参阅变量 ~org-refile-targets~。如果你希望沿大纲路径通过类似文件路径的补全方式选择位置，请参阅变量 ~org-refile-use-outline-path~ 和 ~org-outline-path-complete-in-steps~。如果你希望在归类时能够即时创建新节点作为新的父节点，请查看变量 ~org-refile-allow-creating-parent-nodes~。当设置了变量 ~org-log-refile~[fn:: 请注意相应的 =STARTUP= 选项 =logrefile=、=lognoterefile= 和 =nologrefile=。] 时，每次归类条目都会记录一个时间戳或一条笔记。
+
+- {{{kbd(C-u C-c C-w)}}} ::
+
+  #+kindex: C-u C-c C-w
+  使用归类界面跳转到某个标题。
+
+- {{{kbd(C-u C-u C-c C-w)}}} (~org-refile-goto-last-stored~) ::
+
+  #+kindex: C-u C-u C-c C-w
+  #+findex: org-refile-goto-last-stored
+  跳转到 ~org-refile~ 上次将子树移动到的位置。
+
+- {{{kbd(C-2 C-c C-w)}}} ::
+
+  #+kindex: C-2 C-c C-w
+  作为当前正在计时的条目的子项进行归类。
+
+- {{{kbd(C-3 C-c C-w)}}} ::
+
+  #+kindex: C-3 C-c C-w
+  #+vindex: org-refile-keep
+  归类并将原条目保留在原位。另请参阅 ~org-refile-keep~ 以将其设为默认行为，并注意这可能会导致重复的 =ID= 属性。
+
+- {{{kbd(C-0 C-c C-w)}}} 或 {{{kbd(C-u C-u C-u C-c C-w)}}} (~org-refile-cache-clear~) ::
+
+  #+kindex: C-u C-u C-u C-c C-w
+  #+kindex: C-0 C-c C-w
+  #+findex: org-refile-cache-clear
+  #+vindex: org-refile-use-cache
+  清除目标缓存。可以通过设置 ~org-refile-use-cache~ 来开启归类目标缓存。为了让该命令识别新的可用目标，你必须使用此命令清除缓存。
+
+- {{{kbd(C-c M-w)}}} (~org-refile-copy~) ::
+
+  #+kindex: C-c M-w
+  #+findex: org-refile-copy
+  复制的工作方式与归类相同，只是原始笔记不会被删除。
+
+- {{{kbd(C-c C-M-w)}}} (~org-refile-reverse~) ::
+
+  #+kindex: C-c C-M-w
+  #+findex: org-refile-reverse
+  工作方式与归类相同，只是它会临时反转 ~org-reverse-note-order~ 的值在当前缓冲区中的适用方式。因此，如果 ~org-refile~ 本来会将条目作为最后一项追加到目标标题下，那么 ~org-refile-reverse~ 会将其作为第一项前置插入，反之亦然。
+
+** 归档
+:PROPERTIES:
+:DESCRIPTION: 如何处理已完成的项目。
+:ALT_TITLE: Archiving
+:END:
+#+cindex: archiving
+
+当由（子）树表示的项目完成时，你可能希望将这棵树移出视线，并使其不再出现在议程中。归档对于保持工作文件精简以及加快议程视图构建等全局搜索的速度非常重要。
+
+- {{{kbd(C-c C-x C-a)}}} (~org-archive-subtree-default~) ::
+
+  #+kindex: C-c C-x C-a
+  #+findex: org-archive-subtree-default
+  #+vindex: org-archive-default-command
+  使用变量 ~org-archive-default-command~ 中指定的命令归档当前条目。
+
+*** 将树移动到归档文件
+:PROPERTIES:
+:DESCRIPTION: 将树移动到归档文件。
+:ALT_TITLE: Moving subtrees
+:CUSTOM_ID: sec-moving-subtrees
+:END:
+#+cindex: external archiving
+
+最常见的归档操作是将项目树移动到另一个被称为归档文件的文件中。
+
+- {{{kbd(C-c C-x C-s)}}} 或简写 {{{kbd(C-c $)}}} (~org-archive-subtree~) ::
+
+  #+kindex: C-c C-x C-s
+  #+kindex: C-c $
+  #+findex: org-archive-subtree
+  #+vindex: org-archive-location
+  将从光标位置开始的子树归档到 ~org-archive-location~ 指定的位置。
+
+- {{{kbd(C-u C-c C-x C-s)}}} ::
+
+  #+kindex: C-u C-c C-x C-s
+  检查当前标题的任意直接子标题是否可以移动到归档中。为此，会检查每个子树中是否存在未关闭的 TODO 条目。如果未找到，该命令会提示将其移动到归档位置。如果调用此命令时光标位置 /不在/ 标题上，则检查所有一级树。
+
+- {{{kbd(C-u C-u C-c C-x C-s)}}} ::
+
+  #+kindex: C-u C-u C-c C-x C-s
+  与上述相同，但检查的是子树中的时间戳而非 TODO 条目。如果子树 /确实/ 包含时间戳且该时间戳在过去，命令会提示归档该子树。
+
+#+cindex: archive locations
+默认的归档位置是与当前文件位于同一目录下的文件，其文件名通过在当前文件名后追加 =_archive= 生成。你还可以选择将归档条目归类到哪个标题下，并且可以将其添加到文件中的日期树（datetree）里。有关如何指定文件和标题的信息与示例，请参阅变量 ~org-archive-location~ 的文档字符串。
+
+还有一种用于设置该变量的缓冲区内选项，例如：
+
+#+cindex: @samp{ARCHIVE}, keyword
+: #+ARCHIVE: %s_done::
+
+#+cindex: ARCHIVE, property
+如果你希望为单个条目或（子）树设置特殊的归档位置，请为该条目赋予一个值为目标位置的 =ARCHIVE= 属性（参见 [[#sec-properties-and-columns]]）。
+
+#+vindex: org-archive-save-context-info
+移动子树时，它会获得若干特殊属性，用于记录条目来源文件、大纲路径、归档时间等上下文信息。配置变量 ~org-archive-save-context-info~ 可调整所添加信息的数量。
+
+#+vindex: org-archive-subtree-save-file-p
+当 ~org-archive-subtree-save-file-p~ 为非 ~nil~ 时，保存目标归档缓冲区。
+
+*** 内部归档
+:PROPERTIES:
+:DESCRIPTION: 停用某棵树但将其保留在文件中。
+:ALT_TITLE: Internal archiving
+:CUSTOM_ID: sec-internal-archiving
+:END:
+
+#+cindex: @samp{ARCHIVE}, tag
+如果你只想针对议程视图停用某些子树，而不将它们移动到其他文件中，可以使用 =ARCHIVE= 标签。
+
+带有 =ARCHIVE= 标签的标题（参见 [[#sec-tags]]）会保留在大纲树中的原位，但会表现出以下行为：
+
+-
+  #+vindex: org-cycle-open-archived-trees
+  当你尝试使用可见性循环命令（参见 [[#sec-visibility-cycling]]）展开它时，它不会打开。你可以使用 {{{kbd(C-c C-TAB)}}} 强制循环展开已归档的子树，或者通过设置选项 ~org-cycle-open-archived-trees~ 来实现。此外，像 ~org-fold-show-all~ 这样的常规大纲命令也会打开已归档的子树。
+
+-
+  #+vindex: org-sparse-tree-open-archived-trees
+  在构建稀疏树（参见 [[#sec-sparse-trees]]）期间，已归档子树中的匹配项不会被展开显示，除非你配置了选项 ~org-sparse-tree-open-archived-trees~。
+
+-
+  #+vindex: org-agenda-skip-archived-trees
+  在构建议程视图（参见 [[#sec-agenda-views]]）期间，已归档树的内容会被忽略，除非你配置了选项 ~org-agenda-skip-archived-trees~，在这种情况下这些树将始终被包含。在议程中，你可以按 {{{kbd(v a)}}} 来临时包含归档内容。
+
+-
+  #+vindex: org-export-with-archived-trees
+  已归档的树不会被导出（参见 [[#sec-exporting]]），仅导出其标题。可使用变量 ~org-export-with-archived-trees~ 配置具体细节。
+
+-
+  #+vindex: org-columns-skip-archived-trees
+  除非将变量 ~org-columns-skip-archived-trees~ 配置为 ~nil~，否则已归档的树将被排除在列视图之外。
+
+以下命令有助于管理 =ARCHIVE= 标签：
+
+- {{{kbd(C-c C-x a)}}} (~org-toggle-archive-tag~) ::
+
+  #+kindex: C-c C-x a
+  #+findex: org-toggle-archive-tag
+  为当前标题切换归档标签。设置该标签后，标题会变为阴影样式（Face），其下的子树也会被隐藏。
+
+- {{{kbd(C-u C-c C-x a)}}} ::
+
+  #+kindex: C-u C-c C-x a
+  检查当前标题的任意直接子标题是否应该归档。为此，会检查每个子树中是否存在未关闭的 TODO 条目。如果未找到，命令会提示为该子标题设置 =ARCHIVE= 标签。如果调用此命令时光标位置 /不在/ 标题上，则检查所有一级树。
+
+- {{{kbd(C-c C-TAB)}}} (~org-cycle-force-archived~) ::
+
+  #+kindex: C-c C-TAB
+  即使树带有 =ARCHIVE= 标签，也对其进行循环折叠/展开。
+
+- {{{kbd(C-c C-x A)}}} (~org-archive-to-archive-sibling~) ::
+
+  #+kindex: C-c C-x A
+  #+findex: org-archive-to-archive-sibling
+  将当前条目移动到 /归档同级节点/（Archive Sibling）。这是该条目的一个同级节点，标题为 =Archive= 并带有归档标签。该条目会成为该同级节点的子项，从而保留了大量原有上下文，包括继承的标签和在大纲中的大致位置。

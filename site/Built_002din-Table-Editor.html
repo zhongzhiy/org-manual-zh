@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>3.1 内置表格编辑器 (Org 手册)</title>
+<meta content="Built-in Table Editor (Org 手册)" name="description"/>
+<meta content="Built-in Table Editor (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Tables.html" rel="up" title="Tables"/>
+<link href="Column-Width-and-Alignment.html" rel="next" title="Column Width and Alignment"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+kbd.key {font-style: normal}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Built_002din-Table-Editor.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="section-level-extent" id="Built_002din-Table-Editor">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Column-Width-and-Alignment.html" rel="next">列宽与对齐</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Tables.html" rel="up">表格</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h3 class="section" id="g_t_5185_7f6e_8868_683c_7f16_8f91_5668"><span>3.1 内置表格编辑器<a class="copiable-link" href="#g_t_5185_7f6e_8868_683c_7f16_8f91_5668"> ¶</a></span></h3>
+<a class="index-entry-id" id="index-table-editor_002c-built_002din"></a>
+<a class="index-entry-id" id="index-header-lines_002c-in-tables"></a>
+<a class="index-entry-id" id="index-horizontal-rule_002c-in-tables"></a>
+<a class="index-entry-id" id="index-row-separator_002c-in-tables"></a>
+<a class="index-entry-id" id="index-table-syntax"></a>
+<p>Org 让用纯 ASCII 排版表格变得十分轻松。任何以 ‘<samp class="samp">|</samp>’ 作为第一个非空白字符的行都被视为表格的一部分。‘<samp class="samp">|</samp>’ 也是列分隔符<a class="footnote" href="#FOOT17" id="DOCF17"><sup>17</sup></a>。此外，以 ‘<samp class="samp">|-</samp>’ 开头的行是水平分隔线，用于显式地分隔行。第一条水平分隔线之前的行是表头行。一个表格可能如下所示：
+</p>
+<div class="example">
+<pre class="example-preformatted">| Name  | Phone | Age |
+|-------+-------+-----|
+| Peter |  1234 |  17 |
+| Anna  |  4321 |  25 |
+</pre></div>
+<p>每次在表格内部按 <kbd class="kbd"><kbd class="key">TAB</kbd></kbd>、<kbd class="kbd"><kbd class="key">RET</kbd></kbd> 或 <kbd class="kbd">C-c C-c</kbd> 时，表格都会自动重新对齐。<kbd class="kbd"><kbd class="key">TAB</kbd></kbd> 还会移动到下一个字段——<kbd class="kbd"><kbd class="key">RET</kbd></kbd> 移动到下一行——并在表格末尾或水平分隔线之前创建新行。表格的缩进由第一行决定。水平分隔线会在每次重新对齐时自动扩展以跨越整个表格宽度。因此，要创建上述表格，你只需输入
+</p>
+<div class="example">
+<pre class="example-preformatted">|Name|Phone|Age|
+|-
+</pre></div>
+<p>然后按 <kbd class="kbd"><kbd class="key">TAB</kbd></kbd> 来对齐表格并开始填写字段。更快的方法是输入 ‘<samp class="samp">|Name|Phone|Age</samp>’ 后紧接着按 <kbd class="kbd">C-c <kbd class="key">RET</kbd></kbd>。
+</p>
+<p>在向字段中输入文本时，Org 会以特殊方式处理 <kbd class="kbd"><kbd class="key">DEL</kbd></kbd>、<kbd class="kbd">Backspace</kbd> 以及所有字符键，使得插入和删除操作不会导致其他字段发生偏移。此外，在用 <kbd class="kbd"><kbd class="key">TAB</kbd></kbd>、<kbd class="kbd">S-<kbd class="key">TAB</kbd></kbd> 或 <kbd class="kbd"><kbd class="key">RET</kbd></kbd> 将光标位置移动到新字段后 <em class="emph">立即</em> 输入内容时，该字段会自动清空。如果这种行为对你来说过于不可预测，可以配置 <code class="code">org-table-auto-blank-field</code> 选项。
+</p>
+<a class="anchor" id="Creation-and-conversion"></a><h4 class="subheading" id="g_t_521b_5efa_4e0e_8f6c_6362"><span>创建与转换<a class="copiable-link" href="#g_t_521b_5efa_4e0e_8f6c_6362"> ¶</a></span></h4>
+<dl class="table">
+<dt><a class="index-entry-id" id="index-org_002dtable_002dcreate_002dor_002dconvert_002dfrom_002dregion"></a>
+<a id="index-C_002dc-_007c"></a><span><kbd class="kbd">C-c |</kbd> (<code class="code">org-table-create-or-convert-from-region</code>)<a class="copiable-link" href="#index-C_002dc-_007c"> ¶</a></span></dt>
+<dd><p>将活动选区转换为表格。如果每一行都包含至少一个 <kbd class="kbd"><kbd class="key">TAB</kbd></kbd> 字符，该函数会假定内容以制表符分隔。如果每一行都包含逗号，则会假定为逗号分隔值（CSV）。否则，将按空白字符将行拆分为字段。你可以使用前缀参数强制指定特定的分隔符：<kbd class="kbd">C-u</kbd> 强制使用 CSV，<kbd class="kbd">C-u C-u</kbd> 强制使用 <kbd class="kbd"><kbd class="key">TAB</kbd></kbd>，<kbd class="kbd">C-u C-u C-u</kbd> 会提示输入一个正则表达式来匹配分隔符，而数字参数 N 表示以至少 N 个连续空格或 <kbd class="kbd"><kbd class="key">TAB</kbd></kbd> 作为分隔符。
+</p>
+<p>如果没有活动选区，此命令会创建一个空的 Org 表格。不过直接开始输入会更简单，例如 <kbd class="kbd">| N a m e | P h o n e | A g e <kbd class="key">RET</kbd> | - <kbd class="key">TAB</kbd></kbd>。
+</p></dd>
+</dl>
+<a class="anchor" id="Re_002daligning-and-field-motion"></a><h4 class="subheading" id="g_t_91cd_65b0_5bf9_9f50_4e0e_5b57_6bb5_79fb_52a8"><span>重新对齐与字段移动<a class="copiable-link" href="#g_t_91cd_65b0_5bf9_9f50_4e0e_5b57_6bb5_79fb_52a8"> ¶</a></span></h4>
+<dl class="table">
+<dt><a class="index-entry-id" id="index-org_002dtable_002dalign"></a>
+<a id="index-C_002dc-C_002dc-1"></a><span><kbd class="kbd">C-c C-c</kbd> (<code class="code">org-table-align</code>)<a class="copiable-link" href="#index-C_002dc-C_002dc-1"> ¶</a></span></dt>
+<dd><p>重新对齐表格而不移动光标位置。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dtable_002dnext_002dfield"></a>
+<a id="index-TAB-3"></a><span><kbd class="kbd"><kbd class="key">TAB</kbd></kbd> (<code class="code">org-table-next-field</code>)<a class="copiable-link" href="#index-TAB-3"> ¶</a></span></dt>
+<dd><p>重新对齐表格，并移动到下一个字段。必要时会创建新行。
+</p>
+</dd>
+<dt><a id="index-org_002dtable_002dblank_002dfield"></a><span><kbd class="kbd">M-x org-table-blank-field</kbd><a class="copiable-link" href="#index-org_002dtable_002dblank_002dfield"> ¶</a></span></dt>
+<dd><p>清空当前表格字段或活动选区。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dtable_002dprevious_002dfield"></a>
+<a id="index-S_002dTAB-1"></a><span><kbd class="kbd">S-<kbd class="key">TAB</kbd></kbd> (<code class="code">org-table-previous-field</code>)<a class="copiable-link" href="#index-S_002dTAB-1"> ¶</a></span></dt>
+<dd><p>重新对齐，并移动到上一个字段。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dtable_002dnext_002drow"></a>
+<a id="index-RET"></a><span><kbd class="kbd"><kbd class="key">RET</kbd></kbd> (<code class="code">org-table-next-row</code>)<a class="copiable-link" href="#index-RET"> ¶</a></span></dt>
+<dd><p>重新对齐表格并向下移动到下一行。必要时会创建新行。在行首或行尾时，<kbd class="kbd"><kbd class="key">RET</kbd></kbd> 仍会插入一个新行，因此可用于拆分表格。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dtable_002dbeginning_002dof_002dfield"></a>
+<a id="index-M_002da"></a><span><kbd class="kbd">M-a</kbd> (<code class="code">org-table-beginning-of-field</code>)<a class="copiable-link" href="#index-M_002da"> ¶</a></span></dt>
+<dd><p>移动到当前表格字段的开头，或移动到上一个字段。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dtable_002dend_002dof_002dfield"></a>
+<a id="index-M_002de"></a><span><kbd class="kbd">M-e</kbd> (<code class="code">org-table-end-of-field</code>)<a class="copiable-link" href="#index-M_002de"> ¶</a></span></dt>
+<dd><p>移动到当前表格字段的末尾，或移动到下一个字段。
+</p></dd>
+</dl>
+<a class="anchor" id="Column-and-row-editing"></a><h4 class="subheading" id="g_t_5217_4e0e_884c_7f16_8f91"><span>列与行编辑<a class="copiable-link" href="#g_t_5217_4e0e_884c_7f16_8f91"> ¶</a></span></h4>
+<dl class="table">
+<dt><a class="index-entry-id" id="index-org_002dtable_002dmove_002dcolumn_002dleft"></a>
+<a id="index-M_002dLEFT-2"></a><span><kbd class="kbd">M-<kbd class="key">LEFT</kbd></kbd> (<code class="code">org-table-move-column-left</code>)<a class="copiable-link" href="#index-M_002dLEFT-2"> ¶</a></span></dt>
+<dd><p>将当前列向左移动。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dtable_002dmove_002dcolumn_002dright"></a>
+<a id="index-M_002dRIGHT-2"></a><span><kbd class="kbd">M-<kbd class="key">RIGHT</kbd></kbd> (<code class="code">org-table-move-column-right</code>)<a class="copiable-link" href="#index-M_002dRIGHT-2"> ¶</a></span></dt>
+<dd><p>将当前列向右移动。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dtable_002ddelete_002dcolumn"></a>
+<a id="index-M_002dS_002dLEFT-2"></a><span><kbd class="kbd">M-S-<kbd class="key">LEFT</kbd></kbd> (<code class="code">org-table-delete-column</code>)<a class="copiable-link" href="#index-M_002dS_002dLEFT-2"> ¶</a></span></dt>
+<dd><p>删除（Kill）当前列。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dtable_002dinsert_002dcolumn"></a>
+<a id="index-M_002dS_002dRIGHT-2"></a><span><kbd class="kbd">M-S-<kbd class="key">RIGHT</kbd></kbd> (<code class="code">org-table-insert-column</code>)<a class="copiable-link" href="#index-M_002dS_002dRIGHT-2"> ¶</a></span></dt>
+<dd><p>在光标位置插入新列。将当前列以及该列右侧的所有单元格向右移动。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dtable_002dmove_002drow_002dup"></a>
+<a id="index-M_002dUP-2"></a><span><kbd class="kbd">M-<kbd class="key">UP</kbd></kbd> (<code class="code">org-table-move-row-up</code>)<a class="copiable-link" href="#index-M_002dUP-2"> ¶</a></span></dt>
+<dd><p>将当前行向上移动。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dtable_002dmove_002drow_002ddown"></a>
+<a id="index-M_002dDOWN-2"></a><span><kbd class="kbd">M-<kbd class="key">DOWN</kbd></kbd> (<code class="code">org-table-move-row-down</code>)<a class="copiable-link" href="#index-M_002dDOWN-2"> ¶</a></span></dt>
+<dd><p>将当前行向下移动。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dtable_002dkill_002drow"></a>
+<a id="index-M_002dS_002dUP"></a><span><kbd class="kbd">M-S-<kbd class="key">UP</kbd></kbd> (<code class="code">org-table-kill-row</code>)<a class="copiable-link" href="#index-M_002dS_002dUP"> ¶</a></span></dt>
+<dd><p>删除（Kill）当前行或水平分隔线。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dtable_002dmove_002dcell_002dup"></a>
+<a id="index-S_002dUP-1"></a><span><kbd class="kbd">S-<kbd class="key">UP</kbd></kbd> (<code class="code">org-table-move-cell-up</code>)<a class="copiable-link" href="#index-S_002dUP-1"> ¶</a></span></dt>
+<dd><p>通过与相邻单元格交换，将单元格向上移动。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dtable_002dmove_002dcell_002ddown"></a>
+<a id="index-S_002dDOWN-1"></a><span><kbd class="kbd">S-<kbd class="key">DOWN</kbd></kbd> (<code class="code">org-table-move-cell-down</code>)<a class="copiable-link" href="#index-S_002dDOWN-1"> ¶</a></span></dt>
+<dd><p>通过与相邻单元格交换，将单元格向下移动。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dtable_002dmove_002dcell_002dleft"></a>
+<a id="index-S_002dLEFT-1"></a><span><kbd class="kbd">S-<kbd class="key">LEFT</kbd></kbd> (<code class="code">org-table-move-cell-left</code>)<a class="copiable-link" href="#index-S_002dLEFT-1"> ¶</a></span></dt>
+<dd><p>通过与相邻单元格交换，将单元格向左移动。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dtable_002dmove_002dcell_002dright"></a>
+<a id="index-S_002dRIGHT-1"></a><span><kbd class="kbd">S-<kbd class="key">RIGHT</kbd></kbd> (<code class="code">org-table-move-cell-right</code>)<a class="copiable-link" href="#index-S_002dRIGHT-1"> ¶</a></span></dt>
+<dd><p>通过与相邻单元格交换，将单元格向右移动。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dtable_002dinsert_002drow"></a>
+<a id="index-M_002dS_002dDOWN"></a><span><kbd class="kbd">M-S-<kbd class="key">DOWN</kbd></kbd> (<code class="code">org-table-insert-row</code>)<a class="copiable-link" href="#index-M_002dS_002dDOWN"> ¶</a></span></dt>
+<dd><p>在当前行上方插入新行。带前缀参数时，则在当前行下方创建新行。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dtable_002dinsert_002dhline"></a>
+<a id="index-C_002dc-_002d-1"></a><span><kbd class="kbd">C-c -</kbd> (<code class="code">org-table-insert-hline</code>)<a class="copiable-link" href="#index-C_002dc-_002d-1"> ¶</a></span></dt>
+<dd><p>在当前行下方插入一条水平分隔线。带前缀参数时，则在当前行上方创建。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dtable_002dhline_002dand_002dmove"></a>
+<a id="index-C_002dc-RET"></a><span><kbd class="kbd">C-c <kbd class="key">RET</kbd></kbd> (<code class="code">org-table-hline-and-move</code>)<a class="copiable-link" href="#index-C_002dc-RET"> ¶</a></span></dt>
+<dd><p>在当前行下方插入一条水平分隔线，并将光标位置移动到该分隔线下方的新行中。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dtable_002dsort_002dlines"></a>
+<a id="index-C_002dc-_005e-2"></a><span><kbd class="kbd">C-c ^</kbd> (<code class="code">org-table-sort-lines</code>)<a class="copiable-link" href="#index-C_002dc-_005e-2"> ¶</a></span></dt>
+<dd><p>对选区中的表格行进行排序。光标位置所在的列即为排序依据的列，而行范围则是最近的水平分隔线之间的范围，或是整个表格。如果光标位置在第一列之前，系统会提示你输入排序列。如果有活动选区，则标记（Mark）指定首行和排序列，而光标位置应位于要包含在排序中的最后一行。该命令会提示选择排序类型：按字母顺序、按数字顺序或按时间顺序。你可以按正序或逆序排序，也可以提供自己的键提取函数和比较函数。带前缀参数调用时，按字母排序区分大小写。
+</p></dd>
+</dl>
+<a class="anchor" id="Regions"></a><h4 class="subheading" id="g_t_9009_533a"><span>选区<a class="copiable-link" href="#g_t_9009_533a"> ¶</a></span></h4>
+<dl class="table">
+<dt><a class="index-entry-id" id="index-org_002dtable_002dcopy_002dregion"></a>
+<a id="index-C_002dc-C_002dx-M_002dw-1"></a><span><kbd class="kbd">C-c C-x M-w</kbd> (<code class="code">org-table-copy-region</code>)<a class="copiable-link" href="#index-C_002dc-C_002dx-M_002dw-1"> ¶</a></span></dt>
+<dd><p>将表格中的矩形区域复制到专用剪贴板。光标位置（Point）与标记（Mark）决定该矩形的边界字段。如果没有活动选区，则仅复制当前字段。此过程会忽略水平分隔线。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dtable_002dcut_002dregion"></a>
+<a id="index-C_002dc-C_002dx-C_002dw-1"></a><span><kbd class="kbd">C-c C-x C-w</kbd> (<code class="code">org-table-cut-region</code>)<a class="copiable-link" href="#index-C_002dc-C_002dx-C_002dw-1"> ¶</a></span></dt>
+<dd><p>将表格中的矩形区域复制到专用剪贴板，并清空该矩形中的所有字段。即执行“剪切”操作。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dtable_002dpaste_002drectangle"></a>
+<a id="index-C_002dc-C_002dx-C_002dy-1"></a><span><kbd class="kbd">C-c C-x C-y</kbd> (<code class="code">org-table-paste-rectangle</code>)<a class="copiable-link" href="#index-C_002dc-C_002dx-C_002dy-1"> ¶</a></span></dt>
+<dd><p>将矩形区域粘贴到表格中。矩形的左上角将落在当前字段中，所有涉及的字段都会被覆盖。如果矩形无法放入当前表格中，表格会根据需要自动扩大。此过程会忽略水平分隔线。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dtable_002dwrap_002dregion"></a>
+<a id="index-M_002dRET-2"></a><span><kbd class="kbd">M-<kbd class="key">RET</kbd></kbd> (<code class="code">org-table-wrap-region</code>)<a class="copiable-link" href="#index-M_002dRET-2"> ¶</a></span></dt>
+<dd><p>在光标位置拆分当前字段，并将剩余部分移至下一行。如果存在活动选区，且光标位置和标记位于同一列中，则该列中的文本会按给定行数以最小宽度自动换行。可以使用数字前缀参数来更改所需行数。如果没有选区但指定了前缀参数，当前字段会被清空，并将其内容追加到上方的字段中。
+</p></dd>
+</dl>
+<a class="anchor" id="Calculations"></a><h4 class="subheading" id="g_t_8ba1_7b97"><span>计算<a class="copiable-link" href="#g_t_8ba1_7b97"> ¶</a></span></h4>
+<a class="index-entry-id" id="index-formula_002c-in-tables"></a>
+<a class="index-entry-id" id="index-calculations_002c-in-tables"></a>
+<dl class="table">
+<dt><a class="index-entry-id" id="index-org_002dtable_002dsum"></a>
+<a id="index-C_002dc-_002b"></a><span><kbd class="kbd">C-c +</kbd> (<code class="code">org-table-sum</code>)<a class="copiable-link" href="#index-C_002dc-_002b"> ¶</a></span></dt>
+<dd><p>对当前列中或活动选区所定义矩形内的数字求和。结果显示在回显区（echo area）中，并可使用 <kbd class="kbd">C-y</kbd> 插入。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dtable_002dcopy_002ddown"></a>
+<a class="index-entry-id" id="index-org_002dtable_002dcopy_002dincrement"></a>
+<a id="index-S_002dRET"></a><span><kbd class="kbd">S-<kbd class="key">RET</kbd></kbd> (<code class="code">org-table-copy-down</code>)<a class="copiable-link" href="#index-S_002dRET"> ¶</a></span></dt>
+<dd><p>当当前字段为空时，从上方第一个非空字段复制内容。当它不为空时，将当前字段向下复制到下一行，并随之一同移动光标位置。
+</p>
+<p>根据变量 <code class="code">org-table-copy-increment</code> 的设置，整数和时间戳字段值，以及带有整数前缀或后缀的字段，在复制时可以自动递增。此外，使用 <code class="code">0</code> 作为前缀参数可以临时禁用递增。
+</p>
+<p>此按键也会被 Shift 选择（shift-selection）及相关模式使用（参见 <a class="ref" href="Conflicts.html">与 Org 模式冲突的包</a>）。
+</p></dd>
+</dl>
+<a class="anchor" id="Miscellaneous-_00281_0029"></a><h4 class="subheading" id="g_t_6742_9879-1"><span>杂项<a class="copiable-link" href="#g_t_6742_9879-1"> ¶</a></span></h4>
+<dl class="table">
+<dt><a class="index-entry-id" id="index-org_002dtable_002dedit_002dfield"></a>
+<a id="index-C_002dc-_0060"></a><span><kbd class="kbd">C-c `</kbd> (<code class="code">org-table-edit-field</code>)<a class="copiable-link" href="#index-C_002dc-_0060"> ¶</a></span></dt>
+<dd><p>在单独的窗口中编辑当前字段。这对于未能完整显示的字段非常有用（参见 <a class="ref" href="Column-Width-and-Alignment.html">列宽与对齐</a>）。当带一个 <kbd class="kbd">C-u</kbd> 前缀调用时，仅将完整字段显示出来以便就地编辑。当带两个 <kbd class="kbd">C-u</kbd> 前缀调用时，编辑器窗口会跟随光标位置在表格中移动，始终显示当前字段。当光标位置离开表格，或者再次使用 <kbd class="kbd">C-u C-u C-c `</kbd> 重复此命令时，跟随模式会自动退出。
+</p>
+</dd>
+<dt><a id="index-org_002dtable_002dimport"></a><span><kbd class="kbd">M-x org-table-import</kbd><a class="copiable-link" href="#index-org_002dtable_002dimport"> ¶</a></span></dt>
+<dd><p>将文件作为表格导入。该表格应以制表符（TAB）或空白字符分隔。例如，可用于从电子表格或数据库导入数据，因为这些程序通常都可以导出以 TAB 分隔的文本文件。此命令的工作方式是将文件插入到缓冲区中，然后将该选区转换为表格。任何前缀参数都会传递给转换器，由其用来确定分隔符。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dtable_002dcreate_002dor_002dconvert_002dfrom_002dregion-1"></a>
+<a id="index-C_002dc-_007c-1"></a><span><kbd class="kbd">C-c |</kbd> (<code class="code">org-table-create-or-convert-from-region</code>)<a class="copiable-link" href="#index-C_002dc-_007c-1"> ¶</a></span></dt>
+<dd><p>也可以通过将表格文本粘贴到 Org 缓冲区中，用 <kbd class="kbd">C-x C-x</kbd> 选中粘贴的文本，然后使用 <kbd class="kbd">C-c |</kbd> 命令来导入表格（参见 <a class="ref" href="#Creation-and-conversion">创建与转换</a>）。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dtable_002dexport_002ddefault_002dformat"></a>
+<a id="index-org_002dtable_002dexport"></a><span><kbd class="kbd">M-x org-table-export</kbd><a class="copiable-link" href="#index-org_002dtable_002dexport"> ¶</a></span></dt>
+<dd><p>导出表格，默认导出为以 TAB 分隔的文件。用于与电子表格或数据库等程序进行数据交换。导出文件所用的格式可以在变量 <code class="code">org-table-export-default-format</code> 中配置。你也可以使用属性 ‘<samp class="samp">TABLE_EXPORT_FILE</samp>’ 和 ‘<samp class="samp">TABLE_EXPORT_FORMAT</samp>’ 在子树中指定表格导出的文件名和格式。Org 支持非常通用的导出表格格式。该导出格式与 Orgtbl 广播表格（radio tables）所使用的格式相同，详细说明参见 <a class="ref" href="Translator-functions.html">转换器函数</a>。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dtable_002dheader_002dline_002dp"></a>
+<a id="index-org_002dtable_002dheader_002dline_002dmode"></a><span><kbd class="kbd">M-x org-table-header-line-mode</kbd><a class="copiable-link" href="#index-org_002dtable_002dheader_002dline_002dmode"> ¶</a></span></dt>
+<dd><p>当光标所在表格的第一个数据行在缓冲区中不再可见时，在窗口标题行（header line）中开启该首行的显示。你可以通过将选项 <code class="code">org-table-header-line-p</code> 设为 <code class="code">t</code> 来默认激活此次模式。
+</p>
+</dd>
+<dt><a id="index-org_002dtable_002dtranspose_002dtable_002dat_002dpoint"></a><span><kbd class="kbd">M-x org-table-transpose-table-at-point</kbd><a class="copiable-link" href="#index-org_002dtable_002dtranspose_002dtable_002dat_002dpoint"> ¶</a></span></dt>
+<dd><p>转置光标位置处的表格并移除水平分隔线（hline）。
+</p></dd>
+</dl>
+</div>
+<div class="footnotes-segment">
+<hr/>
+<h4 class="footnotes-heading">Footnotes</h4>
+<h5 class="footnote-body-heading"><a href="#DOCF17" id="FOOT17">(17)</a></h5>
+<p>要在表格字段中插入竖线，请使用 ‘<samp class="samp">\vert</samp>’，或在单词内部使用 ‘<samp class="samp">abc\vert{}def</samp>’。</p>
+</div>
+<hr/>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a href="Column-Width-and-Alignment.html">列宽与对齐</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a href="Tables.html">表格</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<script defer="True" src="search.js"></script></body>
+</html>

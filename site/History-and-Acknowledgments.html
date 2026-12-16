@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>附录 B 历史与致谢 (Org 手册)</title>
+<meta content="History and Acknowledgments (Org 手册)" name="description"/>
+<meta content="History and Acknowledgments (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="index.html" rel="up" title="Top"/>
+<link href="GNU-Free-Documentation-License.html" rel="next" title="GNU Free Documentation License"/>
+<link href="Hacking.html" rel="prev" title="Hacking"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+ul.mark-bullet {list-style-type: disc}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/History-and-Acknowledgments.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="appendix-level-extent" id="History-and-Acknowledgments">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="GNU-Free-Documentation-License.html" rel="next">GNU 自由文档许可证</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Hacking.html" rel="prev">定制与扩展（Hacking）</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="index.html" rel="up">Org 手册</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h2 class="appendix" id="g_t_5386_53f2_4e0e_81f4_8c22"><span>附录 B 历史与致谢<a class="copiable-link" href="#g_t_5386_53f2_4e0e_81f4_8c22"> ¶</a></span></h2>
+<a class="anchor" id="From-Carsten"></a><ul class="mini-toc">
+<li><a accesskey="1" href="#g_t_6765_81ea-Carsten">来自 Carsten</a></li>
+<li><a accesskey="2" href="#g_t_6765_81ea-Bastien">来自 Bastien</a></li>
+<li><a accesskey="3" href="#g_t_8d21_732e_8005_540d_5355">贡献者名单</a></li>
+</ul>
+<div class="appendixsec-level-extent" id="g_t_6765_81ea-Carsten">
+<h3 class="appendixsec"><span>B.1 来自 Carsten<a class="copiable-link" href="#g_t_6765_81ea-Carsten"> ¶</a></span></h3>
+<p>Org 诞生于 2003 年，源于对 Emacs 大纲模式用户界面的沮丧。当时我正试图整理自己的笔记和项目，使用 Emacs 似乎是顺理成章的选择。然而，仅仅为了隐藏和显示大纲树的不同部分，就必须记住十一个不同的命令，而且每个命令都要按两三个键，这在我看来完全无法接受。此外，在使用大纲记笔记时，我经常想重构大纲树，使其与我的思路和计划保持同步。<em class="emph">可见性循环</em> 和 <em class="emph">结构编辑</em> 最初是在软件包 ‘<samp class="samp">outline-magic.el</samp>’ 中实现的，但很快就转移到了更加通用的 ‘<samp class="samp">org.el</samp>’ 中。随着这个环境变得适合用于项目规划，下一步便是添加 <em class="emph">TODO 条目</em>、基本 <em class="emph">时间戳</em> 和 <em class="emph">表格支持</em>。这些方面凸显了 Org 至今仍然秉持的两大主要目标：成为一个基于大纲、具有创新且直观编辑功能的全新纯文本模式，以及将项目规划功能直接融入笔记文件中。
+</p>
+<p>自首次发布以来，发送给我或 <a class="email" href="mailto:mailto:emacs-orgmode@gnu.org">邮件列表</a> 的数以千计的邮件源源不断地带来了错误报告、反馈意见、新想法，有时还有补丁和附加代码。非常感谢所有帮助改进这个软件包的人。我试图在此保留一份对塑造 Org 的一个或多个方面产生重要影响的人员名单。这份名单可能并不完整，如果我遗漏了某人，请接受我的歉意并告知我。
+</p>
+<p>在列出完整名单之前，有几位需要特别提及：
+</p>
+<dl class="table">
+<dt>Bastien Guerry</dt>
+<dd><p>Bastien 为 Org 编写了大量扩展（如今大多数已集成到核心中），包括 LaTeX 导出器和普通列表解析器。他在早期阶段的支持对本项目的成功至关重要。Bastien 还创立了 Worg，帮助建立了 Org 的网络影响力，并赞助了 orgmode.org 网站的托管费用。在 2011 年至 2013 年我急需休息的那段时间里，Bastien 接任了 Org 的维护者。
+</p>
+</dd>
+<dt>Eric Schulte 和 Dan Davison</dt>
+<dd><p>Eric 和 Dan 共同开发了 Org Babel 系统，它将 Org 转变为一个用于执行代码、进行文学编程和可重复研究的多语言环境。这已成为定义当今 Org 面貌的杀手级特性之一。
+</p>
+</dd>
+<dt>John Wiegley</dt>
+<dd><p>John 直接向 Org 贡献了许多绝妙的想法和补丁，包括附件系统（‘<samp class="samp">org-attach.el</samp>’）、与 Apple Mail 的集成（‘<samp class="samp">org-mac-message.el</samp>’）、TODO 事项的层级依赖、习惯追踪（‘<samp class="samp">org-habits.el</samp>’）以及加密（‘<samp class="samp">org-crypt.el</samp>’）。此外，捕获系统实际上也是他那出色的 ‘<samp class="samp">remember.el</samp>’ 的扩展副本。
+</p>
+</dd>
+<dt>Sebastian Rose</dt>
+<dd><p>如果没有 Sebastian，Org 的 HTML/XHTML 发布功能恐怕只会像一个无知业余者的寒酸作品。Sebastian 将 Org 的这一部分提升到了更高的水准。他还编写了 ‘<samp class="samp">org-info.js</samp>’，这是一个用于在网页中展示由 Org 导出的页面的 JavaScript 程序，提供类似 Info 的界面或支持单键导航的折叠界面。
+</p></dd>
+</dl>
+<p>完整的贡献列表见下文！再次声明，如果我有所遗漏，请务必告诉我！
+</p>
+<a class="anchor" id="From-Bastien"></a></div>
+<div class="appendixsec-level-extent" id="g_t_6765_81ea-Bastien">
+<h3 class="appendixsec"><span>B.2 来自 Bastien<a class="copiable-link" href="#g_t_6765_81ea-Bastien"> ¶</a></span></h3>
+<p>我于 2011 年 1 月开始维护 Org，并于 2024 年 12 月正式卸任，当时 Ihor Radchenko 同意成为新的 Org 维护者。在最初几年里我非常活跃，随后由于新一批核心贡献者的帮助，我的参与度逐渐减少，在此我要向他们表示感谢。
+</p>
+<dl class="table">
+<dt>Eric Schulte</dt>
+<dd><p>Eric 一直在维护 Org 的 Babel 部分。他在这方面的快速响应让我不必担心该部分可能出现的错误，从而能够专注于其他方面。
+</p>
+</dd>
+<dt>Nicolas Goaziou</dt>
+<dd><p>Nicolas 负责维护 Org 最底层部分的一致性。他在 ‘<samp class="samp">org-element.el</samp>’ 和 ‘<samp class="samp">ox.el</samp>’ 上的工作非常杰出，为许多新想法和新功能打开了大门。他重写了旧的导出器，并协助编写了关于这一变化的文档。更重要的是（如果可以这么说的话），在为 Org 8.0 所做的全部工作中，他表现得极其可靠。
+</p>
+</dd>
+<dt>Achim Gratz</dt>
+<dd><p>Achim 重写了 Org 的构建流程，将一些 <em class="emph">ad hoc</em> 脚本变成了稳定的构建过程。他耐心地应对了这种改变可能给用户带来的诸多小问题。
+</p>
+</dd>
+<dt>Nick Dokos</dt>
+<dd><p>如果没有 Nick，Org 模式邮件列表就不会是这样一个友善的地方，他多次耐心地帮助用户。如此巨大的帮助无论怎么评价都不为过，没有他，邮件列表也不会如此活跃。
+</p>
+</dd>
+<dt>Kyle Meyer</dt>
+<dd><p>Kyle 负责维护 <a class="uref" href="https://list.orgmode.org">list.orgmode.org</a>，并负责将上游 GNU Emacs 的更改向后移植到 Org 的代码仓库中。他在邮件列表上和私下里也提供了极大的帮助，耐心地回答问题，并以专业的能力提供建议和解决方案。
+</p>
+</dd>
+<dt>Ihor Radchenko</dt>
+<dd><p>Ihor 于 2024 年 12 月成为 Org 维护者，我非常感谢他同意承担这一角色。他在邮件列表上的积极响应、将 Org 改进为核心格式和工具生态系统的决心，以及他对所需战略性变革的清晰认识，使他成为 Org 社区的宝贵财富。
+</p></dd>
+</dl>
+<p>我得到了众多用户的支持，显然不可能只列举其中几位而做到完全公平，但如果不在这本手册中提及上述几位，Org 的历史就不完整。
+</p>
+<p>当然，我也非常感谢 Carsten 在将 Org 的维护权交给我时给予的信任。正是他坚持不懈的支持，真正帮助我随着时间的推移对社区和代码都越来越有信心。
+</p>
+<a class="anchor" id="List-of-Contributions"></a></div>
+<div class="appendixsec-level-extent" id="g_t_8d21_732e_8005_540d_5355">
+<h3 class="appendixsec"><span>B.3 贡献者名单<a class="copiable-link" href="#g_t_8d21_732e_8005_540d_5355"> ¶</a></span></h3>
+<ul class="itemize mark-bullet">
+<li>Russell Adams 提出了抽屉的想法。
+
+</li><li>Thomas Baumann 编写了 ‘<samp class="samp">ol-bbdb.el</samp>’ 和 ‘<samp class="samp">ol-mhe.el</samp>’。
+
+</li><li>Christophe Bataillon 创作了我们在 Org 模式网站上使用的精美独角兽徽标。
+
+</li><li>Alex Bochannek 提供了一个用于对时间戳进行舍入的补丁。
+
+</li><li>Jan Böcker 编写了 ‘<samp class="samp">ol-docview.el</samp>’。
+
+</li><li>Brad Bozarth 展示了如何将 RSS 订阅源数据拉取到 Org 文件中。
+
+</li><li>Tom Breton 编写了 ‘<samp class="samp">org-choose.el</samp>’。
+
+</li><li>Charles Cave 的建议催生了 Remember 模板的实现，即现在的捕获模板。
+
+</li><li>Timothy E Chapman 在 2020 年对 orgmode.org 网站进行了全面改版，并协助修复了各种错误。
+
+</li><li>Pavel Chalmoviansky 影响了议程对带有指定时间的条目的处理方式。
+
+</li><li>Gregory Chernov 提交补丁，为表格计算增加了对 Lisp 表达式的支持，并改进了 XEmacs 兼容性，特别是将 ‘<samp class="samp">nouline.el</samp>’ 移植到了 XEmacs。
+
+</li><li>Sacha Chua 建议从 Planner 复制一些链接代码。
+
+</li><li>Baoqiu Cui 贡献了 DocBook 导出器。
+
+</li><li>Eddward DeVilla 提议并测试了复选框统计功能。他还提出了属性的概念，以及应该为它们提供一套 API。
+
+</li><li>Nick Dokos 追踪并找出了几个棘手的错误。
+
+</li><li>Kees Dullemond 过去常直接在 HTML 中编辑项目列表，从而启发了早期的部分开发工作，包括 HTML 导出。他还提出了缩窄宽表格列的需求。
+
+</li><li>Thomas S. Dye 在 Worg 上贡献了文档，并帮助将 Org Babel 文档整合进手册中。
+
+</li><li>Christian Egli 将文档转换为 Texinfo 格式，启发了议程功能，为 HTML 导出器添加了 CSS 格式化补丁，并编写了 ‘<samp class="samp">org-taskjuggler.el</samp>’。
+
+</li><li>David Emery 提供了一个补丁，用于在导出的 HTML 议程中支持自定义 CSS。
+
+</li><li>Nic Ferrier 贡献了 mailcap 和 XOXO 支持。
+
+</li><li>Miguel A. Figueroa-Villanueva 实现了层级复选框。
+
+</li><li>John Foerch 想出了如何在隐藏的大纲树中让增量搜索显示匹配项周围的上下文。
+
+</li><li>Raimar Finken 编写了 ‘<samp class="samp">org-git-line.el</samp>’。
+
+</li><li>Mikael Fornius 担任邮件列表版主。
+
+</li><li>Austin Frank 担任邮件列表版主。
+
+</li><li>Eric Fraga 通过提出想法和进行测试推动了 Beamer 导出的发展。
+
+</li><li>Barry Gidden 在手册由 Network Theory Ltd 出版成书之前对其进行了校对。
+
+</li><li>Niels Giesen 提出了自动归档 DONE 树的想法。
+
+</li><li>Nicolas Goaziou 重写了大部分普通列表代码。
+
+</li><li>Kai Grossjohann 指出了与其他软件包的按键绑定冲突。
+
+</li><li>Brian Gough（来自 Network Theory Ltd）将 Org 模式手册出版为书籍。
+
+</li><li>Bernt Hansen 推动了自动重复任务、任务状态变更记录和计时表的大部分支持工作。在我们开始采用 Git 版本控制系统时，他清晰的解释起到了关键作用。
+
+</li><li>Manuel Hermenegildo 贡献了各种想法、小修复和补丁。
+
+</li><li>Phil Jackson 编写了 ‘<samp class="samp">ol-irc.el</samp>’。
+
+</li><li>Scott Jaderholm 提出了脚注、控制折叠条目之间的空白以及用于属性的列视图。
+
+</li><li>Matt Jones 编写了 Android 版 MobileOrg。
+
+</li><li>Tokuya Kameshima 编写了 ‘<samp class="samp">org-wl.el</samp>’ 和 ‘<samp class="samp">org-mew.el</samp>’。
+
+</li><li>Shidai Liu（“Leo”）提出了嵌入式 LaTeX 的需求并进行了测试。他还经常提供反馈和一些补丁。
+
+</li><li>Matt Lundin 提出了表格公式中的末行引用以及具名不可见锚点。他还在常见问题解答（FAQ）方面做了大量工作。
+
+</li><li>David Maus 编写了 ‘<samp class="samp">org-atom.el</samp>’，维护 Org 的问题清单文件，并且是邮件列表上的高产贡献者，提供了专业回复、小修复和补丁。
+
+</li><li>Jason F. McBrayer 建议将议程导出为 CSV 格式。
+
+</li><li>Kyle Meyer 协助搭建了 <a class="uref" href="https://orgmode.org/list/">Org 邮件列表</a> 的 <a class="uref" href="https://public-inbox.org/">public-inbox</a> 存档，并一直在修复许多错误。
+
+</li><li>Max Mikhanosha 提出了归类（Refile）的想法。
+
+</li><li>Dmitri Minaev 发送了一个补丁，用于按文件设置优先级上下限。
+
+</li><li>Stefan Monnier 提供了一个补丁，使 Emacs Lisp 编译器不再发出警告。
+
+</li><li>Richard Moreland 编写了 iPhone 版 MobileOrg。
+
+</li><li>Rick Moynihan 提议允许在单个文件中使用多个 TODO 序列，并支持快速将议程限制到某个子树。
+
+</li><li>Todd Neal 提供了用于链接到 Info 文件和 Elisp 表达式的补丁。
+
+</li><li>Greg Newman 将独角兽徽标重新设计为当前样式。
+
+</li><li>Tim O’Callaghan 提出了文件内链接、通用文件链接的搜索选项以及标签功能。
+
+</li><li>Osamu Okano 编写了 ‘<samp class="samp">orgcard2ref.pl</samp>’，一个用于生成纯文本版参考卡的 Perl 程序。
+
+</li><li>Takeshi Okano 将本手册和 David O’Toole 的教程翻译成了日文。
+
+</li><li>Oliver Oppitz 提议支持多状态 TODO 事项。
+
+</li><li>Scott Otterson 推动了链接描述文字等特性的引入。
+
+</li><li>Pete Phillips 在 TAGS 功能的开发过程中提供了帮助，并经常提供反馈。
+
+</li><li>Martin Pohlack 提供了将字符插入按每 20 个字符打包以便撤销的代码片段。
+
+</li><li>Ihor Radchenko 协助修复错误并改善了关于 Org 速度的用户体验。
+
+</li><li>T. V. Raman 报告了错误并提出了改进建议。
+
+</li><li>Matthias Rempe（Oelde）提供了想法、Windows 支持以及质量控制。
+
+</li><li>Paul Rivier 提供了具名脚注的基础实现。他还曾担任过一段时间的邮件列表版主。
+
+</li><li>Kevin Rogers 贡献了用于访问远程主机上 VM 文件的代码。
+
+</li><li>Frank Ruell 解开了 ‘<samp class="samp">keymapp nil</samp>’ 错误之谜，即与 ‘<samp class="samp">allout.el</samp>’ 的冲突。
+
+</li><li>Jason Riedy 通过大量补丁泛化了 Orgtbl 表格的发送-接收机制。
+
+</li><li>Philip Rooke 创建了 Org 参考卡，提供了大量反馈，并为 Org 文档制定和应用了规范。
+
+</li><li>Christian Schlauer 提出了用尖括号包裹链接等建议。
+
+</li><li>Paul Sexton 编写了 ‘<samp class="samp">org-ctags.el</samp>’。
+
+</li><li>Tom Shannon 的 ‘<samp class="samp">organizer-mode.el</samp>’ 启发了链接到 VM/BBDB/Gnus 的功能。
+
+</li><li>Ilya Shlyakhter 提出了归档同级条目（Archive Sibling）、字面示例中的行号显示以及被引用代码行的远程高亮显示。
+
+</li><li>Stathis Sideris 编写了 ‘<samp class="samp">ditaa.jar</samp>’ ASCII 转 PNG 转换器，该工具在某些操作系统中可作为软件包获取，也可从 <a class="uref" href="https://github.com/stathissideris/ditaa">https://github.com/stathissideris/ditaa</a> 下载。
+
+</li><li>Daniel Sinder 提出了通过锁定子树实现内部归档的想法。
+
+</li><li>Dale Smith 提出了链接缩写。
+
+</li><li>James TD Smith 为许多实用调整和功能贡献了大量补丁。
+
+</li><li>Adam Spiers 请求添加全局链接命令，启发了链接扩展系统，添加了 Mairix 支持，并提出了映射 API。
+
+</li><li>Ulf Stegemann 创建了将特殊符号转换为 HTML、LaTeX、UTF-8、Latin-1 和 ASCII 的对照表。
+
+</li><li>Andy Stewart 为 ‘<samp class="samp">ol-w3m.el</samp>’ 贡献了代码，用于复制 HTML 内容并将链接转换为 Org 语法。
+
+</li><li>David O’Toole 编写了 ‘<samp class="samp">org-publish.el</samp>’ 并起草了手册中关于发布的章节。
+
+</li><li>Jambunathan K. 贡献了 ODT 导出器。
+
+</li><li>Sebastien Vauban 报告了许多关于 LaTeX 和 Beamer 导出的问题，并在 Gnus 中启用了源代码高亮显示。
+
+</li><li>Stefan Vollmar 在马克斯·普朗克神经学研究所组织了一次录像演讲。他还启发了为 HTML 导出创建概念索引。
+
+</li><li>Jürgen Vollmer 贡献了在 HTML 输出中生成目录的代码。
+
+</li><li>Samuel Wales 提供了重要的反馈和错误报告。
+
+</li><li>Chris Wallace 提供了一个实现 ‘<samp class="samp">QUOTE</samp>’ 块的补丁。
+
+</li><li>David Wainberg 提出了归档功能的建议，以及对链接系统的改进。
+
+</li><li>Carsten Wimmer 提出了一些修改建议，并协助修复了一个链接到 Gnus 的错误。
+
+</li><li>Roland Winkler 请求增加额外的按键绑定，以使 Org 能够在 TTY 上使用。
+
+</li><li>Piotr Zielinski 编写了 ‘<samp class="samp">org-mouse.el</samp>’，提出了议程块的概念，并贡献了各种想法和代码片段。
+
+</li><li>Marco Wahl 编写了 ‘<samp class="samp">ol-eww.el</samp>’。
+</li></ul>
+</div>
+</div>
+<hr/>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a href="GNU-Free-Documentation-License.html">GNU 自由文档许可证</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a href="Hacking.html">定制与扩展（Hacking）</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a href="index.html">Org 手册</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<script defer="True" src="search.js"></script></body>
+</html>

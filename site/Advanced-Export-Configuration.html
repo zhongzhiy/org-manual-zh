@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>13.17 高级导出配置 (Org 手册)</title>
+<meta content="Advanced Export Configuration (Org 手册)" name="description"/>
+<meta content="Advanced Export Configuration (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Exporting.html" rel="up" title="Exporting"/>
+<link href="Export-Region.html" rel="next" title="Export Region"/>
+<link href="Other-Built_002din-Backends.html" rel="prev" title="Other Built-in Backends"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+ul.mark-bullet {list-style-type: disc}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Advanced-Export-Configuration.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="section-level-extent" id="Advanced-Export-Configuration">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Export-Region.html" rel="next">导出选区</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Other-Built_002din-Backends.html" rel="prev">其他内置后端</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Exporting.html" rel="up">导出</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h3 class="section" id="g_t_9ad8_7ea7_5bfc_51fa_914d_7f6e"><span>13.17 高级导出配置<a class="copiable-link" href="#g_t_9ad8_7ea7_5bfc_51fa_914d_7f6e"> ¶</a></span></h3>
+<a class="anchor" id="Export-hooks"></a><h4 class="subheading" id="g_t_5bfc_51fa_94a9_5b50"><span>导出钩子<a class="copiable-link" href="#g_t_5bfc_51fa_94a9_5b50"> ¶</a></span></h4>
+<a class="index-entry-id" id="index-org_002dexport_002dbefore_002dprocessing_002dhook"></a>
+<a class="index-entry-id" id="index-org_002dexport_002dbefore_002dprocessing_002dfunctions"></a>
+<a class="index-entry-id" id="index-org_002dexport_002dbefore_002dparsing_002dhook"></a>
+<a class="index-entry-id" id="index-org_002dexport_002dbefore_002dparsing_002dfunctions"></a>
+<p>导出过程在实际导出开始之前会执行两个钩子。第一个钩子 <code class="code">org-export-before-processing-functions</code> 在缓冲区中任何宏、Babel 代码和包含关键字展开之前运行。第二个钩子 <code class="code">org-export-before-parsing-functions</code> 在缓冲区被解析之前运行。
+</p>
+<p>添加到这些钩子中的函数在调用时会传入单个参数：实际使用的导出后端（作为一个符号）。你可以用它们对文档进行大规模的结构修改。例如，你可以在导出期间像这样移除缓冲区中的每一个标题：
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted">(defun my-headline-removal (backend)
+  "Remove all headlines in the current buffer.
+BACKEND is the export backend being used, as a symbol."
+  (org-map-entries
+   (lambda ()
+     (delete-region (point) (line-beginning-position 2))
+     ;; We need to tell `org-map-entries' to not skip over heading at
+     ;; point.  Otherwise, it would continue from _next_ heading.  See
+     ;; the docstring of `org-map-entries' for details.
+     (setq org-map-continue-from (point)))))
+
+(add-hook 'org-export-before-parsing-functions #'my-headline-removal)
+</pre></div>
+<a class="anchor" id="Filters"></a><h4 class="subheading" id="g_t_8fc7_6ee4_5668"><span>过滤器<a class="copiable-link" href="#g_t_8fc7_6ee4_5668"> ¶</a></span></h4>
+<a class="index-entry-id" id="index-Filters_002c-exporting"></a>
+<p>过滤器（Filter）是针对给定后端的某些部分所应用的函数列表。过滤器中第一个函数的输出会传递给过滤器中的下一个函数。最终输出即为过滤器中最后一个函数的输出。
+</p>
+<p>Org 导出过程拥有许多过滤器集，分别适用于不同类型的对象、纯文本、解析树、导出选项以及最终输出格式。过滤器以元素类型或对象类型命名：<code class="code">org-export-filter-TYPE-functions</code>，其中 <var class="var">TYPE</var> 是过滤器所针对的类型。有效的类型有：
+</p>
+<table class="multitable">
+<tbody><tr><td width="33%">body</td><td width="33%">bold</td><td width="33%">babel-call</td></tr>
+<tr><td width="33%">center-block</td><td width="33%">clock</td><td width="33%">code</td></tr>
+<tr><td width="33%">diary-sexp</td><td width="33%">drawer</td><td width="33%">dynamic-block</td></tr>
+<tr><td width="33%">entity</td><td width="33%">example-block</td><td width="33%">export-block</td></tr>
+<tr><td width="33%">export-snippet</td><td width="33%">final-output</td><td width="33%">fixed-width</td></tr>
+<tr><td width="33%">footnote-definition</td><td width="33%">footnote-reference</td><td width="33%">headline</td></tr>
+<tr><td width="33%">horizontal-rule</td><td width="33%">inline-babel-call</td><td width="33%">inline-src-block</td></tr>
+<tr><td width="33%">inlinetask</td><td width="33%">italic</td><td width="33%">item</td></tr>
+<tr><td width="33%">keyword</td><td width="33%">latex-environment</td><td width="33%">latex-fragment</td></tr>
+<tr><td width="33%">line-break</td><td width="33%">link</td><td width="33%">node-property</td></tr>
+<tr><td width="33%">options</td><td width="33%">paragraph</td><td width="33%">parse-tree</td></tr>
+<tr><td width="33%">plain-list</td><td width="33%">plain-text</td><td width="33%">planning</td></tr>
+<tr><td width="33%">property-drawer</td><td width="33%">quote-block</td><td width="33%">radio-target</td></tr>
+<tr><td width="33%">section</td><td width="33%">special-block</td><td width="33%">src-block</td></tr>
+<tr><td width="33%">statistics-cookie</td><td width="33%">strike-through</td><td width="33%">subscript</td></tr>
+<tr><td width="33%">superscript</td><td width="33%">table</td><td width="33%">table-cell</td></tr>
+<tr><td width="33%">table-row</td><td width="33%">target</td><td width="33%">timestamp</td></tr>
+<tr><td width="33%">underline</td><td width="33%">verbatim</td><td width="33%">verse-block</td></tr>
+</tbody>
+</table>
+<p>下面是一个示例过滤器，用于为 LaTeX 后端将 Org 缓冲区中的不间断空格 ~ ~ 替换为 ‘<samp class="samp">~</samp>’。
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted">(defun my-latex-filter-nobreaks (text backend info)
+  "Ensure \" \" are properly handled in LaTeX export."
+  (when (org-export-derived-backend-p backend 'latex)
+    (replace-regexp-in-string " " "~" text)))
+
+(add-to-list 'org-export-filter-plain-text-functions
+             'my-latex-filter-nobreaks)
+</pre></div>
+<p>过滤器需要三个参数：要转换的代码、后端的名称，以及关于导出过程的一些可选信息。第三个参数可以安全地忽略。请注意这里使用了 <code class="code">org-export-derived-backend-p</code> 谓词，用于检测 <em class="emph">latex</em> 后端或任何衍生自 <em class="emph">latex</em> 的其他后端（例如 <em class="emph">beamer</em>）。
+</p>
+<a class="anchor" id="Defining-filters-for-individual-files"></a><h4 class="subheading" id="g_t_4e3a_5355_4e2a_6587_4ef6_5b9a_4e49_8fc7_6ee4_5668"><span>为单个文件定义过滤器<a class="copiable-link" href="#g_t_4e3a_5355_4e2a_6587_4ef6_5b9a_4e49_8fc7_6ee4_5668"> ¶</a></span></h4>
+<p>Org 导出不仅可以通过后端进行过滤，还可以通过 ‘<samp class="samp">BIND</samp>’ 关键字针对特定文件进行过滤。下面是一个包含两个过滤器的示例；一个用于移除时间戳中的方括号/尖括号，另一个用于移除删除线文本。过滤器函数定义在同一个 Org 文件的代码块中，这对于调试来说是一个非常方便的位置。
+</p>
+<div class="example">
+<pre class="example-preformatted">#+BIND: org-export-filter-timestamp-functions (tmp-f-timestamp)
+#+BIND: org-export-filter-strike-through-functions (tmp-f-strike-through)
+#+BEGIN_SRC emacs-lisp :exports results :results none
+  (defun tmp-f-timestamp (s backend info)
+    (replace-regexp-in-string "&amp;[lg]t;\\|[][]" "" s))
+  (defun tmp-f-strike-through (s backend info) "")
+#+END_SRC
+</pre></div>
+<a class="anchor" id="Summary-of-the-export-process"></a><h4 class="subheading" id="g_t_5bfc_51fa_6d41_7a0b_6982_89c8"><span>导出流程概览<a class="copiable-link" href="#g_t_5bfc_51fa_6d41_7a0b_6982_89c8"> ¶</a></span></h4>
+<a class="index-entry-id" id="index-org_002dexport_002das"></a>
+<p>Org 模式导出是一个多步骤过程，它在缓冲区的临时副本上运行。导出过程由 4 个主要步骤组成：
+</p>
+<ol class="enumerate">
+<li> 处理临时副本，对缓冲区文本进行必要的更改；
+
+</li><li> 解析缓冲区，将纯 Org 标记语法转换为抽象语法树（AST）；
+
+</li><li> 按照所选导出后端的规定，将 AST 转换为文本；
+
+</li><li> 对生成的导出文本进行后处理。
+</li></ol>
+<p>处理源 Org 缓冲区的临时副本<a class="footnote" href="#FOOT152" id="DOCF152"><sup>152</sup></a>：
+</p>
+<ol class="enumerate">
+<li> 执行 <code class="code">org-export-before-processing-functions</code> （参见 <a class="ref" href="#Export-hooks">导出钩子</a>）；
+
+</li><li> 在整个缓冲区中展开 ‘<samp class="samp">#+include</samp>’ 关键字（参见 <a class="ref" href="Include-Files.html">包含文件</a>）；
+
+</li><li> 移除整个缓冲区中被注释的子树（参见 <a class="ref" href="Comment-Lines.html">注释行</a>）；
+
+</li><li> 在整个缓冲区中替换宏（参见 <a class="ref" href="Macro-Replacement.html">宏替换</a>），除非 <code class="code">org-export-replace-macros</code> 为 nil；
+
+</li><li> 当 <code class="code">org-export-use-babel</code> 为非 nil（默认）时，处理代码块：
+
+<ul class="itemize mark-bullet">
+<li>保持已归档子树（参见 <a class="ref" href="Internal-archiving.html">内部归档</a>）内的代码块原样不变；
+
+</li><li>根据代码块头参数（参见 <a class="ref" href="Evaluating-Code-Blocks.html#Limit-code-block-evaluation">限制代码块求值</a>）对所有其他代码块求值；
+
+</li><li>根据 ‘<samp class="samp">:exports</samp>’ 头参数（参见 <a class="ref" href="Exporting-Code-Blocks.html">导出代码块</a>）决定移除代码、求值结果、两者都移除或都不移除。
+</li></ul>
+</li></ol>
+<p>解析临时缓冲区，创建 AST：
+</p>
+<ol class="enumerate">
+<li> 执行 <code class="code">org-export-before-parsing-functions</code> （参见 <a class="ref" href="#Export-hooks">导出钩子</a>）。这些钩子函数仍可修改缓冲区；
+
+</li><li> 根据特定于子树的导出设置、缓冲区内关键字、‘<samp class="samp">#+BIND</samp>’ 关键字以及缓冲区局部和全局自定义来计算导出选项的值。整个缓冲区都会被纳入考量；
+
+</li><li> 当 <code class="code">org-org-with-cite-processors</code> 为非 nil（默认）时，确定有贡献的参考文献并将其记录到导出选项中（参见 <a class="ref" href="Citations.html">引文</a>）。整个缓冲区都会被纳入考量；
+
+</li><li> 执行 <code class="code">org-export-filter-options-functions</code>；
+
+</li><li> 解析临时缓冲区的可访问部分以生成 AST。AST 是一个嵌套列表，表示 Org 语法元素（更多详情参见 <a class="uref" href="https://orgmode.org/worg/dev/org-element-api.html">Org Element API</a>）：
+
+<div class="example">
+<pre class="example-preformatted">(org-data ...
+ (heading
+  (section
+   (paragraph (plain-text) (bold (plain-text))))
+  (heading)
+  (heading (section ...))))
+</pre></div>
+<p>在此之后，对临时缓冲区的修改将不再影响导出；Org 导出仅使用 AST 进行后续操作；
+</p>
+</li><li> 从 AST 中移除不导出的元素：
+
+<ul class="itemize mark-bullet">
+<li>根据 ‘<samp class="samp">SELECT_TAGS</samp>’ 和 ‘<samp class="samp">EXCLUDE_TAGS</samp>’ 导出关键字以及 ‘<samp class="samp">task</samp>’、‘<samp class="samp">inline</samp>’、‘<samp class="samp">arch</samp>’ 导出选项过滤标题（参见 <a class="ref" href="Export-Settings.html">导出设置</a>）；
+
+</li><li>注释；
+
+</li><li>根据 ‘<samp class="samp">#+OPTIONS</samp>’ 关键字（参见 <a class="ref" href="Export-Settings.html">导出设置</a>）过滤计时、抽屉、固定宽度环境、脚注、LaTeX 环境与片段、节点属性、计划行、属性抽屉、统计信息饼干、时间戳等；
+
+</li><li>包含宽度和对齐标记的表格行，除非所选导出后端将 <code class="code">:with-special-rows</code> 导出选项修改为非 nil（参见 <a class="ref" href="Column-Width-and-Alignment.html">列宽与对齐</a>）；
+
+</li><li>包含重新计算标记的表格列（参见 <a class="ref" href="Advanced-features.html">高级特性</a>）。
+</li></ul>
+</li><li> 根据 ‘<samp class="samp">expand-links</samp>’ 导出选项（参见 <a class="ref" href="Export-Settings.html">导出设置</a>），在文件链接 AST 节点中展开环境变量；
+
+</li><li> 执行 <code class="code">org-export-filter-parse-tree-functions</code>。这些函数可以通过副作用修改 AST；
+
+</li><li> 当 <code class="code">org-org-with-cite-processors</code> 为非 nil（默认）时，按照所选引文导出处理器的规定替换引文 AST 节点和 ‘<samp class="samp">#+print_bibliography</samp>’ 关键字 AST 节点（参见 <a class="ref" href="Citation-export-processors.html">引文导出处理器</a>）。
+</li></ol>
+<p>通过深度优先遍历 AST 节点，将 AST 转换为文本：
+</p>
+<ol class="enumerate">
+<li> 按照所选导出后端中“转码器（transcoders）”的规定，将叶节点（无子节点）转换为文本<a class="footnote" href="#FOOT153" id="DOCF153"><sup>153</sup></a>；
+
+</li><li> 将转换后的节点传递给相应的导出过滤器（参见 <a class="ref" href="#Filters">过滤器</a>）；
+
+</li><li> 拼接所有转换后的子节点以生成父节点的内容；
+
+</li><li> 将带有子节点的节点转换为文本，将节点本身及其导出的内容传递给相应的转码器，然后再传递给导出过滤器（参见 <a class="ref" href="#Filters">过滤器</a>）。
+</li></ol>
+<p>对导出的文本进行后处理：
+</p>
+<ol class="enumerate">
+<li> 按照导出后端的规定，对转换后的 AST 进行后处理。<a class="footnote" href="#FOOT154" id="DOCF154"><sup>154</sup></a>此步骤通常会向导出的文本中添加生成的内容（例如目录）；
+
+</li><li> 执行 <code class="code">org-export-filter-body-functions</code>；
+
+</li><li> 除非选择了仅正文导出（参见 <a class="ref" href="The-Export-Dispatcher.html">导出调度器</a>），否则按照导出后端的规定，向最终文档添加必要的元数据。例如：文档作者/标题；HTML 页眉/页脚；LaTeX 导言区；
+
+</li><li> 当 <code class="code">org-org-with-cite-processors</code> 为非 nil（默认）时，按照引文导出处理器的规定添加参考文献元数据；
+
+</li><li> 执行 <code class="code">org-export-filter-final-output-functions</code>。
+</li></ol>
+<a class="anchor" id="Extending-an-existing-backend"></a><h4 class="subheading" id="g_t_6269_5c55_73b0_6709_540e_7aef"><span>扩展现有后端<a class="copiable-link" href="#g_t_6269_5c55_73b0_6709_540e_7aef"> ¶</a></span></h4>
+<p>对于某些元素，转换过程中的部分环节可以被扩展，以引入新的或经修订的翻译。HTML 导出后端就是这样扩展以支持 Markdown 格式的。这种扩展可以无缝工作，因此扩展后端未做过滤处理的任何部分都会交由原始后端处理。在 Org 所有的导出自定义方式中，扩展功能非常强大，因为它在解析器层面运行。
+</p>
+<p>在本例中，我们让 <em class="emph">ascii</em> 后端显示代码块中使用的语言。同时，让它仅在某个属性为非 <code class="code">nil</code> 时才显示，如下所示：
+</p>
+<div class="example">
+<pre class="example-preformatted">#+ATTR_ASCII: :language t
+</pre></div>
+<p>然后，使用自定义的“my-ascii”后端扩展 ASCII 后端。
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted">(defun my-ascii-src-block (src-block contents info)
+  "Transcode a SRC-BLOCK element from Org to ASCII.
+CONTENTS is nil.  INFO is a plist used as a communication
+channel."
+  (if (not (org-export-read-attribute :attr_ascii src-block :language))
+      (org-export-with-backend 'ascii src-block contents info)
+    (concat
+     (format ",--[ %s ]--\n%s`----"
+             (org-element-property :language src-block)
+             (replace-regexp-in-string
+              "^" "| "
+              (org-element-normalize-string
+               (org-export-format-code-default src-block info)))))))
+
+(org-export-define-derived-backend 'my-ascii 'ascii
+  :translate-alist '((src-block . my-ascii-src-block)))
+</pre></div>
+<p><code class="code">my-ascii-src-block</code> 函数会查看当前元素上方的属性。如果该属性不为真，则交由 <em class="emph">ascii</em> 后端处理。如果为真（本例中正是如此），它会在代码周围创建一个边框，并留出插入语言名称字符串的空间。最后一条表达式创建了这个新后端，它仅在翻译 <code class="code">src-block</code> 类型的元素时才会起作用。
+</p>
+<p>要使用新定义的后端，请在 Org 缓冲区中求值以下表达式：
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted">(org-export-to-buffer 'my-ascii "*Org MY-ASCII Export*")
+</pre></div>
+<p>接下来可以考虑进一步的步骤，例如添加交互式函数、在导出调度器菜单中自动安装条目以及其他对用户友好的改进。更多详情请参见 <a class="uref" href="https://orgmode.org/worg/dev/org-export-reference.html">https://orgmode.org/worg/dev/org-export-reference.html</a>。
+</p>
+</div>
+<div class="footnotes-segment">
+<hr/>
+<h4 class="footnotes-heading">Footnotes</h4>
+<h5 class="footnote-body-heading"><a href="#DOCF152" id="FOOT152">(152)</a></h5>
+<p>除非另有说明，导出过程的每一步都仅在缓冲区的可访问部分上操作。当选择子树导出时（参见 <a class="ref" href="The-Export-Dispatcher.html">导出调度器</a>），缓冲区会缩窄（narrow）到所选子树的正文，因此除导出关键字外，缓冲区的其余文本不会计入导出输出。</p>
+<h5 class="footnote-body-heading"><a href="#DOCF153" id="FOOT153">(153)</a></h5>
+<p>请参阅 <code class="code">org-export-define-backend</code> 和 <code class="code">org-export-define-derived-backend</code> 文档字符串中关于转码器（transcoders）和 <code class="code">:translate-alist</code> 的说明。</p>
+<h5 class="footnote-body-heading"><a href="#DOCF154" id="FOOT154">(154)</a></h5>
+<p>请参阅 <code class="code">org-export-define-backend</code> 文档字符串中的 <code class="code">inner-template</code>。</p>
+</div>
+<hr/>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a href="Export-Region.html">导出选区</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a href="Other-Built_002din-Backends.html">其他内置后端</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a href="Exporting.html">导出</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<script defer="True" src="search.js"></script></body>
+</html>

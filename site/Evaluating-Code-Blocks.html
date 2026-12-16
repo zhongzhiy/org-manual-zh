@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>16.5 对代码块求值 (Org 手册)</title>
+<meta content="Evaluating Code Blocks (Org 手册)" name="description"/>
+<meta content="Evaluating Code Blocks (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Working-with-Source-Code.html" rel="up" title="Working with Source Code"/>
+<link href="Results-of-Evaluation.html" rel="next" title="Results of Evaluation"/>
+<link href="Environment-of-a-Code-Block.html" rel="prev" title="Environment of a Code Block"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Evaluating-Code-Blocks.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="section-level-extent" id="Evaluating-Code-Blocks">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Results-of-Evaluation.html" rel="next">求值结果</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Environment-of-a-Code-Block.html" rel="prev">代码块的环境</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Working-with-Source-Code.html" rel="up">处理源代码</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h3 class="section" id="g_t_5bf9_4ee3_7801_5757_6c42_503c"><span>16.5 对代码块求值<a class="copiable-link" href="#g_t_5bf9_4ee3_7801_5757_6c42_503c"> ¶</a></span></h3>
+<a class="index-entry-id" id="index-code-block_002c-evaluating"></a>
+<a class="index-entry-id" id="index-source-code_002c-evaluating"></a>
+<a class="index-entry-id" id="index-RESULTS_002c-keyword"></a>
+<p>关于安全性的说明：对代码求值伴随潜在的危害风险。Org 提供了安全防护措施，在执行任何代码之前会提示用户请求许可。要自定义此安全防护措施或将其禁用，请参阅 <a class="ref" href="Code-Evaluation-Security.html">代码求值与安全问题</a>。
+</p>
+<a class="anchor" id="How-to-evaluate-source-code"></a><h4 class="subheading" id="g_t_5982_4f55_6c42_503c_6e90_4ee3_7801"><span>如何求值源代码<a class="copiable-link" href="#g_t_5982_4f55_6c42_503c_6e90_4ee3_7801"> ¶</a></span></h4>
+<p>Org 会捕获代码块求值的结果，并将其直接插入到代码块之后的 Org 文件中。插入位置位于一个换行符和 ‘<samp class="samp">RESULTS</samp>’ 关键字之后。如果尚不存在 ‘<samp class="samp">RESULTS</samp>’ 关键字，Org 会创建一个。更多细节请参阅 <a class="ref" href="Results-of-Evaluation.html">求值结果</a>。
+</p>
+<p>默认情况下，Org 仅启用 Emacs Lisp 代码块的执行。请参阅 <a class="ref" href="Languages.html">语言</a> 以启用其他语言。
+</p>
+<a class="index-entry-id" id="index-C_002dc-C_002dc-17"></a>
+<a class="index-entry-id" id="index-C_002dc-C_002dv-e"></a>
+<a class="index-entry-id" id="index-org_002dbabel_002dexecute_002dsrc_002dblock"></a>
+<p>Org 提供了多种执行代码块的方式。当光标位于代码块上时<a class="footnote" href="#FOOT156" id="DOCF156"><sup>156</sup></a>，按 <kbd class="kbd">C-c C-c</kbd> 或 <kbd class="kbd">C-c C-v e</kbd> 会调用 <code class="code">org-babel-execute-src-block</code> 函数，该函数会执行块中的代码、收集结果并将其插入到缓冲区中。
+</p>
+<a class="index-entry-id" id="index-CALL_002c-keyword"></a>
+<a class="index-entry-id" id="index-org_002dbabel_002dinline_002dresult_002dwrap"></a>
+<p>通过从 Org 模式缓冲区或表格中调用命名代码块<a class="footnote" href="#FOOT157" id="DOCF157"><sup>157</sup></a>。Org 可以调用当前 Org 模式缓冲区中的命名代码块，也可以调用“Babel 库（Library of Babel）”中的命名代码块（请参阅 <a class="ref" href="Library-of-Babel.html">Babel 代码库</a>）。
+</p>
+<p>‘<samp class="samp">CALL</samp>’ 关键字的语法为：
+</p>
+<div class="example">
+<pre class="example-preformatted">#+CALL: &lt;name&gt;(&lt;arguments&gt;)
+#+CALL: &lt;name&gt;[&lt;inside header arguments&gt;](&lt;arguments&gt;) &lt;end header arguments&gt;
+</pre></div>
+<p>行内命名代码块的语法为：
+</p>
+<div class="example">
+<pre class="example-preformatted">... call_&lt;name&gt;(&lt;arguments&gt;) ...
+... call_&lt;name&gt;[&lt;inside header arguments&gt;](&lt;arguments&gt;)[&lt;end header arguments&gt;] ...
+</pre></div>
+<p>使用行内语法时，结果会根据变量 <code class="code">org-babel-inline-result-wrap</code> 进行包裹，该变量默认设置为 <code class="code">"=%s="</code>，以生成适合标记语法的原样文本。
+</p>
+<dl class="table">
+<dt>‘<samp class="samp">&lt;name&gt;</samp>’</dt>
+<dd><p>这是要在当前文档中求值的代码块名称（请参阅 <a class="ref" href="Structure-of-Code-Blocks.html">代码块的结构</a>）。如果代码块位于另一个文件中，请在 ‘<samp class="samp">&lt;name&gt;</samp>’ 前加上文件名并后接冒号。例如，为了执行 ‘<samp class="samp">file.org</samp>’ 中名为 ‘<samp class="samp">clear-data</samp>’ 的代码块，你可以编写如下内容：
+</p>
+<div class="example">
+<pre class="example-preformatted">#+CALL: file.org:clear-data()
+</pre></div>
+</dd>
+<dt>‘<samp class="samp">&lt;arguments&gt;</samp>’</dt>
+<dd><p>Org 使用标准函数调用语法向代码块传递参数。例如，一个向名为 ‘<samp class="samp">double</samp>’（它声明了头参数 ‘<samp class="samp">:var n=2</samp>’）的代码块传递 ‘<samp class="samp">4</samp>’ 的 ‘<samp class="samp">#+CALL:</samp>’ 行可以写作：
+</p>
+<div class="example">
+<pre class="example-preformatted">#+CALL: double(n=4)
+</pre></div>
+<p>注意这种函数调用语法与头参数语法的不同之处。
+</p>
+</dd>
+<dt>‘<samp class="samp">&lt;inside header arguments&gt;</samp>’</dt>
+<dd><p>Org 使用头参数语法向命名代码块传递内部头参数。内部头参数作用于代码块求值。例如，‘<samp class="samp">[:results output]</samp>’ 会收集该代码块执行期间打印到标准输出（stdout）的结果。注意这种头参数语法与函数调用语法的不同之处。
+</p>
+</dd>
+<dt>‘<samp class="samp">&lt;end header arguments&gt;</samp>’</dt>
+<dd><p>末尾头参数会影响代码块返回的结果。例如，‘<samp class="samp">:results html</samp>’ 会在将结果插入 Org 缓冲区之前，将其包裹在 ‘<samp class="samp">#+BEGIN_EXPORT html</samp>’ 块中。
+</p></dd>
+</dl>
+<a class="anchor" id="Limit-code-block-evaluation"></a><h4 class="subheading" id="g_t_9650_5236_4ee3_7801_5757_6c42_503c"><span>限制代码块求值<a class="copiable-link" href="#g_t_9650_5236_4ee3_7801_5757_6c42_503c"> ¶</a></span></h4>
+<a class="index-entry-id" id="index-eval_002c-header-argument"></a>
+<a class="index-entry-id" id="index-control-code-block-evaluation"></a>
+<p>‘<samp class="samp">eval</samp>’ 头参数可以限制特定代码块和 ‘<samp class="samp">CALL</samp>’ 关键字的求值。它可用于通过提示确认来防止对不受信任的代码块进行求值。
+</p>
+<dl class="table">
+<dt>‘<samp class="samp">yes</samp>’</dt>
+<dd><p>Org 对源代码求值，可能会根据 <code class="code">org-confirm-babel-evaluate</code> 请求许可。
+</p>
+</dd>
+<dt>‘<samp class="samp">never</samp>’ 或 ‘<samp class="samp">no</samp>’</dt>
+<dd><p>Org 从不对源代码求值。
+</p>
+</dd>
+<dt>‘<samp class="samp">query</samp>’</dt>
+<dd><p>Org 会向用户提示请求对源代码求值的许可。
+</p>
+</dd>
+<dt>‘<samp class="samp">never-export</samp>’ 或 ‘<samp class="samp">no-export</samp>’</dt>
+<dd><p>Org 在导出时不对源代码求值，但用户可以交互式地对其求值。
+</p>
+</dd>
+<dt>‘<samp class="samp">query-export</samp>’</dt>
+<dd><p>Org 在导出期间会向用户提示请求对源代码求值的许可。
+</p></dd>
+</dl>
+<p>如果未设置 ‘<samp class="samp">eval</samp>’ 头参数，则 Org 根据 <code class="code">org-confirm-babel-evaluate</code> 变量决定是否对源代码求值（请参阅 <a class="ref" href="Code-Evaluation-Security.html">代码求值与安全问题</a>）。
+</p>
+<a class="anchor" id="Cache-results-of-evaluation"></a><h4 class="subheading" id="g_t_7f13_5b58_6c42_503c_7ed3_679c"><span>缓存求值结果<a class="copiable-link" href="#g_t_7f13_5b58_6c42_503c_7ed3_679c"> ¶</a></span></h4>
+<a class="index-entry-id" id="index-cache_002c-header-argument"></a>
+<a class="index-entry-id" id="index-cache-results-of-code-evaluation"></a>
+<p>‘<samp class="samp">cache</samp>’ 头参数用于缓存代码块求值的结果。缓存结果可以避免对自上次运行以来未发生更改的代码块重新求值。要利用缓存并避免冗余求值，源代码块必须在缓冲区中已有结果，且自上次计算结果以来，头参数（包括 ‘<samp class="samp">var</samp>’ 引用的值）以及代码块本身的文本均未发生变化。此功能非常有助于避免耗时的计算。然而，在某些边缘情况下，缓存的结果可能并不可靠。
+</p>
+<p>缓存功能最适合用于代码块为纯函数的情况，即对于相同的输入参数返回相同值的函数（请参阅 <a class="ref" href="Environment-of-a-Code-Block.html">代码块的环境</a>），且没有副作用，也不依赖输入参数以外的外部变量。依赖于计时器、文件系统对象和随机数生成器的函数显然不适合缓存。
+</p>
+<p>警告说明：在会话（session）中使用 ‘<samp class="samp">cache</samp>’ 时，缓存可能会导致意外结果。
+</p>
+<p>当缓存机制检查源代码是否有任何更改时，它不会展开 noweb 风格的引用（请参阅 <a class="ref" href="Noweb-Reference-Syntax.html">Noweb 引用语法</a>）。
+</p>
+<p>‘<samp class="samp">cache</samp>’ 头参数可以取两个值之一：‘<samp class="samp">yes</samp>’ 或 ‘<samp class="samp">no</samp>’。
+</p>
+<dl class="table">
+<dt>‘<samp class="samp">no</samp>’</dt>
+<dd><p>默认值。不缓存结果；每次都对代码块求值。
+</p>
+</dd>
+<dt>‘<samp class="samp">yes</samp>’</dt>
+<dd><p>是通过比较代码块及其传入参数组合后的 SHA1 哈希值，来决定是运行代码还是返回缓存结果。该哈希值打包在上次求值的 ‘<samp class="samp">#+RESULTS:</samp>’ 行上。当哈希值匹配时，Org 不会对代码块求值。当哈希值不匹配时，Org 会对代码块求值、插入结果、重新计算哈希值并更新 ‘<samp class="samp">#+RESULTS:</samp>’ 行。
+</p></dd>
+</dl>
+<p>在此示例中，两个函数都进行了缓存。但仅当 ‘<samp class="samp">random</samp>’ 的结果自上次运行以来发生更改时，‘<samp class="samp">caller</samp>’ 才会运行。
+</p>
+<div class="example">
+<pre class="example-preformatted">#+NAME: random
+#+BEGIN_SRC R :cache yes
+  runif(+1)
+#+END_SRC
+
+#+RESULTS[a2a72cd647ad44515fab62e144796432793d68e1]: random
+0.4659510825295
+
+#+NAME: caller
+#+BEGIN_SRC emacs-lisp :var x=random :cache yes
+  x
+#+END_SRC
+
+#+RESULTS[bec9c8724e397d5df3b696502df3ed7892fc4f5f]: caller
+0.254227238707244
+</pre></div>
+</div>
+<div class="footnotes-segment">
+<hr/>
+<h4 class="footnotes-heading">Footnotes</h4>
+<h5 class="footnote-body-heading"><a href="#DOCF156" id="FOOT156">(156)</a></h5>
+<p>可使用 <code class="code">org-babel-no-eval-on-ctrl-c-ctrl-c</code> 选项从 <kbd class="kbd">C-c C-c</kbd> 键绑定中移除代码求值功能。</p>
+<h5 class="footnote-body-heading"><a href="#DOCF157" id="FOOT157">(157)</a></h5>
+<p>实际上，‘<samp class="samp">call_&lt;name&gt;()</samp>’ 和 ‘<samp class="samp">src_&lt;lang&gt;{}</samp>’ 结构在出现在关键字中时不会被求值（参见 <a class="ref" href="In_002dbuffer-Settings.html">缓冲区内设置摘要</a>）。</p>
+</div>
+<hr/>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a href="Results-of-Evaluation.html">求值结果</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a href="Environment-of-a-Code-Block.html">代码块的环境</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a href="Working-with-Source-Code.html">处理源代码</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<script defer="True" src="search.js"></script></body>
+</html>

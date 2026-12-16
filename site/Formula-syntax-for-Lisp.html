@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>3.5.3 将 Emacs Lisp 表达式作为公式 (Org 手册)</title>
+<meta content="Formula syntax for Lisp (Org 手册)" name="description"/>
+<meta content="Formula syntax for Lisp (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="The-Spreadsheet.html" rel="up" title="The Spreadsheet"/>
+<link href="Durations-and-time-values.html" rel="next" title="Durations and time values"/>
+<link href="Formula-syntax-for-Calc.html" rel="prev" title="Formula syntax for Calc"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Formula-syntax-for-Lisp.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="subsection-level-extent" id="Formula-syntax-for-Lisp">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Durations-and-time-values.html" rel="next">时长与时间值</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Formula-syntax-for-Calc.html" rel="prev">Calc 的公式语法</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="The-Spreadsheet.html" rel="up">电子表格</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h4 class="subsection" id="g_t_5c06-Emacs-Lisp-_8868_8fbe_5f0f_4f5c_4e3a_516c_5f0f"><span>3.5.3 将 Emacs Lisp 表达式作为公式<a class="copiable-link" href="#g_t_5c06-Emacs-Lisp-_8868_8fbe_5f0f_4f5c_4e3a_516c_5f0f"> ¶</a></span></h4>
+<a class="index-entry-id" id="index-Lisp-forms_002c-as-table-formulas"></a>
+<p>也可以用 Emacs Lisp 编写公式。如果 Calc 的功能不够用，这在进行字符串操作和使用控制结构时会很有用。
+</p>
+<p>当公式以单引号后接左括号开头时，它会被作为 Lisp 表达式来求值。在执行之前，表格单元格引用会被插值替换到 Lisp 表达式中。求值结果应返回一个字符串或一个数字。可以在分号后指定求值模式以及用于渲染返回值的 <code class="code">format</code> 字符串（类似于 <code class="code">printf</code>）<a class="footnote" href="#FOOT22" id="DOCF22"><sup>22</sup></a>。
+</p>
+<p>默认情况下，引用会被插值替换成字面量 Lisp 字符串：字段内容在去除首尾空白字符并加上双引号后替换到 Lisp 表达式中。例如：
+</p>
+<div class="example">
+<pre class="example-preformatted">'(concat $1 $2)
+</pre></div>
+<p>将第 1 列和第 2 列的内容拼接起来。
+</p>
+<p>使用 ‘<samp class="samp">N</samp>’ 标志时，所有引用的元素都会被解析为数字并作为不带引号的 Lisp 数字进行插值。无法解析为数字的字段会被插值替换为零。例如：
+</p>
+<div class="example">
+<pre class="example-preformatted">'(+ $1 $2);N
+</pre></div>
+<p>将第 1 列和第 2 列相加，等价于 Calc 的 ‘<samp class="samp">$1+$2</samp>’。范围会作为以空格分隔的字段插入，因此可以嵌入列表或向量语法中。例如：
+</p>
+<div class="example">
+<pre class="example-preformatted">'(apply '+ '($1..$4));N
+</pre></div>
+<p>计算第 1 列到第 4 列的总和，就像 Calc 的 ‘<samp class="samp">vsum($1..$4)</samp>’ 一样。
+</p>
+<p>使用 ‘<samp class="samp">L</samp>’ 标志时，所有字段都按字面量插值：单元格内容在去除首尾空白字符且不加引号的情况下替换到 Lisp 表达式中。如果希望某个引用被 Lisp 表达式解释为字符串，引用运算符本身应当用双引号括起来，如 ‘<samp class="samp">"$3"</samp>’。当在同一个 Lisp 表达式中同时使用字符串和数字时，‘<samp class="samp">L</samp>’ 标志非常有用。例如：
+</p>
+<div class="example">
+<pre class="example-preformatted">'(substring "$1" $2 $3);L
+</pre></div>
+<p>提取第 1 列字符串中由第 2 列和第 3 列整数所指定的字符位置之间的部分，它比下面这个等价写法更容易阅读：
+</p>
+<div class="example">
+<pre class="example-preformatted">'(substring $1 (string-to-number $2) (string-to-number $3))
+</pre></div>
+<p>当公式本身包含 ‘<samp class="samp">;</samp>’ 符号时，Org 模式可能会错误地将 ‘<samp class="samp">;</samp>’ 之后的所有内容解释为格式说明符：
+</p>
+<div class="example">
+<pre class="example-preformatted">'(concat $1 ";")
+</pre></div>
+<p>您可以在末尾额外添加一个 ‘<samp class="samp">;</samp>’，以表明前面出现的所有 ‘<samp class="samp">;</samp>’ 都属于公式本身：
+</p>
+<div class="example">
+<pre class="example-preformatted">'(concat $1 ";");
+</pre></div>
+</div>
+<div class="footnotes-segment">
+<hr/>
+<h4 class="footnotes-heading">Footnotes</h4>
+<h5 class="footnote-body-heading"><a href="#DOCF22" id="FOOT22">(22)</a></h5>
+<p><code class="code">format</code> 类似于 <code class="code">C</code> 等语言中的 <code class="code">printf</code>，但可以处理任意精度整数以及其他 Elisp 对象。详情请参阅 <a data-manual="elisp" href="https://www.gnu.org/software/emacs/manual/html_node/elisp/Formatting-Strings.html#Formatting-Strings">(elisp)Formatting Strings</a> 以及 <code class="code">format</code> 的文档字符串。</p>
+</div>
+<hr/>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a href="Durations-and-time-values.html">时长与时间值</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a href="Formula-syntax-for-Calc.html">Calc 的公式语法</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a href="The-Spreadsheet.html">电子表格</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<script defer="True" src="search.js"></script></body>
+</html>

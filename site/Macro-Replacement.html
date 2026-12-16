@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>13.5 宏替换 (Org 手册)</title>
+<meta content="Macro Replacement (Org 手册)" name="description"/>
+<meta content="Macro Replacement (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Exporting.html" rel="up" title="Exporting"/>
+<link href="Comment-Lines.html" rel="next" title="Comment Lines"/>
+<link href="Include-Files.html" rel="prev" title="Include Files"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Macro-Replacement.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="section-level-extent" id="Macro-Replacement">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Comment-Lines.html" rel="next">注释行</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Include-Files.html" rel="prev">包含文件</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Exporting.html" rel="up">导出</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h3 class="section" id="g_t_5b8f_66ff_6362"><span>13.5 宏替换<a class="copiable-link" href="#g_t_5b8f_66ff_6362"> ¶</a></span></h3>
+<a class="index-entry-id" id="index-macro-replacement_002c-during-export"></a>
+<a class="index-entry-id" id="index-MACRO_002c-keyword"></a>
+<a class="index-entry-id" id="index-org_002dexport_002dglobal_002dmacros"></a>
+<a class="index-entry-id" id="index-org_002dexport_002dreplace_002dmacros"></a>
+<p>宏会在导出过程中替换文本片段<a class="footnote" href="#FOOT133" id="DOCF133"><sup>133</sup></a>。宏可以在 <code class="code">org-export-global-macros</code> 中全局定义，也可以在文档内按如下语法定义：
+</p>
+<div class="example">
+<pre class="example-preformatted">#+MACRO: name   replacement text; $1, $2 are arguments
+</pre></div>
+<p>然后可以使用 ‘<samp class="samp">{{{name(arg1, arg2)}}}</samp>’<a class="footnote" href="#FOOT134" id="DOCF134"><sup>134</sup></a> 来引用它。例如
+</p>
+<div class="example">
+<pre class="example-preformatted">#+MACRO: poem Rose is $1, violet's $2. Life's ordered: Org assists you.
+{{{poem(red,blue)}}}
+</pre></div>
+<p>在导出后会变为
+</p>
+<div class="example">
+<pre class="example-preformatted">Rose is red, violet's blue.  Life's ordered: Org assists you.
+</pre></div>
+<p>作为一种特殊情况，Org 会将任何以 ‘<samp class="samp">(eval</samp>’ 开头的替换文本解析为 Emacs Lisp 表达式并相应求值。在这类模板中，参数会变成字符串。因此，下面的宏
+</p>
+<div class="example">
+<pre class="example-preformatted">#+MACRO: gnustamp (eval (concat "GNU/" (capitalize $1)))
+</pre></div>
+<p>会在导出期间将 ‘<samp class="samp">{{{gnustamp(linux)}}}</samp>’ 转换为 ‘<samp class="samp">GNU/Linux</samp>’。
+</p>
+<p>Org 会在以下 Org 标记区域中识别宏引用：段落、标题、诗节块（verse block）、表格单元格和列表。Org 还会在关键字中识别宏引用，例如 ‘<samp class="samp">CAPTION</samp>’、‘<samp class="samp">TITLE</samp>’、‘<samp class="samp">AUTHOR</samp>’、‘<samp class="samp">DATE</samp>’，以及某些特定于后端的导出选项。
+</p>
+<p>Org 自带以下预定义宏：
+</p>
+<dl class="table">
+<dt><a class="index-entry-id" id="index-title_002c-macro"></a>
+<a class="index-entry-id" id="index-author_002c-macro"></a>
+<a class="index-entry-id" id="index-email_002c-macro"></a>
+<a id="index-keyword_002c-macro"></a><span>‘<samp class="samp">{{{keyword(NAME)}}}</samp>’<a class="copiable-link" href="#index-keyword_002c-macro"> ¶</a></span></dt>
+<dt>‘<samp class="samp">{{{title}}}</samp>’</dt>
+<dt>‘<samp class="samp">{{{author}}}</samp>’</dt>
+<dt>‘<samp class="samp">{{{email}}}</samp>’</dt>
+<dd><p>‘<samp class="samp">keyword</samp>’ 宏会收集整个缓冲区中所有 <var class="var">NAME</var> 关键字的值，并以空格分隔。‘<samp class="samp">title</samp>’、‘<samp class="samp">author</samp>’ 和 ‘<samp class="samp">email</samp>’ 宏分别是 ‘<samp class="samp">{{{keyword(TITLE)}}}</samp>’、‘<samp class="samp">{{{keyword(AUTHOR)}}}</samp>’ 和 ‘<samp class="samp">{{{keyword(EMAIL)}}}</samp>’ 的简写。
+</p>
+</dd>
+<dt><a id="index-date_002c-macro"></a><span>‘<samp class="samp">{{{date}}}</samp>’<a class="copiable-link" href="#index-date_002c-macro"> ¶</a></span></dt>
+<dt>‘<samp class="samp">{{{date(FORMAT)}}}</samp>’</dt>
+<dd><p>该宏引用 ‘<samp class="samp">DATE</samp>’ 关键字。<var class="var">FORMAT</var> 是 ‘<samp class="samp">date</samp>’ 宏的可选参数，仅当 ‘<samp class="samp">DATE</samp>’ 为单个时间戳时使用。<var class="var">FORMAT</var> 应为 <code class="code">format-time-string</code> 所能理解的格式字符串。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-modification_002dtime_002c-macro"></a>
+<a id="index-time_002c-macro"></a><span>‘<samp class="samp">{{{time(FORMAT)}}}</samp>’<a class="copiable-link" href="#index-time_002c-macro"> ¶</a></span></dt>
+<dt>‘<samp class="samp">{{{modification-time(FORMAT, VC)}}}</samp>’</dt>
+<dd><p>这些宏分别引用文档的导出日期时间和修改日期时间。<var class="var">FORMAT</var> 是 <code class="code">format-time-string</code> 所能理解的字符串。如果 <code class="code">modification-time</code> 宏的第二个参数为非 <code class="code">nil</code> 值，Org 会使用 ‘<samp class="samp">vc.el</samp>’ 从版本控制系统中获取文档的修改时间。否则，Org 会读取文件属性。
+</p>
+</dd>
+<dt><a id="index-input_002dfile_002c-macro"></a><span>‘<samp class="samp">{{{input-file}}}</samp>’<a class="copiable-link" href="#index-input_002dfile_002c-macro"> ¶</a></span></dt>
+<dd><p>该宏引用被导出文件的文件名。
+</p>
+</dd>
+<dt><a id="index-property_002c-macro"></a><span>‘<samp class="samp">{{{property(PROPERTY-NAME)}}}</samp>’<a class="copiable-link" href="#index-property_002c-macro"> ¶</a></span></dt>
+<dt>‘<samp class="samp">{{{property(PROPERTY-NAME, SEARCH OPTION)}}}</samp>’</dt>
+<dd><p>该宏返回当前条目中属性 <var class="var">PROPERTY-NAME</var> 的值。如果 <var class="var">SEARCH-OPTION</var>（参见 <a class="ref" href="Search-Options.html">文件链接中的搜索选项</a>）指向某个远程条目，则改为使用该条目。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-counter_002c-macro"></a>
+<a id="index-n_002c-macro"></a><span>‘<samp class="samp">{{{n}}}</samp>’<a class="copiable-link" href="#index-n_002c-macro"> ¶</a></span></dt>
+<dt>‘<samp class="samp">{{{n(NAME)}}}</samp>’</dt>
+<dt>‘<samp class="samp">{{{n(NAME, ACTION)}}}</samp>’</dt>
+<dd><p>该宏通过返回导出缓冲区期间迄今为止该宏已被展开的次数，来实现自定义计数器。你可以使用不同的 <var class="var">NAME</var> 值来创建多个计数器。如果 <var class="var">ACTION</var> 为 ‘<samp class="samp">-</samp>’，则保留计数器的前一个值，即指定的计数器不递增。如果该值为数字，则将指定计数器设为该数值。如果它是任何其他非空字符串，则将指定计数器重置为 1。你可以将 <var class="var">NAME</var> 留空以重置默认计数器。
+</p></dd>
+</dl>
+<a class="index-entry-id" id="index-results_002c-macro"></a>
+<p>此外，行内代码块（参见 <a class="ref" href="Structure-of-Code-Blocks.html">代码块的结构</a>）使用特殊的 ‘<samp class="samp">results</samp>’ 宏来标记其输出。因此，除非你清楚自己在做什么，否则不建议重新定义它。
+</p>
+<a class="index-entry-id" id="index-org_002dhide_002dmacro_002dmarkers"></a>
+<p>将 <code class="code">org-hide-macro-markers</code> 设置为非 <code class="code">nil</code> 值可以使宏外围的花括号不可见。
+</p>
+<p>Org 会在导出过程的最开始展开宏。
+</p>
+</div>
+<div class="footnotes-segment">
+<hr/>
+<h4 class="footnotes-heading">Footnotes</h4>
+<h5 class="footnote-body-heading"><a href="#DOCF133" id="FOOT133">(133)</a></h5>
+<p>可通过将 <code class="code">org-export-replace-macros</code> 设置为 nil（默认值为 t）来禁用宏替换。</p>
+<h5 class="footnote-body-heading"><a href="#DOCF134" id="FOOT134">(134)</a></h5>
+<p>由于逗号用于分隔参数，参数内部的逗号必须使用反斜杠字符进行转义。因此，只有位于逗号前面的反斜杠字符才需要用另一个反斜杠字符来转义。</p>
+</div>
+<hr/>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a href="Comment-Lines.html">注释行</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a href="Include-Files.html">包含文件</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a href="Exporting.html">导出</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<script defer="True" src="search.js"></script></body>
+</html>

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>7.1 属性语法 (Org 手册)</title>
+<meta content="Property Syntax (Org 手册)" name="description"/>
+<meta content="Property Syntax (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Properties-and-Columns.html" rel="up" title="Properties and Columns"/>
+<link href="Special-Properties.html" rel="next" title="Special Properties"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+kbd.key {font-style: normal}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Property-Syntax.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="section-level-extent" id="Property-Syntax">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Special-Properties.html" rel="next">特殊属性</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Properties-and-Columns.html" rel="up">属性与列</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h3 class="section" id="g_t_5c5e_6027_8bed_6cd5"><span>7.1 属性语法<a class="copiable-link" href="#g_t_5c5e_6027_8bed_6cd5"> ¶</a></span></h3>
+<a class="index-entry-id" id="index-property-syntax"></a>
+<a class="index-entry-id" id="index-drawer_002c-for-properties"></a>
+<p>属性是键值对。当属性关联到单个条目或一棵树时，必须将其插入名为 ‘<samp class="samp">PROPERTIES</samp>’ 的特殊抽屉中（参见 <a class="ref" href="Drawers.html">抽屉</a>），该抽屉必须紧位于标题下方，并在适用时位于计划信息行（参见 <a class="ref" href="Deadlines-and-Scheduling.html">截止时间与计划时间</a>）之后。每个属性占一行，键名（两侧用冒号包围）在前，属性值在后。键名不区分大小写。下面是一个示例：
+</p>
+<div class="example">
+<pre class="example-preformatted">* CD collection
+** Classic
+*** Goldberg Variations
+    :PROPERTIES:
+    :Title:     Goldberg Variations
+    :Composer:  J.S. Bach
+    :Artist:    Glenn Gould
+    :Publisher: Deutsche Grammophon
+    :NDisks:    1
+    :END:
+</pre></div>
+<p>根据 <code class="code">org-use-property-inheritance</code> 的值不同，以这种方式设置的属性既可以仅关联到单个条目，也可以关联到由该条目定义的子树，参见 <a class="ref" href="Property-Inheritance.html">属性继承</a>。
+</p>
+<p>你可以通过设置 ‘<samp class="samp">Xyz_ALL</samp>’ 属性来为特定属性 ‘<samp class="samp">Xyz</samp>’ 定义允许的值。这个特殊属性是 <em class="emph">可继承的</em>，因此如果你在 1 级条目中设置了它，它将应用于整棵树。定义了允许的值之后，设置对应属性会更加方便，也更不容易输入出错。以之前的 CD 收藏为例，我们可以像这样预先定义发行商和盒装光盘数量：
+</p>
+<div class="example">
+<pre class="example-preformatted">* CD collection
+  :PROPERTIES:
+  :NDisks_ALL:  1 2 3 4
+  :Publisher_ALL: "Deutsche Grammophon" Philips EMI
+  :END:
+</pre></div>
+<p>属性也可以在缓冲区级别插入。这意味着它们在第一个标题之前生效，并且可以被文件中的所有条目继承。定义在第一个标题之前的属性块必须位于缓冲区顶部，其上方只能有注释。
+</p>
+<p>属性也可以通过类似下面这样的行来定义：
+</p>
+<a class="index-entry-id" id="index-_005fALL-suffix_002c-in-properties"></a>
+<a class="index-entry-id" id="index-PROPERTY_002c-keyword"></a>
+<div class="example">
+<pre class="example-preformatted">#+PROPERTY: NDisks_ALL 1 2 3 4
+</pre></div>
+<a class="index-entry-id" id="index-_002b-suffix_002c-in-properties"></a>
+<p>如果你想向已有属性的值中追加内容，可以在属性名后加上 ‘<samp class="samp">+</samp>’。下面的设置会使属性 ‘<samp class="samp">var</samp>’ 同时具有 ‘<samp class="samp">foo</samp>’ 和 ‘<samp class="samp">bar</samp>’ 两个值。
+</p>
+<div class="example">
+<pre class="example-preformatted">#+PROPERTY: var  foo
+#+PROPERTY: var+ bar
+</pre></div>
+<p>通过在属性名后追加 ‘<samp class="samp">+</samp>’，还可以向继承的属性值中追加内容。下面的设置会使 ‘<samp class="samp">Goldberg Variations</samp>’ 子树下的 ‘<samp class="samp">Genres</samp>’ 属性具有 ‘<samp class="samp">Classic</samp>’、‘<samp class="samp">Baroque</samp>’ 和 ‘<samp class="samp">Keyboard music</samp>’ 这些值。
+</p>
+<div class="example">
+<pre class="example-preformatted">* CD collection
+** Classic
+    :PROPERTIES:
+    :Genres: Classic
+    :END:
+*** Goldberg Variations
+    :PROPERTIES:
+    :Title:     Goldberg Variations
+    :Composer:  J.S. Bach
+    :Artist:    Glenn Gould
+    :Publisher: Deutsche Grammophon
+    :NDisks:    1
+    :Genres+:   Baroque
+    :Genres+:   Keyboard music
+    :END:
+</pre></div>
+<p>注意，只有在属性名后追加 ‘<samp class="samp">+</samp>’ 时，一个属性才能在同一个抽屉中拥有多个条目。如果一个属性在没有 ‘<samp class="samp">+</samp>’ 的情况下出现多个条目，结果将是未定义的。
+</p>
+<a class="index-entry-id" id="index-org_002dglobal_002dproperties"></a>
+<p>通过全局变量 <code class="code">org-global-properties</code> 设置的属性值可以被所有 Org 文件中的所有条目继承。
+</p>
+<p>以下命令有助于操作属性：
+</p>
+<dl class="table">
+<dt><a class="index-entry-id" id="index-pcomplete"></a>
+<a id="index-M_002dTAB-3"></a><span><kbd class="kbd">M-<kbd class="key">TAB</kbd></kbd> (<code class="code">pcomplete</code>)<a class="copiable-link" href="#index-M_002dTAB-3"> ¶</a></span></dt>
+<dd><p>在行首冒号之后补全属性键名。当前文件中用过的所有键名都会作为候选项提供。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dset_002dproperty"></a>
+<a id="index-C_002dc-C_002dx-p"></a><span><kbd class="kbd">C-c C-x p</kbd> (<code class="code">org-set-property</code>)<a class="copiable-link" href="#index-C_002dc-C_002dx-p"> ¶</a></span></dt>
+<dd><p>设置属性。该命令会提示输入属性名和属性值。如有必要，还会自动创建属性抽屉。
+</p>
+</dd>
+<dt><a id="index-org_002dinsert_002ddrawer-1"></a><span><kbd class="kbd">C-u M-x org-insert-drawer</kbd><a class="copiable-link" href="#index-org_002dinsert_002ddrawer-1"> ¶</a></span></dt>
+<dd><p>在当前条目中插入一个属性抽屉。抽屉会被插入到条目的靠前位置，但位于截止时间等计划信息行之后。如果位于第一个标题之前，抽屉会被插入到顶部，位于任何可能存在的注释之后。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dproperty_002daction"></a>
+<a id="index-C_002dc-C_002dc-9"></a><span><kbd class="kbd">C-c C-c</kbd> (<code class="code">org-property-action</code>)<a class="copiable-link" href="#index-C_002dc-C_002dc-9"> ¶</a></span></dt>
+<dd><p>当光标位于属性抽屉中时，执行属性相关命令。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dset_002dproperty-1"></a>
+<a id="index-C_002dc-C_002dc-s"></a><span><kbd class="kbd">C-c C-c s</kbd> (<code class="code">org-set-property</code>)<a class="copiable-link" href="#index-C_002dc-C_002dc-s"> ¶</a></span></dt>
+<dd><p>在当前条目中设置属性。属性名和属性值都可以通过补全输入。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-S_002dLEFT-5"></a>
+<a id="index-S_002dRIGHT-5"></a><span><kbd class="kbd">S-<kbd class="key">RIGHT</kbd></kbd> (<code class="code">org-property-next-allowed-value</code>),  <kbd class="kbd">S-<kbd class="key">LEFT</kbd></kbd> (<code class="code">org-property-previous-allowed-value</code>)<a class="copiable-link" href="#index-S_002dRIGHT-5"> ¶</a></span></dt>
+<dd><p>将光标处的属性切换到下一个／上一个允许的值。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002ddelete_002dproperty"></a>
+<a id="index-C_002dc-C_002dc-d"></a><span><kbd class="kbd">C-c C-c d</kbd> (<code class="code">org-delete-property</code>)<a class="copiable-link" href="#index-C_002dc-C_002dc-d"> ¶</a></span></dt>
+<dd><p>从当前条目中删除一个属性。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002ddelete_002dproperty_002dglobally"></a>
+<a id="index-C_002dc-C_002dc-D"></a><span><kbd class="kbd">C-c C-c D</kbd> (<code class="code">org-delete-property-globally</code>)<a class="copiable-link" href="#index-C_002dc-C_002dc-D"> ¶</a></span></dt>
+<dd><p>全局删除一个属性，即从当前文件的所有条目中移除该属性。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dcompute_002dproperty_002dat_002dpoint"></a>
+<a id="index-C_002dc-C_002dc-c"></a><span><kbd class="kbd">C-c C-c c</kbd> (<code class="code">org-compute-property-at-point</code>)<a class="copiable-link" href="#index-C_002dc-C_002dc-c"> ¶</a></span></dt>
+<dd><p>使用最近的列格式定义中的运算符和作用域，计算光标位置处的属性。
+</p></dd>
+</dl>
+</div>
+<hr/>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a href="Special-Properties.html">特殊属性</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a href="Properties-and-Columns.html">属性与列</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<script defer="True" src="search.js"></script></body>
+</html>

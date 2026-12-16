@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>13.14.5 Info 目录文件 (Org 手册)</title>
+<meta content="Info directory file (Org 手册)" name="description"/>
+<meta content="Info directory file (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Texinfo-Export.html" rel="up" title="Texinfo Export"/>
+<link href="Headings-and-sectioning-structure.html" rel="next" title="Headings and sectioning structure"/>
+<link href="Texinfo-title-and-copyright-page.html" rel="prev" title="Texinfo title and copyright page"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Info-directory-file.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="subsection-level-extent" id="Info-directory-file">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Headings-and-sectioning-structure.html" rel="next">标题与章节结构</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Texinfo-title-and-copyright-page.html" rel="prev">Texinfo 标题页与版权页</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Texinfo-Export.html" rel="up">Texinfo 导出</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h4 class="subsection" id="Info-_76ee_5f55_6587_4ef6"><span>13.14.5 Info 目录文件<a class="copiable-link" href="#Info-_76ee_5f55_6587_4ef6"> ¶</a></span></h4>
+<a class="index-entry-id" id="index-dir-file_002c-in-Texinfo-export"></a>
+<a class="index-entry-id" id="index-Info-directory-file_002c-in-Texinfo-export"></a>
+<a class="index-entry-id" id="index-install_002dinfo_002c-in-Texinfo-export"></a>
+<a class="index-entry-id" id="index-TEXINFO_005fDIR_005fCATEGORY_002c-keyword-1"></a>
+<a class="index-entry-id" id="index-TEXINFO_005fDIR_005fNAME_002c-keyword-1"></a>
+<a class="index-entry-id" id="index-TEXINFO_005fDIR_005fDESC_002c-keyword-1"></a>
+<p>Texinfo 导出过程的最终结果是创建一个 Info 文件。该 Info 文件的元数据包含用于分类、标题和描述的变量：‘<samp class="samp">TEXINFO_DIR_CATEGORY</samp>’、‘<samp class="samp">TEXINFO_DIR_NAME</samp>’ 和 ‘<samp class="samp">TEXINFO_DIR_DESC</samp>’ 关键字，它们确定了该文件在 Info 层级结构中所处的位置。
+</p>
+<p>下面是一个写入 Info 目录文件的示例：
+</p>
+<div class="example">
+<pre class="example-preformatted">#+TEXINFO_DIR_CATEGORY: Emacs
+#+TEXINFO_DIR_NAME: Org Mode
+#+TEXINFO_DIR_DESC: Outline-based notes management and organizer
+</pre></div>
+</div>
+<script defer="True" src="search.js"></script></body>
+</html>

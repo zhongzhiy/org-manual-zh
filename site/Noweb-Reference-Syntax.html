@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>16.11 Noweb 引用语法 (Org 手册)</title>
+<meta content="Noweb Reference Syntax (Org 手册)" name="description"/>
+<meta content="Noweb Reference Syntax (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Working-with-Source-Code.html" rel="up" title="Working with Source Code"/>
+<link href="Library-of-Babel.html" rel="next" title="Library of Babel"/>
+<link href="Editing-Source-Code.html" rel="prev" title="Editing Source Code"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Noweb-Reference-Syntax.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="section-level-extent" id="Noweb-Reference-Syntax">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Library-of-Babel.html" rel="next">Babel 代码库</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Editing-Source-Code.html" rel="prev">编辑源代码</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Working-with-Source-Code.html" rel="up">处理源代码</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h3 class="section" id="Noweb-_5f15_7528_8bed_6cd5"><span>16.11 Noweb 引用语法<a class="copiable-link" href="#Noweb-_5f15_7528_8bed_6cd5"> ¶</a></span></h3>
+<a class="index-entry-id" id="index-code-block_002c-noweb-reference"></a>
+<a class="index-entry-id" id="index-syntax_002c-noweb"></a>
+<a class="index-entry-id" id="index-source-code_002c-noweb-reference"></a>
+<a class="index-entry-id" id="index-noweb_002dref_002c-header-argument"></a>
+<p>代码块可以使用 noweb<a class="footnote" href="#FOOT159" id="DOCF159"><sup>159</sup></a> 风格的语法来引用其他代码块：
+</p>
+<div class="example">
+<pre class="example-preformatted">&lt;&lt;CODE-BLOCK-ID&gt;&gt;
+</pre></div>
+<p>其中 <var class="var">CODE-BLOCK-ID</var> 指向单个代码块的 ‘<samp class="samp">NAME</samp>’，或者共享同一个 ‘<samp class="samp">noweb-ref</samp>’ 头参数的一组（一个或多个）代码块（参见 <a class="ref" href="Using-Header-Arguments.html">使用头参数</a>）。Org 可以将此类引用替换为所引用代码块的源代码，或者在通过 ‘<samp class="samp">NAME</samp>’ 命名的单个代码块的情况下，替换为该代码块的求值结果。
+</p>
+<a class="index-entry-id" id="index-noweb_002c-header-argument"></a>
+<p>‘<samp class="samp">noweb</samp>’ 头参数控制 noweb 语法引用的展开。展开会在代码块求值、代码提取（Tangling）或导出时发生。
+</p>
+<dl class="table">
+<dt>‘<samp class="samp">no</samp>’</dt>
+<dd><p>默认值。在求值、代码提取或导出时，不展开代码正文中的 noweb 语法引用。
+</p>
+</dd>
+<dt>‘<samp class="samp">yes</samp>’</dt>
+<dd><p>在求值、代码提取或导出时，展开代码块正文中的 noweb 语法引用。
+</p>
+</dd>
+<dt>‘<samp class="samp">tangle</samp>’</dt>
+<dd><p>仅在代码提取时展开代码块正文中的 noweb 语法引用。求值或导出时不展开。
+</p>
+</dd>
+<dt>‘<samp class="samp">strip-tangle</samp>’</dt>
+<dd><p>在求值或导出时展开代码块正文中的 noweb 语法引用。导出时移除 noweb 语法引用。
+</p>
+</dd>
+<dt>‘<samp class="samp">no-export</samp>’</dt>
+<dd><p>在求值或代码提取时展开代码块正文中的 noweb 语法引用。导出时不展开。
+</p>
+</dd>
+<dt>‘<samp class="samp">strip-export</samp>’</dt>
+<dd><p>在求值或代码提取之前进行展开时，展开代码块正文中的 noweb 语法引用。导出时移除 noweb 语法引用。
+</p>
+</dd>
+<dt>‘<samp class="samp">eval</samp>’</dt>
+<dd><p>仅在求值之前展开代码块正文中的 noweb 语法引用。
+</p></dd>
+</dl>
+<p>在最简单的情况下，单个代码块的内容会插入到其他代码块中。因此，在下面的示例中，
+</p>
+<div class="example">
+<pre class="example-preformatted">#+NAME: initialization
+#+BEGIN_SRC emacs-lisp
+  (setq sentence "Never a foot too far, even.")
+#+END_SRC
+
+#+BEGIN_SRC emacs-lisp :noweb yes
+  &lt;&lt;initialization&gt;&gt;
+  (reverse sentence)
+#+END_SRC
+</pre></div>
+<p>第二个代码块会展开为
+</p>
+<div class="example">
+<pre class="example-preformatted">#+BEGIN_SRC emacs-lisp :noweb yes
+  (setq sentence "Never a foot too far, even.")
+  (reverse sentence)
+#+END_SRC
+</pre></div>
+<p>请注意，noweb 展开不会自动继承 ‘<samp class="samp">:var</samp>’ 头参数<a class="footnote" href="#FOOT160" id="DOCF160"><sup>160</sup></a>。
+</p>
+<p>你也可以包含共享同一 ‘<samp class="samp">noweb-ref</samp>’ 头参数的多个代码块的内容，该参数可以在文件、子树或代码块级别进行设置。在下面展示的 Org 示例文件中，在代码提取时，每个代码块中的源代码正文都会被提取并拼接为一个纯代码文件。
+</p>
+<div class="example">
+<pre class="example-preformatted">#+BEGIN_SRC sh :tangle yes :noweb yes :shebang #!/bin/sh
+  &lt;&lt;fullest-disk&gt;&gt;
+#+END_SRC
+* the mount point of the fullest disk
+  :PROPERTIES:
+  :header-args: :noweb-ref fullest-disk
+  :END:
+
+** query all mounted disks
+#+BEGIN_SRC sh
+  df \
+#+END_SRC
+
+** strip the header row
+#+BEGIN_SRC sh
+  |sed '1d' \
+#+END_SRC
+
+** output mount point of fullest disk
+#+BEGIN_SRC sh
+  |awk '{if (u &lt; +$5) {u = +$5; m = $6}} END {print m}'
+#+END_SRC
+</pre></div>
+<a class="index-entry-id" id="index-noweb_002dsep_002c-header-argument"></a>
+<p>默认情况下，每次 noweb 引用拼接之间以换行符分隔。要使用不同的分隔符，请修改 ‘<samp class="samp">noweb-sep</samp>’ 头参数。
+</p>
+<p>或者，Org 可以包含单个代码块的求值结果，而不是其正文<a class="footnote" href="#FOOT161" id="DOCF161"><sup>161</sup></a>。当代码块名称后附加括号（可能包含参数）时，就会触发求值，如下所示。
+</p>
+<div class="example">
+<pre class="example-preformatted">&lt;&lt;NAME(optional arguments)&gt;&gt;
+</pre></div>
+<p>请注意，在这种情况下，必须使用由 ‘<samp class="samp">NAME</samp>’ 关键字设置的代码块名称；如果需要求值，通过 ‘<samp class="samp">noweb-ref</samp>’ 设置的引用将不起作用。
+</p>
+<p>下面的示例演示了使用带括号的 noweb 风格引用与不带括号时，导出内容会如何变化。给定：
+</p>
+<div class="example">
+<pre class="example-preformatted">#+NAME: some-code
+#+BEGIN_SRC python :var num=0 :results output :exports none
+print(num*10)
+#+END_SRC
+</pre></div>
+<p>这个代码块：
+</p>
+<div class="example">
+<pre class="example-preformatted">#+BEGIN_SRC text :noweb yes
+  &lt;&lt;some-code&gt;&gt;
+#+END_SRC
+</pre></div>
+<p>会展开为：
+</p>
+<div class="example">
+<pre class="example-preformatted">print(num*10)
+</pre></div>
+<p>下面使用了类似的 noweb 风格引用，但带有括号，同时将变量 ‘<samp class="samp">num</samp>’ 设为 10：
+</p>
+<div class="example">
+<pre class="example-preformatted">#+BEGIN_SRC text :noweb yes
+  &lt;&lt;some-code(num=10)&gt;&gt;
+#+END_SRC
+</pre></div>
+<p>请注意，此时展开内容包含的是代码块 ‘<samp class="samp">some-code</samp>’ 的结果，而不是代码块本身：
+</p>
+<div class="example">
+<pre class="example-preformatted">100
+</pre></div>
+<p>Noweb 插入会保留出现在 noweb 语法引用之前的前缀字符。下面的示例说明了这一行为。由于 ‘<samp class="samp">&lt;&lt;example&gt;&gt;</samp>’ noweb 引用出现在 SQL 注释语法之后，因此展开后的 noweb 引用的每一行都会被注释掉。给定：
+</p>
+<div class="example">
+<pre class="example-preformatted">#+NAME: example
+#+BEGIN_SRC text
+  this is the
+  multi-line body of example
+#+END_SRC
+</pre></div>
+<p>这个代码块：
+</p>
+<div class="example">
+<pre class="example-preformatted">#+BEGIN_SRC sql :noweb yes
+ ---&lt;&lt;example&gt;&gt;
+#+END_SRC
+</pre></div>
+<p>会展开为：
+</p>
+<div class="example">
+<pre class="example-preformatted">#+BEGIN_SRC sql :noweb yes
+ ---this is the
+ ---multi-line body of example
+#+END_SRC
+</pre></div>
+<p>由于这一机制不会影响不含换行符的 noweb 替换文本，因此行内 noweb 引用也是可以接受的。
+</p>
+<p>此功能还可用于管理导出代码片段中的缩进。给定：
+</p>
+<div class="example">
+<pre class="example-preformatted">#+NAME: if-true
+#+BEGIN_SRC python :exports none
+print('do things when true')
+#+end_src
+
+#+name: if-false
+#+begin_src python :exports none
+print('do things when false')
+#+end_src
+</pre></div>
+<p>这个代码块：
+</p>
+<div class="example">
+<pre class="example-preformatted">#+begin_src python :noweb yes :results output
+if true:
+    &lt;&lt;if-true&gt;&gt;
+else:
+    &lt;&lt;if-false&gt;&gt;
+#+end_src
+</pre></div>
+<p>会展开为：
+</p>
+<div class="example">
+<pre class="example-preformatted">if true:
+    print('do things when true')
+else:
+    print('do things when false')
+</pre></div>
+<p>通过在代码块中将 ‘<samp class="samp">noweb-prefix</samp>’ 头参数设为 ‘<samp class="samp">no</samp>’，可以关闭这种前缀行为，例如：
+</p>
+<div class="example">
+<pre class="example-preformatted">#+BEGIN_SRC elisp :noweb-prefix no
+  (setq example-data "&lt;&lt;example&gt;&gt;")
+#+END_SRC
+</pre></div>
+<p>它会展开为：
+</p>
+<div class="example">
+<pre class="example-preformatted">(setq example-data "this is the
+multi-line body of example")
+</pre></div>
+<p>当你不确定代码块展开的结果时，可以使用以下命令预览结果：
+</p>
+<dl class="table">
+<dt><a class="index-entry-id" id="index-C_002dc-C_002dv-v"></a>
+<a class="index-entry-id" id="index-C_002dc-C_002dv-C_002dv"></a>
+<a id="index-org_002dbabel_002dexpand_002dsrc_002dblock"></a><span><kbd class="kbd">C-c C-v v</kbd> 或 <kbd class="kbd">C-c C-v C-v</kbd> (<code class="code">org-babel-expand-src-block</code>)<a class="copiable-link" href="#index-org_002dbabel_002dexpand_002dsrc_002dblock"> ¶</a></span></dt>
+<dd><p>根据当前代码块的头参数展开它，并在预览缓冲区中弹出显示结果。
+</p></dd>
+</dl>
+</div>
+<div class="footnotes-segment">
+<hr/>
+<h4 class="footnotes-heading">Footnotes</h4>
+<h5 class="footnote-body-heading"><a href="#DOCF159" id="FOOT159">(159)</a></h5>
+<p>有关 noweb 文学编程的详细信息，请参见 <a class="uref" href="https://www.cs.tufts.edu/~nr/noweb/">https://www.cs.tufts.edu/~nr/noweb/</a></p>
+<h5 class="footnote-body-heading"><a href="#DOCF160" id="FOOT160">(160)</a></h5>
+<p>在下面的示例中，尝试对第二个代码块求值将会报错，因为在第一个代码块中定义的变量在第二个代码块中并未定义。
+</p><div class="example">
+<pre class="example-preformatted">#+NAME: get-prompt
+#+BEGIN_SRC emacs-lisp :var prompt="root&gt; " :var command="ls"
+  (concat prompt command)
+#+END_SRC
+#+RESULTS: get-prompt
+: root&gt; ls
+#+BEGIN_SRC emacs-lisp :noweb yes
+  &lt;&lt;get-prompt&gt;&gt;
+#+END_SRC
+</pre></div>
+<p>前一个代码块在展开时并未设置 <code class="code">prompt</code> 和 <code class="code">command</code> 的值。
+</p><div class="example">
+<pre class="example-preformatted">#+BEGIN_SRC emacs-lisp
+  (concat prompt command)
+#+END_SRC
+</pre></div>
+<h5 class="footnote-body-heading"><a href="#DOCF161" id="FOOT161">(161)</a></h5>
+<p>该引用会在光标位于被引用代码块处时进行求值，并使用其头参数（包括继承的头参数）</p>
+</div>
+<hr/>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a href="Library-of-Babel.html">Babel 代码库</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a href="Editing-Source-Code.html">编辑源代码</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a href="Working-with-Source-Code.html">处理源代码</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<script defer="True" src="search.js"></script></body>
+</html>

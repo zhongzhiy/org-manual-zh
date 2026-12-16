@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>13.12.8 ODT 导出中的图片 (Org 手册)</title>
+<meta content="Images in ODT export (Org 手册)" name="description"/>
+<meta content="Images in ODT export (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="OpenDocument-Text-Export.html" rel="up" title="OpenDocument Text Export"/>
+<link href="Math-formatting-in-ODT-export.html" rel="next" title="Math formatting in ODT export"/>
+<link href="Tables-in-ODT-export.html" rel="prev" title="Tables in ODT export"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Images-in-ODT-export.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="subsection-level-extent" id="Images-in-ODT-export">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Math-formatting-in-ODT-export.html" rel="next">ODT 导出中的数学公式格式化</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Tables-in-ODT-export.html" rel="prev">ODT 导出中的表格</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="OpenDocument-Text-Export.html" rel="up">OpenDocument Text 导出</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h4 class="subsection" id="ODT-_5bfc_51fa_4e2d_7684_56fe_7247"><span>13.12.8 ODT 导出中的图片<a class="copiable-link" href="#ODT-_5bfc_51fa_4e2d_7684_56fe_7247"> ¶</a></span></h4>
+<a class="index-entry-id" id="index-images_002c-embedding-in-ODT"></a>
+<a class="index-entry-id" id="index-embedding-images-in-ODT"></a>
+<a class="anchor" id="Embedding-images"></a><h4 class="subsubheading" id="g_t_5d4c_5165_56fe_7247"><span>嵌入图片<a class="copiable-link" href="#g_t_5d4c_5165_56fe_7247"> ¶</a></span></h4>
+<p>对于 Org 文件中没有描述文本的图片链接（如 ‘<samp class="samp">[[file:img.jpg]]</samp>’ 或 ‘<samp class="samp">[[./img.jpg]]</samp>’ ），ODT 导出后端会将其直接作为图片插入到最终输出中。以下任一示例均有效：
+</p>
+<div class="example">
+<pre class="example-preformatted">[[file:img.png]]
+</pre></div>
+<div class="example">
+<pre class="example-preformatted">[[./img.png]]
+</pre></div>
+<a class="anchor" id="Embedding-clickable-images"></a><h4 class="subsubheading" id="g_t_5d4c_5165_53ef_70b9_51fb_56fe_7247"><span>嵌入可点击图片<a class="copiable-link" href="#g_t_5d4c_5165_53ef_70b9_51fb_56fe_7247"> ¶</a></span></h4>
+<p>要创建可点击图片，请提供一个链接，其描述文本是另一个指向图片文件的链接。例如，要嵌入图片 ‘<samp class="samp">org-mode-unicorn.png</samp>’ ，使其在被点击时跳转到 <a class="uref" href="https://orgmode.org">https://orgmode.org</a> 网站，请使用如下写法：
+</p>
+<div class="example">
+<pre class="example-preformatted">[[https://orgmode.org][./org-mode-unicorn.png]]
+</pre></div>
+<a class="anchor" id="Sizing-and-scaling-of-embedded-images"></a><h4 class="subsubheading" id="g_t_8c03_6574_5d4c_5165_56fe_7247_7684_5c3a_5bf8_4e0e_7f29_653e"><span>调整嵌入图片的尺寸与缩放<a class="copiable-link" href="#g_t_8c03_6574_5d4c_5165_56fe_7247_7684_5c3a_5bf8_4e0e_7f29_653e"> ¶</a></span></h4>
+<a class="index-entry-id" id="index-ATTR_005fODT_002c-keyword-1"></a>
+<p>使用 ‘<samp class="samp">ATTR_ODT</samp>’ 属性控制嵌入图片的尺寸和缩放比例。
+</p>
+<a class="index-entry-id" id="index-identify_002c-ImageMagick"></a>
+<a class="index-entry-id" id="index-org_002dodt_002dpixels_002dper_002dinch"></a>
+<p>ODT 导出后端首先确定图片在最终文档中的尺寸，该尺寸以厘米为单位。随后，后端会查询图片文件以获取其像素尺寸。为此，后端会依赖 ImageMagick 的 identify 程序或 Emacs 的 <code class="code">create-image</code> 和 <code class="code">image-size</code> API。对于大文件或频繁的批处理操作，推荐使用 ImageMagick。接着，后端会利用 <code class="code">org-odt-pixels-per-inch</code> 将像素尺寸换算为常见的 72 dpi 或 96 dpi。该参数的默认值保存在 <code class="code">display-pixels-per-inch</code> 中，可根据输出设备的特性进行微调以获得更好的效果。下面是一些常见的图片缩放操作：
+</p>
+<dl class="table">
+<dt>显式指定图片尺寸</dt>
+<dd><p>要将 ‘<samp class="samp">img.png</samp>’ 作为 10 厘米 x 10 厘米的图片嵌入，请按如下方式操作：
+</p>
+<div class="example">
+<pre class="example-preformatted">#+ATTR_ODT: :width 10 :height 10
+[[./img.png]]
+</pre></div>
+</dd>
+<dt>按比例缩放图片</dt>
+<dd><p>要以原尺寸的一半嵌入 ‘<samp class="samp">img.png</samp>’ ，请按如下方式操作：
+</p>
+<div class="example">
+<pre class="example-preformatted">#+ATTR_ODT: :scale 0.5
+[[./img.png]]
+</pre></div>
+</dd>
+<dt>将图片缩放到指定宽度</dt>
+<dd><p>要在保持原始高宽比的同时将 ‘<samp class="samp">img.png</samp>’ 嵌入为 10 厘米宽，请按如下方式操作：
+</p>
+<div class="example">
+<pre class="example-preformatted">#+ATTR_ODT: :width 10
+[[./img.png]]
+</pre></div>
+</dd>
+<dt>将图片缩放到指定高度</dt>
+<dd><p>要在保持原始高宽比的同时将 ‘<samp class="samp">img.png</samp>’ 嵌入为 10 厘米高，请按如下方式操作：
+</p>
+<div class="example">
+<pre class="example-preformatted">#+ATTR_ODT: :height 10
+[[./img.png]]
+</pre></div>
+</dd>
+</dl>
+<a class="anchor" id="Anchoring-of-images"></a><h4 class="subsubheading" id="g_t_56fe_7247_951a_5b9a"><span>图片锚定<a class="copiable-link" href="#g_t_56fe_7247_951a_5b9a"> ¶</a></span></h4>
+<a class="index-entry-id" id="index-ATTR_005fODT_002c-keyword-2"></a>
+<p>ODT 导出后端可以将图片锚定为 ‘<samp class="samp">as-char</samp>’ 、 ‘<samp class="samp">paragraph</samp>’ 或 ‘<samp class="samp">page</samp>’ 。使用 ‘<samp class="samp">ATTR_ODT</samp>’ 行中的 ‘<samp class="samp">:anchor</samp>’ 属性设置所需的锚定方式。
+</p>
+<p>要创建锚定到页面的图片：
+</p>
+<div class="example">
+<pre class="example-preformatted">#+ATTR_ODT: :anchor page
+[[./img.png]]
+</pre></div>
+</div>
+<hr/>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a href="Math-formatting-in-ODT-export.html">ODT 导出中的数学公式格式化</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a href="Tables-in-ODT-export.html">ODT 导出中的表格</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a href="OpenDocument-Text-Export.html">OpenDocument Text 导出</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<script defer="True" src="search.js"></script></body>
+</html>

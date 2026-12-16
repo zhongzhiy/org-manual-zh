@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>12.2 强调格式与等宽字体 (Org 手册)</title>
+<meta content="Emphasis and Monospace (Org 手册)" name="description"/>
+<meta content="Emphasis and Monospace (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Markup-for-Rich-Contents.html" rel="up" title="Markup for Rich Contents"/>
+<link href="Subscripts-and-Superscripts.html" rel="next" title="Subscripts and Superscripts"/>
+<link href="Paragraphs.html" rel="prev" title="Paragraphs"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Emphasis-and-Monospace.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="section-level-extent" id="Emphasis-and-Monospace">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Subscripts-and-Superscripts.html" rel="next">下标与上标</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Paragraphs.html" rel="prev">段落</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Markup-for-Rich-Contents.html" rel="up">富文本内容标记语法</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h3 class="section" id="g_t_5f3a_8c03_683c_5f0f_4e0e_7b49_5bbd_5b57_4f53"><span>12.2 强调格式与等宽字体<a class="copiable-link" href="#g_t_5f3a_8c03_683c_5f0f_4e0e_7b49_5bbd_5b57_4f53"> ¶</a></span></h3>
+<a class="index-entry-id" id="index-underlined-text_002c-markup-rules"></a>
+<a class="index-entry-id" id="index-bold-text_002c-markup-rules"></a>
+<a class="index-entry-id" id="index-italic-text_002c-markup-rules"></a>
+<a class="index-entry-id" id="index-verbatim-text_002c-markup-rules"></a>
+<a class="index-entry-id" id="index-code-text_002c-markup-rules"></a>
+<a class="index-entry-id" id="index-strike_002dthrough-text_002c-markup-rules"></a>
+<p>你可以将文字设为 ‘<samp class="samp">*bold*</samp>’ （粗体）、 ‘<samp class="samp">/italic/</samp>’ （斜体）、 ‘<samp class="samp">_underlined_</samp>’ （下划线）、 ‘<samp class="samp">=verbatim=</samp>’ （原样文本）和 ‘<samp class="samp">~code~</samp>’ （代码），如有需要还可以设为 ‘<samp class="samp">+strike-through+</samp>’ （删除线）。代码和原样文本字符串中的内容不会按 Org 特定语法处理，而是会原样导出。Org 提供了一个统一命令作为插入这些标记字符的入口。
+</p>
+<dl class="table">
+<dt><a class="index-entry-id" id="index-org_002demphasize"></a>
+<a id="index-C_002dc-C_002dx-C_002df"></a><span><kbd class="kbd">C-c C-x C-f</kbd> (<code class="code">org-emphasize</code>)<a class="copiable-link" href="#index-C_002dc-C_002dx-C_002df"> ¶</a></span></dt>
+<dd><p>提示输入一个标记字符并插入或更改强调格式。如果当前存在活动选区（Region），则将该选区更改为新的强调格式；如果没有选区，则仅插入标记字符并将光标置于两者之间。
+</p></dd>
+</dl>
+<a class="index-entry-id" id="index-org_002dfontify_002demphasized_002dtext"></a>
+<p>要关闭带标记文本的字体高亮，可以将 <code class="code">org-fontify-emphasized-text</code> 设为 <code class="code">nil</code> 。要缩减需要高亮显示的标记语法列表，可以自定义 <code class="code">org-emphasis-alist</code> <a class="footnote" href="#FOOT109" id="DOCF109"><sup>109</sup></a>。
+</p>
+<a class="index-entry-id" id="index-org_002dhide_002demphasis_002dmarkers"></a>
+<p>要在缓冲区中隐藏强调标记字符，请将 <code class="code">org-hide-emphasis-markers</code> 设为 <code class="code">t</code> 。
+</p>
+<p>有时，如果被标记的文本自身也包含该标记字符，结果可能会出人意料。例如：
+</p>
+<div class="example">
+<pre class="example-preformatted">/One may expect this whole sentence to be italicized, but the
+following ~user/?variable~ contains =/= character, which effectively
+stops emphasis there./
+</pre></div>
+<p>你可以使用零宽空格来帮助 Org 消除这种歧义。更多详情请参见 <a class="ref" href="Escape-Character.html">转义字符</a>。
+</p>
+</div>
+<div class="footnotes-segment">
+<hr/>
+<h4 class="footnotes-heading">Footnotes</h4>
+<h5 class="footnote-body-heading"><a href="#DOCF109" id="FOOT109">(109)</a></h5>
+<p>标记语法仍会被识别，只是在 Emacs 中不再进行视觉高亮显示。</p>
+</div>
+<script defer="True" src="search.js"></script></body>
+</html>

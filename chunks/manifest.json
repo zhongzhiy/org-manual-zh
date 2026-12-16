@@ -1,0 +1,410 @@
+[
+  {
+    "id": "chunk_000",
+    "file": "chunk_000.org",
+    "label": "preamble",
+    "start_line": 1,
+    "end_line": 9,
+    "line_count": 9
+  },
+  {
+    "id": "chunk_001",
+    "file": "chunk_001.org",
+    "label": "Introduction",
+    "start_line": 10,
+    "end_line": 497,
+    "line_count": 488
+  },
+  {
+    "id": "chunk_002",
+    "file": "chunk_002.org",
+    "label": "Document Structure",
+    "start_line": 498,
+    "end_line": 1047,
+    "line_count": 550
+  },
+  {
+    "id": "chunk_003",
+    "file": "chunk_003.org",
+    "label": "Sparse Trees",
+    "start_line": 1048,
+    "end_line": 1431,
+    "line_count": 384
+  },
+  {
+    "id": "chunk_004",
+    "file": "chunk_004.org",
+    "label": "Tables",
+    "start_line": 1432,
+    "end_line": 1927,
+    "line_count": 496
+  },
+  {
+    "id": "chunk_005",
+    "file": "chunk_005.org",
+    "label": "Column Groups",
+    "start_line": 1928,
+    "end_line": 3015,
+    "line_count": 1088
+  },
+  {
+    "id": "chunk_006",
+    "file": "chunk_006.org",
+    "label": "Org Plot",
+    "start_line": 3016,
+    "end_line": 3209,
+    "line_count": 194
+  },
+  {
+    "id": "chunk_007",
+    "file": "chunk_007.org",
+    "label": "Hyperlinks",
+    "start_line": 3210,
+    "end_line": 3820,
+    "line_count": 611
+  },
+  {
+    "id": "chunk_008",
+    "file": "chunk_008.org",
+    "label": "Using Links Outside Org",
+    "start_line": 3821,
+    "end_line": 4003,
+    "line_count": 183
+  },
+  {
+    "id": "chunk_009",
+    "file": "chunk_009.org",
+    "label": "TODO Items",
+    "start_line": 4004,
+    "end_line": 4431,
+    "line_count": 428
+  },
+  {
+    "id": "chunk_010",
+    "file": "chunk_010.org",
+    "label": "Progress Logging",
+    "start_line": 4432,
+    "end_line": 4989,
+    "line_count": 558
+  },
+  {
+    "id": "chunk_011",
+    "file": "chunk_011.org",
+    "label": "Tags",
+    "start_line": 4990,
+    "end_line": 5414,
+    "line_count": 425
+  },
+  {
+    "id": "chunk_012",
+    "file": "chunk_012.org",
+    "label": "Properties and Columns",
+    "start_line": 5415,
+    "end_line": 5752,
+    "line_count": 338
+  },
+  {
+    "id": "chunk_013",
+    "file": "chunk_013.org",
+    "label": "Column View",
+    "start_line": 5753,
+    "end_line": 6281,
+    "line_count": 529
+  },
+  {
+    "id": "chunk_014",
+    "file": "chunk_014.org",
+    "label": "Dates and Times",
+    "start_line": 6282,
+    "end_line": 6700,
+    "line_count": 419
+  },
+  {
+    "id": "chunk_015",
+    "file": "chunk_015.org",
+    "label": "Deadlines and Scheduling",
+    "start_line": 6701,
+    "end_line": 6969,
+    "line_count": 269
+  },
+  {
+    "id": "chunk_016",
+    "file": "chunk_016.org",
+    "label": "Clocking Work Time",
+    "start_line": 6970,
+    "end_line": 7571,
+    "line_count": 602
+  },
+  {
+    "id": "chunk_017",
+    "file": "chunk_017.org",
+    "label": "Effort Estimates",
+    "start_line": 7572,
+    "end_line": 8004,
+    "line_count": 433
+  },
+  {
+    "id": "chunk_018",
+    "file": "chunk_018.org",
+    "label": "Capture and Attachments",
+    "start_line": 8005,
+    "end_line": 8647,
+    "line_count": 643
+  },
+  {
+    "id": "chunk_019",
+    "file": "chunk_019.org",
+    "label": "Attachments",
+    "start_line": 8648,
+    "end_line": 9021,
+    "line_count": 374
+  },
+  {
+    "id": "chunk_020",
+    "file": "chunk_020.org",
+    "label": "Agenda Views",
+    "start_line": 9022,
+    "end_line": 9269,
+    "line_count": 248
+  },
+  {
+    "id": "chunk_021",
+    "file": "chunk_021.org",
+    "label": "The Built-in Agenda Views",
+    "start_line": 9270,
+    "end_line": 9837,
+    "line_count": 568
+  },
+  {
+    "id": "chunk_022",
+    "file": "chunk_022.org",
+    "label": "Presentation and Sorting",
+    "start_line": 9838,
+    "end_line": 10203,
+    "line_count": 366
+  },
+  {
+    "id": "chunk_023",
+    "file": "chunk_023.org",
+    "label": "Commands in the Agenda Buffer",
+    "start_line": 10204,
+    "end_line": 11027,
+    "line_count": 824
+  },
+  {
+    "id": "chunk_024",
+    "file": "chunk_024.org",
+    "label": "Custom Agenda Views",
+    "start_line": 11028,
+    "end_line": 11484,
+    "line_count": 457
+  },
+  {
+    "id": "chunk_025",
+    "file": "chunk_025.org",
+    "label": "Markup for Rich Contents",
+    "start_line": 11485,
+    "end_line": 12065,
+    "line_count": 581
+  },
+  {
+    "id": "chunk_026",
+    "file": "chunk_026.org",
+    "label": "Images and link previews",
+    "start_line": 12066,
+    "end_line": 12366,
+    "line_count": 301
+  },
+  {
+    "id": "chunk_027",
+    "file": "chunk_027.org",
+    "label": "Exporting",
+    "start_line": 12367,
+    "end_line": 12856,
+    "line_count": 490
+  },
+  {
+    "id": "chunk_028",
+    "file": "chunk_028.org",
+    "label": "Table of Contents",
+    "start_line": 12857,
+    "end_line": 13316,
+    "line_count": 460
+  },
+  {
+    "id": "chunk_029",
+    "file": "chunk_029.org",
+    "label": "Beamer Export",
+    "start_line": 13317,
+    "end_line": 13630,
+    "line_count": 314
+  },
+  {
+    "id": "chunk_030",
+    "file": "chunk_030.org",
+    "label": "HTML Export",
+    "start_line": 13631,
+    "end_line": 14356,
+    "line_count": 726
+  },
+  {
+    "id": "chunk_031",
+    "file": "chunk_031.org",
+    "label": "LaTeX Export",
+    "start_line": 14357,
+    "end_line": 15295,
+    "line_count": 939
+  },
+  {
+    "id": "chunk_032",
+    "file": "chunk_032.org",
+    "label": "Markdown Export",
+    "start_line": 15296,
+    "end_line": 16272,
+    "line_count": 977
+  },
+  {
+    "id": "chunk_033",
+    "file": "chunk_033.org",
+    "label": "Org Export",
+    "start_line": 16273,
+    "end_line": 16959,
+    "line_count": 687
+  },
+  {
+    "id": "chunk_034",
+    "file": "chunk_034.org",
+    "label": "iCalendar Export",
+    "start_line": 16960,
+    "end_line": 17466,
+    "line_count": 507
+  },
+  {
+    "id": "chunk_035",
+    "file": "chunk_035.org",
+    "label": "Export Region",
+    "start_line": 17467,
+    "end_line": 17966,
+    "line_count": 500
+  },
+  {
+    "id": "chunk_036",
+    "file": "chunk_036.org",
+    "label": "Uploading Files",
+    "start_line": 17967,
+    "end_line": 18435,
+    "line_count": 469
+  },
+  {
+    "id": "chunk_037",
+    "file": "chunk_037.org",
+    "label": "Working with Source Code",
+    "start_line": 18436,
+    "end_line": 18836,
+    "line_count": 401
+  },
+  {
+    "id": "chunk_038",
+    "file": "chunk_038.org",
+    "label": "Environment of a Code Block",
+    "start_line": 18837,
+    "end_line": 19285,
+    "line_count": 449
+  },
+  {
+    "id": "chunk_039",
+    "file": "chunk_039.org",
+    "label": "Evaluating Code Blocks",
+    "start_line": 19286,
+    "end_line": 19900,
+    "line_count": 615
+  },
+  {
+    "id": "chunk_040",
+    "file": "chunk_040.org",
+    "label": "Exporting Code Blocks",
+    "start_line": 19901,
+    "end_line": 20343,
+    "line_count": 443
+  },
+  {
+    "id": "chunk_041",
+    "file": "chunk_041.org",
+    "label": "Noweb Reference Syntax",
+    "start_line": 20344,
+    "end_line": 20802,
+    "line_count": 459
+  },
+  {
+    "id": "chunk_042",
+    "file": "chunk_042.org",
+    "label": "Miscellaneous",
+    "start_line": 20803,
+    "end_line": 21184,
+    "line_count": 382
+  },
+  {
+    "id": "chunk_043",
+    "file": "chunk_043.org",
+    "label": "Summary of In-Buffer Settings",
+    "start_line": 21185,
+    "end_line": 21641,
+    "line_count": 457
+  },
+  {
+    "id": "chunk_044",
+    "file": "chunk_044.org",
+    "label": "Interaction with Other Packages",
+    "start_line": 21642,
+    "end_line": 22121,
+    "line_count": 480
+  },
+  {
+    "id": "chunk_045",
+    "file": "chunk_045.org",
+    "label": "Org Crypt",
+    "start_line": 22122,
+    "end_line": 22409,
+    "line_count": 288
+  },
+  {
+    "id": "chunk_046",
+    "file": "chunk_046.org",
+    "label": "Hacking",
+    "start_line": 22410,
+    "end_line": 22894,
+    "line_count": 485
+  },
+  {
+    "id": "chunk_047",
+    "file": "chunk_047.org",
+    "label": "Dynamic Blocks",
+    "start_line": 22895,
+    "end_line": 23354,
+    "line_count": 460
+  },
+  {
+    "id": "chunk_048",
+    "file": "chunk_048.org",
+    "label": "Using the Mapping API",
+    "start_line": 23355,
+    "end_line": 23881,
+    "line_count": 527
+  },
+  {
+    "id": "chunk_049",
+    "file": "chunk_049.org",
+    "label": "GNU Free Documentation License + Indexes + Copying",
+    "start_line": 23882,
+    "end_line": 23953,
+    "line_count": 72
+  },
+  {
+    "id": "chunk_050",
+    "file": "chunk_050.org",
+    "label": "Footnotes",
+    "start_line": 23954,
+    "end_line": 24265,
+    "line_count": 312
+  }
+]

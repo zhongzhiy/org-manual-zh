@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>1.2 安装 (Org 手册)</title>
+<meta content="Installation (Org 手册)" name="description"/>
+<meta content="Installation (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Introduction.html" rel="up" title="Introduction"/>
+<link href="Activation.html" rel="next" title="Activation"/>
+<link href="Summary.html" rel="prev" title="Summary"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Installation.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="section-level-extent" id="Installation">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Activation.html" rel="next">激活</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Summary.html" rel="prev">概述</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Introduction.html" rel="up">简介</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h3 class="section" id="g_t_5b89_88c5"><span>1.2 安装<a class="copiable-link" href="#g_t_5b89_88c5"> ¶</a></span></h3>
+<a class="index-entry-id" id="index-installation"></a>
+<p>Org 已随 GNU Emacs 发行版一同提供，因此你通常不需要单独安装它。大多数用户只需激活 Org 即可开始探索其功能。
+</p>
+<p>如果出于某种原因你想在预装版本之上另行安装 Org，可以使用 Emacs 包管理系统，或克隆 Org 的 Git 仓库。我们 <strong class="strong">强烈建议</strong> 始终只使用一种安装方式。
+</p>
+<p>在预装版本之上安装 Org 时，请注意：Org 稳定版本旨在与最近三个稳定版本的 Emacs 完全兼容，但不保证兼容更早版本的 Emacs。
+</p>
+<p>部分 Org 组件还依赖于可通过软件包归档仓库获取的第三方包。Org 仅保证与这些第三方包的最新稳定版本兼容。
+</p>
+<a class="anchor" id="Using-Emacs-packaging-system"></a><h4 class="subheading" id="g_t_4f7f_7528-Emacs-_5305_7ba1_7406_7cfb_7edf"><span>使用 Emacs 包管理系统<a class="copiable-link" href="#g_t_4f7f_7528-Emacs-_5305_7ba1_7406_7cfb_7edf"> ¶</a></span></h4>
+<p>较新的 Emacs 发行版均内置包管理系统，可让你安装 Elisp 库。你可以通过 <kbd class="kbd">M-x list-packages</kbd> 打开“包菜单（package menu）”来安装 Org。参见 <a data-manual="emacs" href="https://www.gnu.org/software/emacs/manual/html_node/emacs/Package-Menu.html#Package-Menu">Package Menu</a>。
+</p>
+<blockquote class="quotation">
+<p><b class="b">Important:</b> 你必须在尚未访问过任何 ‘<samp class="samp">.org</samp>’ 文件（即尚未加载任何 Org 内置函数）的 Emacs 会话中执行此操作。否则，自动加载（autoload）的 Org 函数会干扰安装过程。
+</p>
+</blockquote>
+<p>为避免受到内置 Org 模式的干扰，你可以使用命令行执行安装（需要 Emacs 30 或更高版本）：
+</p>
+<div class="example">
+<pre class="example-preformatted">emacs -Q -batch -eval "(progn (package-refresh-contents) (package-upgrade 'org))"
+</pre></div>
+<p>这种做法的优势在于将升级过程与正在运行的 Emacs 会话隔离开来，从而确保不会发生版本冲突。
+</p>
+<a class="anchor" id="Using-Org_0027s-Git-repository"></a><h4 class="subheading" id="g_t_4f7f_7528-Org-_7684-Git-_4ed3_5e93"><span>使用 Org 的 Git 仓库<a class="copiable-link" href="#g_t_4f7f_7528-Org-_7684-Git-_4ed3_5e93"> ¶</a></span></h4>
+<p>你可以按如下方式克隆 Org 的仓库并安装 Org：
+</p>
+<div class="example">
+<pre class="example-preformatted">$ cd ~/src/
+$ git clone https://https.git.savannah.nongnu.org/git/org-mode.git
+$ # alternatively, you can use mirror
+$ # git clone https://git.sr.ht/~bzg/org-mode
+$ cd org-mode/
+$ make autoloads
+</pre></div>
+<p>请注意，在这种情况下，‘<samp class="samp">make autoloads</samp>’ 是必需的：它会在 ‘<samp class="samp">org-version.el</samp>’ 中定义 Org 的版本，并在 ‘<samp class="samp">org-loaddefs.el</samp>’ 中生成 Org 的自动加载定义。
+</p>
+<p>请确保在你的 Emacs 初始化文件中正确设置了加载路径（load path）：
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted">(add-to-list 'load-path "~/src/org-mode/lisp")
+</pre></div>
+<p>你还可以使用 ‘<samp class="samp">make</samp>’ 进行编译，使用 ‘<samp class="samp">make doc</samp>’ 生成文档，使用 ‘<samp class="samp">make config</samp>’ 创建本地配置，以及使用 ‘<samp class="samp">make install</samp>’ 安装 Org。请运行 ‘<samp class="samp">make help</samp>’ 获取完整的编译与安装选项列表。
+</p>
+<p>关于 Org 构建系统的更详细说明，请查阅 <a class="uref" href="https://orgmode.org/worg/dev/org-build-system.html">Worg</a> 上的 Org Build System 页面。
+</p>
+<a class="anchor" id="Installing-Org_0027s-contributed-packages"></a><h4 class="subheading" id="g_t_5b89_88c5-Org-_7684_793e_533a_8d21_732e_5305"><span>安装 Org 的社区贡献包<a class="copiable-link" href="#g_t_5b89_88c5-Org-_7684_793e_533a_8d21_732e_5305"> ¶</a></span></h4>
+<p>Org 的仓库过去曾包含一个 ‘<samp class="samp">contrib/</samp>’ 目录，用于存放由其他贡献者提供的附加组件。自 Org 9.5 起，该目录已移至专门的 org-contrib <a class="uref" href="https://git.sr.ht/~bzg/org-contrib">仓库</a>，你可以从 NonGNU ELPA 将其作为独立 <a class="uref" href="https://elpa.nongnu.org/nongnu/org-contrib.html">软件包</a> 安装。
+</p>
+<p>在 Org 仓库之外，还有许多非常有价值的软件包在独立维护。Worg 维护了一份 <a class="uref" href="https://orgmode.org/worg/org-contrib/index.html">org-contrib 与外部软件包</a> 列表；当然，该列表并不详尽。
+</p>
+</div>
+<hr/>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a href="Activation.html">激活</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a href="Summary.html">概述</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a href="Introduction.html">简介</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<script defer="True" src="search.js"></script></body>
+</html>

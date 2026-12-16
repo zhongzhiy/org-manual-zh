@@ -1,0 +1,388 @@
+* 富文本内容标记语法
+:PROPERTIES:
+:DESCRIPTION: 撰写排版精美的文档。
+:ALT_TITLE: Markup for Rich Contents
+:CUSTOM_ID: sec-markup-for-rich-contents
+:END:
+
+Org 的核心功能是组织和检索纯文本笔记。不过，它也提供了一套轻量而强大的标记语法，用于实现富文本排版及更多功能。例如，你可能希望将文本居中或进行强调，或者需要在写作中插入公式或图片。Org 为所有这些需求以及更多场景都提供了相应语法。配合导出框架使用（参见 [[#sec-exporting]]），你可以用 Org 创作出排版精美的文档——就像你此刻正在阅读的这份优秀手册一样。
+
+** 段落
+:PROPERTIES:
+:DESCRIPTION: 文本的基本组成单元。
+:ALT_TITLE: Paragraphs
+:CUSTOM_ID: sec-paragraphs
+:END:
+
+#+cindex: paragraphs, markup rules
+段落之间至少以一个空行分隔。如果需要在段落内部强制换行，请在行尾使用 =\\= 。
+
+#+cindex: line breaks, markup rules
+如果希望保留某个区域内的换行、缩进和空行，但其他方面仍使用常规排版，可以使用下面这种结构；该结构也可用于诗歌排版。
+
+#+cindex: @samp{BEGIN_VERSE}
+#+cindex: verse blocks
+#+begin_example
+,#+BEGIN_VERSE
+ Great clouds overhead
+ Tiny black birds rise and fall
+ Snow covers Emacs
+
+    ---AlexSchroeder
+,#+END_VERSE
+#+end_example
+
+引用其他文档中的段落时，习惯上会将其排版为左右两侧边距均缩进的段落。你可以像下面这样在 Org 文档中包含引文：
+
+#+cindex: @samp{BEGIN_QUOTE}
+#+cindex: quote blocks
+#+begin_example
+,#+BEGIN_QUOTE
+Everything should be made as simple as possible,
+but not any simpler ---Albert Einstein
+,#+END_QUOTE
+#+end_example
+
+如果你想将某些文本居中显示，可以这样做：
+
+#+cindex: @samp{BEGIN_CENTER}
+#+cindex: center blocks
+#+begin_example
+,#+BEGIN_CENTER
+Everything should be made as simple as possible, \\
+but not any simpler
+,#+END_CENTER
+#+end_example
+
+** 强调格式与等宽字体
+:PROPERTIES:
+:DESCRIPTION: 粗体、斜体等格式。
+:ALT_TITLE: Emphasis and Monospace
+:END:
+#+cindex: underlined text, markup rules
+#+cindex: bold text, markup rules
+#+cindex: italic text, markup rules
+#+cindex: verbatim text, markup rules
+#+cindex: code text, markup rules
+#+cindex: strike-through text, markup rules
+
+你可以将文字设为 =*bold*= （粗体）、 =/italic/= （斜体）、 =_underlined_= （下划线）、 ==verbatim== （原样文本）和 =~code~= （代码），如有需要还可以设为 =+strike-through+= （删除线）。代码和原样文本字符串中的内容不会按 Org 特定语法处理，而是会原样导出。Org 提供了一个统一命令作为插入这些标记字符的入口。
+
+- {{{kbd(C-c C-x C-f)}}} (~org-emphasize~) ::
+
+  #+kindex: C-c C-x C-f
+  #+findex: org-emphasize
+  提示输入一个标记字符并插入或更改强调格式。如果当前存在活动选区（Region），则将该选区更改为新的强调格式；如果没有选区，则仅插入标记字符并将光标置于两者之间。
+
+#+vindex: org-fontify-emphasized-text
+要关闭带标记文本的字体高亮，可以将 ~org-fontify-emphasized-text~ 设为 ~nil~ 。要缩减需要高亮显示的标记语法列表，可以自定义 ~org-emphasis-alist~ [fn:: 标记语法仍会被识别，只是在 Emacs 中不再进行视觉高亮显示。]。
+
+#+vindex: org-hide-emphasis-markers
+要在缓冲区中隐藏强调标记字符，请将 ~org-hide-emphasis-markers~ 设为 ~t~ 。
+
+有时，如果被标记的文本自身也包含该标记字符，结果可能会出人意料。例如：
+
+#+begin_example
+/One may expect this whole sentence to be italicized, but the
+following ~user/?variable~ contains =/= character, which effectively
+stops emphasis there./
+#+end_example
+
+你可以使用零宽空格来帮助 Org 消除这种歧义。更多详情请参见 [[#sec-escape-character]]。
+
+** 下标与上标
+:PROPERTIES:
+:DESCRIPTION: 升降文本位置的简洁语法。
+:ALT_TITLE: Subscripts and Superscripts
+:END:
+#+cindex: subscript
+#+cindex: superscript
+
+=^= 和 =_= 分别用于表示上标和下标。为了提高纯 ASCII 文本的可读性，多字符的上下标并非必须使用花括号包裹，但加上花括号也是允许的。例如：
+
+#+begin_example
+The radius of the sun is R_sun = 6.96 x 10^8 m.  On the other hand,
+the radius of Alpha Centauri is R_{Alpha Centauri} = 1.28 x R_{sun}.
+#+end_example
+
+#+vindex: org-use-sub-superscripts
+#+vindex: org-export-with-sub-superscripts
+如果你编写的文本中经常在其他语境下使用下划线，Org 默认始终将其解释为下标的惯例可能会带来困扰。你可以通过配置变量 ~org-use-sub-superscripts~ 和/或 ~org-export-with-sub-superscripts~ 来改变这一惯例。例如，将这些变量设为 ~{}~ 时， =a_b= 不会作为下标显示或导出[fn:: 底层的标记语法仍然表示上/下标，变化的只是视觉显示与导出行为。]，而 =a_{b}= 会作为下标。
+
+你也可以使用导出选项 =^:= 在单个文件中同时设置 ~org-use-sub-superscripts~ 和 ~org-export-with-sub-superscripts~ （参见 [[#sec-export-settings][导出设置]]）。例如， =#+OPTIONS: ^:{}= 会将这两个选项设为 ~{}~ ，从而将上下标限制为仅支持花括号记法。
+
+你还可以切换上下标的视觉显示：
+
+- {{{kbd(C-c C-x \)}}} (~org-toggle-pretty-entities~) ::
+
+  #+kindex: C-c C-x \
+  #+findex: org-toggle-pretty-entities
+  此命令以“所见即所意”（WYSIWYM）的方式格式化上下标。
+
+#+vindex: org-pretty-entities
+#+vindex: org-pretty-entities-include-sub-superscripts
+将 ~org-pretty-entities~ 和 ~org-pretty-entities-include-sub-superscripts~ 都设为 ~t~ ，即可在打开文件时按照选项 ~org-use-sub-superscripts~ 的规定以 /视觉/ 方式解释上下标。
+
+** 特殊符号
+:PROPERTIES:
+:DESCRIPTION: 希腊字母及其他符号。
+:ALT_TITLE: Special Symbols
+:CUSTOM_ID: sec-special-symbols
+:END:
+#+cindex: math symbols
+#+cindex: special symbols
+#+cindex: entities
+
+你可以使用类似 LaTeX 的语法来插入特殊符号——即命名实体——例如用 =\alpha= 表示希腊字母 α，或用 =\to= 表示箭头。这些符号支持自动补全：只需输入 =\= 以及几个字母，然后按 {{{kbd(M-TAB)}}} 即可查看可能的补全项。如果需要在单词内部使用此类符号，请用一对花括号结束该符号。例如：
+
+#+begin_example
+Pro tip: Given a circle \Gamma of diameter d, the length of its
+circumference is \pi{}d.
+#+end_example
+
+#+findex: org-entities-help
+#+vindex: org-entities-user
+Org 提供了大量实体，其名称源自 HTML 和 LaTeX；你可以使用命令 ~org-entities-help~ 在专用缓冲区中方便地浏览完整列表。也可以在变量 ~org-entities-user~ 中提供你自己的特殊符号。
+
+在导出期间，这些符号会被转换为导出后端的原生格式。像 =\alpha= 这样的字符串在 HTML 输出中会导出为 =&alpha;= ，在 LaTeX 输出中则导出为 =\(\alpha\)= 。类似地， =\nbsp= 在 HTML 中会变为 =&nbsp;= ，在 LaTeX 中会变为 =~= 。
+
+#+cindex: special symbols, in-buffer display
+如果你希望看到实体以 UTF-8 字符的形式显示，请使用以下命令[fn:: 你可以通过设置变量 ~org-pretty-entities~ 来默认开启此功能，或在单个文件中使用 =STARTUP= 选项 =entitiespretty= 来开启。]：
+
+- {{{kbd(C-c C-x \)}}} (~org-toggle-pretty-entities~) ::
+  #+kindex: C-c C-x \
+  #+findex: org-toggle-pretty-entities
+
+  切换是否将实体显示为 UTF-8 字符。这不会改变保持纯 ASCII 的缓冲区内容，而仅出于显示目的在上面覆盖一层 UTF-8 字符。
+
+#+cindex: shy hyphen, special symbol
+#+cindex: dash, special symbol
+#+cindex: ellipsis, special symbol
+除了上述定义的常规实体之外，Org 还会以特殊方式导出[fn:: 可以通过 =-= 导出设置禁用此行为（参见 [[#sec-export-settings]]）。]以下常用字符组合： =\-= 会被视为软连字符（shy hyphen）， =--= 和 =---= 会被转换为破折号，而 =...= 会变为紧凑的省略号。
+
+** 嵌入 LaTeX
+:PROPERTIES:
+:DESCRIPTION: 可在 Org 文档中自由使用 LaTeX。
+:ALT_TITLE: Embedded LaTeX
+:CUSTOM_ID: sec-embedded-latex
+:END:
+#+cindex: @TeX{} interpretation
+#+cindex: @LaTeX{} interpretation
+
+对于几乎所有的笔记记录而言，纯 ASCII 通常已经足够。例外情况包括科学笔记，这类笔记经常需要数学符号以及偶尔出现的公式。LaTeX[fn:37] 被广泛用于排版科学文档。Org 模式支持在其文件中嵌入 LaTeX 代码，因为许多科研人员习惯于编写和阅读 LaTeX 源代码，并且它可以方便地被处理，从而为多种导出后端生成美观的输出。
+
+*** LaTeX 片段
+:PROPERTIES:
+:DESCRIPTION: 轻松编写复杂公式。
+:ALT_TITLE: LaTeX fragments
+:CUSTOM_ID: sec-latex-fragments
+:END:
+#+cindex: @LaTeX{} fragments
+
+#+vindex: org-format-latex-header
+Org 模式可以包含 LaTeX 数学片段，并支持为多种导出后端处理这些片段的多种方式。导出到 LaTeX 时，代码会原样保留。导出到 HTML 时，Org 既可以使用 [[https://www.mathjax.org][MathJax]]（参见 [[#sec-math-formatting-in-html-export]]），也可以将数学公式转码为图片（参见 [[#sec-previewing-latex-fragments]]）。
+
+LaTeX 片段完全不需要任何特殊标记。以下片段会被识别为 LaTeX 源代码：
+
+- 任意类型的环境[fn:38]。唯一的要求是 =\begin= 语句必须出现在新行上，且前面只能有空白字符。
+
+- 位于常见 LaTeX 数学定界符内的文本。行内片段建议优先使用 =\(...\)= 。另一种写法 =$...$= 存在一些限制，且容易引起混淆。为避免与货币金额冲突，单个 =$= 字符仅在满足以下条件时才会被识别为数学定界符：所包含的文本最多包含两个换行符，直接紧贴 =$= 字符且中间没有空白字符，并且闭合的 =$= 之后紧跟空白字符或标点符号（但不能是短横线）。
+
+  有时，即使某个美元符号符合 LaTeX 数学定界符的识别条件，你也可能需要按字面输出它。Org 为此类场景提供了 =\dollar= 和 =\USD= 实体（参见 [[#sec-special-symbols]]），它们会渲染为 =$= 。另请参见 [[#sec-escape-character]]。
+
+#+texinfo: @noindent
+例如：
+
+#+begin_example
+\begin{equation}                        % arbitrary environments,
+x=\sqrt{b}                              % even tables, figures, etc
+\end{equation}
+
+If $a^2=b$ and \( b=2 \), then the solution must be
+either $$ a=+\sqrt{2} $$ or \[ a=-\sqrt{2} \].
+#+end_example
+
+#+vindex: org-export-with-latex
+LaTeX 的处理方式可以通过变量 ~org-export-with-latex~ 进行配置。默认设置为 ~t~ ，表示在 HTML 后端中使用 MathJax，而在 ASCII 和 LaTeX 后端中不作额外处理。你也可以使用以下任意一行在单个文件中设置该变量：
+
+| =#+OPTIONS: tex:t=        | 自动采用合适方式处理（MathJax） |
+| =#+OPTIONS: tex:nil=      | 完全不处理 LaTeX 片段           |
+| =#+OPTIONS: tex:verbatim= | 原样导出，供 jsMath 等工具使用  |
+
+*** 预览 LaTeX 片段
+:PROPERTIES:
+:DESCRIPTION: 片段渲染效果如何？
+:ALT_TITLE: Previewing LaTeX fragments
+:CUSTOM_ID: sec-previewing-latex-fragments
+:END:
+#+cindex: @LaTeX{} fragments, preview
+
+#+vindex: org-preview-latex-default-process
+如果你拥有可用的 LaTeX 环境，并且安装了 =dvipng= 、 =dvisvgm= 或 =convert= [fn:39]，就可以将 LaTeX 片段处理为排版后的表达式图片，用于在导出到 HTML 时嵌入（参见 [[#sec-latex-fragments]]），或在 Org 模式中进行行内预览。
+
+#+vindex: org-format-latex-options
+#+vindex: org-format-latex-header
+你可以自定义变量 ~org-format-latex-options~ 和 ~org-format-latex-header~ 来控制预览的某些方面。特别是前者的 ~:scale~ （以及用于 HTML 导出的 ~:html-scale~ ）属性，可用于调整预览图片的尺寸。
+
+- {{{kbd(C-c C-x C-l)}}} (~org-latex-preview~) ::
+  #+kindex: C-c C-x C-l
+  #+findex: org-latex-preview
+
+  为光标位置（Point）处的 LaTeX 片段生成预览图片，并将其覆盖显示在源代码之上。如果光标位置没有片段，则处理当前条目（即两个标题之间）中的所有片段。
+
+  带单个前缀参数调用时，清除当前条目中的所有图片。带两个前缀参数时，为缓冲区中的所有片段生成预览图片；而带三个前缀参数时，则清除该缓冲区中的所有图片。
+
+#+vindex: org-startup-with-latex-preview
+你可以使用以下设置在文件中开启所有 LaTeX 片段的预览：
+
+: #+STARTUP: latexpreview
+
+要禁用它，只需使用：
+
+: #+STARTUP: nolatexpreview
+
+*** 使用 CDLaTeX 输入数学公式
+:PROPERTIES:
+:DESCRIPTION: 加快公式的输入速度。
+:ALT_TITLE: CDLaTeX mode
+:CUSTOM_ID: sec-cdlatex-mode
+:END:
+#+cindex: CD@LaTeX{}
+
+CDLaTeX 模式是一种次模式，通常与 AUCTeX 等 LaTeX 主模式配合使用，以加快环境和数学模板的插入速度。在 Org 模式内部，你可以利用 CDLaTeX 模式的部分功能。你需要安装 =cdlatex.el= 和 =texmathp.el= （后者也随 AUCTeX 一同提供）。 =cdlatex= 软件包可通过 [[https://www.gnu.org/software/emacs/manual/html_node/emacs/Package-Installation.html][Emacs 软件包管理系统]] 从 [[https://elpa.nongnu.org/nongnu/cdlatex.html][NonGNU ELPA]] 安装。在 Org 模式下请不要直接使用 CDLaTeX 模式本身，而应使用 Org 自带的专用版本 Org CDLaTeX 次模式。使用 {{{kbd(M-x org-cdlatex-mode)}}} 为当前缓冲区开启它，或通过以下配置为所有 Org 文件开启：
+
+#+begin_src emacs-lisp
+(add-hook 'org-mode-hook #'turn-on-org-cdlatex)
+#+end_src
+
+启用该模式后，将具备以下功能（更多详情请参见 CDLaTeX 模式的文档）：
+
+#+attr_texinfo: :sep ,
+- {{{kbd(C-c {)}}} ::
+  #+kindex: C-c @{
+
+  插入环境模板。
+
+- {{{kbd(TAB)}}} ::
+  #+kindex: TAB
+
+  如果光标位置位于 LaTeX 片段内[fn:: Org 模式提供了检测光标位置是否处于此类片段内的方法，详见函数 ~org-inside-LaTeX-fragment-p~ 的文档。]， {{{kbd(TAB)}}} 键会展开模板。例如， {{{kbd(TAB)}}} 会将 =fr= 展开为 =\frac{}{}= ，并将光标位置正确置于第一个花括号内。再按一次 {{{kbd(TAB)}}} 即可进入第二个花括号。
+
+  即使在片段之外， {{{kbd(TAB)}}} 也会在行首展开环境缩写。例如，如果你在行首输入 =equ= 并按 {{{kbd(TAB)}}} ，该缩写会展开为一个 =equation= 环境。要获取所有缩写的列表，请输入 {{{kbd(M-x cdlatex-command-help)}}} 。
+
+- {{{kbd(^)}}} , {{{kbd(_)}}} ::
+  #+kindex: _
+  #+kindex: ^
+  #+vindex: cdlatex-simplify-sub-super-scripts
+
+  在 LaTeX 片段内按 {{{kbd(_)}}} 和 {{{kbd(^)}}} 会插入这些字符以及一对花括号。如果你使用 {{{kbd(TAB)}}} 移出花括号，且花括号内仅包含单个字符或宏，则花括号会被自动移除（取决于变量 ~cdlatex-simplify-sub-super-scripts~ ）。
+
+- {{{kbd(`)}}} ::
+  #+kindex: `
+
+  按下反引号后再输入一个字符可插入数学宏，这在 LaTeX 片段之外同样有效。如果在按下反引号后等待超过 1.5 秒，会弹出一个帮助窗口。
+
+- {{{kbd(')}}} ::
+  #+kindex: '
+
+  按下单引号后再输入另一个字符会为光标位置前的 LaTeX 符号添加重音或字体修饰。如果在按下单引号后等待超过 1.5 秒，会弹出一个帮助窗口。字符修饰功能仅在 LaTeX 片段内生效；在片段之外，单引号保持常规行为。
+
+** 原样示例
+:PROPERTIES:
+:DESCRIPTION: 带有特殊格式的源代码示例。
+:ALT_TITLE: Literal Examples
+:CUSTOM_ID: sec-literal-examples
+:END:
+#+cindex: literal examples, markup rules
+#+cindex: code line references, markup rules
+
+你可以包含不应受标记语法处理的原样示例。这类示例会以等宽字体排版，因此非常适合源代码及类似的示例。
+
+#+cindex: @samp{BEGIN_EXAMPLE}
+#+cindex: example block
+#+begin_example
+,#+BEGIN_EXAMPLE
+  Some example from a text file.
+,#+END_EXAMPLE
+#+end_example
+
+#+cindex: comma escape, in literal examples
+不过这里有一条限制：对于以 =*= 、 =,*= 、 =#+= 或 =,#+= 开头的行，你必须在其最前面插入一个逗号，因为它们可能会被解释为大纲节点或其他特殊语法。每当 Org 访问该块的内容时，都会透明地剥离这些额外的逗号。
+
+#+begin_example
+,#+BEGIN_EXAMPLE
+,,* I am no real headline
+,#+END_EXAMPLE
+#+end_example
+
+为了在编写简短示例时更加简便，你也可以让示例行以冒号后接一个空格开头。冒号前还可以有额外的空白字符：
+
+#+begin_example
+Here is an example
+   : Some example from a text file.
+#+end_example
+
+#+cindex: formatting source code, markup rules
+#+vindex: org-latex-src-block-backend
+如果示例是某种编程语言的源代码，或是其他任何能被 Emacs 的 Font Lock 进行语法着色的文本，你可以要求让示例看起来就像经过字体高亮的 Emacs 缓冲区[fn:40]。这通过代码块来实现，同时你还需要指定用于高亮该示例的主模式名称[fn:41]；关于轻松插入代码块的快捷方式，请参见 [[#sec-structure-templates]]。
+
+#+cindex: @samp{BEGIN_SRC}
+#+cindex: source block
+#+begin_example
+,#+BEGIN_SRC emacs-lisp
+  (defun org-xor (a b)
+    "Exclusive or."
+    (if a (not b) b))
+,#+END_SRC
+#+end_example
+
+无论是在 =example= 还是 =src= 片段中，你都可以在 =#+BEGIN= 行添加一个 =-n= 开关[fn:: 在 =src= 片段中，开关必须紧跟在语言名称之后、 [[#sec-structure-of-code-blocks][头参数]] 之前]，以使示例的各行带有行号。 =-n= 接受一个可选的数字参数，用于指定该块的起始行号。如果使用 =+n= 开关，当前块的行号会接续上一个带行号片段的编号继续递增。 =+n= 开关同样可以带一个数字参数，这会将该参数的值加到前一个块的最后一行行号上，以确定起始行号。
+
+#+begin_example
+,#+BEGIN_SRC emacs-lisp -n 20
+  ;; This exports with line number 20.
+  (message "This is line 21")
+,#+END_SRC
+
+,#+BEGIN_SRC emacs-lisp +n 10
+  ;; This is listed as line 31.
+  (message "This is line 32")
+,#+END_SRC
+#+end_example
+
+在原样示例中，Org 会将诸如 =(ref:name)= 之类的字符串解释为标签，并将其用作特殊超链接的目标，例如 =[[(name)]]= ——即用单圆括号括起的引用名称。在 HTML 中，将鼠标悬停在此类链接上会远程高亮显示对应的代码行[fn:: 这需要一些 /不会/ 自动包含在 HTML 输出中的 JavaScript 代码：你必须将变量 =org-html-head-include-scripts= 自定义为 ~t~ 才会将其包含（默认为 ~nil~ ）。]，这相当酷。
+
+你还可以添加 =-r= 开关，从而从源代码中 /移除/ 这些标签[fn:: 在 =-n -r= 的基础上加上 =-k= 会在使用行号作为链接文本的同时 /保留/ 源代码中的标签，这在 Org 模式示例代码中解释这些标签时可能很有用。]。配合 =-n= 开关时，指向这些引用的链接会以代码清单中的行号作为显示文本；否则，链接将使用不带括号的标签名。下面是一个示例：
+
+#+begin_example -l "(dumb-reference:%s)"
+,#+BEGIN_SRC emacs-lisp -n -r
+  (save-excursion                 (ref:sc)
+     (goto-char (point-min))      (ref:jump)
+,#+END_SRC
+In line [[(sc)]] we remember the current position. [[(jump)][Line (jump)]]
+jumps to point-min.
+#+end_example
+
+#+cindex: indentation, in source blocks
+源代码和示例可以进行 /缩进/ ，以便与周围文本对齐，尤其是与普通列表结构对齐（参见 [[#sec-plain-lists]]）。默认情况下，例如在导出块的内容时，Org 仅保留各行之间的相对缩进。不过，如果全局缩进确实很重要，你也可以使用 =-i= 开关来同时保留全局缩进。参见 [[#sec-editing-source-code]]。
+
+#+vindex: org-coderef-label-format
+如果标签格式的语法与语言语法发生冲突，请使用 =-l= 开关来更改格式，例如：
+
+: #+BEGIN_SRC pascal -n -r -l "((%s))"
+
+#+texinfo: @noindent
+另请参见变量 ~org-coderef-label-format~ 。
+
+HTML 导出还允许将示例发布为文本区域（参见 [[#sec-text-areas-in-html-export]]）。
+
+由于 =#+BEGIN= ... =#+END= 结构需要频繁输入，系统为此提供了快捷方式（参见 [[#sec-structure-templates]]）。
+
+- {{{kbd(C-c ')}}} (~org-edit-special~) ::
+
+  #+kindex: C-c '
+  #+findex: org-edit-special
+  在其原生模式中编辑光标位置处的源代码示例。其工作方式是切换到一个包含源代码的临时缓冲区。你需要再次按 {{{kbd(C-c ')}}} 来退出。随后编辑后的版本会替换 Org 缓冲区中的旧版本。固定宽度区域——即每行都以冒号后接一个空格开头的区域——会使用 Artist 模式进行编辑[fn:: 你可以通过变量 ~org-edit-fixed-width-region-mode~ 选择不同的模式。]，从而方便绘制 ASCII 图形。在空行上使用此命令会创建一个新的固定宽度区域。
+
+#+cindex: storing link, in a source code buffer
+在使用 {{{kbd(C-c ')}}} 创建的临时缓冲区中编辑源代码示例时，调用 ~org-store-link~ （参见 [[#sec-handling-links]]）会提示输入一个标签。请确保该标签在当前缓冲区中是唯一的，系统会在当前行尾以恰当的格式（如 =(ref:label)= ）插入它。随后该标签会被存储为链接 =(label)= ，可通过 {{{kbd(C-c C-l)}}} 检索使用。

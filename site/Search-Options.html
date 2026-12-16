@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>4.8 文件链接中的搜索选项 (Org 手册)</title>
+<meta content="Search Options (Org 手册)" name="description"/>
+<meta content="Search Options (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Hyperlinks.html" rel="up" title="Hyperlinks"/>
+<link href="Custom-Searches.html" rel="next" title="Custom Searches"/>
+<link href="Link-Abbreviations.html" rel="prev" title="Link Abbreviations"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Search-Options.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="section-level-extent" id="Search-Options">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Custom-Searches.html" rel="next">自定义搜索</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Link-Abbreviations.html" rel="prev">链接缩写</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Hyperlinks.html" rel="up">超链接</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h3 class="section" id="g_t_6587_4ef6_94fe_63a5_4e2d_7684_641c_7d22_9009_9879"><span>4.8 文件链接中的搜索选项<a class="copiable-link" href="#g_t_6587_4ef6_94fe_63a5_4e2d_7684_641c_7d22_9009_9879"> ¶</a></span></h3>
+<a class="index-entry-id" id="index-search-option-in-file-links"></a>
+<a class="index-entry-id" id="index-search-option-in-id-links"></a>
+<a class="index-entry-id" id="index-file-links_002c-searching"></a>
+<a class="index-entry-id" id="index-id-links_002c-searching"></a>
+<a class="index-entry-id" id="index-attachment-links_002c-searching"></a>
+<p>文件链接可以包含额外信息，使 Emacs 在打开链接时跳转到文件中的特定位置。这可以是双冒号后面的行号或搜索选项<a class="footnote" href="#FOOT36" id="DOCF36"><sup>36</sup></a>。例如，当命令 <code class="code">org-store-link</code> 创建指向文件的链接时（参见 <a class="ref" href="Handling-Links.html">处理链接</a>），它会将当前行中的词编码为搜索字符串，以便日后使用 <kbd class="kbd">C-c C-o</kbd> 打开该链接时重新找到这一行。
+</p>
+<p>请注意，所有搜索选项对附件（Attachment）链接和 ID 链接的适用方式与对文件链接完全相同。
+</p>
+<p>下面列出了在文件链接中附加搜索的不同语法形式及其各自说明：
+</p>
+<div class="example">
+<pre class="example-preformatted">[[file:~/code/main.c::255]]
+[[file:~/xx.org::My Target]]
+[[file:~/xx.org::*My Target]]
+[[file:~/xx.org::#my-custom-id]]
+[[file:~/xx.org::/regexp/]]
+[[attachment:main.c::255]]
+</pre></div>
+<dl class="table">
+<dt>‘<samp class="samp">255</samp>’</dt>
+<dd><p>跳转到第 255 行。
+</p>
+</dd>
+<dt>‘<samp class="samp">My Target</samp>’</dt>
+<dd><p>搜索链接目标 ‘<samp class="samp">&lt;&lt;My Target&gt;&gt;</samp>’，或者对 ‘<samp class="samp">my target</samp>’ 执行文本搜索，类似于内部链接中的搜索，参见 <a class="ref" href="Internal-Links.html">内部链接</a>。在 HTML 导出（参见 <a class="ref" href="HTML-Export.html">HTML 导出</a>）中，此类文件链接会成为指向被链接文件中相应命名锚点的 HTML 引用。
+</p>
+</dd>
+<dt>‘<samp class="samp">*My Target</samp>’</dt>
+<dd><p>在 Org 文件中，将搜索范围限制在标题内。
+</p>
+</dd>
+<dt>‘<samp class="samp">#my-custom-id</samp>’</dt>
+<dd><p>链接到带有 ‘<samp class="samp">CUSTOM_ID</samp>’ 属性的标题。
+</p>
+</dd>
+<dt>‘<samp class="samp">/REGEXP/</samp>’</dt>
+<dd><p>对 <var class="var">REGEXP</var> 执行正则表达式搜索（参见 <a class="ref" href="Regular-Expressions.html">正则表达式</a>）。这会使用 Emacs 命令 <code class="code">occur</code> 在单独的窗口中列出所有匹配项。如果目标文件处于 Org 模式，则会使用 <code class="code">org-occur</code> 创建包含匹配项的稀疏树。
+</p></dd>
+</dl>
+<p>作为一种退化情况，带有空文件名的文件链接可用于搜索当前文件。例如，‘<samp class="samp">[[file:::find me]]</samp>’ 会在当前文件中搜索 ‘<samp class="samp">find me</samp>’，效果与 ‘<samp class="samp">[[find me]]</samp>’ 相同。
+</p>
+</div>
+<div class="footnotes-segment">
+<hr/>
+<h4 class="footnotes-heading">Footnotes</h4>
+<h5 class="footnote-body-heading"><a href="#DOCF36" id="FOOT36">(36)</a></h5>
+<p>为了向后兼容，行号也可以跟在单冒号后面。</p>
+</div>
+<script defer="True" src="search.js"></script></body>
+</html>

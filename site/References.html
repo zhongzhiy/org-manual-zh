@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>3.5.1 引用 (Org 手册)</title>
+<meta content="References (Org 手册)" name="description"/>
+<meta content="References (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="The-Spreadsheet.html" rel="up" title="The Spreadsheet"/>
+<link href="Formula-syntax-for-Calc.html" rel="next" title="Formula syntax for Calc"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/References.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="subsection-level-extent" id="References">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Formula-syntax-for-Calc.html" rel="next">Calc 的公式语法</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="The-Spreadsheet.html" rel="up">电子表格</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h4 class="subsection" id="g_t_5f15_7528"><span>3.5.1 引用<a class="copiable-link" href="#g_t_5f15_7528"> ¶</a></span></h4>
+<a class="index-entry-id" id="index-references"></a>
+<p>为了根据表格中的其他字段计算某个字段，公式必须引用其他字段或范围。在 Org 中，字段可以通过名称、绝对坐标和相对坐标来引用。要查看某个字段的坐标，可以在该字段中按 <kbd class="kbd">C-c ?</kbd>，或者按 <kbd class="kbd">C-c }</kbd> 来切换网格的显示。
+</p>
+<a class="anchor" id="Field-references"></a><h4 class="subsubheading" id="g_t_5b57_6bb5_5f15_7528"><span>字段引用<a class="copiable-link" href="#g_t_5b57_6bb5_5f15_7528"> ¶</a></span></h4>
+<a class="index-entry-id" id="index-field-references"></a>
+<a class="index-entry-id" id="index-references_002c-to-fields"></a>
+<p>公式可以通过两种方式引用另一个字段的值。与任何其他电子表格一样，您可以使用字母/数字组合来引用字段，例如 ‘<samp class="samp">B3</samp>’，表示第三行的第二个字段。不过，Org 更倾向于使用另一种更通用的表示法，如下所示：<a class="footnote" href="#FOOT18" id="DOCF18"><sup>18</sup></a>
+</p>
+<div class="example">
+<pre class="example-preformatted">@ROW$COLUMN
+</pre></div>
+<p>列说明可以是绝对的，如 ‘<samp class="samp">$1</samp>’、‘<samp class="samp">$2</samp>’、……、‘<samp class="samp">$N</samp>’，也可以是相对于当前列（即正在被计算的字段所在的列）的，如 ‘<samp class="samp">$+1</samp>’ 或 ‘<samp class="samp">$-2</samp>’。‘<samp class="samp">$&lt;</samp>’ 和 ‘<samp class="samp">$&gt;</samp>’ 分别是不可变引用，分别指向第一列和最后一列，而且您可以使用 ‘<samp class="samp">$&gt;&gt;&gt;</samp>’ 来表示从右数第三列。
+</p>
+<p>行说明仅计算数据行，忽略水平分隔线（简称“hline”）。与列一样，您可以使用绝对行号 ‘<samp class="samp">@1</samp>’、‘<samp class="samp">@2</samp>’、……、‘<samp class="samp">@N</samp>’，以及相对于当前行的行号，如 ‘<samp class="samp">@+3</samp>’ 或 ‘<samp class="samp">@-1</samp>’。‘<samp class="samp">@&lt;</samp>’ 和 ‘<samp class="samp">@&gt;</samp>’ 分别是不可变引用，分别指向表格中的第一行和最后一行。您还可以相对于某条水平分隔线来指定行：‘<samp class="samp">@I</samp>’ 指第一条水平分隔线，‘<samp class="samp">@II</samp>’ 指第二条，依此类推。‘<samp class="samp">@-I</samp>’ 指当前行上方的第一条此类分隔线，‘<samp class="samp">@+I</samp>’ 指当前行下方的第一条此类分隔线。您还可以写 ‘<samp class="samp">@III+2</samp>’，表示表格中第三条水平分隔线之后的第二行数据行。
+</p>
+<p>‘<samp class="samp">@0</samp>’ 和 ‘<samp class="samp">$0</samp>’ 分别指代当前行和当前列，即正在被计算的字段所在的行/列。此外，如果您省略引用中的列部分或行部分，则默认表示当前行/列。
+</p>
+<p>在 Org 中，带有 <em class="emph">无符号</em> 数字的引用是固定引用，也就是说，如果您在两个不同字段的公式中使用相同的引用，每次引用的都是同一个字段。而带有 <em class="emph">带符号</em> 数字的引用是浮动引用，因为同一个引用运算符会根据公式当前正在计算的字段而引用不同的字段。
+</p>
+<p>下面是一些示例：
+</p>
+<table class="multitable">
+<tbody><tr><td width="20%">‘<samp class="samp">@2$3</samp>’</td><td width="80%">第 2 行，第 3 列（与 ‘<samp class="samp">C2</samp>’ 相同）</td></tr>
+<tr><td width="20%">‘<samp class="samp">$5</samp>’</td><td width="80%">当前行的第 5 列（与 ‘<samp class="samp">E&amp;</samp>’ 相同）</td></tr>
+<tr><td width="20%">‘<samp class="samp">@2</samp>’</td><td width="80%">当前列，第 2 行</td></tr>
+<tr><td width="20%">‘<samp class="samp">@-1$-3</samp>’</td><td width="80%">上方一行、左侧三列的字段</td></tr>
+<tr><td width="20%">‘<samp class="samp">@-I$2</samp>’</td><td width="80%">当前行上方水平分隔线正下方的第 2 列字段</td></tr>
+<tr><td width="20%">‘<samp class="samp">@&gt;$5</samp>’</td><td width="80%">最后一行的第 5 列字段</td></tr>
+</tbody>
+</table>
+<a class="anchor" id="Range-references"></a><h4 class="subsubheading" id="g_t_8303_56f4_5f15_7528"><span>范围引用<a class="copiable-link" href="#g_t_8303_56f4_5f15_7528"> ¶</a></span></h4>
+<a class="index-entry-id" id="index-range-references"></a>
+<a class="index-entry-id" id="index-references_002c-to-ranges"></a>
+<p>您可以通过指定由两个点号 ‘<samp class="samp">..</samp>’ 连接的两个字段引用来引用一个矩形区域的字段范围。范围包含两端点。如果两个字段都在当前行中，您可以直接使用 ‘<samp class="samp">$2..$7</samp>’；但如果至少有一个字段在不同的行中，您至少需要对第一个字段使用通用的 ‘<samp class="samp">@ROW$COLUMN</samp>’ 格式，即引用必须以 ‘<samp class="samp">@</samp>’ 开头才能被正确解析。示例：
+</p>
+<table class="multitable">
+<tbody><tr><td width="20%">‘<samp class="samp">$1..$3</samp>’</td><td width="80%">当前行的前三个字段</td></tr>
+<tr><td width="20%">‘<samp class="samp">$P..$Q</samp>’</td><td width="80%">使用列名的范围（参见 <a class="ref" href="Advanced-features.html">高级特性</a>）</td></tr>
+<tr><td width="20%">‘<samp class="samp">$&lt;&lt;&lt;..$&gt;&gt;</samp>’</td><td width="80%">从第三列开始，延续到倒数第二列</td></tr>
+<tr><td width="20%">‘<samp class="samp">@2$1..@4$3</samp>’</td><td width="80%">这两个字段之间的九个字段（与 ‘<samp class="samp">A2..C4</samp>’ 相同）</td></tr>
+<tr><td width="20%">‘<samp class="samp">@-1$-2..@-1</samp>’</td><td width="80%">上一行中从左侧 2 列开始的 3 个字段</td></tr>
+<tr><td width="20%">‘<samp class="samp">@I..II</samp>’</td><td width="80%">第一条和第二条水平分隔线之间，‘<samp class="samp">@I..@II</samp>’ 的简写</td></tr>
+</tbody>
+</table>
+<p>范围引用返回一个值向量，可以传递给 Calc 向量函数。范围中的空字段通常会被忽略，因此向量中仅包含非空字段。关于模式开关 ‘<samp class="samp">E</samp>’、‘<samp class="samp">N</samp>’ 的其他选项及示例，请参见 <a class="ref" href="Formula-syntax-for-Calc.html">Calc 的公式语法</a>。
+</p>
+<a class="anchor" id="Field-coordinates-in-formulas"></a><h4 class="subsubheading" id="g_t_516c_5f0f_4e2d_7684_5b57_6bb5_5750_6807"><span>公式中的字段坐标<a class="copiable-link" href="#g_t_516c_5f0f_4e2d_7684_5b57_6bb5_5750_6807"> ¶</a></span></h4>
+<a class="index-entry-id" id="index-field-coordinates"></a>
+<a class="index-entry-id" id="index-coordinates_002c-of-field"></a>
+<a class="index-entry-id" id="index-row_002c-of-field-coordinates"></a>
+<a class="index-entry-id" id="index-column_002c-of-field-coordinates"></a>
+<a class="index-entry-id" id="index-org_002dtable_002dcurrent_002dcolumn"></a>
+<a class="index-entry-id" id="index-org_002dtable_002dcurrent_002ddline"></a>
+<p>在求值 Calc 公式和 Lisp 公式时，最先执行的操作之一就是将公式中的 ‘<samp class="samp">@#</samp>’ 和 ‘<samp class="samp">$#</samp>’ 替换为当前计算结果将要写入的字段的行号或列号。传统的 Lisp 公式等价物是 <code class="code">org-table-current-dline</code> 和 <code class="code">org-table-current-column</code>。示例：
+</p>
+<dl class="table">
+<dt>‘<samp class="samp">if(@# % 2, $#, string(""))</samp>’</dt>
+<dd><p>在奇数行插入列号，在偶数行将字段置空。
+</p>
+</dd>
+<dt>‘<samp class="samp">$2 = '(identity remote(FOO, @@#$1))</samp>’</dt>
+<dd><p>将名为 <var class="var">FOO</var> 的表格第 1 列每一行的文本或值复制到当前表格的第 2 列。
+</p>
+</dd>
+<dt>‘<samp class="samp">@3 = 2 * remote(FOO, @1$$#)</samp>’</dt>
+<dd><p>将名为 <var class="var">FOO</var> 的表格第 1 行每一列的值翻倍后插入当前表格的第 3 行。
+</p></dd>
+</dl>
+<p>对于第二个和第三个示例，表格 <var class="var">FOO</var> 的行数或列数必须至少与当前表格一样多。请注意，当行数较多时，这种做法效率较低<a class="footnote" href="#FOOT19" id="DOCF19"><sup>19</sup></a>。
+</p>
+<a class="anchor" id="Named-references"></a><h4 class="subsubheading" id="g_t_547d_540d_5f15_7528"><span>命名引用<a class="copiable-link" href="#g_t_547d_540d_5f15_7528"> ¶</a></span></h4>
+<a class="index-entry-id" id="index-named-references"></a>
+<a class="index-entry-id" id="index-references_002c-named"></a>
+<a class="index-entry-id" id="index-name_002c-of-column-or-field"></a>
+<a class="index-entry-id" id="index-constants_002c-in-calculations"></a>
+<a class="index-entry-id" id="index-CONSTANTS_002c-keyword"></a>
+<a class="index-entry-id" id="index-org_002dtable_002dformula_002dconstants"></a>
+<p>‘<samp class="samp">$name</samp>’ 会被解析为列、参数或常量的名称。常量可以通过变量 <code class="code">org-table-formula-constants</code> 全局定义，也可以通过如下示例的行在文件内局部定义：
+</p>
+<div class="example">
+<pre class="example-preformatted">#+CONSTANTS: c=299792458. pi=3.14 eps=2.4e-6
+</pre></div>
+<a class="index-entry-id" id="index-constants_002dunit_002dsystem"></a>
+<a class="index-entry-id" id="index-constants_002eel-1"></a>
+<p>此外，属性（参见 <a class="ref" href="Properties-and-Columns.html">属性与列</a>）也可以在表格公式中用作常量：对于属性 ‘<samp class="samp">Xyz</samp>’，请使用名称 ‘<samp class="samp">$PROP_Xyz</samp>’，系统将在当前大纲条目及其上级层级中搜索该属性。如果您安装了 ‘<samp class="samp">constants.el</samp>’ 软件包，它也会被用于解析常量，包括自然常量（如表示普朗克常量的 ‘<samp class="samp">$h</samp>’）以及单位（如表示千米的 ‘<samp class="samp">$km</samp>’）<a class="footnote" href="#FOOT20" id="DOCF20"><sup>20</sup></a>。列名和参数可以在特殊的表格行中指定。下文对此进行了说明，参见 <a class="ref" href="Advanced-features.html">高级特性</a>。所有名称都必须以字母开头，后面由字母和数字组成。
+</p>
+<a class="anchor" id="Remote-references"></a><h4 class="subsubheading" id="g_t_8fdc_7a0b_5f15_7528"><span>远程引用<a class="copiable-link" href="#g_t_8fdc_7a0b_5f15_7528"> ¶</a></span></h4>
+<a class="index-entry-id" id="index-remote-references"></a>
+<a class="index-entry-id" id="index-references_002c-remote"></a>
+<a class="index-entry-id" id="index-references_002c-to-a-different-table"></a>
+<a class="index-entry-id" id="index-name_002c-of-column-or-field-1"></a>
+<a class="index-entry-id" id="index-NAME_002c-keyword"></a>
+<p>您还可以引用当前文件甚至其他文件中另一个表格的常量、字段和范围。其语法为
+</p>
+<div class="example">
+<pre class="example-preformatted">remote(NAME,REF)
+</pre></div>
+<p>其中 <var class="var">NAME</var> 可以是当前文件中通过表格前的 ‘<samp class="samp">#+NAME:</samp>’ 行所设置的表格名称。它也可以是某个条目的 ID（甚至可以位于另一个文件中），此时引用指向该条目中的第一个表格。<var class="var">REF</var> 是如上所述的绝对字段或范围引用，例如 ‘<samp class="samp">@3$3</samp>’ 或 ‘<samp class="samp">$somename</samp>’，在被引用的表格中有效。
+</p>
+<a class="index-entry-id" id="index-table-indirection"></a>
+<p>当 <var class="var">NAME</var> 具有 ‘<samp class="samp">@ROW$COLUMN</samp>’ 的格式时，它会被替换为当前表格该字段中的名称或 ID。例如 ‘<samp class="samp">remote($1, @@&gt;$2)</samp>’ ⇒ ‘<samp class="samp">remote(year_2013, @@&gt;$1)</samp>’。不支持 ‘<samp class="samp">B3</samp>’ 格式，因为它无法与普通的表格名称或 ID 区分开来。
+</p>
+</div>
+<div class="footnotes-segment">
+<hr/>
+<h4 class="footnotes-heading">Footnotes</h4>
+<h5 class="footnote-body-heading"><a href="#DOCF18" id="FOOT18">(18)</a></h5>
+<p>Org 能够识别用户输入的形如 ‘<samp class="samp">B4</samp>’ 的引用，但在提供公式以供编辑时并不使用这种语法。你可以通过变量 <code class="code">org-table-use-standard-references</code> 来自定义此行为。</p>
+<h5 class="footnote-body-heading"><a href="#DOCF19" id="FOOT19">(19)</a></h5>
+<p>计算时间复杂度为 O(N^2)，因为每复制一个字段都要解析一次表格 <var class="var">FOO</var>。</p>
+<h5 class="footnote-body-heading"><a href="#DOCF20" id="FOOT20">(20)</a></h5>
+<p>文件 ‘<samp class="samp">constants.el</samp>’ 可以提供两种不同单位制（‘<samp class="samp">SI</samp>’ 和 ‘<samp class="samp">cgs</samp>’）下的常量值。具体使用哪一种取决于变量 <code class="code">constants-unit-system</code> 的值。你可以使用 ‘<samp class="samp">STARTUP</samp>’ 选项 ‘<samp class="samp">constSI</samp>’ 和 ‘<samp class="samp">constcgs</samp>’ 来为当前缓冲区设置该值。</p>
+</div>
+<hr/>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a href="Formula-syntax-for-Calc.html">Calc 的公式语法</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a href="The-Spreadsheet.html">电子表格</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<script defer="True" src="search.js"></script></body>
+</html>

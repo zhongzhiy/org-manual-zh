@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>13.9.13 CSS 支持 (Org 手册)</title>
+<meta content="CSS support (Org 手册)" name="description"/>
+<meta content="CSS support (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="HTML-Export.html" rel="up" title="HTML Export"/>
+<link href="JavaScript-support.html" rel="next" title="JavaScript support"/>
+<link href="Text-areas-in-HTML-export.html" rel="prev" title="Text areas in HTML export"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/CSS-support.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="subsection-level-extent" id="CSS-support">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="JavaScript-support.html" rel="next">JavaScript 支持的网页显示</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Text-areas-in-HTML-export.html" rel="prev">HTML 导出中的文本域</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="HTML-Export.html" rel="up">HTML 导出</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h4 class="subsection" id="CSS-_652f_6301"><span>13.9.13 CSS 支持<a class="copiable-link" href="#CSS-_652f_6301"> ¶</a></span></h4>
+<a class="index-entry-id" id="index-CSS_002c-for-HTML-export"></a>
+<a class="index-entry-id" id="index-HTML-export_002c-CSS"></a>
+<a class="index-entry-id" id="index-org_002dexport_002dhtml_002dtodo_002dkwd_002dclass_002dprefix"></a>
+<a class="index-entry-id" id="index-org_002dexport_002dhtml_002dtag_002dclass_002dprefix"></a>
+<p>你可以修改导出文件的 CSS 样式定义。HTML 导出器会为文档的相应部分分配以下特殊 CSS 类<a class="footnote" href="#FOOT140" id="DOCF140"><sup>140</sup></a>——除了用于标题、表格等的标准类之外，你的样式表还可以修改这些类：
+</p>
+<table class="multitable">
+<tbody><tr><td><code class="code">p.author</code></td><td>作者信息，包括电子邮件</td></tr>
+<tr><td><code class="code">p.date</code></td><td>发布日期</td></tr>
+<tr><td><code class="code">p.creator</code></td><td>创建者信息，关于 Org 模式版本</td></tr>
+<tr><td><code class="code">.title</code></td><td>文档标题</td></tr>
+<tr><td><code class="code">.subtitle</code></td><td>文档副标题</td></tr>
+<tr><td><code class="code">.todo</code></td><td>TODO 关键字，所有未完成状态</td></tr>
+<tr><td><code class="code">.done</code></td><td>DONE 关键字，所有计为已完成的状态</td></tr>
+<tr><td><code class="code">.WAITING</code></td><td>每个 TODO 关键字还会使用以其自身命名的类</td></tr>
+<tr><td><code class="code">.timestamp</code></td><td>时间戳</td></tr>
+<tr><td><code class="code">.timestamp-kwd</code></td><td>与时间戳关联的关键字，如 ‘<samp class="samp">SCHEDULED</samp>’</td></tr>
+<tr><td><code class="code">.timestamp-wrapper</code></td><td>包裹关键字和时间戳的 span 元素</td></tr>
+<tr><td><code class="code">.tag</code></td><td>标题中的标签</td></tr>
+<tr><td><code class="code">._HOME</code></td><td>每个标签都以其自身作为类名，“@”替换为“_”</td></tr>
+<tr><td><code class="code">.target</code></td><td>链接目标</td></tr>
+<tr><td><code class="code">.linenr</code></td><td>代码示例中的行号</td></tr>
+<tr><td><code class="code">.code-highlighted</code></td><td>用于高亮显示被引用的代码行</td></tr>
+<tr><td><code class="code">div.outline-N</code></td><td>第 N 级大纲的 div（包含标题和正文）</td></tr>
+<tr><td><code class="code">div.outline-text-N</code></td><td>第 N 级大纲正文的额外 div</td></tr>
+<tr><td><code class="code">.section-number-N</code></td><td>标题中的章节编号，每一级各不相同</td></tr>
+<tr><td><code class="code">.figure-number</code></td><td>类似“Figure 1:”的标签</td></tr>
+<tr><td><code class="code">.table-number</code></td><td>类似“Table 1:”的标签</td></tr>
+<tr><td><code class="code">.listing-number</code></td><td>类似“Listing 1:”的标签</td></tr>
+<tr><td><code class="code">div.figure</code></td><td>用于格式化内联图片</td></tr>
+<tr><td><code class="code">pre.src</code></td><td>格式化后的源代码</td></tr>
+<tr><td><code class="code">pre.example</code></td><td>普通示例</td></tr>
+<tr><td><code class="code">p.verse</code></td><td>诗歌段落</td></tr>
+<tr><td><code class="code">div.footnotes</code></td><td>脚注章节标题</td></tr>
+<tr><td><code class="code">p.footnote</code></td><td>脚注定义段落，包含一条脚注</td></tr>
+<tr><td><code class="code">.footref</code></td><td>脚注引用编号（始终为 &lt;sup&gt;）</td></tr>
+<tr><td><code class="code">.footnum</code></td><td>脚注定义中的脚注编号（始终为 &lt;sup&gt;）</td></tr>
+<tr><td><code class="code">.org-svg</code></td><td>链接的 ‘<samp class="samp">.svg</samp>’ 图片的默认类</td></tr>
+</tbody>
+</table>
+<a class="index-entry-id" id="index-org_002dhtml_002dstyle_002ddefault"></a>
+<a class="index-entry-id" id="index-org_002dhtml_002dhead-2"></a>
+<a class="index-entry-id" id="index-org_002dhtml_002dhead_002dextra-2"></a>
+<a class="index-entry-id" id="index-HTML_005fINCLUDE_005fSTYLE_002c-keyword"></a>
+<p>HTML 导出后端会在每个导出的 HTML 文件中包含一套紧凑的默认样式。要用其他样式覆盖默认样式，请在 Org 文件中使用以下关键字。它们会替换 HTML 导出器使用的全局默认样式。
+</p>
+<a class="index-entry-id" id="index-HTML_005fHEAD_002c-keyword-1"></a>
+<a class="index-entry-id" id="index-HTML_005fHEAD_005fEXTRA_002c-keyword-1"></a>
+<div class="example">
+<pre class="example-preformatted">#+HTML_HEAD: &lt;link rel="stylesheet" type="text/css" href="style1.css" /&gt;
+#+HTML_HEAD_EXTRA: &lt;link rel="alternate stylesheet" type="text/css" href="style2.css" /&gt;
+</pre></div>
+<a class="index-entry-id" id="index-org_002dhtml_002dhead_002dinclude_002ddefault_002dstyle-1"></a>
+<p>若只想关闭默认样式，请定制变量 <code class="code">org-html-head-include-default-style</code>，或在 Org 文件中使用如下选项行。
+</p>
+<a class="index-entry-id" id="index-html_002dstyle_002c-OPTIONS-item"></a>
+<div class="example">
+<pre class="example-preformatted">#+OPTIONS: html-style:nil
+</pre></div>
+<p>对于较长的样式定义，可以使用多个 ‘<samp class="samp">HTML_HEAD</samp>’ 和 ‘<samp class="samp">HTML_HEAD_EXTRA</samp>’ 关键字，或者用 <code class="code">&lt;style&gt; ... &lt;/style&gt;</code> 块将其包裹起来。这两种方法都可以避免引用外部文件。
+</p>
+<a class="index-entry-id" id="index-HTML_005fCONTAINER_005fCLASS_002c-property"></a>
+<a class="index-entry-id" id="index-HTML_005fHEADLINE_005fCLASS_002c-property"></a>
+<p>要为某个子树添加样式，请使用 ‘<samp class="samp">HTML_CONTAINER_CLASS</samp>’ 属性为该树分配一个类。要为特定标题指定 CSS 样式，可以使用在 ‘<samp class="samp">CUSTOM_ID</samp>’ 属性中指定的 ID。你也可以通过 ‘<samp class="samp">HTML_HEADLINE_CLASS</samp>’ 属性为标题分配一个特定的类。
+</p>
+<p>切勿修改 <code class="code">org-html-style-default</code> 常量。相反，请使用上面介绍的其他更简单的定制方式。
+</p>
+</div>
+<div class="footnotes-segment">
+<hr/>
+<h4 class="footnotes-heading">Footnotes</h4>
+<h5 class="footnote-body-heading"><a href="#DOCF140" id="FOOT140">(140)</a></h5>
+<p>如果 TODO 关键字和标签上的类名导致冲突，请使用变量 <code class="code">org-html-todo-kwd-class-prefix</code> 和 <code class="code">org-html-tag-class-prefix</code> 使它们保持唯一。</p>
+</div>
+<hr/>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a href="JavaScript-support.html">JavaScript 支持的网页显示</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a href="Text-areas-in-HTML-export.html">HTML 导出中的文本域</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a href="HTML-Export.html">HTML 导出</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<script defer="True" src="search.js"></script></body>
+</html>

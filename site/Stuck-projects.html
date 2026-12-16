@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>11.3.5 停滞项目 (Org 手册)</title>
+<meta content="Stuck projects (Org 手册)" name="description"/>
+<meta content="Stuck projects (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Built_002din-Agenda-Views.html" rel="up" title="Built-in Agenda Views"/>
+<link href="Search-view.html" rel="prev" title="Search view"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+span.r {font-family: initial; font-weight: normal; font-style: normal}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Stuck-projects.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="subsection-level-extent" id="Stuck-projects">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Search-view.html" rel="prev">搜索视图</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Built_002din-Agenda-Views.html" rel="up">内置议程视图</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h4 class="subsection" id="g_t_505c_6ede_9879_76ee"><span>11.3.5 停滞项目<a class="copiable-link" href="#g_t_505c_6ede_9879_76ee"> ¶</a></span></h4>
+<a class="index-entry-id" id="index-GTD_002c-Getting-Things-Done"></a>
+<p>如果你遵循诸如 David Allen 的 GTD 之类的系统来组织工作，你的“职责”之一就是定期回顾，以确保所有项目都在推进。<em class="emph">停滞</em> （stuck）项目是指没有定义下一步行动的项目，因此它永远不会出现在 Org 模式生成的 TODO 列表中。在回顾期间，你需要找出这类项目并为它们定义下一步行动。
+</p>
+<dl class="table">
+<dt><a class="index-entry-id" id="index-org_002dagenda_002dlist_002dstuck_002dprojects"></a>
+<a id="index-_0023-_0028Agenda-dispatcher_0029"></a><span><kbd class="kbd">M-x org-agenda #</kbd> (<code class="code">org-agenda-list-stuck-projects</code>)<a class="copiable-link" href="#index-_0023-_0028Agenda-dispatcher_0029"> ¶</a></span></dt>
+<dd><p>列出处于停滞状态的项目。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dstuck_002dprojects"></a>
+<a id="index-_0021-_0028Agenda-dispatcher_0029"></a><span><kbd class="kbd">M-x org-agenda !</kbd><a class="copiable-link" href="#index-_0021-_0028Agenda-dispatcher_0029"> ¶</a></span></dt>
+<dd><p>自定义变量 <code class="code">org-stuck-projects</code>，以定义什么是停滞项目以及如何找到它。
+</p></dd>
+</dl>
+<p>你几乎肯定需要先配置此视图，它才能为你正常工作。内置的默认设置假定你的所有项目都是 2 级标题，并且如果一个项目至少有一个标记了 TODO 关键字 ‘<samp class="samp">TODO</samp>’、‘<samp class="samp">NEXT</samp>’ 或 ‘<samp class="samp">NEXTACTION</samp>’ 的条目，则该项目不算停滞。
+</p>
+<p>假设按照你自己的 Org 模式使用习惯，你用 ‘<samp class="samp">:PROJECT:</samp>’ 标签来标识项目，并用 TODO 关键字 ‘<samp class="samp">MAYBE</samp>’ 表示暂不考虑的项目。再假设 TODO 关键字 ‘<samp class="samp">DONE</samp>’ 标记已完成的项目，而 ‘<samp class="samp">NEXT</samp>’ 和 ‘<samp class="samp">TODO</samp>’ 表示下一步行动。标签 ‘<samp class="samp">:@shop:</samp>’ 表示购物，即使没有 NEXT 标签也算作下一步行动。最后，如果项目中任何位置包含特殊单词 ‘<samp class="samp">IGNORE</samp>’，也不应将其列出。在这种情况下，你首先要通过标签/TODO 匹配（参见 <a class="ref" href="Tag-Searches.html">标签搜索</a>）‘<samp class="samp">+PROJECT/-MAYBE-DONE</samp>’ 找出符合条件的项目，然后在子树中检查 ‘<samp class="samp">TODO</samp>’、‘<samp class="samp">NEXT</samp>’、‘<samp class="samp">@shop</samp>’ 和 ‘<samp class="samp">IGNORE</samp>’，以识别未停滞的项目。为此进行的正确自定义设置如下：
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted">(setq org-stuck-projects
+      '("+PROJECT/-MAYBE-DONE" ("NEXT" "TODO") ("@shop")
+        "\\&lt;IGNORE\\&gt;"))
+</pre></div>
+<p>请注意，如果某个项目被识别为非停滞项目，系统仍会在该条目的子树中继续搜索停滞项目。
+</p>
+</div>
+<script defer="True" src="search.js"></script></body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>8.3.2 重复任务 (Org 手册)</title>
+<meta content="Repeated tasks (Org 手册)" name="description"/>
+<meta content="Repeated tasks (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Deadlines-and-Scheduling.html" rel="up" title="Deadlines and Scheduling"/>
+<link href="Inserting-deadline_002fschedule.html" rel="prev" title="Inserting deadline/schedule"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Repeated-tasks.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="subsection-level-extent" id="Repeated-tasks">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Inserting-deadline_002fschedule.html" rel="prev">插入截止时间或计划时间</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Deadlines-and-Scheduling.html" rel="up">截止时间与计划时间</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h4 class="subsection" id="g_t_91cd_590d_4efb_52a1"><span>8.3.2 重复任务<a class="copiable-link" href="#g_t_91cd_590d_4efb_52a1"> ¶</a></span></h4>
+<a class="index-entry-id" id="index-tasks_002c-repeated"></a>
+<a class="index-entry-id" id="index-repeated-tasks"></a>
+<p>有些任务需要反复执行。Org 模式通过在 ‘<samp class="samp">DEADLINE</samp>’、‘<samp class="samp">SCHEDULED</samp>’ 或普通时间戳<a class="footnote" href="#FOOT70" id="DOCF70"><sup>70</sup></a>中使用所谓的重复器（repeater）来帮助组织此类任务。在下面的示例中：
+</p>
+<div class="example">
+<pre class="example-preformatted">** TODO Pay the rent
+   DEADLINE: &lt;2005-10-01 Sat +1m&gt;
+</pre></div>
+<p>其中 ‘<samp class="samp">+1m</samp>’ 是一个重复器；其预期含义是该任务的截止日期为 ‘<samp class="samp">&lt;2005-10-01&gt;</samp>’，并从该时间起每（一）个月重复一次。你可以使用字母 ‘<samp class="samp">y</samp>’、‘<samp class="samp">m</samp>’、‘<samp class="samp">w</samp>’、‘<samp class="samp">d</samp>’ 和 ‘<samp class="samp">h</samp>’ 来分别指定按年、按月、按周、按天和按小时重复的标记。如果你在截止时间条目中同时需要重复器和特殊的提前警告期，重复器应放在前面，提前警告期放在最后
+</p>
+<div class="example">
+<pre class="example-preformatted">DEADLINE: &lt;2005-10-01 Sat +1m -3d&gt;
+</pre></div>
+<a class="index-entry-id" id="index-org_002dtodo_002drepeat_002dto_002dstate"></a>
+<p>当截止时间和计划事项逾期时，它们会在议程中生成条目，因此一旦完成，能够将此类条目设为已完成就非常重要。当你用 TODO 关键字 ‘<samp class="samp">DONE</samp>’ 标记一个 ‘<samp class="samp">DEADLINE</samp>’ 或 ‘<samp class="samp">SCHEDULED</samp>’ 时，它就不再在议程中生成条目。然而，这样做的缺点是该重复条目的 <em class="emph">下一次</em> 实例也不会处于活动状态。Org 模式通过以下方式处理这个问题：当你尝试使用 <kbd class="kbd">C-c C-t</kbd> 将此类条目设为已完成时，它会将重复时间戳的基准日期向后推移一个重复器间隔，并立即将条目状态设回 TODO<a class="footnote" href="#FOOT71" id="DOCF71"><sup>71</sup></a>。在上面的示例中，将状态设为 ‘<samp class="samp">DONE</samp>’ 实际上会像下面这样改变日期：
+</p>
+<div class="example">
+<pre class="example-preformatted">** TODO Pay the rent
+   DEADLINE: &lt;2005-11-01 Tue +1m&gt;
+</pre></div>
+<p>当任务包含多个带有重复器间隔的时间戳时，所有这些时间戳都会被推移。
+</p>
+<p>要将带有重复器的任务真正标记为 DONE，请使用 <kbd class="kbd">C-- 1 C-c C-t</kbd>，即带数字前缀参数 ‘<samp class="samp">-1</samp>’ 调用 <code class="code">org-todo</code>。
+</p>
+<a class="index-entry-id" id="index-org_002dlog_002drepeat"></a>
+<p>截止时间下方会添加一个时间戳<a class="footnote" href="#FOOT72" id="DOCF72"><sup>72</sup></a>，用来记录你确实处理了该截止时间的上一次实例。
+</p>
+<p>由于基准日期被推移，在检查过去的日期时，该条目在议程中将不再可见，但所有未来的实例都将可见。
+</p>
+<p>使用 ‘<samp class="samp">+1m</samp>’ 标记时，日期推移总是严格的一个月。因此，如果你有三个月没有交房租，将该条目设为 DONE 仍然会使其保持为已逾期的截止时间。根据任务性质的不同，这可能并不是最好的处理方式。例如，如果你连续 3 周忘记给父亲打电话，那么一天之内打 3 次电话来弥补并没有意义。此外，还有些任务（比如更换电池）应当总是在你上次完成后的某段时间 <em class="emph">之后</em> 再重复。对于这类任务，Org 模式提供了特殊的重复器 ‘<samp class="samp">++</samp>’ 和 ‘<samp class="samp">.+</samp>’。例如：
+</p>
+<div class="example">
+<pre class="example-preformatted">** TODO Call Father
+   DEADLINE: &lt;2008-02-10 Sun ++1w&gt;
+   Marking this as DONE shifts the date by at least one week, but also
+   by as many weeks as it takes to get this date into the future.
+   However, it stays on a Sunday, even if you called and marked it
+   done on Saturday.
+
+** TODO Empty kitchen trash
+   DEADLINE: &lt;2008-02-08 Fri 20:00 ++1d&gt;
+   Marking this as DONE shifts the date by at least one day, and also
+   by as many days as it takes to get the timestamp into the future.
+   Since there is a time in the timestamp, the next deadline in the
+   future will be on today's date if you complete the task before
+   20:00.
+
+** TODO Check the batteries in the smoke detectors
+   DEADLINE: &lt;2005-11-01 Tue .+1m&gt;
+   Marking this as DONE shifts the date to one month after today.
+
+** TODO Wash my hands
+   DEADLINE: &lt;2019-04-05 08:00 Fri .+1h&gt;
+   Marking this as DONE shifts the date to exactly one hour from now.
+</pre></div>
+<a class="index-entry-id" id="index-org_002dagenda_002dskip_002dscheduled_002drepeats_002dafter_002ddeadline"></a>
+<p>你可能同时为某个特定任务设置了计划时间和截止时间信息。如果重复器仅设置在计划时间信息上，你可能希望在截止日期之后忽略该重复器。如果是这样，请将变量 <code class="code">org-agenda-skip-scheduled-repeats-after-deadline</code> 设为 <code class="code">t</code>。不过，任何不带重复器的计划时间信息在任务完成一次后就不再相关，因此会在重复任务时被移除。如果你希望计划时间和截止时间信息都以相同的间隔重复，请为两个时间戳设置相同的重复器。
+</p>
+<p>除了使用重复器之外，另一种方法是为任务子树创建多个副本，并在每个副本中推移日期。<kbd class="kbd">C-c C-x c</kbd> 命令正是为此目的而创建的；有关说明见 <a class="ref" href="Structure-Editing.html">结构编辑</a>。
+</p>
+</div>
+<div class="footnotes-segment">
+<hr/>
+<h4 class="footnotes-heading">Footnotes</h4>
+<h5 class="footnote-body-heading"><a href="#DOCF70" id="FOOT70">(70)</a></h5>
+<p>不过，Org 不会重复非活动时间戳。参见 <a class="ref" href="Timestamps.html">时间戳</a>。</p>
+<h5 class="footnote-body-heading"><a href="#DOCF71" id="FOOT71">(71)</a></h5>
+<p>事实上，目标状态按以下顺序确定：‘<samp class="samp">REPEAT_TO_STATE</samp>’ 属性、若变量 <code class="code">org-todo-repeat-to-state</code> 为字符串则取其值、若 <code class="code">org-todo-repeat-to-state</code> 为 <code class="code">t</code> 则取先前的 TODO 状态，或者取 TODO 状态序列中的第一个状态。</p>
+<h5 class="footnote-body-heading"><a href="#DOCF72" id="FOOT72">(72)</a></h5>
+<p>你可以使用选项 <code class="code">org-log-repeat</code>，或者 ‘<samp class="samp">STARTUP</samp>’ 选项 ‘<samp class="samp">logrepeat</samp>’、‘<samp class="samp">lognoterepeat</samp>’ 和 ‘<samp class="samp">nologrepeat</samp>’ 来更改此行为。使用 ‘<samp class="samp">lognoterepeat</samp>’ 时，还会提示你输入一段笔记。</p>
+</div>
+<hr/>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a href="Inserting-deadline_002fschedule.html">插入截止时间或计划时间</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a href="Deadlines-and-Scheduling.html">截止时间与计划时间</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<script defer="True" src="search.js"></script></body>
+</html>

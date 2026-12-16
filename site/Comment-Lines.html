@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>13.6 注释行 (Org 手册)</title>
+<meta content="Comment Lines (Org 手册)" name="description"/>
+<meta content="Comment Lines (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Exporting.html" rel="up" title="Exporting"/>
+<link href="ASCII_002fLatin_002d1_002fUTF_002d8-export.html" rel="next" title="ASCII/Latin-1/UTF-8 export"/>
+<link href="Macro-Replacement.html" rel="prev" title="Macro Replacement"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Comment-Lines.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="section-level-extent" id="Comment-Lines">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="ASCII_002fLatin_002d1_002fUTF_002d8-export.html" rel="next">ASCII/Latin-1/UTF-8 导出</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Macro-Replacement.html" rel="prev">宏替换</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Exporting.html" rel="up">导出</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h3 class="section" id="g_t_6ce8_91ca_884c"><span>13.6 注释行<a class="copiable-link" href="#g_t_6ce8_91ca_884c"> ¶</a></span></h3>
+<a class="index-entry-id" id="index-exporting_002c-not"></a>
+<a class="index-entry-id" id="index-comment-lines"></a>
+<p>以零个或多个空白字符开头、后接一个 ‘<samp class="samp">#</samp>’ 和一个空白字符的行会被视为注释，因此不会被导出。
+</p>
+<a class="index-entry-id" id="index-BEGIN_005fCOMMENT"></a>
+<a class="index-entry-id" id="index-comment-block"></a>
+<p>同样地，注释块 ‘<samp class="samp">#+BEGIN_COMMENT</samp>’ … ‘<samp class="samp">#+END_COMMENT</samp>’ 也不会被导出。<a class="footnote" href="#FOOT135" id="DOCF135"><sup>135</sup></a>
+</p>
+<a class="index-entry-id" id="index-comment-trees"></a>
+<p>最后，位于条目开头、但在任何其他关键字或优先级标记之后的 ‘<samp class="samp">COMMENT</samp>’ 关键字会将整个子树注释掉。在这种情况下，该子树不会被导出，且其中的任何代码块都不会被执行或提取（Tangle）<a class="footnote" href="#FOOT136" id="DOCF136"><sup>136</sup></a>。下面的命令有助于更改标题的注释状态。
+</p>
+<dl class="table">
+<dt><a class="index-entry-id" id="index-org_002dtoggle_002dcomment"></a>
+<a id="index-C_002dc-_003b"></a><span><kbd class="kbd">C-c ;</kbd> (<code class="code">org-toggle-comment</code>)<a class="copiable-link" href="#index-C_002dc-_003b"> ¶</a></span></dt>
+<dd>
+<p>切换条目开头的 ‘<samp class="samp">COMMENT</samp>’ 关键字。
+</p></dd>
+</dl>
+</div>
+<div class="footnotes-segment">
+<hr/>
+<h4 class="footnotes-heading">Footnotes</h4>
+<h5 class="footnote-body-heading"><a href="#DOCF135" id="FOOT135">(135)</a></h5>
+<p>与 <a class="ref" href="Literal-Examples.html">原样示例</a> 中一样，你需要用 ‘<samp class="samp">,</samp>’ 来转义行首的 ‘<samp class="samp">*</samp>’，以免它们被解析为标题。</p>
+<h5 class="footnote-body-heading"><a href="#DOCF136" id="FOOT136">(136)</a></h5>
+<p>如需限制较少的导出控制，请考虑改用选择标签（参见 <a class="ref" href="Export-Settings.html">导出设置</a>）。</p>
+</div>
+<script defer="True" src="search.js"></script></body>
+</html>

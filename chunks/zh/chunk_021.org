@@ -1,0 +1,351 @@
+** 内置议程视图
+:PROPERTIES:
+:DESCRIPTION: 开箱即用的视图有哪些？
+:ALT_TITLE: Built-in Agenda Views
+:END:
+
+本节介绍内置的视图。
+
+*** 每周/每日议程
+:PROPERTIES:
+:DESCRIPTION: 包含当前任务的日历页面。
+:ALT_TITLE: Weekly/daily agenda
+:CUSTOM_ID: sec-weekly-daily-agenda
+:END:
+#+cindex: agenda
+#+cindex: weekly agenda
+#+cindex: daily agenda
+
+每周/每日 /议程/ （agenda）的目的是像纸质日程表的一页一样，显示本周或当天的所有任务。
+
+- {{{kbd(M-x org-agenda a)}}} (~org-agenda-list~) ::
+
+  #+kindex: a @r{(Agenda dispatcher)}
+  #+findex: org-agenda-list
+  #+cindex: org-agenda, command
+  根据一组 Org 文件汇编本周的议程。该议程会显示每一天的条目。配合数字前缀参数[fn:33]——例如 {{{kbd(C-u 2 1 M-x org-agenda a)}}}——你可以设置要显示的天数。
+
+#+vindex: org-agenda-span
+#+vindex: org-agenda-start-day
+#+vindex: org-agenda-start-on-weekday
+议程中默认显示的天数由变量 ~org-agenda-span~ 设置。该变量可以设为你希望在议程中默认查看的任意天数，也可以设为跨度名称，例如 ~day~、~week~、~month~ 或 ~year~。对于每周议程，默认从上一个星期一开始（参见 ~org-agenda-start-on-weekday~）。你也可以使用日期偏移来设置起始日期：=(setq org-agenda-start-day "+10d")= 会让议程从今天算起十天后开始。在每周和每两周的议程中，~org-agenda-start-on-weekday~ 优先于 ~org-agenda-start-day~。
+
+在议程缓冲区中进行远程编辑，意味着例如你可以在议程缓冲区中直接修改截止时间和约会的日期。议程缓冲区中可用的命令列表参见 [[#sec-agenda-commands]]。
+
+**** 日历/日记集成
+:PROPERTIES:
+:UNNUMBERED: notoc
+:ALT_TITLE: Calendar/Diary integration
+:END:
+#+cindex: calendar integration
+#+cindex: diary integration
+
+Emacs 内置了由 Edward\nbsp{}M.\nbsp{}Reingold 编写的日历（calendar）与日记（diary）。日历可以显示包含不同国家和文化节假日的三个月月历。日记则可以让你记录纪念日、月相、日出/日落、周期性约会（每周、每月）等内容。从这个角度来看，它与 Org 非常互补。将 Org 的输出与日记结合使用会非常有用。
+
+要将 Emacs 日记中的条目包含到 Org 模式的议程中，你只需自定义以下变量
+
+#+begin_src emacs-lisp
+(setq org-agenda-include-diary t)
+#+end_src
+
+#+texinfo: @noindent
+之后，一切都会自动完成。包括节假日、纪念日等在内的所有日记条目都会被包含到 Org 模式创建的议程缓冲区中。在议程缓冲区中，可以使用 {{{kbd(SPC)}}}、{{{kbd(TAB)}}} 和 {{{kbd(RET)}}} 跳转到日记文件以编辑现有日记条目。用于为当前日期插入新条目的 {{{kbd(i)}}} 命令在议程缓冲区中同样有效，{{{kbd(S)}}}、{{{kbd(M)}}} 和 {{{kbd(C)}}} 命令也一样，它们分别用于显示日出/日落时间、显示月相以及转换为其他历法。{{{kbd(c)}}} 可用于在日历和议程之间来回切换。
+
+如果你仅使用日记来存放表达式条目和节假日，不使用上述设置、而是直接将这些条目复制甚至移动到 Org 文件中会更快。Org 模式会对日记风格的表达式条目进行求值，而且速度更快，因为省去了先创建日记显示的开销。请注意，表达式条目必须从左边界开始，前面不允许有空白字符，如下面这段 Org 文件片段所示：[fn:: 示例中使用的变量 ~org-anniversary~ 与 ~diary-anniversary~ 类似，但其参数顺序始终遵循 ISO 标准，因此不受 ~calendar-date-style~ 取值的影响。]
+
+#+begin_example
+,* Holidays
+  :PROPERTIES:
+  :CATEGORY: Holiday
+  :END:
+%%(org-calendar-holiday)   ; special function for holiday names
+
+,* Birthdays
+  :PROPERTIES:
+  :CATEGORY: Ann
+  :END:
+%%(org-anniversary 1956  5 14) Arthur Dent is %d years old
+%%(org-anniversary 1869 10  2) Mahatma Gandhi would be %d years old
+#+end_example
+
+**** 来自 BBDB 的纪念日
+:PROPERTIES:
+:UNNUMBERED: notoc
+:ALT_TITLE: Anniversaries from BBDB
+:END:
+#+cindex: BBDB, anniversaries
+#+cindex: anniversaries, from BBDB
+
+#+findex: org-bbdb-anniversaries
+如果你使用 Insidious Big Brother Database（BBDB）来存储联系人，你很可能更愿意将纪念日保存在 BBDB 中，而不是放在单独的 Org 或日记文件里。Org 支持这种做法，并且可以将 BBDB 中的纪念日作为议程的一部分显示出来。你只需要在其中一个议程文件中添加以下内容：
+
+#+begin_example
+,* Anniversaries
+  :PROPERTIES:
+  :CATEGORY: Anniv
+  :END:
+%%(org-bbdb-anniversaries)
+#+end_example
+
+随后你就可以继续为 BBDB 记录定义纪念日了。基本上，你需要为 BBDB 记录添加一个名为 =anniversary= 的字段，其中包含格式为 =YYYY-MM-DD= 或 =MM-DD= 的日期，后跟一个空格以及纪念日的类别（=birthday=、=wedding= 或格式字符串）。如果省略类别，则默认为 =birthday=。下面是一些示例，文件 =ol-bbdb.el= 的头部包含了更详细的信息。
+
+#+begin_example
+1973-06-22
+06-22
+1955-08-02 wedding
+2008-04-14 %s released version 6.01 of Org mode, %d years ago
+#+end_example
+
+在修改 BBDB 之后，或者在某次 Emacs 会话中首次显示议程时，议程显示会出现短暂延迟，因为 Org 需要用纪念日更新其哈希表。不过，从那以后速度就会非常快，事实上比在 Org 或 Diary 文件中存放长长的 =%%(diary-anniversary)= 条目列表快得多。
+
+#+findex: org-bbdb-anniversaries-future
+如果你想提前一点看到即将到来的纪念日提醒，可以改用以下写法：
+
+#+begin_example
+,* Anniversaries
+  :PROPERTIES:
+  :CATEGORY: Anniv
+  :END:
+%%(org-bbdb-anniversaries-future 3)
+#+end_example
+
+这会给你提供三天的提醒：纪念日当天以及前两天。该参数是可选的：如果省略，则默认为 7。
+
+**** 约会提醒
+:PROPERTIES:
+:UNNUMBERED: notoc
+:ALT_TITLE: Appointment reminders
+:END:
+#+cindex: @file{appt.el}
+#+cindex: appointment reminders
+#+cindex: appointment
+#+cindex: reminders
+
+#+cindex: APPT_WARNTIME, keyword
+Org 可以与 Emacs 的约会通知功能交互。要添加你的议程文件中的约会，请使用命令 ~org-agenda-to-appt~。该命令允许你筛选约会列表，仅添加属于特定分类或匹配某个正则表达式的约会。它还会读取 =APPT_WARNTIME= 属性，用于覆盖该约会的 ~appt-message-warning-time~ 值。详情请参阅其文档字符串。
+
+*** 全局 TODO 列表
+:PROPERTIES:
+:DESCRIPTION: 所有未完成的行动事项。
+:ALT_TITLE: Global TODO list
+:CUSTOM_ID: sec-global-todo-list
+:END:
+#+cindex: global TODO list
+#+cindex: TODO list, global
+
+全局 TODO 列表将所有未完成的 TODO 事项格式化并汇集到一处。
+
+- {{{kbd(M-x org-agenda t)}}} (~org-todo-list~) ::
+
+  #+kindex: t @r{(Agenda dispatcher)}
+  #+findex: org-todo-list
+  显示全局 TODO 列表。这会将所有议程文件（参见 [[#sec-agenda-views]]）中的 TODO 事项收集到单个缓冲区中。默认情况下，它会列出状态不是 DONE 状态的事项。该缓冲区处于议程模式（Agenda mode），因此有命令可以直接在该缓冲区中查看和操作 TODO 条目（参见 [[#sec-agenda-commands]]）。
+
+- {{{kbd(M-x org-agenda T)}}} (~org-todo-list~) ::
+
+  #+kindex: T @r{(Agenda dispatcher)}
+  #+findex: org-todo-list
+  #+cindex: TODO keyword matching
+  #+vindex: org-todo-keywords
+  与上面类似，但允许选择特定的 TODO 关键字。你也可以通过为 {{{kbd(t)}}} 指定前缀参数来实现这一点。系统会提示你输入一个关键字，你也可以用 =|= 作为逻辑或运算符来分隔并指定多个关键字。如果配合数字前缀，则会选择 ~org-todo-keywords~ 中的第 N 个关键字。
+
+  #+kindex: r
+  在议程缓冲区中按 {{{kbd(r)}}} 键会重新生成该缓冲区，并且你可以为该命令提供一个前缀参数来更改选定的 TODO 关键字，例如 {{{kbd(3 r)}}}。如果你经常需要搜索特定关键字，请为其定义一个自定义命令（参见 [[#sec-agenda-dispatcher]]）。
+
+  匹配特定 TODO 关键字也可以作为标签搜索的一部分来完成（参见 [[#sec-tag-searches]]）。
+
+对 TODO 事项进行远程编辑，意味着你只需按一下键即可更改 TODO 条目的状态。TODO 列表中可用的命令详见 [[#sec-agenda-commands]]。
+
+#+cindex: sublevels, inclusion into TODO list
+通常情况下，全局 TODO 列表会直接显示所有带有 TODO 关键字的标题。这个列表可能会变得非常长。有两种方法可以让它更加紧凑：
+
+-
+  #+vindex: org-agenda-todo-ignore-scheduled
+  #+vindex: org-agenda-todo-ignore-deadlines
+  #+vindex: org-agenda-todo-ignore-timestamp
+  #+vindex: org-agenda-todo-ignore-with-date
+  有些人认为已经 /计划/ （scheduled）执行或设有 /截止时间/ （deadline，参见 [[#sec-timestamps]]）的 TODO 事项不再属于 /待处理/ （open）状态。请配置变量 ~org-agenda-todo-ignore-scheduled~ 以从全局 TODO 列表中排除部分或全部已计划事项，配置 ~org-agenda-todo-ignore-deadlines~ 以排除部分或全部设有截止时间的事项，配置 ~org-agenda-todo-ignore-timestamp~ 以排除部分或全部带有除 DEADLINE 或 SCHEDULED 之外的活动时间戳的事项，以及/或配置 ~org-agenda-todo-ignore-with-date~ 以排除至少带有一个活动时间戳的事项。
+
+-
+  #+vindex: org-agenda-todo-list-sublevels
+  TODO 事项可能有子层级，用来将任务拆分为子任务。在这种情况下，只列出最高层级的 TODO 标题而省略全局列表中的子层级可能就足够了。配置变量 ~org-agenda-todo-list-sublevels~ 即可获得此行为。
+
+*** 匹配标签与属性
+:PROPERTIES:
+:DESCRIPTION: 通过精细搜索查找结构化信息。
+:ALT_TITLE: Matching tags and properties
+:CUSTOM_ID: sec-matching-tags-and-properties
+:END:
+#+cindex: matching, of tags
+#+cindex: matching, of properties
+#+cindex: tags view
+#+cindex: match view
+
+如果议程文件中的标题标有 /标签/（参见 [[#sec-tags]]）或具有属性（参见 [[#sec-properties-and-columns]]），你可以根据这些元数据筛选标题并将它们收集到议程缓冲区中。此处描述的匹配语法同样适用于使用 {{{kbd(C-c / m)}}} 创建稀疏树。
+
+- {{{kbd(M-x org-agenda m)}}} (~org-tags-view~) ::
+
+  #+kindex: m @r{(Agenda dispatcher)}
+  #+findex: org-tags-view
+  生成匹配给定标签集的所有标题列表。该命令会提示输入一个筛选条件，它是一个包含标签的布尔逻辑表达式，例如 =+work+urgent-withboss= 或 =work|home= （参见 [[#sec-tags]]）。如果你经常需要某项特定搜索，请为其定义一个自定义命令（参见 [[#sec-agenda-dispatcher]]）。
+
+- {{{kbd(M-x org-agenda M)}}} (~org-tags-view~) ::
+
+  #+kindex: M @r{(Agenda dispatcher)}
+  #+findex: org-tags-view
+  #+vindex: org-agenda-tags-todo-honor-ignore-options
+  与 {{{kbd(m)}}} 类似，但仅选择同时也是 TODO 事项的标题。要排除已计划/有截止时间的事项，请参阅变量 ~org-agenda-tags-todo-honor-ignore-options~。将特定 TODO 关键字与标签匹配结合起来也是可以的，参见 [[#sec-tag-searches]]。
+
+标签列表中可用的命令详见 [[#sec-agenda-commands]]。
+
+#+cindex: boolean logic, for agenda searches
+搜索字符串可以使用布尔运算符 =&= 表示“与”（AND），使用 =|= 表示“或”（OR）。=&= 的结合优先级高于 =|=。目前尚未实现括号。搜索中的每个元素要么是一个标签、一个匹配标签的正则表达式，要么是一个类似 =PROPERTY OPERATOR VALUE=、带有比较运算符并访问属性值的表达式。每个元素前面都可以加上 =-= 表示反向排除选择，而 =+= 则是正向选择的语法糖。当存在 =+= 或 =-= 时，与运算符 =&= 是可选的。下面是一些仅使用标签的示例。
+
+- =+work-boss= ::
+
+  选择带有 =work= 标签的标题，但剔除同时带有 =boss= 标签的标题。
+
+- =work|laptop= ::
+
+  选择带有 =work= 或 =laptop= 标签的行。
+
+- =work|laptop+night= ::
+
+  与前例类似，但要求带有 =laptop= 的行同时带有 =night= 标签。
+
+#+cindex: regular expressions, with tags search
+除了使用标签外，你还可以指定一个用花括号括起来的正则表达式（参见 [[#sec-regular-expressions]]）。例如，=work+{^boss.*}= 匹配包含 =:work:= 标签以及任何以 =boss= /开头/ 的标签的标题。
+
+#+cindex: group tags, as regular expressions
+组标签（参见 [[#sec-tag-hierarchy]]）会被展开为正则表达式。例如，如果 =work= 是组 =:work:lab:conf:= 的组标签，那么搜索 =work= 也会搜索 ={\(?:work\|lab\|conf\)}=，而搜索 =-work= 则会搜索除带有该组中任一标签之外的所有标题（即 =-{\(?:work\|lab\|conf\)}=）。
+
+#+cindex: TODO keyword matching, with tags search
+#+cindex: level, for tags/property match
+#+cindex: category, for tags/property match
+#+vindex: org-odd-levels-only
+在匹配标签的同时，你还可以检查属性（参见 [[#sec-properties-and-columns]]）。这些属性可以是真实属性，也可以是代表其他元数据的特殊属性（参见 [[#sec-special-properties]]）。例如，属性 =TODO= 代表条目的 TODO 关键字。又如，属性 =LEVEL= 代表条目的层级。因此，搜索 =+LEVEL=3+boss-TODO​="DONE"= 会列出所有层级为三、带有 =boss= 标签且 /未/ 标记为 TODO 关键字 =DONE= 的标题。在设置了 ~org-odd-levels-only~ 的缓冲区中，=LEVEL= 并不计算星号的数量，而是 =LEVEL=2= 对应 3 个星号，依此类推。
+
+下面是更多示例：
+
+- =work+TODO​="WAITING"= ::
+
+  选择带有 =work= 标签且带有特定 TODO 关键字 =WAITING= 的 TODO 行。
+
+- =work+TODO​="WAITING"|home+TODO​="WAITING"= ::
+
+  工作和家里的等待中（waiting）任务。
+
+匹配属性时，可以使用多种不同的运算符来测试属性值。下面是一个复杂的示例：
+
+#+begin_example
++work-boss+PRIORITY="A"+Coffee="unlimited"+Effort<*2
+         +With={Sarah\|Denny}+SCHEDULED>="<2008-10-11>"
+#+end_example
+
+#+cindex: operator, for property search
+#+texinfo: @noindent
+比较的类型取决于比较值的写法：
+
+- 如果比较值是纯数字，则进行数值比较，允许使用的运算符有 =<=、===、=>=、=<==、=>== 和 =<>=。作为相等运算符 === 的同义词，还有 ====；=!== 和 =/== 是不等运算符 =<>= 的同义词。
+
+- 如果比较值用双引号括起来，则进行字符串比较，允许使用的运算符相同。
+
+- 如果比较值同时用双引号 /和/ 尖括号括起来（如 =DEADLINE<​="<2008-12-24 18:30>"=），则假定两个值都是标准 Org 方式的日期/时间规范，并据此进行比较。有效值还包括表示现在（包含时间）的 ="<now>"=，以及表示当天或明天 0:00（即不带时间规范）的 ="<today>"= 和 ="<tomorrow>"=。你也可以使用诸如 ="<+5d>"= 或 ="<-2m>"= 这样的字符串，其中单位 =d=、=w=、=m= 和 =y= 分别表示天、周、月和年。
+
+- 如果比较值用花括号括起来，则执行正则表达式匹配，其中 === 表示正则表达式匹配该属性值，=<>= 表示不匹配。
+
+- 所有运算符后面都可以可选地跟一个星号 =*=，例如 =<*=、=!=*= 等。这种 /带星号运算符/ 的工作方式与不带星号的常规运算符相同，区别在于它们仅匹配实际存在被测属性的标题。这对于在逻辑上会排除结果的搜索词（如不等运算符）最为有用。
+
+因此，示例中的搜索字符串会查找带有 =work= 标签但不带 =boss= 标签的条目，同时这些条目还具有优先级值 =A=、值为 =unlimited= 的 =Coffee= 属性、数值小于 2 的 =EFFORT= 属性、匹配正则表达式 =Sarah\|Denny= 的 =With= 属性，并且其计划时间在 2008 年 10 月 11 日或之后。
+
+请注意，对 =EFFORT= 属性的测试使用了运算符 =<*=，这样搜索结果将仅包含确实定义了 =EFFORT= 属性且数值小于 2 的条目。如果使用常规的 =<= 运算符，搜索会将没有 =EFFORT= 属性的条目视作工作量为零，从而也会将它们包含在结果中。
+
+在匹配属性时，你可以使用属性名中所有有效的字符。不过，在搜索字符串中使用属性名时，你必须用反斜杠对某些字符进行转义，具体来说就是所有不同于字母、数字和下划线的字符[fn:: 如果你用反斜杠对字母、数字或下划线进行转义，该反斜杠会被忽略。]。例如，要搜索分别具有 =boss-prio=、=boss:prio= 或 =boss\prio= 属性且值为 =C= 的所有条目，请使用以下搜索字符串
+
+#+begin_example
+boss\-prio="C"
+boss\:prio="C"
+boss\\prio="C"
+#+end_example
+
+你可以配置 Org 模式在搜索期间使用属性继承，但请注意，这可能会显著降低搜索速度。详情请参见 [[#sec-property-inheritance]]。
+
+为了向后兼容，也为了加快输入速度，还有另一种在搜索中检查 TODO 状态的方法。为此，请用 =/= 结束搜索字符串的标签/属性部分（其中可能包含多个用 =|= 连接的项），然后专门为 TODO 关键字指定一个布尔表达式。其语法与标签语法类似，但应谨慎使用：例如，对多个 TODO 关键字的正向选择不能有意义地与布尔“与”（AND）结合。然而，与“与”结合的 /反向选择/ 可以是有意义的。为了确保只检查实际带有任何 TODO 关键字的行（从而提升速度），请使用 {{{kbd(M-x org-agenda M)}}}，或者等效地在斜杠后的 TODO 部分以 =!= 开头。使用 {{{kbd(M-x org-agenda M)}}} 或 =/!= 不会匹配处于 DONE 状态的 TODO 关键字。示例：
+
+- =work/WAITING= ::
+
+  与 =work+TODO​="WAITING"= 相同。
+
+- =work/!-WAITING-NEXT= ::
+
+  选择带有 =work= 标签且既不是 =WAITING= 也不是 =NEXT= 的 TODO 行。
+
+- =work/!+WAITING|+NEXT= ::
+
+  选择带有 =work= 标签且为 =WAITING= 或 =NEXT= 的 TODO 行。
+
+*** 搜索视图
+:PROPERTIES:
+:DESCRIPTION: 通过搜索文本查找条目。
+:ALT_TITLE: Search view
+:END:
+#+cindex: search view
+#+cindex: text search
+#+cindex: searching, for text
+
+此议程视图是 Org 模式条目的通用文本搜索工具。它在查找笔记时尤其有用。
+
+- {{{kbd(M-x org-agenda s)}}} (~org-search-view~) ::
+
+  #+kindex: s @r{(Agenda dispatcher)}
+  #+findex: org-search-view
+  这是一种特殊搜索，允许你通过匹配子字符串或使用布尔逻辑匹配特定单词来筛选条目。
+
+例如，搜索字符串 =computer equipment= 会匹配包含 =computer equipment= 作为子字符串的条目，即使这两个词之间被更多空格或换行符隔开也是如此。
+
+搜索视图还可以使用布尔逻辑在条目中搜索特定关键字。搜索字符串 =+computer +wifi -ethernet -{8\.11[bg]}= 会匹配包含关键字 =computer= 和 =wifi=、但不包含关键字 =ethernet=、且也不匹配正则表达式 =8\.11[bg]= （即同时排除 =8.11b= 和 =8.11g=）的笔记条目。第一个 =+= 是开启布尔搜索所必需的，其他 =+= 字符则是可选的。更多详情请参阅命令 ~org-search-view~ 的文档字符串。
+
+你可以使用以下按键从议程搜索视图中增量且方便地调整布尔搜索
+
+#+attr_texinfo: :columns 0.1 0.6
+| {{{kbd([)}}} | 添加一个正向搜索词     |
+| {{{kbd(])}}} | 添加一个反向搜索词     |
+| {{{kbd({)}}} | 添加一个正向正则表达式 |
+| {{{kbd(})}}} | 添加一个反向正则表达式 |
+
+#+vindex: org-agenda-text-search-extra-files
+请注意，除了议程文件之外，此命令还会搜索 ~org-agenda-text-search-extra-files~ 中列出的文件。
+
+*** 停滞项目
+:PROPERTIES:
+:DESCRIPTION: 查找需要你回顾的项目。
+:ALT_TITLE: Stuck projects
+:CUSTOM_ID: sec-stuck-projects
+:END:
+#+pindex: GTD, Getting Things Done
+
+如果你遵循诸如 David Allen 的 GTD 之类的系统来组织工作，你的“职责”之一就是定期回顾，以确保所有项目都在推进。/停滞/ （stuck）项目是指没有定义下一步行动的项目，因此它永远不会出现在 Org 模式生成的 TODO 列表中。在回顾期间，你需要找出这类项目并为它们定义下一步行动。
+
+- {{{kbd(M-x org-agenda #)}}} (~org-agenda-list-stuck-projects~) ::
+
+  #+kindex: # @r{(Agenda dispatcher)}
+  #+findex: org-agenda-list-stuck-projects
+  列出处于停滞状态的项目。
+
+- {{{kbd(M-x org-agenda !)}}} ::
+
+  #+kindex: ! @r{(Agenda dispatcher)}
+  #+vindex: org-stuck-projects
+  自定义变量 ~org-stuck-projects~，以定义什么是停滞项目以及如何找到它。
+
+你几乎肯定需要先配置此视图，它才能为你正常工作。内置的默认设置假定你的所有项目都是 2 级标题，并且如果一个项目至少有一个标记了 TODO 关键字 =TODO=、=NEXT= 或 =NEXTACTION= 的条目，则该项目不算停滞。
+
+假设按照你自己的 Org 模式使用习惯，你用 =:PROJECT:= 标签来标识项目，并用 TODO 关键字 =MAYBE= 表示暂不考虑的项目。再假设 TODO 关键字 =DONE= 标记已完成的项目，而 =NEXT= 和 =TODO= 表示下一步行动。标签 =:@shop:= 表示购物，即使没有 NEXT 标签也算作下一步行动。最后，如果项目中任何位置包含特殊单词 =IGNORE=，也不应将其列出。在这种情况下，你首先要通过标签/TODO 匹配（参见 [[#sec-tag-searches]]）=+PROJECT/-MAYBE-DONE= 找出符合条件的项目，然后在子树中检查 =TODO=、=NEXT=、=@shop= 和 =IGNORE=，以识别未停滞的项目。为此进行的正确自定义设置如下：
+
+#+begin_src emacs-lisp
+(setq org-stuck-projects
+      '("+PROJECT/-MAYBE-DONE" ("NEXT" "TODO") ("@shop")
+        "\\<IGNORE\\>"))
+#+end_src
+
+请注意，如果某个项目被识别为非停滞项目，系统仍会在该条目的子树中继续搜索停滞项目。

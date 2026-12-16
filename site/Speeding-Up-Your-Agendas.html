@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>A.9 加速议程 (Org 手册)</title>
+<meta content="Speeding Up Your Agendas (Org 手册)" name="description"/>
+<meta content="Speeding Up Your Agendas (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Hacking.html" rel="up" title="Hacking"/>
+<link href="Extracting-Agenda-Information.html" rel="next" title="Extracting Agenda Information"/>
+<link href="Special-Agenda-Views.html" rel="prev" title="Special Agenda Views"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+ul.mark-bullet {list-style-type: disc}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Speeding-Up-Your-Agendas.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="appendixsec-level-extent" id="Speeding-Up-Your-Agendas">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Extracting-Agenda-Information.html" rel="next">提取议程信息</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Special-Agenda-Views.html" rel="prev">特殊议程视图</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Hacking.html" rel="up">定制与扩展（Hacking）</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h3 class="appendixsec" id="g_t_52a0_901f_8bae_7a0b"><span>A.9 加速议程<a class="copiable-link" href="#g_t_52a0_901f_8bae_7a0b"> ¶</a></span></h3>
+<a class="index-entry-id" id="index-agenda-views_002c-optimization"></a>
+<p>当 Org 文件体积增大或数量增多时，某些议程命令会变慢。以下是提高速度的建议：
+</p>
+<ul class="itemize mark-bullet">
+<li>减少 Org 议程文件的数量，以避免因磁盘访问导致的减速。
+
+</li><li>减少 DONE 状态和已归档标题的数量，使需要跳过这些条目的议程操作能更快完成。
+
+</li><li>不要淡化显示被阻塞的任务：
+<a class="index-entry-id" id="index-org_002dagenda_002ddim_002dblocked_002dtasks-1"></a>
+<div class="example lisp">
+<pre class="lisp-preformatted">(setq org-agenda-dim-blocked-tasks nil)
+</pre></div>
+</li><li>不要在启动时预先准备议程缓冲区：
+<a class="index-entry-id" id="index-org_002dstartup_002dfolded-2"></a>
+<a class="index-entry-id" id="index-org_002dagenda_002dinhibit_002dstartup"></a>
+<div class="example lisp">
+<pre class="lisp-preformatted">(setq org-agenda-inhibit-startup t)
+</pre></div>
+</li><li>在议程中禁用标签继承：
+<a class="index-entry-id" id="index-org_002dagenda_002dshow_002dinherited_002dtags-1"></a>
+<a class="index-entry-id" id="index-org_002dagenda_002duse_002dtag_002dinheritance-1"></a>
+<div class="example lisp">
+<pre class="lisp-preformatted">(setq org-agenda-use-tag-inheritance nil)
+</pre></div>
+</li><li><a class="index-entry-id" id="index-org_002dagenda_002dignore_002dproperties"></a>
+禁用部分属性的解析：
+
+<div class="example lisp">
+<pre class="lisp-preformatted">(setq org-agenda-ignore-properties '(stats))
+</pre></div>
+<p>这将禁用统计小饼干（statistic cookies）的解析与更新。
+</p></li></ul>
+<p>这些选项可以应用到选定的议程视图中。关于议程视图生成的更多细节，请参阅相关变量的文档字符串，以及这个 <a class="uref" href="https://orgmode.org/worg/agenda-optimization.html">Worg 专题页面</a>中关于议程优化的内容。
+</p>
+</div>
+<script defer="True" src="search.js"></script></body>
+</html>

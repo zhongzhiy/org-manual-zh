@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>4.5 处理链接 (Org 手册)</title>
+<meta content="Handling Links (Org 手册)" name="description"/>
+<meta content="Handling Links (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Hyperlinks.html" rel="up" title="Hyperlinks"/>
+<link href="Using-Links-Outside-Org.html" rel="next" title="Using Links Outside Org"/>
+<link href="External-Links.html" rel="prev" title="External Links"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+kbd.key {font-style: normal}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Handling-Links.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="section-level-extent" id="Handling-Links">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Using-Links-Outside-Org.html" rel="next">在 Org 之外使用链接</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="External-Links.html" rel="prev">外部链接</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Hyperlinks.html" rel="up">超链接</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h3 class="section" id="g_t_5904_7406_94fe_63a5"><span>4.5 处理链接<a class="copiable-link" href="#g_t_5904_7406_94fe_63a5"> ¶</a></span></h3>
+<a class="index-entry-id" id="index-links_002c-handling"></a>
+<p>Org 提供了多种方法来以正确的语法创建链接、将链接插入 Org 文件以及访问链接。
+</p>
+<a class="index-entry-id" id="index-org_002dstore_002dlink-1"></a>
+<a class="index-entry-id" id="index-storing-links"></a>
+<p>主要函数是 <code class="code">org-store-link</code>，可通过 <kbd class="kbd">M-x org-store-link</kbd> 调用。鉴于其重要性，我们建议将其绑定到一个常用的快捷键上（参见 <a class="ref" href="Activation.html">激活</a>）。它会保存一个指向当前位置的链接，以便稍后插入到 Org 缓冲区中——见下文。所创建的链接类型取决于当前的缓冲区：
+</p>
+<dl class="table">
+<dt><em class="emph">Org 模式缓冲区</em></dt>
+<dd><p>对于 Org 文件，如果光标位置（Point）处存在 ‘<samp class="samp">&lt;&lt;target&gt;&gt;</samp>’，链接将指向该目标。如果光标位置处存在命名块（使用 ‘<samp class="samp">#+name:</samp>’），链接将指向该名称。否则，它将指向当前标题，同时该标题也会作为链接描述。
+</p>
+<a class="index-entry-id" id="index-org_002did_002dlink_002dto_002dorg_002duse_002did"></a>
+<a class="index-entry-id" id="index-CUSTOM_005fID_002c-property-1"></a>
+<a class="index-entry-id" id="index-ID_002c-property"></a>
+<p>如果该标题具有 ‘<samp class="samp">CUSTOM_ID</samp>’ 属性，则保存指向此自定义 ID 的链接。此外或作为替代，根据 <code class="code">org-id-link-to-org-use-id</code> 的值，还会为链接创建和/或使用一个全局唯一的 ‘<samp class="samp">ID</samp>’ 属性<a class="footnote" href="#FOOT30" id="DOCF30"><sup>30</sup></a>。因此，在 Org 缓冲区中使用此命令可能会创建两个链接：一个是通过自定义 ID 生成的可读链接，另一个是全局唯一的链接，即使条目在不同文件间移动也能正常工作。根据 <code class="code">org-id-method</code> 的设置，‘<samp class="samp">ID</samp>’ 属性可以是 UUID（默认）或时间戳。稍后在插入链接时，你需要决定使用哪一个。
+</p>
+<a class="index-entry-id" id="index-org_002did_002dlink_002dconsider_002dparent_002did"></a>
+<a class="index-entry-id" id="index-org_002did_002dlink_002duse_002dcontext"></a>
+<a class="index-entry-id" id="index-org_002dlink_002dcontext_002dfor_002dfiles"></a>
+<p>当 <code class="code">org-id-link-consider-parent-id</code> 为 <code class="code">t</code> 时<a class="footnote" href="#FOOT31" id="DOCF31"><sup>31</sup></a>，会考虑父级 ‘<samp class="samp">ID</samp>’ 属性。这允许在具有全局唯一 ‘<samp class="samp">ID</samp>’ 的父标题或文件的上下文中，链接到特定的目标、命名块或标题（它们自身可能没有全局唯一 ‘<samp class="samp">ID</samp>’）。
+</p>
+<p>例如，给定以下 org 文件：
+</p>
+<div class="example">
+<pre class="example-preformatted">* Parent
+:PROPERTIES:
+:ID: abc
+:END:
+** Child 1
+** Child 2
+</pre></div>
+<p>将光标放在 "Child 1" 处保存链接会生成一个链接 ‘<samp class="samp">&lt;id:abc::*Child 1&gt;</samp>’，即使 "Child 1" 标题没有自己的 ID，该链接也能精确指向它。
+</p>
+</dd>
+<dt><a id="index-org_002dlink_002demail_002ddescription_002dformat"></a><span><em class="emph">电子邮件与新闻客户端：VM、Rmail、Wanderlust、MH-E、Gnus</em><a class="copiable-link" href="#index-org_002dlink_002demail_002ddescription_002dformat"> ¶</a></span></dt>
+<dd><p>几乎所有 Emacs 邮件客户端都受支持。链接指向当前文章，或者在某些 Gnus 缓冲区中指向新闻组。链接描述根据变量 <code class="code">org-link-email-description-format</code> 构造。默认情况下，它会引用收件人和主题。
+</p>
+</dd>
+<dt><em class="emph">网页浏览器：W3M 和 EWW</em></dt>
+<dd><p>此时的链接是当前 URL，描述则是页面标题。
+</p>
+</dd>
+<dt><em class="emph">联系人：BBDB</em></dt>
+<dd><p>在 BBDB 缓冲区中创建的链接指向当前条目。
+</p>
+</dd>
+<dt><a id="index-org_002dirc_002dlinks_002dto_002dlogs"></a><span><em class="emph">聊天：IRC</em><a class="copiable-link" href="#index-org_002dirc_002dlinks_002dto_002dlogs"> ¶</a></span></dt>
+<dd><p>对于 IRC 链接，如果变量 <code class="code">org-irc-link-to-logs</code> 为非 <code class="code">nil</code> 值，则会创建一个指向当前会话日志中对应位置的 ‘<samp class="samp">file</samp>’ 风格链接。否则，保存一个指向光标位置下用户/频道/服务器的 ‘<samp class="samp">irc</samp>’ 风格链接。
+</p>
+</dd>
+<dt><em class="emph">其他文件</em></dt>
+<dd><p>对于任何其他文件，链接指向该文件，并附带指向当前行内容的搜索字符串（参见 <a class="ref" href="Search-Options.html">文件链接中的搜索选项</a>）。如果存在活动的选区（Region），选中的单词将作为搜索字符串的基础。你可以编写自定义的 Lisp 函数，为特定文件类型选择搜索字符串并执行搜索（参见 <a class="ref" href="Custom-Searches.html">自定义搜索</a>）。
+</p>
+<p>你还可以定义指向其他文件的专用链接。参见 <a class="ref" href="Adding-Hyperlink-Types.html">添加超链接类型</a>。
+</p>
+</dd>
+<dt><em class="emph">议程视图</em></dt>
+<dd><p>当光标位于议程视图中时，创建的链接指向当前行所引用的条目。
+</p></dd>
+</dl>
+<p>在 Org 缓冲区中，以下命令用于创建、导航或在更一般的意义上操作链接。
+</p>
+<dl class="table">
+<dt><a class="index-entry-id" id="index-org_002dinsert_002dlink"></a>
+<a class="index-entry-id" id="index-link-completion"></a>
+<a class="index-entry-id" id="index-completion_002c-of-links"></a>
+<a class="index-entry-id" id="index-inserting-links"></a>
+<a class="index-entry-id" id="index-org_002dlink_002dkeep_002dstored_002dafter_002dinsertion"></a>
+<a id="index-C_002dc-C_002dl"></a><span><kbd class="kbd">C-c C-l</kbd> (<code class="code">org-insert-link</code>)<a class="copiable-link" href="#index-C_002dc-C_002dl"> ¶</a></span></dt>
+<dd><p>插入链接<a class="footnote" href="#FOOT32" id="DOCF32"><sup>32</sup></a>。此命令会提示输入要插入到缓冲区中的链接。你可以直接键入链接，使用内部链接文本，或使用上面示例中提到的链接类型前缀。链接会连同描述文本一起插入到缓冲区中<a class="footnote" href="#FOOT33" id="DOCF33"><sup>33</sup></a>。如果此时选中了一些文本，它将成为默认的描述。
+</p>
+<dl class="table">
+<dt><em class="emph">插入已保存的链接</em></dt>
+<dd><p>在当前会话期间保存的所有链接都会成为此提示的历史记录，因此你可以使用 <kbd class="kbd"><kbd class="key">UP</kbd></kbd> 和 <kbd class="kbd"><kbd class="key">DOWN</kbd></kbd>（或 <kbd class="kbd">M-p</kbd>、<kbd class="kbd">M-n</kbd>）来访问它们。
+</p>
+</dd>
+<dt><em class="emph">补全支持</em></dt>
+<dd><p>使用 <kbd class="kbd"><kbd class="key">TAB</kbd></kbd> 进行补全可以帮助你输入有效的链接前缀（如 ‘<samp class="samp">http</samp>’ 或 ‘<samp class="samp">ftp</samp>’），包括通过链接缩写定义的前缀（参见 <a class="ref" href="Link-Abbreviations.html">链接缩写</a>）。如果仅输入前缀后就按 <kbd class="kbd"><kbd class="key">RET</kbd></kbd>，Org 会为某些链接类型提供专门的补全支持<a class="footnote" href="#FOOT34" id="DOCF34"><sup>34</sup></a>。例如，如果你键入 <kbd class="kbd">f i l e <kbd class="key">RET</kbd></kbd>——或者使用下文所述的替代方式 <kbd class="kbd">C-u C-c C-l</kbd>——Org 会提供文件名补全，而在键入 <kbd class="kbd">b b d b <kbd class="key">RET</kbd></kbd> 后，你可以补全联系人姓名。
+</p></dd>
+</dl>
+</dd>
+<dt><a class="index-entry-id" id="index-completion_002c-of-file-names"></a>
+<a class="index-entry-id" id="index-C_002du-C_002dc-C_002dl"></a>
+<a id="index-file-name-completion"></a><span><kbd class="kbd">C-u C-c C-l</kbd><a class="copiable-link" href="#index-file-name-completion"> ¶</a></span></dt>
+<dd><p>当带有 <kbd class="kbd">C-u</kbd> 前缀参数调用 <kbd class="kbd">C-c C-l</kbd> 时，插入指向文件的链接。你可以使用文件名补全来选择文件名。如果被链接的文件位于当前目录或其子目录中，或者使用 ‘<samp class="samp">../</samp>’ 写出相对于当前目录的路径，则插入的文件路径相对于当前 Org 文件的目录。否则将使用绝对路径，并在可能时使用 ‘<samp class="samp">~/</samp>’ 表示你的主目录。使用两个 <kbd class="kbd">C-u</kbd> 前缀可以强制使用绝对路径。
+</p>
+</dd>
+<dt><a id="index-following-links"></a><span><kbd class="kbd">C-c C-l</kbd>（光标位于现有链接上）<a class="copiable-link" href="#index-following-links"> ¶</a></span></dt>
+<dd><p>当光标位于现有链接上时，<kbd class="kbd">C-c C-l</kbd> 允许你编辑该链接的链接部分和描述部分。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dopen_002dat_002dpoint"></a>
+<a class="index-entry-id" id="index-org_002dfile_002dapps"></a>
+<a id="index-C_002dc-C_002do"></a><span><kbd class="kbd">C-c C-o</kbd> (<code class="code">org-open-at-point</code>)<a class="copiable-link" href="#index-C_002dc-C_002do"> ¶</a></span></dt>
+<dd><p>打开光标位置处的链接。对于 URL，这会启动网页浏览器（使用 <code class="code">browse-url-at-point</code>）；对于对应的客户端链接，会运行 VM/MH-E/Wanderlust/Rmail/Gnus/BBDB；对于 shell 链接，则会执行其中的命令。当光标位于内部链接上时，此命令执行相应的搜索。当光标位于标题的标签部分时，它会创建相应的标签视图（参见 <a class="ref" href="Matching-tags-and-properties.html">匹配标签与属性</a>）。如果光标位于时间戳上，它会生成该日期的议程。此外，它使用 Emacs 访问 ‘<samp class="samp">file</samp>’ 链接中的文本文件和远程文件，并为本地非文本文件选择合适的应用程序。文件分类仅基于文件扩展名。参见选项 <code class="code">org-file-apps</code>。如果你想覆盖默认应用程序并强制用 Emacs 访问文件，请使用 <kbd class="kbd">C-u</kbd> 前缀。如果你不想在 Emacs 中打开，请使用 <kbd class="kbd">C-u C-u</kbd> 前缀。
+</p>
+<a class="index-entry-id" id="index-org_002dlink_002dframe_002dsetup"></a>
+<p>如果光标位于标题上，但不在链接上，Org 会列出该标题及条目正文中的所有链接供选择。如果你想设置跳转链接时的窗口框架（frame）配置，请自定义 <code class="code">org-link-frame-setup</code>。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-RET-1"></a>
+<a id="index-org_002dreturn_002dfollows_002dlink"></a><span><kbd class="kbd"><kbd class="key">RET</kbd></kbd><a class="copiable-link" href="#index-org_002dreturn_002dfollows_002dlink"> ¶</a></span></dt>
+<dd><p>当设置了 <code class="code">org-return-follows-link</code> 时，按 <kbd class="kbd"><kbd class="key">RET</kbd></kbd> 也会打开光标位置处的链接。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-mouse_002d1"></a>
+<a id="index-mouse_002d2"></a><span><kbd class="kbd">mouse-2</kbd> 或 <kbd class="kbd">mouse-1</kbd><a class="copiable-link" href="#index-mouse_002d2"> ¶</a></span></dt>
+<dd><p>在链接上，<kbd class="kbd">mouse-1</kbd> 和 <kbd class="kbd">mouse-2</kbd> 会像 <kbd class="kbd">C-c C-o</kbd> 一样打开链接。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-mouse_002d3"></a>
+<a id="index-org_002dlink_002duse_002dindirect_002dbuffer_002dfor_002dinternals"></a><span><kbd class="kbd">mouse-3</kbd><a class="copiable-link" href="#index-org_002dlink_002duse_002dindirect_002dbuffer_002dfor_002dinternals"> ¶</a></span></dt>
+<dd><p>与 <kbd class="kbd">mouse-2</kbd> 类似，但会强制使用 Emacs 打开文件链接，并在另一个窗口中显示内部链接<a class="footnote" href="#FOOT35" id="DOCF35"><sup>35</sup></a>。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dmark_002dring_002dpush"></a>
+<a class="index-entry-id" id="index-mark-ring"></a>
+<a id="index-C_002dc-_0025"></a><span><kbd class="kbd">C-c %</kbd> (<code class="code">org-mark-ring-push</code>)<a class="copiable-link" href="#index-C_002dc-_0025"> ¶</a></span></dt>
+<dd><p>将当前位置压入 Org 标记环，以便日后轻松返回。访问内部链接的命令会自动执行此操作。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dmark_002dring_002dgoto"></a>
+<a class="index-entry-id" id="index-links_002c-returning-to"></a>
+<a id="index-C_002dc-_0026"></a><span><kbd class="kbd">C-c &amp;</kbd> (<code class="code">org-mark-ring-goto</code>)<a class="copiable-link" href="#index-C_002dc-_0026"> ¶</a></span></dt>
+<dd><p>跳回已记录的位置。位置由访问内部链接的命令或 <kbd class="kbd">C-c %</kbd> 记录。连续多次使用该命令会在先前记录的位置环中依次回退。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dprevious_002dlink"></a>
+<a class="index-entry-id" id="index-C_002dc-C_002dx-C_002dn"></a>
+<a class="index-entry-id" id="index-org_002dnext_002dlink"></a>
+<a class="index-entry-id" id="index-links_002c-finding-next_002fprevious"></a>
+<a id="index-C_002dc-C_002dx-C_002dp"></a><span><kbd class="kbd">C-c C-x C-n</kbd> (<code class="code">org-next-link</code>), <kbd class="kbd">C-c C-x C-p</kbd> (<code class="code">org-previous-link</code>)<a class="copiable-link" href="#index-C_002dc-C_002dx-C_002dp"> ¶</a></span></dt>
+<dd><p>向前/向后移动到缓冲区中的下一个/上一个链接。到达缓冲区边界时，搜索会失败一次，然后回绕。它们的按键绑定实在太长了；你可能也想把它们绑定到 <kbd class="kbd">M-n</kbd> 和 <kbd class="kbd">M-p</kbd>。
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted">(with-eval-after-load 'org
+  (define-key org-mode-map (kbd "M-n") #'org-next-link)
+  (define-key org-mode-map (kbd "M-p") #'org-previous-link))
+</pre></div>
+</dd>
+</dl>
+</div>
+<div class="footnotes-segment">
+<hr/>
+<h4 class="footnotes-heading">Footnotes</h4>
+<h5 class="footnote-body-heading"><a href="#DOCF30" id="FOOT30">(30)</a></h5>
+<p>必须先加载 <code class="code">org-id</code> 库，可以通过 <code class="code">org-customize</code>、在 <code class="code">org-modules</code> 中启用 <code class="code">id</code>，或者在 Emacs 初始化文件中添加 ‘<samp class="samp">(require 'org-id)</samp>’ 来加载。</p>
+<h5 class="footnote-body-heading"><a href="#DOCF31" id="FOOT31">(31)</a></h5>
+<p>此外，<code class="code">org-link-context-for-files</code> 和 <code class="code">org-id-link-use-context</code> 也都应当处于启用状态（默认情况下它们均已启用）。</p>
+<h5 class="footnote-body-heading"><a href="#DOCF32" id="FOOT32">(32)</a></h5>
+<p>请注意，你并非必须使用此命令来插入链接。Org 中的链接是纯文本，你可以直接将它们输入或粘贴到缓冲区中。而使用此命令时，链接会自动用双括号括起来，并且会询问你可选的描述文字。</p>
+<h5 class="footnote-body-heading"><a href="#DOCF33" id="FOOT33">(33)</a></h5>
+<p>插入已存储的链接后，该链接将从已存储链接列表中移除。若要将其保留在列表中以便后续使用，请在调用 <kbd class="kbd">C-c C-l</kbd> 时使用三重 <kbd class="kbd">C-u</kbd> 前缀参数，或配置选项 <code class="code">org-link-keep-stored-after-insertion</code>。</p>
+<h5 class="footnote-body-heading"><a href="#DOCF34" id="FOOT34">(34)</a></h5>
+<p>只要在 <code class="code">org-link-parameters</code> 中为某链接类型的 <code class="code">:complete</code> 属性定义了函数，此功能即可生效。</p>
+<h5 class="footnote-body-heading"><a href="#DOCF35" id="FOOT35">(35)</a></h5>
+<p>参见变量 <code class="code">org-link-use-indirect-buffer-for-internals</code>。</p>
+</div>
+<hr/>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a href="Using-Links-Outside-Org.html">在 Org 之外使用链接</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a href="External-Links.html">外部链接</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a href="Hyperlinks.html">超链接</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<script defer="True" src="search.js"></script></body>
+</html>

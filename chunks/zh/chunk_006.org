@@ -1,0 +1,150 @@
+** Org 绘图
+:PROPERTIES:
+:DESCRIPTION: 从 Org 表格绘图。
+:ALT_TITLE: Org Plot
+:END:
+#+cindex: graph, in tables
+#+cindex: plot tables using Gnuplot
+
+Org Plot 可以将存储在 Org 表格中的信息生成图表，既可以是图形方式，也可以是 ASCII 字符画形式。
+
+*** 使用 Gnuplot 绘制图形图表
+:PROPERTIES:
+:UNNUMBERED: notoc
+:ALT_TITLE: Graphical plots using Gnuplot
+:END:
+
+#+cindex: @samp{PLOT}, keyword
+Org Plot 可以使用 [[https://www.gnuplot.info/][Gnuplot]] 和 [[http://cars9.uchicago.edu/~ravel/software/gnuplot-mode.html][Gnuplot 模式]] 将存储在 Org 表格中的信息绘制成 2D 和 3D 图表。要查看实际效果，请确保系统上已同时安装 Gnuplot 和 Gnuplot 模式，然后在以下表格上调用 {{{kbd(C-c \quot g)}}} 或 {{{kbd(M-x org-plot/gnuplot)}}}。
+
+#+begin_example
+,#+PLOT: title:"Citas" ind:1 deps:(3) type:2d with:histograms set:"yrange [0:]"
+| Sede      | Max cites | H-index |
+|-----------+-----------+---------|
+| Chile     |    257.72 |   21.39 |
+| Leeds     |    165.77 |   19.68 |
+| Sao Paolo |     71.00 |   11.50 |
+| Stockholm |    134.19 |   14.33 |
+| Morelia   |    257.56 |   17.67 |
+#+end_example
+
+Org Plot 支持多种图表类型，并且提供了添加更多类型的能力。例如，可以像这样生成雷达图：
+#+begin_example
+,#+PLOT: title:"An evaluation of plaintext document formats" transpose:yes type:radar min:0 max:4
+| Format            | Fine-grained-control | Initial Effort | Syntax simplicity | Editor Support | Integrations | Ease-of-referencing | Versatility |
+|-------------------+----------------------+----------------+-------------------+----------------+--------------+---------------------+-------------|
+| Word              |                    2 |              4 |                 4 |              2 |            3 |                   2 |           2 |
+| LaTeX             |                    4 |              1 |                 1 |              3 |            2 |                   4 |           3 |
+| Org Mode          |                    4 |              2 |               3.5 |              1 |            4 |                   4 |           4 |
+| Markdown          |                    1 |              3 |                 3 |              4 |            3 |                   3 |           1 |
+| Markdown + Pandoc |                  2.5 |            2.5 |               2.5 |              3 |            3 |                   3 |           2 |
+#+end_example
+
+请注意，Org Plot 足够智能，能够将表格的表头用作标签。可以通过表格前面的 =PLOT= 关键字进一步控制图表的标签、类型、内容和外观。有关 Org Plot 选项的完整列表，请参见下文。更多信息和示例请参见 [[https://orgmode.org/worg/org-tutorials/org-plot.html][Org Plot 教程]]。
+
+**** 绘图选项
+:PROPERTIES:
+:UNNUMBERED: notoc
+:ALT_TITLE: Plot options
+:END:
+
+- =set= ::
+
+  指定在绘图时要设置的任意 Gnuplot 选项。
+
+- =title= ::
+
+  指定图表的标题。
+
+- =ind= ::
+
+  指定将表格的哪一列用作 =x= 轴。
+
+- =timeind= ::
+
+  指定将表格的哪一列作为时间值用作 =x= 轴。
+
+- =deps= ::
+
+  以 Lisp 风格的列表指定要绘制的列，用圆括号括起来并以空格分隔，例如 =dep:(3 4)= 表示绘制第 3 列和第 4 列。默认绘制除 =ind= 列以外的所有其他列。
+
+- =transpose= ::
+
+  当设为 =y=、=yes= 或 =t= 时，尝试在绘图前转置表格数据。也可识别简写选项 =trans=。
+
+- =type= ::
+
+  指定图表的类型，默认可为 =2d=、=3d=、=radar= 或 =grid= 之一。可用类型可以通过 ~org-plot/preset-plot-types~ 进行自定义。
+
+- =with= ::
+
+  指定要为每个待绘制列插入的 =with= 选项，例如 =lines=、=points=、=boxes=、=impulses=。默认为 =lines=。
+
+- =file= ::
+
+  如果要将图表输出到文件，请指定 ="path/to/desired/output-file"=。
+
+- =labels= ::
+
+  用于 =deps= 的标签列表。如果存在列标题，则默认使用列标题。
+
+- =line= ::
+
+  指定要插入到 Gnuplot 脚本中的整行内容。
+
+- =map= ::
+
+  当绘制 =3d= 或 =grid= 类型时，将其设为 =t= 可绘制平面映射图，而不是 =3d= 斜面图。
+
+- =min= ::
+
+  提供图表类型可能使用的最小坐标轴值。隐式假定指的是 =y= 轴。你也可以使用 =xmin= 和 =ymin= 显式提供 =x= 轴或 =y= 轴的值。
+
+- =max= ::
+
+  提供图表类型可能使用的最大坐标轴值。隐式假定指的是 =y= 轴。你也可以使用 =xmax= 和 =ymax= 显式提供 =x= 轴或 =y= 轴的值。
+
+- =ticks= ::
+
+  提供要显示的期望坐标轴刻度数，可供图表类型使用。如果未给出，需要刻度的图表类型将使用 ~org--plot/sensible-tick-num~ 尝试确定一个合适的值。
+
+- =timefmt= ::
+
+  指定 Gnuplot 将如何解析 Org 模式时间戳的格式。默认为 =%Y-%m-%d-%H:%M:%S=。
+
+- =script= ::
+
+  如果你想完全控制绘图过程，可以指定一个脚本文件——将文件名放在双引号中——该脚本将用于绘图。在绘图之前，指定脚本中的每一处 =$datafile= 都会被替换为生成的数据文件路径。注意：即使设置了此选项，你可能仍然需要指定图表类型，因为这会影响数据文件的内容。
+
+*** ASCII 条形图
+:PROPERTIES:
+:UNNUMBERED: notoc
+:ALT_TITLE: ASCII bar plots
+:END:
+
+当光标位置位于某一列上时，输入 {{{kbd(C-c " a)}}} 或 {{{kbd(M-x orgtbl-ascii-plot)}}} 会创建一个包含 ASCII 字符画条形图的新列。该绘图通过常规的列公式实现。当源列发生变化时，可以通过刷新表格来更新条形图，例如输入 {{{kbd(C-u C-c *)}}}。
+
+#+begin_example
+| Sede          | Max cites |              |
+|---------------+-----------+--------------|
+| Chile         |    257.72 | WWWWWWWWWWWW |
+| Leeds         |    165.77 | WWWWWWWh     |
+| Sao Paolo     |     71.00 | WWW;         |
+| Stockholm     |    134.19 | WWWWWW:      |
+| Morelia       |    257.56 | WWWWWWWWWWWH |
+| Rochefourchat |      0.00 |              |
+,#+TBLFM: $3='(orgtbl-ascii-draw $2 0.0 257.72 12)
+#+end_example
+
+该公式是一个 Elisp 调用。
+
+#+attr_texinfo: :options orgtbl-ascii-draw value min max &optional width
+#+begin_defun
+在表格中绘制一条 ASCII 条形。
+
+{{{var(VALUE)}}} 是要绘制的值。
+
+{{{var(MIN)}}} 是显示为空条形的值。{{{var(MAX)}}} 是填满整个 {{{var(WIDTH)}}} 的值。超出此范围的源值将显示为 =too small= 或 =too large=。
+
+{{{var(WIDTH)}}} 是条形图的字符数。默认为 =12=。
+#+end_defun

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>3.5.10 高级特性 (Org 手册)</title>
+<meta content="Advanced features (Org 手册)" name="description"/>
+<meta content="Advanced features (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="The-Spreadsheet.html" rel="up" title="The Spreadsheet"/>
+<link href="Updating-the-table.html" rel="prev" title="Updating the table"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+kbd.key {font-style: normal}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Advanced-features.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="subsection-level-extent" id="Advanced-features">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Updating-the-table.html" rel="prev">更新表格</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="The-Spreadsheet.html" rel="up">电子表格</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h4 class="subsection" id="g_t_9ad8_7ea7_7279_6027"><span>3.5.10 高级特性<a class="copiable-link" href="#g_t_9ad8_7ea7_7279_6027"> ¶</a></span></h4>
+<p>如果您希望字段的重新计算自动进行，或者希望能够为字段和列指定 <em class="emph">名称</em><a class="footnote" href="#FOOT23" id="DOCF23"><sup>23</sup></a>，则需要为特殊标记字符预留表格的第一列。
+</p>
+<dl class="table">
+<dt><a class="index-entry-id" id="index-org_002dtable_002drotate_002drecalc_002dmarks"></a>
+<a id="index-C_002d_0023"></a><span><kbd class="kbd">C-#</kbd> (<code class="code">org-table-rotate-recalc-marks</code>)<a class="copiable-link" href="#index-C_002d_0023"> ¶</a></span></dt>
+<dd><p>在第一列中循环切换计算标记，依次经过 ‘<samp class="samp">#</samp>’、‘<samp class="samp">*</samp>’、‘<samp class="samp">!</samp>’、‘<samp class="samp">$</samp>’ 等状态。当存在活动选区（Region）时，更改选区内的所有标记。
+</p></dd>
+</dl>
+<p>下面是一个收集学生考试成绩并利用了这些特性的表格示例：
+</p>
+<div class="example">
+<pre class="example-preformatted">|---+---------+--------+--------+--------+-------+------|
+|   | Student | Prob 1 | Prob 2 | Prob 3 | Total | Note |
+|---+---------+--------+--------+--------+-------+------|
+| ! |         |     P1 |     P2 |     P3 |   Tot |      |
+| # | Maximum |     10 |     15 |     25 |    50 | 10.0 |
+| ^ |         |     m1 |     m2 |     m3 |    mt |      |
+|---+---------+--------+--------+--------+-------+------|
+| # | Peter   |     10 |      8 |     23 |    41 |  8.2 |
+| # | Sam     |      2 |      4 |      3 |     9 |  1.8 |
+|---+---------+--------+--------+--------+-------+------|
+|   | Average |        |        |        |  25.0 |      |
+| ^ |         |        |        |        |    at |      |
+| $ | max=50  |        |        |        |       |      |
+|---+---------+--------+--------+--------+-------+------|
+#+TBLFM: $6=vsum($P1..$P3)::$7=10*$Tot/$max;%.1f::$at=vmean(@-II..@-I);%.1f
+</pre></div>
+<blockquote class="quotation">
+<p><b class="b">Important:</b> 请注意，对于这些特殊表格，使用 <kbd class="kbd">C-u C-c *</kbd> 重新计算表格时，只会影响标记为 ‘<samp class="samp">#</samp>’ 或 ‘<samp class="samp">*</samp>’ 的行，以及自身分配了公式的字段。列公式不会应用于第一个字段为空的行。
+</p>
+</blockquote>
+<a class="index-entry-id" id="index-marking-characters_002c-tables"></a>
+<p>标记字符的含义如下：
+</p>
+<dl class="table">
+<dt>‘<samp class="samp">!</samp>’</dt>
+<dd><p>此行中的字段用于定义列的名称，这样您就可以使用 ‘<samp class="samp">$Tot</samp>’ 而不是 ‘<samp class="samp">$6</samp>’ 来引用该列。
+</p>
+</dd>
+<dt>‘<samp class="samp">^</samp>’</dt>
+<dd><p>此行定义其 <em class="emph">上方</em> 字段的名称。有了这样的定义，表格中的任何公式都可以使用 ‘<samp class="samp">$m1</samp>’ 来引用值 ‘<samp class="samp">10</samp>’。此外，如果您为命名字段分配了公式，它会保存为 ‘<samp class="samp">$name = ...</samp>’。
+</p>
+</dd>
+<dt>‘<samp class="samp">_</samp>’</dt>
+<dd><p>与 ‘<samp class="samp">^</samp>’ 类似，但定义的是 <em class="emph">下方</em> 行中字段的名称。
+</p>
+</dd>
+<dt>‘<samp class="samp">$</samp>’</dt>
+<dd><p>此行中的字段可以为公式定义 <em class="emph">参数</em>。例如，如果 ‘<samp class="samp">$</samp>’ 行中的某个字段包含 ‘<samp class="samp">max=50</samp>’，那么此表格中的公式就可以使用 ‘<samp class="samp">$max</samp>’ 来引用值 50。参数的工作方式与常量完全相同，只是它们可以按表格单独定义。
+</p>
+</dd>
+<dt>‘<samp class="samp">#</samp>’</dt>
+<dd><p>在此行中按 <kbd class="kbd"><kbd class="key">TAB</kbd></kbd>、<kbd class="kbd"><kbd class="key">RET</kbd></kbd> 或 <kbd class="kbd">S-<kbd class="key">TAB</kbd></kbd> 时，此行中的字段会自动重新计算。此外，此行会被选中用于执行 <kbd class="kbd">C-u C-c *</kbd> 的全局重新计算。未标记的行则会被该命令忽略。
+</p>
+</dd>
+<dt>‘<samp class="samp">*</samp>’</dt>
+<dd><p>选中此行用于执行 <kbd class="kbd">C-u C-c *</kbd> 的全局重新计算，但不进行自动重新计算。当自动重新计算使编辑变得过慢时，请使用此标记。
+</p>
+</dd>
+<dt>‘<samp class="samp">/</samp>’</dt>
+<dd><p>不导出此行。对于包含缩窄标记 ‘<samp class="samp">&lt;N&gt;</samp>’ 或列组标记的行非常有用。
+</p></dd>
+</dl>
+<p>最后，为了激发您对强大的 Calc 软件包所能完成之事的兴趣，下面提供一个表格，用于计算几个函数在位置 x 处的 n 阶泰勒级数。
+</p>
+<div class="example">
+<pre class="example-preformatted">|---+-------------+---+-----+--------------------------------------|
+|   | Func        | n | x   | Result                               |
+|---+-------------+---+-----+--------------------------------------|
+| # | exp(x)      | 1 | x   | 1 + x                                |
+| # | exp(x)      | 2 | x   | 1 + x + x^2 / 2                      |
+| # | exp(x)      | 3 | x   | 1 + x + x^2 / 2 + x^3 / 6            |
+| # | x^2+sqrt(x) | 2 | x=0 | x*(0.5 / 0) + x^2 (2 - 0.25 / 0) / 2 |
+| # | x^2+sqrt(x) | 2 | x=1 | 2 + 2.5 x - 2.5 + 0.875 (x - 1)^2    |
+| * | tan(x)      | 3 | x   | 0.0175 x + 1.77e-6 x^3               |
+|---+-------------+---+-----+--------------------------------------|
+#+TBLFM: $5=taylor($2,$4,$3);n3
+</pre></div>
+</div>
+<div class="footnotes-segment">
+<hr/>
+<h4 class="footnotes-heading">Footnotes</h4>
+<h5 class="footnote-body-heading"><a href="#DOCF23" id="FOOT23">(23)</a></h5>
+<p>此类名称必须以字母字符开头，且仅使用字母数字或下划线字符。</p>
+</div>
+<hr/>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a href="Updating-the-table.html">更新表格</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a href="The-Spreadsheet.html">电子表格</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<script defer="True" src="search.js"></script></body>
+</html>

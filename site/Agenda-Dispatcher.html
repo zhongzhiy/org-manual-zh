@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>11.2 议程调度器 (Org 手册)</title>
+<meta content="Agenda Dispatcher (Org 手册)" name="description"/>
+<meta content="Agenda Dispatcher (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Agenda-Views.html" rel="up" title="Agenda Views"/>
+<link href="Built_002din-Agenda-Views.html" rel="next" title="Built-in Agenda Views"/>
+<link href="Agenda-Files.html" rel="prev" title="Agenda Files"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+kbd.kbd {font-style: oblique}
+span.r {font-family: initial; font-weight: normal; font-style: normal}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Agenda-Dispatcher.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="section-level-extent" id="Agenda-Dispatcher">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Built_002din-Agenda-Views.html" rel="next">内置议程视图</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Agenda-Files.html" rel="prev">议程文件</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Agenda-Views.html" rel="up">议程视图</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h3 class="section" id="g_t_8bae_7a0b_8c03_5ea6_5668"><span>11.2 议程调度器<a class="copiable-link" href="#g_t_8bae_7a0b_8c03_5ea6_5668"> ¶</a></span></h3>
+<a class="index-entry-id" id="index-agenda-dispatcher"></a>
+<a class="index-entry-id" id="index-dispatching-agenda-commands"></a>
+<p>视图通过调度器创建，可以通过 <kbd class="kbd">M-x org-agenda</kbd> 访问，或者更好的是，将其绑定到一个全局快捷键（参见 <a class="ref" href="Activation.html">激活</a>）。它会显示一个菜单，需要再输入一个字母才能执行相应命令。调度器默认提供以下命令：
+</p>
+<dl class="table">
+<dt><kbd class="kbd">a</kbd></dt>
+<dd><p>创建类似日历的议程（参见 <a class="ref" href="Weekly_002fdaily-agenda.html">每周/每日议程</a>）。
+</p>
+</dd>
+<dt><kbd class="kbd">t</kbd>、<kbd class="kbd">T</kbd></dt>
+<dd><p>创建所有待办事项的列表（参见 <a class="ref" href="Global-TODO-list.html">全局 TODO 列表</a>）。
+</p>
+</dd>
+<dt><kbd class="kbd">m</kbd>、<kbd class="kbd">M</kbd></dt>
+<dd><p>创建匹配给定表达式的标题列表（参见 <a class="ref" href="Matching-tags-and-properties.html">匹配标签与属性</a>）。
+</p>
+</dd>
+<dt><a id="index-s-_0028Agenda-dispatcher_0029"></a><span><kbd class="kbd">s</kbd><a class="copiable-link" href="#index-s-_0028Agenda-dispatcher_0029"> ¶</a></span></dt>
+<dd><p>创建一个条目列表，由必须出现或不得出现在条目中的关键字和/或正则表达式组成的布尔表达式筛选得出。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dagenda_002dtext_002dsearch_002dextra_002dfiles"></a>
+<a id="index-_002f-_0028Agenda-dispatcher_0029"></a><span><kbd class="kbd">/</kbd><a class="copiable-link" href="#index-_002f-_0028Agenda-dispatcher_0029"> ¶</a></span></dt>
+<dd><p>在所有议程文件以及 <code class="code">org-agenda-text-search-extra-files</code> 中列出的文件里搜索正则表达式。这使用了 Emacs 命令 <code class="code">multi-occur</code>。可以使用前缀参数指定每个匹配项的上下文行数，默认为 1。
+</p>
+</dd>
+<dt><kbd class="kbd">#</kbd></dt>
+<dd><p>创建停滞项目列表（参见 <a class="ref" href="Stuck-projects.html">停滞项目</a>）。
+</p>
+</dd>
+<dt><kbd class="kbd">!</kbd></dt>
+<dd><p>配置停滞项目列表（参见 <a class="ref" href="Stuck-projects.html">停滞项目</a>）。
+</p>
+</dd>
+<dt><a id="index-_003c-_0028Agenda-dispatcher_0029"></a><span><kbd class="kbd">&lt;</kbd><a class="copiable-link" href="#index-_003c-_0028Agenda-dispatcher_0029"> ¶</a></span></dt>
+<dd><p>将议程命令限制到当前缓冲区<a class="footnote" href="#FOOT94" id="DOCF94"><sup>94</sup></a>。如果窄化（narrowing）正在生效，则限制到缓冲区的窄化部分。按下 <kbd class="kbd">&lt;</kbd> 后，你仍需按下选择命令的字符。
+</p>
+</dd>
+<dt><a id="index-_003c-_003c-_0028Agenda-dispatcher_0029"></a><span><kbd class="kbd">&lt; &lt;</kbd><a class="copiable-link" href="#index-_003c-_003c-_0028Agenda-dispatcher_0029"> ¶</a></span></dt>
+<dd><p>如果存在活动选区（Region），则将接下来的议程命令限制到该选区。否则，将其限制到当前子树。按下 <kbd class="kbd">&lt; &lt;</kbd> 后，你仍需按下选择命令的字符。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dagenda_002dsticky"></a>
+<a class="index-entry-id" id="index-org_002dtoggle_002dsticky_002dagenda"></a>
+<a id="index-_002a-_0028Agenda-dispatcher_0029"></a><span><kbd class="kbd">*</kbd><a class="copiable-link" href="#index-_002a-_0028Agenda-dispatcher_0029"> ¶</a></span></dt>
+<dd><p>切换粘滞议程视图（sticky agenda views）。默认情况下，Org 只维护单个议程缓冲区，并在每次切换视图时重新构建它，以确保所有内容始终是最新的。如果你经常在视图之间切换并且构建时间让你感到困扰，可以开启粘滞议程缓冲区（通过自定义变量 <code class="code">org-agenda-sticky</code> 可将其设为默认）。启用粘滞议程后，调度器只会切换到所选的视图，你需要使用 <kbd class="kbd">r</kbd> 或 <kbd class="kbd">g</kbd> 手动更新它。你可以随时使用 <code class="code">org-toggle-sticky-agenda</code> 切换粘滞议程视图。
+</p></dd>
+</dl>
+<p>你还可以定义自定义命令，像默认命令一样通过调度器访问。这包括创建包含多个区块组合的扩展议程缓冲区的可能性，例如每周议程、全局 TODO 列表以及若干特殊标签匹配。参见 <a class="ref" href="Custom-Agenda-Views.html">自定义议程视图</a>。
+</p>
+</div>
+<div class="footnotes-segment">
+<hr/>
+<h4 class="footnotes-heading">Footnotes</h4>
+<h5 class="footnote-body-heading"><a href="#DOCF94" id="FOOT94">(94)</a></h5>
+<p>为了向后兼容，你也可以按 <kbd class="kbd">1</kbd> 来限制到当前缓冲区。</p>
+</div>
+<hr/>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a href="Built_002din-Agenda-Views.html">内置议程视图</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a href="Agenda-Files.html">议程文件</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a href="Agenda-Views.html">议程视图</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<script defer="True" src="search.js"></script></body>
+</html>

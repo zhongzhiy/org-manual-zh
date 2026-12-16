@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>11.4.2 具体时间说明 (Org 手册)</title>
+<meta content="Time-of-day specifications (Org 手册)" name="description"/>
+<meta content="Time-of-day specifications (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Presentation-and-Sorting.html" rel="up" title="Presentation and Sorting"/>
+<link href="Sorting-of-agenda-items.html" rel="next" title="Sorting of agenda items"/>
+<link href="Categories.html" rel="prev" title="Categories"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Time_002dof_002dday-specifications.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="subsection-level-extent" id="Time_002dof_002dday-specifications">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Sorting-of-agenda-items.html" rel="next">议程项的排序</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Categories.html" rel="prev">类别</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Presentation-and-Sorting.html" rel="up">展示与排序</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h4 class="subsection" id="g_t_5177_4f53_65f6_95f4_8bf4_660e"><span>11.4.2 具体时间说明<a class="copiable-link" href="#g_t_5177_4f53_65f6_95f4_8bf4_660e"> ¶</a></span></h4>
+<a class="index-entry-id" id="index-time_002dof_002dday-specification"></a>
+<p>Org 模式会检查每个议程项是否包含具体时间说明。该时间可以是触发将其纳入议程的时间戳的一部分，例如
+</p>
+<div class="example">
+<pre class="example-preformatted">&lt;2005-05-10 Tue 19:00&gt;
+</pre></div>
+<p>时间范围可以使用两个时间戳来指定：
+</p>
+<div class="example">
+<pre class="example-preformatted">&lt;2005-05-10 Tue 20:30&gt;--&lt;2005-05-10 Tue 22:15&gt;
+</pre></div>
+<a class="index-entry-id" id="index-org_002dagenda_002dsearch_002dheadline_002dfor_002dtime"></a>
+<p>在条目自身的标题中，时间（范围）——例如 ‘<samp class="samp">12:45</samp>’ 或 ‘<samp class="samp">8:30-1pm</samp>’——也可以作为纯文本出现<a class="footnote" href="#FOOT98" id="DOCF98"><sup>98</sup></a>。
+</p>
+<p>如果议程集成了 Emacs 日记（参见 <a class="ref" href="Weekly_002fdaily-agenda.html">每周/每日议程</a>），日记条目中的时间说明同样会被识别。
+</p>
+<p>在议程显示时，Org 模式会提取时间，并以标准的 24 小时制格式作为前缀的一部分进行显示。前文段落中的示例时间在议程中最终会显示如下：
+</p>
+<div class="example">
+<pre class="example-preformatted"> 8:30-13:00 Arthur Dent lies in front of the bulldozer
+12:45...... Ford Prefect arrives and takes Arthur to the pub
+19:00...... The Vogon reads his poem
+20:30-22:15 Marvin escorts the Hitchhikers to the bridge
+</pre></div>
+<a class="index-entry-id" id="index-time-grid"></a>
+<p>如果议程处于单日模式，或者用于显示今日议程，带有时间的条目会嵌入到时间网格中，例如
+</p>
+<div class="example">
+<pre class="example-preformatted"> 8:00...... ------------------
+ 8:30-13:00 Arthur Dent lies in front of the bulldozer
+10:00...... ------------------
+12:00...... ------------------
+12:45...... Ford Prefect arrives and takes Arthur to the pub
+14:00...... ------------------
+16:00...... ------------------
+18:00...... ------------------
+19:00...... The Vogon reads his poem
+20:00...... ------------------
+20:30-22:15 Marvin escorts the Hitchhikers to the bridge
+</pre></div>
+<a class="index-entry-id" id="index-org_002dagenda_002duse_002dtime_002dgrid"></a>
+<a class="index-entry-id" id="index-org_002dagenda_002dtime_002dgrid"></a>
+<p>时间网格可以通过变量 <code class="code">org-agenda-use-time-grid</code> 开启和关闭，并可通过 <code class="code">org-agenda-time-grid</code> 进行配置。
+</p>
+</div>
+<div class="footnotes-segment">
+<hr/>
+<h4 class="footnotes-heading">Footnotes</h4>
+<h5 class="footnote-body-heading"><a href="#DOCF98" id="FOOT98">(98)</a></h5>
+<p>不过，您可以通过将 <code class="code">org-agenda-search-headline-for-time</code> 变量设置为 <code class="code">nil</code> 来禁用此功能。</p>
+</div>
+<hr/>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a href="Sorting-of-agenda-items.html">议程项的排序</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a href="Categories.html">类别</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a href="Presentation-and-Sorting.html">展示与排序</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<script defer="True" src="search.js"></script></body>
+</html>

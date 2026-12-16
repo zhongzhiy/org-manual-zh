@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>13.14.13 Texinfo 导出中的按键绑定 (Org 手册)</title>
+<meta content="Key bindings in Texinfo export (Org 手册)" name="description"/>
+<meta content="Key bindings in Texinfo export (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Texinfo-Export.html" rel="up" title="Texinfo Export"/>
+<link href="Special-blocks-in-Texinfo-export.html" rel="next" title="Special blocks in Texinfo export"/>
+<link href="Quotations-in-Texinfo-export.html" rel="prev" title="Quotations in Texinfo export"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Key-bindings-in-Texinfo-export.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="subsection-level-extent" id="Key-bindings-in-Texinfo-export">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Special-blocks-in-Texinfo-export.html" rel="next">Texinfo 导出中的特殊块</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Quotations-in-Texinfo-export.html" rel="prev">Texinfo 导出中的引用块</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Texinfo-Export.html" rel="up">Texinfo 导出</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h4 class="subsection" id="Texinfo-_5bfc_51fa_4e2d_7684_6309_952e_7ed1_5b9a"><span>13.14.13 Texinfo 导出中的按键绑定<a class="copiable-link" href="#Texinfo-_5bfc_51fa_4e2d_7684_6309_952e_7ed1_5b9a"> ¶</a></span></h4>
+<p>Org 没有为按键绑定提供与 Texinfo 的 <code class="code">@kbd</code> 和 <code class="code">@key</code> 命令相对应的标记语法。解决此问题的一种方法是回退到代码语法。例如，‘<samp class="samp">~C-x SPC~</samp>’ 会被转码为 <code class="code">@code{C-x SPC}</code>。
+</p>
+<p>更好的方法是定义并使用一个名为 <code class="code">kbd</code> 的 Org 宏。为了使这更容易，Org 提供了 <code class="code">org-texinfo-kbd-macro</code> 函数，其预期用法如下：
+</p>
+<div class="example">
+<pre class="example-preformatted">#+macro: kbd (eval (org-texinfo-kbd-macro $1))
+
+Type {{{kbd(C-c SPC)}}}.
+</pre></div>
+<p>它会变成
+</p>
+<div class="example">
+<pre class="example-preformatted">Type @kbd{C-c @key{SPC}}.
+</pre></div>
+</div>
+<script defer="True" src="search.js"></script></body>
+</html>

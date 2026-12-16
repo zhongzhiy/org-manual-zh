@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>13.12.7 ODT 导出中的表格 (Org 手册)</title>
+<meta content="Tables in ODT export (Org 手册)" name="description"/>
+<meta content="Tables in ODT export (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="OpenDocument-Text-Export.html" rel="up" title="OpenDocument Text Export"/>
+<link href="Images-in-ODT-export.html" rel="next" title="Images in ODT export"/>
+<link href="Links-in-ODT-export.html" rel="prev" title="Links in ODT export"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Tables-in-ODT-export.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="subsection-level-extent" id="Tables-in-ODT-export">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Images-in-ODT-export.html" rel="next">ODT 导出中的图片</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Links-in-ODT-export.html" rel="prev">ODT 导出中的链接</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="OpenDocument-Text-Export.html" rel="up">OpenDocument Text 导出</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h4 class="subsection" id="ODT-_5bfc_51fa_4e2d_7684_8868_683c"><span>13.12.7 ODT 导出中的表格<a class="copiable-link" href="#ODT-_5bfc_51fa_4e2d_7684_8868_683c"> ¶</a></span></h4>
+<a class="index-entry-id" id="index-tables_002c-in-ODT-export"></a>
+<p>ODT 导出后端支持原生 Org 模式表格（参见 <a class="ref" href="Tables.html">表格</a>）以及简单的 ‘<samp class="samp">table.el</samp>’ 表格。不支持包含跨列或跨行单元格的复杂 ‘<samp class="samp">table.el</samp>’ 表格，这类表格会从导出文档中被剔除。
+</p>
+<p>默认情况下，ODT 导出后端导出的表格带有顶部和底部边框，并用分隔线区分行组和列组（参见 <a class="ref" href="Column-Groups.html">列组</a>）。所有表格都会按相同宽度排版。ODT 导出后端会遵循表格的对齐方式及列的相对宽度设置（参见 <a class="ref" href="Column-Width-and-Alignment.html">列宽与对齐</a>）。
+</p>
+<p>注意，ODT 导出后端将列宽解释为加权比例，默认权重为 1。
+</p>
+<a class="index-entry-id" id="index-ATTR_005fODT_002c-keyword"></a>
+<p>在 ‘<samp class="samp">ATTR_ODT</samp>’ 行上指定 ‘<samp class="samp">:rel-width</samp>’ 属性可以控制表格的宽度。例如：
+</p>
+<div class="example">
+<pre class="example-preformatted">#+ATTR_ODT: :rel-width 50
+| Area/Month    |   Jan |   Feb |   Mar |   Sum |
+|---------------+-------+-------+-------+-------|
+| /             |     &lt; |       |       |     &lt; |
+| &lt;l13&gt;         |  &lt;r5&gt; |  &lt;r5&gt; |  &lt;r5&gt; |  &lt;r6&gt; |
+| North America |     1 |    21 |   926 |   948 |
+| Middle East   |     6 |    75 |   844 |   925 |
+| Asia Pacific  |     9 |    27 |   790 |   826 |
+|---------------+-------+-------+-------+-------|
+| Sum           |    16 |   123 |  2560 |  2699 |
+</pre></div>
+<p>导出后，上述表格将占据文本区域宽度的 50%。导出器按 13:5:5:5:6 的比例设置各列宽度。第一列左对齐，其余列右对齐。竖线分隔表头列和最后一列，横线分隔表头行和最后一行。
+</p>
+<p>如需更多自定义效果，可以创建自定义表格样式，并使用 ‘<samp class="samp">ATTR_ODT</samp>’ 关键字将其与表格关联。参见 <a class="ref" href="Advanced-topics-in-ODT-export.html#Customizing-tables-in-ODT-export">在 ODT 导出中自定义表格</a>。
+</p>
+</div>
+<script defer="True" src="search.js"></script></body>
+</html>

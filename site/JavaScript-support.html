@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>13.9.14 JavaScript 支持的网页显示 (Org 手册)</title>
+<meta content="JavaScript support (Org 手册)" name="description"/>
+<meta content="JavaScript support (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="HTML-Export.html" rel="up" title="HTML Export"/>
+<link href="CSS-support.html" rel="prev" title="CSS support"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/JavaScript-support.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="subsection-level-extent" id="JavaScript-support">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="CSS-support.html" rel="prev">CSS 支持</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="HTML-Export.html" rel="up">HTML 导出</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h4 class="subsection" id="JavaScript-_652f_6301_7684_7f51_9875_663e_793a"><span>13.9.14 JavaScript 支持的网页显示<a class="copiable-link" href="#JavaScript-_652f_6301_7684_7f51_9875_663e_793a"> ¶</a></span></h4>
+<p>Sebastian Rose 专门编写了一个 JavaScript 程序，用于以两种不同的方式浏览由 Org 创建的 HTML 文件。一种是类似 <em class="emph">Info</em> 的模式，每个章节单独显示，并可以使用 <kbd class="kbd">n</kbd> 和 <kbd class="kbd">p</kbd> 键以及其他一些按键进行导航（按 <kbd class="kbd">?</kbd> 可查看可用按键概览）。另一种则提供 <em class="emph">折叠</em> 视图，非常类似于 Org 在 Emacs 内部提供的视图。该脚本可从 <a class="uref" href="https://orgmode.org/org-info.js">https://orgmode.org/org-info.js</a> 获取，文档位于 <a class="uref" href="https://orgmode.org/worg/code/org-info-js/%e3%80%82%e8%84%9a%e6%9c%ac%e6%89%98%e7%ae%a1%e5%9c%a8">https://orgmode.org/worg/code/org-info-js/。脚本托管在</a> <a class="uref" href="https://orgmode.org">https://orgmode.org</a> 上，但出于可靠性考虑，建议将其安装到你自己的网页服务器上。
+</p>
+<p>要使用该程序，只需在 Org 文件中添加这一行：
+</p>
+<a class="index-entry-id" id="index-INFOJS_005fOPT_002c-keyword"></a>
+<div class="example">
+<pre class="example-preformatted">#+INFOJS_OPT: view:info toc:nil
+</pre></div>
+<p>此时 HTML 头部就包含了自动调用该脚本所需的代码。要设置选项，请按上面这一行的语法配置下面描述的各个选项：
+</p>
+<dl class="table">
+<dt>‘<samp class="samp">path:</samp>’</dt>
+<dd><p>脚本的路径。默认从 <a class="uref" href="https://orgmode.org/org-info.js">https://orgmode.org/org-info.js</a> 获取脚本，但你也可以保留一份本地副本，并使用诸如 ‘<samp class="samp">../scripts/org-info.js</samp>’ 的路径。
+</p>
+</dd>
+<dt>‘<samp class="samp">view:</samp>’</dt>
+<dd><p>网站首次显示时的初始视图。可用值包括：
+</p>
+<table class="multitable">
+<tbody><tr><td>‘<samp class="samp">info</samp>’</td><td>类似 Info 的界面，每页显示一个章节</td></tr>
+<tr><td>‘<samp class="samp">overview</samp>’</td><td>折叠界面，初始仅显示顶层标题</td></tr>
+<tr><td>‘<samp class="samp">content</samp>’</td><td>折叠界面，初始显示所有标题</td></tr>
+<tr><td>‘<samp class="samp">showall</samp>’</td><td>折叠界面，显示所有标题和正文</td></tr>
+</tbody>
+</table>
+</dd>
+<dt>‘<samp class="samp">sdepth:</samp>’</dt>
+<dd><p>在 info 和折叠模式下仍被视为独立章节的最大标题级别。默认值取自 <code class="code">org-export-headline-levels</code>，即 ‘<samp class="samp">OPTIONS</samp>’ 中的 ‘<samp class="samp">H</samp>’ 开关。如果该值小于 <code class="code">org-export-headline-levels</code>，每个 info/折叠章节中仍可包含子标题。
+</p>
+</dd>
+<dt>‘<samp class="samp">toc:</samp>’</dt>
+<dd><p>目录（table of contents）在 <em class="emph">初始</em> 时是否应该可见？即使设为 ‘<samp class="samp">nil</samp>’，你也可以随时按 <kbd class="kbd">i</kbd> 打开目录。
+</p>
+</dd>
+<dt>‘<samp class="samp">tdepth:</samp>’</dt>
+<dd><p>目录的深度。默认值取自变量 <code class="code">org-export-headline-levels</code> 和 <code class="code">org-export-with-toc</code>。
+</p>
+</dd>
+<dt>‘<samp class="samp">ftoc:</samp>’</dt>
+<dd><p>页面的 CSS 是否为目录指定了固定位置？如果是，目录将作为一个章节显示。
+</p>
+</dd>
+<dt>‘<samp class="samp">ltoc:</samp>’</dt>
+<dd><p>每个章节中是否应该包含简短目录（子章节列表）？如果希望该目录显示在初始正文之前，请将其设为 ‘<samp class="samp">above</samp>’。
+</p>
+</dd>
+<dt>‘<samp class="samp">mouse:</samp>’</dt>
+<dd><p>鼠标悬停在标题上时进行高亮显示。应设为 ‘<samp class="samp">underline</samp>’ （默认值）或诸如 ‘<samp class="samp">#cccccc</samp>’ 之类的背景颜色。
+</p>
+</dd>
+<dt>‘<samp class="samp">buttons:</samp>’</dt>
+<dd><p>是否应在所有位置显示视图切换按钮？当设为 ‘<samp class="samp">nil</samp>’ （默认值）时，只显示一个这样的按钮。
+</p></dd>
+</dl>
+<a class="index-entry-id" id="index-org_002dinfojs_002doptions"></a>
+<a class="index-entry-id" id="index-org_002dexport_002dhtml_002duse_002dinfojs"></a>
+<p>你可以通过定制变量 <code class="code">org-infojs-options</code> 来选择这些选项的默认值。如果你希望始终将此脚本应用到你的页面中，请配置变量 <code class="code">org-export-html-use-infojs</code>。
+</p>
+</div>
+<hr/>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a href="CSS-support.html">CSS 支持</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a href="HTML-Export.html">HTML 导出</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<script defer="True" src="search.js"></script></body>
+</html>

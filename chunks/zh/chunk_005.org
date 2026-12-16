@@ -1,0 +1,762 @@
+** 列组
+:PROPERTIES:
+:DESCRIPTION: 通过分组来触发垂直分隔线。
+:ALT_TITLE: Column Groups
+:CUSTOM_ID: sec-column-groups
+:END:
+#+cindex: grouping columns in tables
+
+Org 在导出表格时，默认不带垂直分隔线，因为这在视觉上通常更令人满意。不过有时垂直分隔线有助于将表格划分为多个列组，就像水平分隔线可以对行进行分组一样。要指定列组，可以使用一个特殊行，其第一个字段仅包含 =/=。后续字段可以包含 =<= 表示该列开始一个组，=>= 表示列的结束，或者 =<>= （=<= 和 =>= 之间没有空格）使该列独立成为一个组。导出时，列组之间的边界会以垂直分隔线标出。下面是一个示例：
+
+#+begin_example
+| N | N^2 | N^3 | N^4 | sqrt(n) | sqrt[4](N) |
+|---+-----+-----+-----+---------+------------|
+| / |  <  |     |  >  |       < |          > |
+| 1 |  1  |  1  |  1  |       1 |          1 |
+| 2 |  4  |  8  | 16  |  1.4142 |     1.1892 |
+| 3 |  9  | 27  | 81  |  1.7321 |     1.3161 |
+|---+-----+-----+-----+---------+------------|
+,#+TBLFM: $2=$1^2::$3=$1^3::$4=$1^4::$5=sqrt($1)::$6=sqrt(sqrt(($1)))
+#+end_example
+
+只需在希望出现垂直分隔线的位置之后插入列组起始标记也是足够的：
+
+#+begin_example
+| N | N^2 | N^3 | N^4 | sqrt(n) | sqrt[4](N) |
+|---+-----+-----+-----+---------+------------|
+| / | <   |     |     | <       |            |
+#+end_example
+
+** Orgtbl 次模式
+:PROPERTIES:
+:DESCRIPTION: 作为次模式的表格编辑器。
+:ALT_TITLE: Orgtbl Mode
+:CUSTOM_ID: sec-orgtbl-mode
+:END:
+#+cindex: Orgtbl mode
+#+cindex: minor mode for tables
+
+#+findex: orgtbl-mode
+如果您喜欢 Org 表格编辑器直观的工作方式，您可能也希望在 Text 模式或 Mail 模式等其他模式中使用它。Orgtbl 次模式使这成为可能。您可以随时使用 {{{kbd(M-x orgtbl-mode)}}} 来切换该模式。若要默认启用它（例如在 Message 模式中），请使用
+
+#+begin_src emacs-lisp
+(add-hook 'message-mode-hook #'turn-on-orgtbl)
+#+end_src
+
+此外，通过一些特殊设置，还可以在 Orgtbl 模式下维护任意语法的表格。例如，可以利用 Orgtbl 模式的便捷性和强大功能（包括电子表格功能）来构建 LaTeX 表格。详见 [[#sec-tables-in-arbitrary-syntax]]。
+
+** 电子表格
+:PROPERTIES:
+:DESCRIPTION: 表格编辑器具备电子表格功能。
+:ALT_TITLE: The Spreadsheet
+:CUSTOM_ID: sec-the-spreadsheet
+:END:
+#+cindex: calculations, in tables
+#+cindex: spreadsheet capabilities
+#+cindex: Calc package
+
+表格编辑器利用 Emacs 的 Calc 软件包来实现类似电子表格的功能。它还可以求值 Emacs Lisp 表达式，从其他字段推导出字段的值。尽管功能完备，但 Org 的实现与其他电子表格并不完全相同。例如，Org 拥有 /列公式/ 的概念，它可以应用于某一列中的所有非表头字段，而无需将公式复制到每个相关字段中。此外还有一个公式调试器，以及一个公式编辑器，支持高亮显示表格中与公式光标位置（Point）处的引用相对应的字段，并可通过方向键移动这些引用。
+
+*** 引用
+:PROPERTIES:
+:DESCRIPTION: 如何引用其他字段或范围。
+:ALT_TITLE: References
+:END:
+#+cindex: references
+
+为了根据表格中的其他字段计算某个字段，公式必须引用其他字段或范围。在 Org 中，字段可以通过名称、绝对坐标和相对坐标来引用。要查看某个字段的坐标，可以在该字段中按 {{{kbd(C-c ?)}}}，或者按 {{{kbd(C-c })}}} 来切换网格的显示。
+
+**** 字段引用
+:PROPERTIES:
+:UNNUMBERED: notoc
+:ALT_TITLE: Field references
+:END:
+
+#+cindex: field references
+#+cindex: references, to fields
+公式可以通过两种方式引用另一个字段的值。与任何其他电子表格一样，您可以使用字母/数字组合来引用字段，例如 =B3=，表示第三行的第二个字段。不过，Org 更倾向于使用另一种更通用的表示法，如下所示：[fn:7]
+
+: @ROW$COLUMN
+
+列说明可以是绝对的，如 =$1=、=$2=、……、=$N=，也可以是相对于当前列（即正在被计算的字段所在的列）的，如 =$+1= 或 =$-2=。=$<= 和 =$>= 分别是不可变引用，分别指向第一列和最后一列，而且您可以使用 =$>>>= 来表示从右数第三列。
+
+行说明仅计算数据行，忽略水平分隔线（简称“hline”）。与列一样，您可以使用绝对行号 =@1=、=@2=、……、=@N=，以及相对于当前行的行号，如 =@+3= 或 =@-1=。=@<= 和 =@>= 分别是不可变引用，分别指向表格中的第一行和最后一行。您还可以相对于某条水平分隔线来指定行：=@I= 指第一条水平分隔线，=@II= 指第二条，依此类推。=@-I= 指当前行上方的第一条此类分隔线，=@+I= 指当前行下方的第一条此类分隔线。您还可以写 =@III+2=，表示表格中第三条水平分隔线之后的第二行数据行。
+
+=@0= 和 =$0= 分别指代当前行和当前列，即正在被计算的字段所在的行/列。此外，如果您省略引用中的列部分或行部分，则默认表示当前行/列。
+
+在 Org 中，带有 /无符号/ 数字的引用是固定引用，也就是说，如果您在两个不同字段的公式中使用相同的引用，每次引用的都是同一个字段。而带有 /带符号/ 数字的引用是浮动引用，因为同一个引用运算符会根据公式当前正在计算的字段而引用不同的字段。
+
+下面是一些示例：
+
+#+attr_texinfo: :columns 0.2 0.8
+| =@2$3=   | 第 2 行，第 3 列（与 =C2= 相同）         |
+| =$5=     | 当前行的第 5 列（与 =E&= 相同）          |
+| =@2=     | 当前列，第 2 行                          |
+| =@-1$-3= | 上方一行、左侧三列的字段                 |
+| =@-I$2=  | 当前行上方水平分隔线正下方的第 2 列字段  |
+| =@>$5=   | 最后一行的第 5 列字段                    |
+
+**** 范围引用
+:PROPERTIES:
+:UNNUMBERED: notoc
+:ALT_TITLE: Range references
+:END:
+
+#+cindex: range references
+#+cindex: references, to ranges
+您可以通过指定由两个点号 =..= 连接的两个字段引用来引用一个矩形区域的字段范围。范围包含两端点。如果两个字段都在当前行中，您可以直接使用 =$2..$7=；但如果至少有一个字段在不同的行中，您至少需要对第一个字段使用通用的 =@ROW$COLUMN= 格式，即引用必须以 =@= 开头才能被正确解析。示例：
+
+#+attr_texinfo: :columns 0.2 0.8
+| =$1..$3=      | 当前行的前三个字段                               |
+| =$P..$Q=      | 使用列名的范围（参见 [[#sec-advanced-features]]） |
+| =$<<<..$>>=   | 从第三列开始，延续到倒数第二列                   |
+| =@2$1..@4$3=  | 这两个字段之间的九个字段（与 =A2..C4= 相同）     |
+| =@-1$-2..@-1= | 上一行中从左侧 2 列开始的 3 个字段               |
+| =@I..II=      | 第一条和第二条水平分隔线之间，=@I..@II= 的简写   |
+
+#+texinfo: @noindent
+范围引用返回一个值向量，可以传递给 Calc 向量函数。范围中的空字段通常会被忽略，因此向量中仅包含非空字段。关于模式开关 =E=、=N= 的其他选项及示例，请参见 [[#sec-formula-syntax-for-calc]]。
+
+**** 公式中的字段坐标
+:PROPERTIES:
+:UNNUMBERED: notoc
+:ALT_TITLE: Field coordinates in formulas
+:END:
+
+#+cindex: field coordinates
+#+cindex: coordinates, of field
+#+cindex: row, of field coordinates
+#+cindex: column, of field coordinates
+#+vindex: org-table-current-column
+#+vindex: org-table-current-dline
+在求值 Calc 公式和 Lisp 公式时，最先执行的操作之一就是将公式中的 =@#= 和 =$#= 替换为当前计算结果将要写入的字段的行号或列号。传统的 Lisp 公式等价物是 ~org-table-current-dline~ 和 ~org-table-current-column~。示例：
+
+- =if(@# % 2, $#, string(""))= ::
+
+  在奇数行插入列号，在偶数行将字段置空。
+
+- =$2 = '(identity remote(FOO, @@#$1))= ::
+
+  将名为 {{{var(FOO)}}} 的表格第 1 列每一行的文本或值复制到当前表格的第 2 列。
+
+- =@3 = 2 * remote(FOO, @1$$#)= ::
+
+  将名为 {{{var(FOO)}}} 的表格第 1 行每一列的值翻倍后插入当前表格的第 3 行。
+
+#+texinfo: @noindent
+对于第二个和第三个示例，表格 {{{var(FOO)}}} 的行数或列数必须至少与当前表格一样多。请注意，当行数较多时，这种做法效率较低[fn:: 计算时间复杂度为 O(N^2)，因为每复制一个字段都要解析一次表格 {{{var(FOO)}}}。]。
+
+**** 命名引用
+:PROPERTIES:
+:UNNUMBERED: notoc
+:ALT_TITLE: Named references
+:END:
+#+cindex: named references
+#+cindex: references, named
+#+cindex: name, of column or field
+#+cindex: constants, in calculations
+#+cindex: @samp{CONSTANTS}, keyword
+#+vindex: org-table-formula-constants
+
+=$name= 会被解析为列、参数或常量的名称。常量可以通过变量 ~org-table-formula-constants~ 全局定义，也可以通过如下示例的行在文件内局部定义：
+
+: #+CONSTANTS: c=299792458. pi=3.14 eps=2.4e-6
+
+#+vindex: constants-unit-system
+#+pindex: constants.el
+此外，属性（参见 [[#sec-properties-and-columns]]）也可以在表格公式中用作常量：对于属性 =Xyz=，请使用名称 =$PROP_Xyz=，系统将在当前大纲条目及其上级层级中搜索该属性。如果您安装了 =constants.el= 软件包，它也会被用于解析常量，包括自然常量（如表示普朗克常量的 =$h=）以及单位（如表示千米的 =$km=）[fn:8]。列名和参数可以在特殊的表格行中指定。下文对此进行了说明，参见 [[#sec-advanced-features]]。所有名称都必须以字母开头，后面由字母和数字组成。
+
+**** 远程引用
+:PROPERTIES:
+:UNNUMBERED: notoc
+:ALT_TITLE: Remote references
+:END:
+
+#+cindex: remote references
+#+cindex: references, remote
+#+cindex: references, to a different table
+#+cindex: name, of column or field
+#+cindex: @samp{NAME}, keyword
+您还可以引用当前文件甚至其他文件中另一个表格的常量、字段和范围。其语法为
+
+: remote(NAME,REF)
+
+#+texinfo: @noindent
+其中 {{{var(NAME)}}} 可以是当前文件中通过表格前的 =#+NAME:= 行所设置的表格名称。它也可以是某个条目的 ID（甚至可以位于另一个文件中），此时引用指向该条目中的第一个表格。{{{var(REF)}}} 是如上所述的绝对字段或范围引用，例如 =@3$3= 或 =$somename=，在被引用的表格中有效。
+
+#+cindex: table indirection
+当 {{{var(NAME)}}} 具有 =@ROW$COLUMN= 的格式时，它会被替换为当前表格该字段中的名称或 ID。例如 =remote($1, @@>$2)= \Rightarrow =remote(year_2013, @@>$1)=。不支持 =B3= 格式，因为它无法与普通的表格名称或 ID 区分开来。
+
+*** Calc 的公式语法
+:PROPERTIES:
+:DESCRIPTION: 使用 Calc 进行计算。
+:ALT_TITLE: Formula syntax for Calc
+:CUSTOM_ID: sec-formula-syntax-for-calc
+:END:
+#+cindex: formula syntax, Calc
+#+cindex: syntax, of formulas
+
+公式可以是 Emacs Calc 软件包所能理解的任意代数表达式。请注意，Calc 有一个非标准约定：=/= 的优先级低于 =*=，因此 =a/b*c= 会被解析为 =(a/(b*c))=。在由 ~calc-eval~ （参见 [[info:calc#Calling Calc from Your Programs][从您的 Lisp 程序中调用 Calc]]）求值之前，会根据上述规则进行变量替换。
+
+#+cindex: vectors, in table calculations
+范围向量可以直接输入到 ~vmean~ 和 ~vsum~ 等 Calc 向量函数中。
+
+#+cindex: format specifier, in spreadsheet
+#+cindex: mode, for Calc
+#+vindex: org-calc-default-modes
+公式可以在分号后面包含一个可选的模式字符串。该字符串由用于影响执行期间 Calc 及其他模式的标志组成。默认情况下，Org 使用标准的 Calc 模式（精度为 12，角度单位为度，分数模式和符号模式关闭）。不过，为了保持表格紧凑，显示格式已更改为 =(float 8)=。默认设置可以使用变量 ~org-calc-default-modes~ 进行配置。
+
+- =p20= ::
+
+  将内部 Calc 计算精度设置为 20 位数字。
+
+- =n3=, =s3=, =e2=, =f4= ::
+
+  Calc 返回给 Org 的结果的常规、科学计数、工程或定点格式。只要 Calc 计算精度足够高，Calc 格式化的精度就没有限制。
+
+- =D=, =R= ::
+
+  Calc 的角度模式和弧度模式。
+
+- =F=, =S= ::
+
+  Calc 的分数模式和符号模式。
+
+- =u= ::
+
+  Calc 的单位化简模式。Calc 同时也是一个符号计算器，能够处理带有单位的值（在 Org 表格单元格中表示为数字后跟单位字符串）。该模式指示 Calc 在返回结果之前化简计算表达式中的单位。
+
+- =T=, =t=, =U= ::
+
+  Calc 或 Lisp 中的时长计算，参见 [[#sec-durations-and-time-values]]。
+
+- =E= ::
+
+  是否以及如何处理空字段。如果不使用 =E=，范围引用中的空字段会被忽略，因此 Calc 向量或 Lisp 列表只包含非空字段。使用 =E= 时会保留空字段。对于范围中的空字段或空字段引用，在 Calc 公式中使用值 =nan= （非数字），而在 Lisp 公式中使用空字符串。同时加上 =N= 可在这两种公式类型中都改用 0。对于字段的值，=N= 模式的优先级高于 =E=。
+
+- =N= ::
+
+  将所有字段解释为数字，非数字使用 0。请参阅下一节，了解这对于 Lisp 公式的计算为何至关重要。在 Calc 公式中很少使用它，因为即使不使用 =N=，其中的数字字符串也已经被解释为数字。
+
+- =L= ::
+
+  字面量，仅用于 Lisp 公式。见下一节。
+
+您还可以提供一个 ~format~ 格式说明符（类似于 ~printf~）[fn:9]，以便在 Calc 结果返回给 Org 之后对其进行重新格式化，而不是让 Calc 来处理格式化。下面是一些示例：
+
+| =$1+$2=            | 第一个字段和第二个字段之和                                     |
+| =$1+$2;%.2f=       | 同上，将结果格式化为两位小数                                   |
+| =exp($2)+exp($1)=  | 可以使用数学函数                                               |
+| =$0;%.1f=          | 将当前单元格重新格式化为 1 位小数                              |
+| =($3-32)*5/9=      | 华氏度转换为摄氏度                                             |
+| =$c/$1/$cm=        | 使用 =constants.el= 将赫兹转换为厘米                           |
+| =tan($1);Dp3s1=    | 按角度计算，精度为 3，以科学计数法 1 位有效数字（SCI 1）显示   |
+| =sin($1);Dp3%.1e=  | 同上，但使用 ~format~ 说明符进行显示                           |
+| =vmean($2..$7)=    | 使用向量函数计算列范围的平均值                                 |
+| =vmean($2..$7);EN= | 同上，但将空字段视为 0                                         |
+| =taylor($3,x=7,2)= | $3 在 x=7 处的二阶泰勒级数                                     |
+
+Calc 还包含一套完整的逻辑运算（参见 [[info:calc#Logical Operations][逻辑运算]]）。例如
+
+- =if($1 < 20, teen, string(""))= ::
+
+  如果年龄 =$1= 小于 20 则为 ="teen"=，否则用空字符串将 Org 表格结果字段置空。
+
+- =if("$1" =​= "nan" || "$2" =​= "nan", string(""), $1 + $2); E f-1= ::
+
+  前两列之和。当至少有一个输入字段为空时，Org 表格结果字段被置空。必须使用 =E= 才不会将空字段转换为 0。=f-1= 是一个可选的 Calc 格式字符串，类似于 =%.1f=，但会保留空结果为空。
+
+- =if(typeof(vmean($1..$7)) =​= 12, string(""), vmean($1..$7)); E= ::
+
+  范围的平均值，除非其中包含任何空字段。范围中每个为空的字段都会被替换为 =nan=，从而使 =vmean= 返回 =nan=。然后 =typeof == 12= 会检测到 ~vmean~ 返回的 =nan=，并将 Org 表格结果字段置空。当样本集预期绝不应有缺失值时，请使用此写法。
+
+- =if("$1..$7" =​= "[]", string(""), vmean($1..$7))= ::
+
+  跳过空字段后的范围平均值。范围中每个为空的字段都会被跳过。当范围中的所有字段都为空时，平均值未定义，Org 表格结果字段会被置空。当样本集的大小可能变化时，请使用此写法。
+
+- =vmean($1..$7); EN= ::
+
+  承接上一个示例：将空字段计为值为 0 的样本的范围平均值。仅当不完整的样本集需要用 0 填充至完整大小时才使用此写法。
+
+您可以使用 ~defmath~ 在 Emacs Lisp 中定义自己的 Calc 函数，并在 Calc 的公式语法中使用它们。
+
+*** 将 Emacs Lisp 表达式作为公式
+:PROPERTIES:
+:DESCRIPTION: 用 Emacs Lisp 编写公式。
+:ALT_TITLE: Formula syntax for Lisp
+:END:
+#+cindex: Lisp forms, as table formulas
+
+也可以用 Emacs Lisp 编写公式。如果 Calc 的功能不够用，这在进行字符串操作和使用控制结构时会很有用。
+
+当公式以单引号后接左括号开头时，它会被作为 Lisp 表达式来求值。在执行之前，表格单元格引用会被插值替换到 Lisp 表达式中。求值结果应返回一个字符串或一个数字。可以在分号后指定求值模式以及用于渲染返回值的 ~format~ 字符串（类似于 ~printf~）[fn:9]。
+
+默认情况下，引用会被插值替换成字面量 Lisp 字符串：字段内容在去除首尾空白字符并加上双引号后替换到 Lisp 表达式中。例如：
+
+: '(concat $1 $2)
+
+#+texinfo: @noindent
+将第 1 列和第 2 列的内容拼接起来。
+
+使用 =N= 标志时，所有引用的元素都会被解析为数字并作为不带引号的 Lisp 数字进行插值。无法解析为数字的字段会被插值替换为零。例如：
+
+: '(+ $1 $2);N
+
+#+texinfo: @noindent
+将第 1 列和第 2 列相加，等价于 Calc 的 =$1+$2=。范围会作为以空格分隔的字段插入，因此可以嵌入列表或向量语法中。例如：
+
+: '(apply '+ '($1..$4));N
+
+#+texinfo: @noindent
+计算第 1 列到第 4 列的总和，就像 Calc 的 =vsum($1..$4)= 一样。
+
+使用 =L= 标志时，所有字段都按字面量插值：单元格内容在去除首尾空白字符且不加引号的情况下替换到 Lisp 表达式中。如果希望某个引用被 Lisp 表达式解释为字符串，引用运算符本身应当用双引号括起来，如 ="$3"=。当在同一个 Lisp 表达式中同时使用字符串和数字时，=L= 标志非常有用。例如：
+
+: '(substring "$1" $2 $3);L
+
+#+texinfo: @noindent
+提取第 1 列字符串中由第 2 列和第 3 列整数所指定的字符位置之间的部分，它比下面这个等价写法更容易阅读：
+
+: '(substring $1 (string-to-number $2) (string-to-number $3))
+
+当公式本身包含 =;= 符号时，Org 模式可能会错误地将 =;= 之后的所有内容解释为格式说明符：
+
+: '(concat $1 ";")
+
+#+texinfo: @noindent
+您可以在末尾额外添加一个 =;=，以表明前面出现的所有 =;= 都属于公式本身：
+
+: '(concat $1 ";");
+
+*** 时长与时间值
+:PROPERTIES:
+:DESCRIPTION: 如何计算时长与时间值。
+:ALT_TITLE: Durations and time values
+:CUSTOM_ID: sec-durations-and-time-values
+:END:
+#+cindex: duration, computing
+#+cindex: time, computing
+#+vindex: org-table-duration-custom-format
+
+如果您想计算时间值，请在 Calc 公式或 Elisp 公式中使用 =T=、=t= 或 =U= 标志：
+
+#+begin_example
+|  Task 1 |   Task 2 |    Total |
+|---------+----------+----------|
+|    2:12 |     1:47 | 03:59:00 |
+|    2:12 |     1:47 |    03:59 |
+| 3:02:20 | -2:07:00 |     0.92 |
+,#+TBLFM: @2$3=$1+$2;T::@3$3=$1+$2;U::@4$3=$1+$2;t
+#+end_example
+
+输入的时长值必须为 =HH:MM[:SS]= 格式，其中秒是可选的。使用 =T= 标志时，计算出的时长会显示为 =HH:MM:SS= （参见上面的第一个公式）。使用 =U= 标志时，秒会被省略，因此结果仅为 =HH:MM= （参见上面的第二个公式）。小时字段是否补零取决于变量 ~org-table-duration-hour-zero-padding~ 的值。
+
+使用 =t= 标志时，计算出的时长会根据选项 ~org-table-duration-custom-format~ 的值来显示；该选项默认为 ~hours~，并将结果显示为小时的小数形式（参见上面示例中的第三个公式）。
+
+负的时长值也可以进行运算，在加减法中整数会被视为秒数。
+
+*** 字段公式与范围公式
+:PROPERTIES:
+:DESCRIPTION: 针对特定字段（或字段范围）的公式。
+:ALT_TITLE: Field and range formulas
+:CUSTOM_ID: sec-field-and-range-formulas
+:END:
+#+cindex: field formula
+#+cindex: range formula
+#+cindex: formula, for individual table field
+#+cindex: formula, for range of fields
+
+要为特定字段指定公式，请将其直接输入到该字段中，并在前面加上 =:==，例如 =vsum(@II..III)=。当光标仍在字段内时，按 {{{kbd(TAB)}}}、{{{kbd(RET)}}} 或 {{{kbd(C-c C-c)}}}，公式就会被保存为该字段的公式并求值，当前字段会被替换为计算结果。
+
+#+cindex: @samp{TBLFM}, keyword
+公式存储在紧接表格下方的一个特殊 =TBLFM= 关键字中。如果您在表格第三行数据行的第四个字段中输入该等式，公式就会形如 =@3$4=$1+$2=。当使用相应的命令插入、删除或交换列和行时，已存储公式中的 /绝对引用/ （但不包括相对引用）会被相应修改，以便仍然指向同一个字段。为了避免这种情况发生（尤其是在范围引用中），请将范围锚定在表格边界上（使用 =@<=、=@>=、=$<=、=$>=），或者使用 =@I= 记号锚定在水平分隔线上。如果您使用普通编辑命令修改表格结构，字段引用不会自动调整——您必须自行修正公式。
+
+除了在字段中直接输入等式外，您还可以使用以下命令
+
+- {{{kbd(C-u C-c =)}}} (~org-table-eval-formula~) ::
+
+  #+kindex: C-u C-c =
+  #+findex: org-table-eval-formula
+  为当前字段安装一个新公式。该命令会提示输入公式（默认取自 =TBLFM= 关键字），将其应用于当前字段并保存。
+
+公式的左侧也可以是一个特殊表达式，以便将该公式分配给多个不同的字段。没有键盘快捷键可以直接输入此类范围公式。要添加它们，请使用公式编辑器（参见 [[#sec-editing-and-debugging-formulas]]）或直接编辑 =TBLFM= 关键字。
+
+- =$2== ::
+
+  列公式，对整列有效。由于这种用法非常普遍，Org 对这类公式进行了特殊处理，参见 [[#sec-column-formulas]]。
+
+- =@3== ::
+
+  行公式，应用于指定行中的所有字段。=@>== 表示最后一行。
+
+- =@1$2..@4$3== ::
+
+  范围公式，应用于给定矩形范围内的所有字段。这也可以用于将公式分配给某一行中的部分而非全部字段。
+
+- =$NAME== ::
+
+  命名字段，参见 [[#sec-advanced-features]]。
+
+*** 列公式
+:PROPERTIES:
+:DESCRIPTION: 对整列有效的公式。
+:ALT_TITLE: Column formulas
+:CUSTOM_ID: sec-column-formulas
+:END:
+#+cindex: column formula
+#+cindex: formula, for table column
+
+当您将公式分配给一个简单的列引用（如 =$3==）时，相同的公式会应用于该列的所有字段，但有以下非常方便的例外情况：(i) 如果表格包含上下均有行的水平分隔线，则第一条此类水平分隔线之前的所有内容都被视为表格 /表头/ 的一部分，不会被列公式修改。因此，当您使用列公式并希望添加水平分隔线来对行进行分组时（例如将底部的总计行与上方的加数行分开），表头是必需的。(ii) 已经通过字段公式或范围公式获得值的字段不会被列公式覆盖。这些条件使得列公式非常易于使用。
+
+要为某一列指定公式，请将其直接输入该列中的任意字段，并在前面加上一个等号，例如 ==$1+$2=。当光标仍在字段内时，按 {{{kbd(TAB)}}}、{{{kbd(RET)}}} 或 {{{kbd(C-c C-c)}}}，该公式会被保存为当前列的公式并求值，当前字段会被替换为计算结果。如果字段中仅包含 ===，则会使用之前为该列保存的公式。对于每一列，Org 只记住最近使用过的公式。在 =TBLFM= 关键字中，列公式形如 =$4=$1+$2=。列公式的左侧不能是列的名称，必须是数字列引用或 =$>=。
+
+除了在字段中直接输入等式外，您还可以使用以下命令：
+
+- {{{kbd(C-c =)}}} (~org-table-eval-formula~) ::
+
+  #+kindex: C-c =
+  #+findex: org-table-eval-formula
+  为当前列安装一个新公式，并用公式的结果替换当前字段。该命令会提示输入公式（默认取自 =TBLFM= 关键字），将其应用于当前字段并保存。如果带有数字前缀参数（例如 {{{kbd(C-5 C-c =)}}}），该命令会将其应用于当前列中连续的相应数量个字段。
+
+*** 查找函数
+:PROPERTIES:
+:DESCRIPTION: 用于搜索表格的查找函数。
+:ALT_TITLE: Lookup functions
+:END:
+#+cindex: lookup functions in tables
+#+cindex: table lookup functions
+
+Org 提供了三个预定义的 Emacs Lisp 函数，用于在表格中进行查找。
+
+- =(org-lookup-first VAL S-LIST R-LIST &optional PREDICATE)= ::
+
+  #+findex: org-lookup-first
+  在列表 {{{var(S-LIST)}}} 中搜索第一个使
+  #+begin_src emacs-lisp
+  (PREDICATE VAL S)
+  #+end_src
+  为非 ~nil~ 的元素 {{{var(S)}}}；返回列表 {{{var(R-LIST)}}} 中对应位置的值。默认的 {{{var(PREDICATE)}}} 为 ~equal~。请注意，参数 {{{var(VAL)}}} 和 {{{var(S)}}} 传递给 {{{var(PREDICATE)}}} 的顺序，与它们在调用 ~org-lookup-first~ 时对应参数的顺序相同，即 {{{var(VAL)}}} 在 {{{var(S-LIST)}}} 之前。如果 {{{var(R-LIST)}}} 为 ~nil~，则返回 {{{var(S-LIST)}}} 中匹配的元素 {{{var(S)}}}。
+
+- =(org-lookup-last VAL S-LIST R-LIST &optional PREDICATE)= ::
+
+  #+findex: org-lookup-last
+  与上面的 ~org-lookup-first~ 类似，但搜索使 {{{var(PREDICATE)}}} 为非 ~nil~ 的 /最后一个/ 元素。
+
+- =(org-lookup-all VAL S-LIST R-LIST &optional PREDICATE)= ::
+
+  #+findex: org-lookup-all
+  与 ~org-lookup-first~ 类似，但搜索所有使 {{{var(PREDICATE)}}} 为非 ~nil~ 的元素，并返回 /所有/ 对应的值。由于它返回一个值列表，因此该函数不能单独在公式中使用。不过，当此函数与其他 Emacs Lisp 函数结合使用时，可以构建出强大的查找功能。
+
+如果这些函数中使用的范围包含空字段，通常应该为公式指定 =E= 模式：否则空字段不会包含在 {{{var(S-LIST)}}} 和/或 {{{var(R-LIST)}}} 中，例如，这可能导致 {{{var(S-LIST)}}} 中的元素错误地映射到 {{{var(R-LIST)}}} 中的对应元素。
+
+这三个函数可用于实现关联数组、统计匹配的单元格、对结果排序、对数据分组等。实际示例请参见 [[https://orgmode.org/worg/org-tutorials/org-lookups.html][Worg 上的这份教程]]。
+
+*** 编辑和调试公式
+:PROPERTIES:
+:DESCRIPTION: 修正公式。
+:ALT_TITLE: Editing and debugging formulas
+:CUSTOM_ID: sec-editing-and-debugging-formulas
+:END:
+#+cindex: formula editing
+#+cindex: editing, of table formulas
+
+#+vindex: org-table-use-standard-references
+您可以在迷你缓冲区中或直接在字段内编辑单个公式。Org 还可以准备一个包含表格所有活动公式的特殊缓冲区。在提供公式进行编辑时，Org 会尽可能将引用转换为标准格式（如 =B3= 或 =D&=）。如果您更喜欢只使用内部格式（如 =@3$2= 或 =$4=），请配置变量 ~org-table-use-standard-references~。
+
+- {{{kbd(C-c =)}}} 或 {{{kbd(C-u C-c =)}}} (~org-table-eval-formula~) ::
+
+  #+kindex: C-c =
+  #+kindex: C-u C-c =
+  #+findex: org-table-eval-formula
+  在迷你缓冲区中编辑与当前列/字段关联的公式。参见 [[#sec-column-formulas]] 和 [[#sec-field-and-range-formulas]]。
+
+- {{{kbd(C-u C-u C-c =)}}} (~org-table-eval-formula~) ::
+
+  #+kindex: C-u C-u C-c =
+  #+findex: org-table-eval-formula
+  将当前活动公式（字段公式或列公式）重新插入当前字段中，以便您可以直接在字段内编辑它。相比在迷你缓冲区中编辑，其优势在于您可以使用 {{{kbd(C-c ?)}}} 命令。
+
+- {{{kbd(C-c ?)}}} (~org-table-field-info~) ::
+
+  #+kindex: C-c ?
+  #+findex: org-table-field-info
+  在表格字段中编辑公式时，高亮显示公式中光标位置（Point）处的引用所指向的字段。
+
+- {{{kbd(C-c })}}} (~org-table-toggle-coordinate-overlays~) ::
+
+  #+kindex: C-c @}
+  #+findex: org-table-toggle-coordinate-overlays
+  使用覆盖层（Overlay）切换表格行号和列号的显示。每次对齐表格时这些覆盖层都会更新；您也可以使用 {{{kbd(C-c C-c)}}} 强制更新。
+
+- {{{kbd(C-c {)}}} (~org-table-toggle-formula-debugger~) ::
+
+  #+kindex: C-c @{
+  #+findex: org-table-toggle-formula-debugger
+  开启和关闭公式调试器。见下文。
+
+- {{{kbd(C-c ')}}} (~org-table-edit-formulas~) ::
+
+  #+kindex: C-c '
+  #+findex: org-table-edit-formulas
+  在一个特殊缓冲区中编辑当前表格的所有公式，公式按每行一个的方式显示。如果当前字段有活动公式，公式编辑器中的光标位置会标记它。在该特殊缓冲区中时，Org 会自动高亮显示光标位置处的任何字段或范围引用。您可以编辑、删除和添加公式，并使用以下命令：
+
+  - {{{kbd(C-c C-c)}}} 或 {{{kbd(C-x C-s)}}} (~org-table-fedit-finish~) ::
+
+    #+kindex: C-x C-s
+    #+kindex: C-c C-c
+    #+findex: org-table-fedit-finish
+    退出公式编辑器并保存修改后的公式。若带有 {{{kbd(C-u)}}} 前缀参数，还会将新公式应用于整个表格。
+
+  - {{{kbd(C-c C-q)}}} (~org-table-fedit-abort~) ::
+
+    #+kindex: C-c C-q
+    #+findex: org-table-fedit-abort
+    退出公式编辑器而不应用更改。
+
+  - {{{kbd(C-c C-r)}}} (~org-table-fedit-toggle-ref-type~) ::
+
+    #+kindex: C-c C-r
+    #+findex: org-table-fedit-toggle-ref-type
+    在公式编辑器中切换所有引用在标准格式（如 =B3=）和内部格式（如 =@3$2=）之间的表示。
+
+  - {{{kbd(TAB)}}} (~org-table-fedit-lisp-indent~) ::
+
+    #+kindex: TAB
+    #+findex: org-table-fedit-lisp-indent
+    美化打印或缩进光标位置处的 Lisp 公式。在包含 Lisp 公式的行中时，按 Emacs Lisp 规则格式化该公式。再按一次 {{{kbd(TAB)}}} 会再次折叠该公式。在展开的公式中，{{{kbd(TAB)}}} 会像在 Emacs Lisp 模式中一样重新缩进。
+
+  - {{{kbd(M-TAB)}}} (~lisp-complete-symbol~) ::
+
+    #+kindex: M-TAB
+    #+findex: lisp-complete-symbol
+    补全 Lisp 符号，与在 Emacs Lisp 模式中一样。
+
+  - {{{kbd(S-UP)}}}, {{{kbd(S-DOWN)}}}, {{{kbd(S-LEFT)}}}, {{{kbd(S-RIGHT)}}} ::
+
+    #+kindex: S-UP
+    #+kindex: S-DOWN
+    #+kindex: S-LEFT
+    #+kindex: S-RIGHT
+    #+findex: org-table-fedit-ref-up
+    #+findex: org-table-fedit-ref-down
+    #+findex: org-table-fedit-ref-left
+    #+findex: org-table-fedit-ref-right
+    移动光标位置处的引用。例如，如果引用是 =B3= 而您按 {{{kbd(S-RIGHT)}}}，它会变成 =C3=。这同样适用于相对引用和水平分隔线引用。
+
+  - {{{kbd(M-S-UP)}}} (~org-table-fedit-line-up~) ::
+
+    #+kindex: M-S-UP
+    #+findex: org-table-fedit-line-up
+    在 Org 缓冲区中将列公式的测试行向上移动。
+
+  - {{{kbd(M-S-DOWN)}}} (~org-table-fedit-line-down~) ::
+
+    #+kindex: M-S-DOWN
+    #+findex: org-table-fedit-line-down
+    在 Org 缓冲区中将列公式的测试行向下移动。
+
+  - {{{kbd(M-UP)}}} (~org-table-fedit-scroll-up~) ::
+
+    #+kindex: M-UP
+    #+findex: org-table-fedit-scroll-up
+    向上滚动显示表格的窗口。
+
+  - {{{kbd(M-DOWN)}}} (~org-table-fedit-scroll-down~) ::
+
+    #+kindex: M-DOWN
+    #+findex: org-table-fedit-scroll-down
+    向下滚动显示表格的窗口。
+
+  - {{{kbd(C-c })}}} ::
+
+    #+kindex: C-c @}
+    #+findex: org-table-toggle-coordinate-overlays
+    开启和关闭表格中的坐标网格。
+
+清空表格字段并不会移除与该字段关联的公式，因为公式存储在另一行——即 =TBLFM= 关键字行中。在下次重新计算时，该字段会再次被填充。要从字段中移除公式，您必须在提示输入公式时给出空响应，或者编辑 =TBLFM= 关键字。
+
+#+kindex: C-c C-c
+您可以直接编辑 =TBLFM= 关键字，并在该行按 {{{kbd(C-c C-c)}}} 或在表格中使用常规的重新计算命令来重新应用修改后的等式。
+
+**** 使用多个 =TBLFM= 行
+:PROPERTIES:
+:UNNUMBERED: notoc
+:ALT_TITLE: Using multiple TBLFM lines
+:END:
+#+cindex: multiple formula lines
+#+cindex: @samp{TBLFM} keywords, multiple
+#+cindex: @samp{TBLFM}, switching
+
+#+kindex: C-c C-c
+您可以临时应用某个公式。当您想要切换应用于表格的公式时，这非常有用。在表格紧下方放置多个 =TBLFM= 关键字，然后在要应用的公式上按 {{{kbd(C-c C-c)}}}。下面是一个示例：
+
+#+begin_example
+| x | y |
+|---+---|
+| 1 |   |
+| 2 |   |
+,#+TBLFM: $2=$1*1
+,#+TBLFM: $2=$1*2
+#+end_example
+
+#+texinfo: @noindent
+在 =#+TBLFM: $2=$1*2= 所在行按 {{{kbd(C-c C-c)}}} 会得到：
+
+#+begin_example
+| x | y |
+|---+---|
+| 1 | 2 |
+| 2 | 4 |
+,#+TBLFM: $2=$1*1
+,#+TBLFM: $2=$1*2
+#+end_example
+
+#+texinfo: @noindent
+如果您重新计算此表格（例如使用 {{{kbd(C-u C-c *)}}}），您将得到仅应用第一个 =TBLFM= 关键字的结果。
+
+#+begin_example
+| x | y |
+|---+---|
+| 1 | 1 |
+| 2 | 2 |
+,#+TBLFM: $2=$1*1
+,#+TBLFM: $2=$1*2
+#+end_example
+
+**** 调试公式
+:PROPERTIES:
+:UNNUMBERED: notoc
+:ALT_TITLE: Debugging formulas
+:END:
+#+cindex: formula debugging
+#+cindex: debugging, of table formulas
+
+当公式求值导致错误时，字段内容会变成字符串 =#ERROR=。如果您想查看变量替换和计算过程中发生了什么以找出错误，请在 Tbl 菜单中开启公式调试功能并重复计算，例如在字段中按 {{{kbd(C-u C-u C-c = RET)}}}。系统会显示详细信息。
+
+*** 更新表格
+:PROPERTIES:
+:DESCRIPTION: 重新计算所有依赖字段。
+:ALT_TITLE: Updating the table
+:END:
+#+cindex: recomputing table fields
+#+cindex: updating, table
+
+表格的重新计算通常不是自动的，而是需要通过命令触发。要使重新计算至少达到半自动，请参见 [[#sec-advanced-features]]。
+
+要重新计算表格中的一行或整个表格，请使用以下命令：
+
+- {{{kbd(C-c *)}}} (~org-table-recalculate~) ::
+
+  #+kindex: C-c *
+  #+findex: org-table-recalculate
+  通过先从左到右应用已保存的列公式，再应用当前行中的所有字段/范围公式，来重新计算当前行。
+
+- {{{kbd(C-u C-c *)}}} 或 {{{kbd(C-u C-c C-c)}}} ::
+
+  #+kindex: C-u C-c *
+  #+kindex: C-u C-c C-c
+  逐行重新计算整个表格。第一条水平分隔线之前的任何行都会保持不变，因为假定这些行属于表头。
+
+- {{{kbd(C-u C-u C-c *)}}} 或 {{{kbd(C-u C-u C-c C-c)}}} (~org-table-iterate~) ::
+
+  #+kindex: C-u C-u C-c *
+  #+kindex: C-u C-u C-c C-c
+  #+findex: org-table-iterate
+  迭代重新计算表格，直到不再发生变化为止。如果某些计算字段使用了在计算顺序中 /较晚/ 才被计算的其他字段的值，这可能是必要的。
+
+- {{{kbd(M-x org-table-recalculate-buffer-tables)}}} ::
+
+  #+findex: org-table-recalculate-buffer-tables
+  重新计算当前缓冲区中的所有表格。
+
+- {{{kbd(M-x org-table-iterate-buffer-tables)}}} ::
+
+  #+findex: org-table-iterate-buffer-tables
+  迭代计算当前缓冲区中的所有表格，以使表与表之间的依赖关系收敛。
+
+*** 高级特性
+:PROPERTIES:
+:DESCRIPTION: 字段名与列名、自动重新计算……
+:ALT_TITLE: Advanced features
+:CUSTOM_ID: sec-advanced-features
+:END:
+
+如果您希望字段的重新计算自动进行，或者希望能够为字段和列指定 /名称/[fn:: 此类名称必须以字母字符开头，且仅使用字母数字或下划线字符。]，则需要为特殊标记字符预留表格的第一列。
+
+- {{{kbd(C-#)}}} (~org-table-rotate-recalc-marks~) ::
+
+  #+kindex: C-#
+  #+findex: org-table-rotate-recalc-marks
+  在第一列中循环切换计算标记，依次经过 =#=、=*=、=!=、=$= 等状态。当存在活动选区（Region）时，更改选区内的所有标记。
+
+下面是一个收集学生考试成绩并利用了这些特性的表格示例：
+
+#+begin_example
+|---+---------+--------+--------+--------+-------+------|
+|   | Student | Prob 1 | Prob 2 | Prob 3 | Total | Note |
+|---+---------+--------+--------+--------+-------+------|
+| ! |         |     P1 |     P2 |     P3 |   Tot |      |
+| # | Maximum |     10 |     15 |     25 |    50 | 10.0 |
+| ^ |         |     m1 |     m2 |     m3 |    mt |      |
+|---+---------+--------+--------+--------+-------+------|
+| # | Peter   |     10 |      8 |     23 |    41 |  8.2 |
+| # | Sam     |      2 |      4 |      3 |     9 |  1.8 |
+|---+---------+--------+--------+--------+-------+------|
+|   | Average |        |        |        |  25.0 |      |
+| ^ |         |        |        |        |    at |      |
+| $ | max=50  |        |        |        |       |      |
+|---+---------+--------+--------+--------+-------+------|
+,#+TBLFM: $6=vsum($P1..$P3)::$7=10*$Tot/$max;%.1f::$at=vmean(@-II..@-I);%.1f
+#+end_example
+
+#+attr_texinfo: :tag Important
+#+begin_quote
+请注意，对于这些特殊表格，使用 {{{kbd(C-u C-c *)}}} 重新计算表格时，只会影响标记为 =#= 或 =*= 的行，以及自身分配了公式的字段。列公式不会应用于第一个字段为空的行。
+#+end_quote
+
+#+cindex: marking characters, tables
+标记字符的含义如下：
+
+- =!= ::
+
+  此行中的字段用于定义列的名称，这样您就可以使用 =$Tot= 而不是 =$6= 来引用该列。
+
+- =^= ::
+
+  此行定义其 /上方/ 字段的名称。有了这样的定义，表格中的任何公式都可以使用 =$m1= 来引用值 =10=。此外，如果您为命名字段分配了公式，它会保存为 =$name = ...=。
+
+- =_= ::
+
+  与 =^= 类似，但定义的是 /下方/ 行中字段的名称。
+
+- =$= ::
+
+  此行中的字段可以为公式定义 /参数/。例如，如果 =$= 行中的某个字段包含 =max=50=，那么此表格中的公式就可以使用 =$max= 来引用值 50。参数的工作方式与常量完全相同，只是它们可以按表格单独定义。
+
+- =#= ::
+
+  在此行中按 {{{kbd(TAB)}}}、{{{kbd(RET)}}} 或 {{{kbd(S-TAB)}}} 时，此行中的字段会自动重新计算。此外，此行会被选中用于执行 {{{kbd(C-u C-c *)}}} 的全局重新计算。未标记的行则会被该命令忽略。
+
+- =*= ::
+
+  选中此行用于执行 {{{kbd(C-u C-c *)}}} 的全局重新计算，但不进行自动重新计算。当自动重新计算使编辑变得过慢时，请使用此标记。
+
+- =/= ::
+
+  不导出此行。对于包含缩窄标记 =<N>= 或列组标记的行非常有用。
+
+最后，为了激发您对强大的 Calc 软件包所能完成之事的兴趣，下面提供一个表格，用于计算几个函数在位置 x 处的 n 阶泰勒级数。
+
+#+begin_example
+|---+-------------+---+-----+--------------------------------------|
+|   | Func        | n | x   | Result                               |
+|---+-------------+---+-----+--------------------------------------|
+| # | exp(x)      | 1 | x   | 1 + x                                |
+| # | exp(x)      | 2 | x   | 1 + x + x^2 / 2                      |
+| # | exp(x)      | 3 | x   | 1 + x + x^2 / 2 + x^3 / 6            |
+| # | x^2+sqrt(x) | 2 | x=0 | x*(0.5 / 0) + x^2 (2 - 0.25 / 0) / 2 |
+| # | x^2+sqrt(x) | 2 | x=1 | 2 + 2.5 x - 2.5 + 0.875 (x - 1)^2    |
+| * | tan(x)      | 3 | x   | 0.0175 x + 1.77e-6 x^3               |
+|---+-------------+---+-----+--------------------------------------|
+,#+TBLFM: $5=taylor($2,$4,$3);n3
+#+end_example

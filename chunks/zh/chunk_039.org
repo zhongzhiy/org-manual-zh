@@ -1,0 +1,461 @@
+** 对代码块求值
+:PROPERTIES:
+:DESCRIPTION: 将求值结果放入 Org 缓冲区。
+:ALT_TITLE: Evaluating Code Blocks
+:CUSTOM_ID: sec-evaluating-code-blocks
+:END:
+#+cindex: code block, evaluating
+#+cindex: source code, evaluating
+#+cindex: @samp{RESULTS}, keyword
+
+关于安全性的说明：对代码求值伴随潜在的危害风险。Org 提供了安全防护措施，在执行任何代码之前会提示用户请求许可。要自定义此安全防护措施或将其禁用，请参阅 [[#sec-code-evaluation-security]]。
+
+*** 如何求值源代码
+:PROPERTIES:
+:UNNUMBERED: notoc
+:ALT_TITLE: How to evaluate source code
+:CUSTOM_ID: sec-how-to-evaluate-source-code
+:END:
+
+Org 会捕获代码块求值的结果，并将其直接插入到代码块之后的 Org 文件中。插入位置位于一个换行符和 =RESULTS= 关键字之后。如果尚不存在 =RESULTS= 关键字，Org 会创建一个。更多细节请参阅 [[#sec-results-of-evaluation]]。
+
+默认情况下，Org 仅启用 Emacs Lisp 代码块的执行。请参阅 [[#sec-languages]] 以启用其他语言。
+
+#+kindex: C-c C-c
+#+kindex: C-c C-v e
+#+findex: org-babel-execute-src-block
+Org 提供了多种执行代码块的方式。当光标位于代码块上时[fn:: 可使用 ~org-babel-no-eval-on-ctrl-c-ctrl-c~ 选项从 {{{kbd(C-c C-c)}}} 键绑定中移除代码求值功能。]，按 {{{kbd(C-c C-c)}}} 或 {{{kbd(C-c C-v e)}}} 会调用 ~org-babel-execute-src-block~ 函数，该函数会执行块中的代码、收集结果并将其插入到缓冲区中。
+
+#+cindex: @samp{CALL}, keyword
+#+vindex: org-babel-inline-result-wrap
+通过从 Org 模式缓冲区或表格中调用命名代码块[fn:49]。Org 可以调用当前 Org 模式缓冲区中的命名代码块，也可以调用“Babel 库（Library of Babel）”中的命名代码块（请参阅 [[#sec-library-of-babel]]）。
+
+=CALL= 关键字的语法为：
+
+#+begin_example
+,#+CALL: <name>(<arguments>)
+,#+CALL: <name>[<inside header arguments>](<arguments>) <end header arguments>
+#+end_example
+
+行内命名代码块的语法为：
+
+#+begin_example
+... call_<name>(<arguments>) ...
+... call_<name>[<inside header arguments>](<arguments>)[<end header arguments>] ...
+#+end_example
+
+使用行内语法时，结果会根据变量 ~org-babel-inline-result-wrap~ 进行包裹，该变量默认设置为 ~"=%s="~，以生成适合标记语法的原样文本。
+
+- =<name>= ::
+
+  这是要在当前文档中求值的代码块名称（请参阅 [[#sec-structure-of-code-blocks]]）。如果代码块位于另一个文件中，请在 =<name>= 前加上文件名并后接冒号。例如，为了执行 =file.org= 中名为 =clear-data= 的代码块，你可以编写如下内容：
+
+  : #+CALL: file.org:clear-data()
+
+- =<arguments>= ::
+
+  Org 使用标准函数调用语法向代码块传递参数。例如，一个向名为 =double=（它声明了头参数 =:var n=2=）的代码块传递 =4= 的 =#+CALL:= 行可以写作：
+
+  : #+CALL: double(n=4)
+
+  #+texinfo: @noindent
+  注意这种函数调用语法与头参数语法的不同之处。
+
+- =<inside header arguments>= ::
+
+  Org 使用头参数语法向命名代码块传递内部头参数。内部头参数作用于代码块求值。例如，=[:results output]= 会收集该代码块执行期间打印到标准输出（stdout）的结果。注意这种头参数语法与函数调用语法的不同之处。
+
+- =<end header arguments>= ::
+
+  末尾头参数会影响代码块返回的结果。例如，=:results html= 会在将结果插入 Org 缓冲区之前，将其包裹在 =#+BEGIN_EXPORT html= 块中。
+
+*** 限制代码块求值
+:PROPERTIES:
+:UNNUMBERED: notoc
+:ALT_TITLE: Limit code block evaluation
+:CUSTOM_ID: sec-limit-code-block-evaluation
+:END:
+
+#+cindex: @samp{eval}, header argument
+#+cindex: control code block evaluation
+=eval= 头参数可以限制特定代码块和 =CALL= 关键字的求值。它可用于通过提示确认来防止对不受信任的代码块进行求值。
+
+- =yes= ::
+
+  Org 对源代码求值，可能会根据 ~org-confirm-babel-evaluate~ 请求许可。
+
+- =never= 或 =no= ::
+
+  Org 从不对源代码求值。
+
+- =query= ::
+
+  Org 会向用户提示请求对源代码求值的许可。
+
+- =never-export= 或 =no-export= ::
+
+  Org 在导出时不对源代码求值，但用户可以交互式地对其求值。
+
+- =query-export= ::
+
+  Org 在导出期间会向用户提示请求对源代码求值的许可。
+
+如果未设置 =eval= 头参数，则 Org 根据 ~org-confirm-babel-evaluate~ 变量决定是否对源代码求值（请参阅 [[#sec-code-evaluation-security]]）。
+
+*** 缓存求值结果
+:PROPERTIES:
+:UNNUMBERED: notoc
+:ALT_TITLE: Cache results of evaluation
+:END:
+
+#+cindex: @samp{cache}, header argument
+#+cindex: cache results of code evaluation
+=cache= 头参数用于缓存代码块求值的结果。缓存结果可以避免对自上次运行以来未发生更改的代码块重新求值。要利用缓存并避免冗余求值，源代码块必须在缓冲区中已有结果，且自上次计算结果以来，头参数（包括 =var= 引用的值）以及代码块本身的文本均未发生变化。此功能非常有助于避免耗时的计算。然而，在某些边缘情况下，缓存的结果可能并不可靠。
+
+缓存功能最适合用于代码块为纯函数的情况，即对于相同的输入参数返回相同值的函数（请参阅 [[#sec-environment-of-a-code-block]]），且没有副作用，也不依赖输入参数以外的外部变量。依赖于计时器、文件系统对象和随机数生成器的函数显然不适合缓存。
+
+警告说明：在会话（session）中使用 =cache= 时，缓存可能会导致意外结果。
+
+当缓存机制检查源代码是否有任何更改时，它不会展开 noweb 风格的引用（请参阅 [[#sec-noweb-reference-syntax]]）。
+
+=cache= 头参数可以取两个值之一：=yes= 或 =no=。
+
+- =no= ::
+
+  默认值。不缓存结果；每次都对代码块求值。
+
+- =yes= ::
+
+  是通过比较代码块及其传入参数组合后的 SHA1 哈希值，来决定是运行代码还是返回缓存结果。该哈希值打包在上次求值的 =#+RESULTS:= 行上。当哈希值匹配时，Org 不会对代码块求值。当哈希值不匹配时，Org 会对代码块求值、插入结果、重新计算哈希值并更新 =#+RESULTS:= 行。
+
+在此示例中，两个函数都进行了缓存。但仅当 =random= 的结果自上次运行以来发生更改时，=caller= 才会运行。
+
+# +1 here is to work around Emacs bug#59293.
+# Otherwise, (1) is recognized as footnote reference by info.el.
+#+begin_example
+,#+NAME: random
+,#+BEGIN_SRC R :cache yes
+  runif(+1)
+,#+END_SRC
+
+,#+RESULTS[a2a72cd647ad44515fab62e144796432793d68e1]: random
+0.4659510825295
+
+,#+NAME: caller
+,#+BEGIN_SRC emacs-lisp :var x=random :cache yes
+  x
+,#+END_SRC
+
+,#+RESULTS[bec9c8724e397d5df3b696502df3ed7892fc4f5f]: caller
+0.254227238707244
+#+end_example
+
+** 求值结果
+:PROPERTIES:
+:DESCRIPTION: 选择结果类型、后处理……
+:ALT_TITLE: Results of Evaluation
+:CUSTOM_ID: sec-results-of-evaluation
+:END:
+#+cindex: code block, results of evaluation
+#+cindex: source code, results of evaluation
+
+#+cindex: @samp{results}, header argument
+Org 如何处理代码块执行的结果，取决于多个头参数的协同工作。不过，主要决定因素是 =results= 头参数。它接受四类选项。每个代码块在每一类中只能采用一个选项：
+
+- 收集方式 ::
+
+  用于指定如何从代码块收集结果；
+
+- 类型 ::
+
+  用于指定代码块将返回哪种类型的结果；影响 Org 如何处理结果以及将其插入 Org 缓冲区；
+
+- 格式 ::
+
+  用于指定结果的格式；影响 Org 如何处理结果；
+
+- 处理方式 ::
+
+  用于在结果格式正确后将其插入缓冲区。
+
+*** 收集方式
+:PROPERTIES:
+:UNNUMBERED: notoc
+:ALT_TITLE: Collection
+:END:
+
+收集方式选项用于指定如何获取结果。请选择其中一项；它们彼此互斥。
+
+- =value= ::
+
+  大多数 Babel 库的默认值[fn:49]。函数模式。Org 通过将代码包裹在源块语言的函数定义中来获取返回值。因此，当使用 =:results value= 时，代码应当像函数一样执行并返回一个值。对于 Python 等语言，使用 =:results value= 时必须显式包含 ~return~ 语句。结果即为代码块中最后一条语句返回的值。
+
+  在会话中对代码块求值时（请参阅 [[#sec-environment-of-a-code-block]]），Org 会将代码传递给作为交互式 Emacs 子进程运行的解释器。Org 从源代码解释器的最后一条语句输出中获取值。Org 必须使用特定于语言的方法来获取该值。例如，在 Ruby 中来自变量 ~_~，在 R 中来自 ~.Last.value~ 的值。
+
+- =output= ::
+
+  脚本模式。Org 将代码传递给运行解释器的外部进程。Org 将标准输出流的内容作为文本结果返回。
+
+  在使用会话时，Org 将代码传递给作为交互式 Emacs 子进程运行的解释器。Org 将解释器输出的任意文本拼接起来，并将收集的内容作为结果返回。
+
+*** 类型
+:PROPERTIES:
+:UNNUMBERED: notoc
+:ALT_TITLE: Type
+:END:
+
+类型选项告知 Org 期望代码块执行返回何种结果类型。请选择其中一项；它们彼此互斥。
+
+默认行为是自动确定结果类型。结果类型检测取决于代码块语言，具体如各语言的文档所述。请参阅 [[#sec-languages]]。
+
+#+attr_texinfo: :sep ,
+- =table=, =vector= ::
+
+  将结果解释为 Org 表格。如果结果是单个值，则创建一个一行一列的表格。用法示例：=:results value table=。
+
+  #+cindex: @samp{hlines}, header argument
+  在各表格行之间或表头下方，结果有时会有水平线，也称为“hline”。=hlines= 参数的默认值 =no= 会从输入表格中剥离此类水平线。对于大多数代码来说这是理想的行为，否则这些 =hline= 符号会引发未绑定变量错误。值为 =yes= 时则保留此类水平线，如下例所示。
+
+  # We keep python blocks unindented on purpose - to keep the example
+  # working even for users who changed the default value of ~org-src-preserve-indentation~
+  #+begin_example
+  ,#+NAME: many-cols
+  | a | b | c |
+  |---+---+---|
+  | d | e | f |
+  |---+---+---|
+  | g | h | i |
+
+  ,#+NAME: no-hline
+  ,#+BEGIN_SRC python :var tab=many-cols :hlines no
+  return tab
+  ,#+END_SRC
+
+  ,#+RESULTS: no-hline
+  | a | b | c |
+  | d | e | f |
+  | g | h | i |
+
+  ,#+NAME: hlines
+  ,#+BEGIN_SRC python :var tab=many-cols :hlines yes
+  return tab
+  ,#+END_SRC
+
+  ,#+RESULTS: hlines
+  | a | b | c |
+  |---+---+---|
+  | d | e | f |
+  |---+---+---|
+  | g | h | i |
+  #+end_example
+
+- =list= ::
+
+  将结果解释为 Org 列表。如果结果是单个值，则创建一个包含单个元素的列表。
+
+- =scalar=, =verbatim= ::
+
+  按字面解释并作为引用文本插入。不创建表格。用法示例：=:results value verbatim=。
+
+- =file= ::
+
+  解释为文件名。将代码块执行的结果保存到该文件中，然后插入指向该文件的链接。你可以同时控制文件名和与该链接关联的描述。
+
+  #+cindex: @samp{file}, header argument
+  #+cindex: @samp{output-dir}, header argument
+  Org 首先尝试根据 =file= 头参数的值和 =output-dir= 头参数指定的目录来生成文件名。如果未指定 =output-dir=，Org 默认为当前目录。
+
+  #+begin_example
+  ,#+BEGIN_SRC asymptote :results value file :file circle.pdf :output-dir img/
+    size(2cm);
+    draw(unitcircle);
+  ,#+END_SRC
+  #+end_example
+
+  #+cindex: @samp{file-ext}, header argument
+  如果缺少 =file= 头参数，Org 会根据代码块的名称生成输出文件的基本名，并根据 =file-ext= 头参数生成其扩展名。在这种情况下，名称和扩展名都是必需的。
+
+  结果也可以解释为文件路径。请参阅 =:results link=。
+
+  #+begin_example
+  ,#+name: circle
+  ,#+BEGIN_SRC asymptote :results value file :file-ext pdf
+    size(2cm);
+    draw(unitcircle);
+  ,#+END_SRC
+  #+end_example
+
+  #+cindex: @samp{file-desc}, header argument
+  =file-desc= 头参数定义链接的描述（请参阅 [[#sec-link-format]]）。如果存在 =file-desc= 但没有值，则使用 =file= 的值作为链接描述。当不存在此参数时，将省略描述。如果你想提供 =file-desc= 参数但省略描述，可以为其提供一个空向量（即 :file-desc []）。
+
+  #+cindex: @samp{sep}, header argument
+  默认情况下，Org 假定写入文件的表格采用制表符（TAB）分隔的输出。你可以使用 =sep= 头参数选择其他分隔符。
+
+  #+cindex: @samp{file-mode}, header argument
+  =file-mode= 头参数定义文件权限。要使其可执行，请使用 =:file-mode (identity #o755)=。
+
+  #+begin_example
+  ,#+BEGIN_SRC shell :results file :file script.sh :file-mode (identity #o755)
+    echo "#!/bin/bash"
+    echo "echo Hello World"
+  ,#+END_SRC
+  #+end_example
+
+*** 格式
+:PROPERTIES:
+:UNNUMBERED: notoc
+:ALT_TITLE: Format
+:END:
+
+格式与代码块返回的结果类型相关。请选择其中一项；它们彼此互斥。默认值由上述指定的类型决定。
+
+#+attr_texinfo: :sep ,
+- =raw= ::
+
+  解释为原始 Org 模式内容。直接插入到缓冲区中。如果是表格，则会进行对齐。用法示例：=:results value raw=。
+
+- =code= ::
+
+  将结果包裹在代码块中。便于解析。用法示例：=:results value code=。
+
+- =drawer= ::
+
+  像 =raw= 一样将结果直接添加到 Org 文件中，但会包裹在 =RESULTS= 抽屉或结果宏（用于行内代码块）中，以便后续编写脚本和自动化处理。用法示例：=:results value drawer=。
+
+- =html= ::
+
+  将结果包裹在 =BEGIN_EXPORT html= 块中。用法示例：=:results value html=。
+
+- =latex= ::
+
+  将结果包裹在 =BEGIN_EXPORT latex= 块中。用法示例：=:results value latex=。
+
+- =link=, =graphics= ::
+
+  与 =file= 类型一起使用时，结果是指向 =:file= 头参数中指定文件的链接。不过，与普通的 =file= 类型不同，代码块的输出不会写入磁盘。预期代码块仅通过其副作用生成该文件，如下例所示：
+
+  #+begin_example
+  ,#+begin_src shell :results file link :file "org-mode-unicorn.svg"
+    wget -c "https://orgmode.org/resources/img/org-mode-unicorn.svg"
+  ,#+end_src
+
+  ,#+RESULTS:
+  [[file:org-mode-unicorn.svg]]
+  #+end_example
+
+  如果省略了 =:file= 头参数，则将源代码块的结果解释为文件路径。
+
+- =org= ::
+
+  将结果包裹在 =BEGIN_SRC org= 块中。要进行逗号转义，可以在块内按 {{{kbd(TAB)}}}，或者导出该文件。用法示例：=:results value org=。
+
+- =pp= ::
+
+  将结果转换为美化打印（pretty-print）的源代码。包裹在代码块中。支持的语言：Emacs Lisp、Python 和 Ruby。用法示例：=:results value pp=。
+
+
+#+cindex: @samp{wrap}, header argument
+=wrap= 头参数会无条件地通过在 =#+BEGIN_= 和 =#+END_= 后追加字符串来标记结果块，除非其值为 =nil= 或 =no=。如果未指定字符串，Org 会将结果包裹在 =#+BEGIN_results= ... =#+END_results= 块中。它的优先级高于上文列出的 =results= 值。例如：
+
+#+begin_example
+,#+BEGIN_SRC emacs-lisp :results html :wrap EXPORT markdown
+"<blink>Welcome back to the 90's</blink>"
+,#+END_SRC
+
+,#+RESULTS:
+,#+BEGIN_EXPORT markdown
+<blink>Welcome back to the 90's</blink>
+,#+END_EXPORT
+#+end_example
+
+*** 处理方式
+:PROPERTIES:
+:UNNUMBERED: notoc
+:ALT_TITLE: Handling
+:END:
+
+收集结果后的处理选项。请选择其中一项；它们彼此互斥。
+
+- =replace= ::
+
+  默认值。将结果插入 Org 缓冲区。移除先前的结果。用法示例：=:results output replace=。
+
+- =silent= ::
+
+  不将结果插入 Org 模式缓冲区，而是在迷你缓冲区中回显。用法示例：=:results output silent=。
+
+- =none= ::
+
+  计算结果，但不对其做任何处理。既不插入 Org 模式缓冲区，也不在迷你缓冲区中回显。当从另一个代码块引用时，仍可使用这些结果。用法示例：=:results none=。
+
+- =discard= ::
+
+  完全忽略结果。此选项类似于 =none=，但不会对返回值执行任何处理。以编程方式调用代码块（请参阅 [[#sec-how-to-evaluate-source-code][如何求值源代码]]）或通过引用调用（请参阅 [[#sec-passing-arguments][传递参数]] 和 [[#sec-noweb-reference-syntax]]）时将始终产生 ~nil~。
+
+- =append= ::
+
+  将结果追加到 Org 缓冲区。最新结果位于底部。不移除先前的结果。用法示例：=:results output append=。
+
+- =prepend= ::
+
+  将结果前置插入到 Org 缓冲区。最新结果位于顶部。不移除先前的结果。用法示例：=:results output prepend=。
+
+*** 后处理
+:PROPERTIES:
+:UNNUMBERED: notoc
+:ALT_TITLE: Post-processing
+:END:
+
+#+cindex: @samp{post}, header argument
+#+cindex: @samp{*this*}, in @samp{post} header argument
+=post= 头参数用于对代码块求值的结果进行后处理。当 =post= 具有任意值时，Org 会将结果绑定到 ~*this*~ 变量，以便轻松地传递给 =var= 头参数说明（请参阅 [[#sec-environment-of-a-code-block]]）。这使得结果可供其他代码块使用，甚至用于直接执行 Emacs Lisp 代码。
+
+以下两个示例说明了 =post= 头参数的实际用法。第一个示例展示了如何使用 =post= 附加 =ATTR_LATEX= 关键字。
+
+#+begin_example
+,#+NAME: attr_wrap
+,#+BEGIN_SRC sh :var data="" :var width="\\textwidth" :results output
+  echo "#+ATTR_LATEX: :width $width"
+  echo "$data"
+,#+END_SRC
+
+,#+HEADER: :file /tmp/it.png
+,#+BEGIN_SRC dot :post attr_wrap(width="5cm", data=*this*) :results drawer
+  digraph{
+          a -> b;
+          b -> c;
+          c -> a;
+  }
+,#+end_src
+
+,#+RESULTS:
+:RESULTS:
+,#+ATTR_LATEX :width 5cm
+[[file:/tmp/it.png]]
+:END:
+#+end_example
+
+第二个示例展示了在 =post= 中使用 =colnames= 头参数在代码块之间传递数据。
+
+#+begin_example
+,#+NAME: round-tbl
+,#+BEGIN_SRC emacs-lisp :var tbl="" fmt="%.3f"
+  (mapcar (lambda (row)
+            (mapcar (lambda (cell)
+                      (if (numberp cell)
+                          (format fmt cell)
+                        cell))
+                    row))
+          tbl)
+,#+end_src
+
+,#+BEGIN_SRC R :colnames yes :post round-tbl[:colnames yes](*this*)
+  set.seed(42)
+  data.frame(foo=rnorm(1))
+,#+END_SRC
+
+,#+RESULTS:
+|   foo |
+|-------|
+| 1.371 |
+#+end_example

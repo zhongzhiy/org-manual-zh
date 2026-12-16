@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>13.14.1 Texinfo 导出命令 (Org 手册)</title>
+<meta content="Texinfo export commands (Org 手册)" name="description"/>
+<meta content="Texinfo export commands (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Texinfo-Export.html" rel="up" title="Texinfo Export"/>
+<link href="Texinfo-specific-export-settings.html" rel="next" title="Texinfo specific export settings"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Texinfo-export-commands.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="subsection-level-extent" id="Texinfo-export-commands">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Texinfo-specific-export-settings.html" rel="next">Texinfo 专用导出设置</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Texinfo-Export.html" rel="up">Texinfo 导出</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h4 class="subsection" id="Texinfo-_5bfc_51fa_547d_4ee4"><span>13.14.1 Texinfo 导出命令<a class="copiable-link" href="#Texinfo-_5bfc_51fa_547d_4ee4"> ¶</a></span></h4>
+<dl class="table">
+<dt><a class="index-entry-id" id="index-org_002dtexinfo_002dexport_002dto_002dtexinfo"></a>
+<a id="index-C_002dc-C_002de-i-t"></a><span><kbd class="kbd">C-c C-e i t</kbd> (<code class="code">org-texinfo-export-to-texinfo</code>)<a class="copiable-link" href="#index-C_002dc-C_002de-i-t"> ¶</a></span></dt>
+<dd><p>导出为扩展名为 ‘<samp class="samp">.texi</samp>’ 的 Texinfo 文件。对于 ‘<samp class="samp">myfile.org</samp>’，Org 会导出为 ‘<samp class="samp">myfile.texi</samp>’，直接覆盖而不发出警告。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dtexinfo_002dexport_002dto_002dinfo"></a>
+<a class="index-entry-id" id="index-org_002dtexinfo_002dinfo_002dprocess"></a>
+<a id="index-C_002dc-C_002de-i-i"></a><span><kbd class="kbd">C-c C-e i i</kbd> (<code class="code">org-texinfo-export-to-info</code>)<a class="copiable-link" href="#index-C_002dc-C_002de-i-i"> ¶</a></span></dt>
+<dd><p>首先导出为 Texinfo 格式，然后对其进行处理以生成 Info 文件。要生成其他格式（如 DocBook），请自定义 <code class="code">org-texinfo-info-process</code> 变量。
+</p></dd>
+</dl>
+</div>
+<script defer="True" src="search.js"></script></body>
+</html>

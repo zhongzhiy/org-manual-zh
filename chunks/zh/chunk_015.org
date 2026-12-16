@@ -1,0 +1,168 @@
+** 截止时间与计划时间
+:PROPERTIES:
+:DESCRIPTION: 规划你的工作。
+:ALT_TITLE: Deadlines and Scheduling
+:CUSTOM_ID: sec-deadlines-and-scheduling
+:END:
+
+可以在时间戳前加上特殊关键字以方便规划。时间戳和关键字都必须紧跟在它们所指的任务之后。
+
+- =DEADLINE= ::
+
+  #+cindex: @samp{DEADLINE} marker
+  含义：该任务（很可能是待办事项，但并非必须如此）应当在该日期完成。
+
+  #+vindex: org-deadline-warning-days
+  在截止日期当天，该任务会列在议程中。此外，/今天/ 的议程中还会显示即将到来或已错过的截止时间警告，该警告从截止日期前 ~org-deadline-warning-days~ 天开始显示，并一直持续到该条目被标记为已完成为止。例如：
+
+  #+begin_example
+  ,*** TODO write article about the Earth for the Guide
+      DEADLINE: <2004-02-29 Sun>
+      The editor in charge is [[bbdb:Ford Prefect]]
+  #+end_example
+
+  #+vindex: org-agenda-skip-deadline-prewarning-if-scheduled
+  你可以使用以下语法为特定的截止时间指定不同的提前警告天数。下面是一个提前 5 天警告的示例：=DEADLINE: <2004-02-29 Sun -5d>=。如果该任务被设置了计划时间，并且你将 ~org-agenda-skip-deadline-prewarning-if-scheduled~ 设为 ~t~，则此警告会被停用。
+
+- =SCHEDULED= ::
+
+  #+cindex: @samp{SCHEDULED} marker
+  含义：你计划在给定日期开始处理该任务。
+
+  #+vindex: org-agenda-skip-scheduled-if-done
+  该标题会列在给定日期之下[fn:23]。此外，/今天/ 的议程汇集中还会包含一条提醒，说明计划日期已过，直到该条目被标记为已完成为止，也就是说，该任务会自动向后顺延直到完成。
+
+  #+begin_example
+  ,*** TODO Call Trillian for a date on New Years Eve.
+      SCHEDULED: <2004-12-25 Sat>
+  #+end_example
+
+  #+vindex: org-scheduled-delay-days
+  #+vindex: org-agenda-skip-scheduled-delay-if-deadline
+  如果你想在议程中 /延迟/ 显示此任务，请使用 =SCHEDULED: <2004-12-25 Sat -2d>=：该任务仍然计划在 25 日，但会在两天后才出现在议程中。如果任务包含重复器（repeater），则该延迟被视为影响所有出现次数；如果你希望延迟仅影响任务的第一次计划出现，请改用 =--2d=。有关如何全局或按议程控制此行为的详细信息，请参阅 ~org-scheduled-delay-days~ 和 ~org-agenda-skip-scheduled-delay-if-deadline~。
+
+  #+attr_texinfo: :tag Important
+  #+begin_quote
+  在 Org 模式中，对某个事项进行计划 /不应该/ 被理解为类似我们常说的 /安排会议/。为会议设置日期只是一个普通的预约，你应该用一个简单的普通时间戳来标记该条目，以便让该事项显示在对应的日期上。这是 Org 用户常见的一个误解。在 Org 模式中，/计划/（scheduling）指的是设置一个你希望开始处理某项行动任务的日期。
+  #+end_quote
+
+你可以在计划时间和截止时间条目中使用带有重复器的时间戳。Org 模式会假设该时间戳代表重复器的 /最近一次实例/，并据此发出提前警告和逾期警告。然而，在计划时间和截止时间时间戳中使用像下面这样的日记表达式条目
+
+: <%%(diary-float t 42)>
+
+#+texinfo: @noindent
+是受限的。Org 模式并不了解各个函数的内部细节，因此无法发出提前和逾期警告。不过，它会在表达式条目匹配的每一天显示该事项。
+
+*** 插入截止时间或计划时间
+:PROPERTIES:
+:DESCRIPTION: 规划事项。
+:ALT_TITLE: Inserting deadline/schedule
+:END:
+
+以下命令可让你快速插入截止时间或为事项设置计划时间：[fn:24]
+
+- {{{kbd(C-c C-d)}}} (~org-deadline~) ::
+
+  #+kindex: C-c C-d
+  #+findex: org-deadline
+  #+vindex: org-log-redeadline
+  插入 =DEADLINE= 关键字及一个时间戳。插入位置在紧跟标题的下一行。移除任何 =CLOSED= 时间戳。使用前缀参数调用时，还会从该条目中移除任何现有的截止时间。根据变量 ~org-log-redeadline~ 的设置，在更改现有截止时间时记录一条笔记[fn:: 注意相应的 =STARTUP= 选项 =logredeadline=、=lognoteredeadline= 和 =nologredeadline=。]。
+
+- {{{kbd(C-c C-s)}}} (~org-schedule~) ::
+
+  #+kindex: C-c C-s
+  #+findex: org-schedule
+  #+vindex: org-log-reschedule
+  插入 =SCHEDULED= 关键字及一个时间戳。插入位置在紧跟标题的下一行。移除任何 =CLOSED= 时间戳。使用前缀参数调用时，还会从该条目中移除计划日期。根据变量 ~org-log-reschedule~ 的设置，在更改现有计划时间时记录一条笔记[fn:: 注意相应的 =STARTUP= 选项 =logreschedule=、=lognotereschedule= 和 =nologreschedule=。]。
+
+- {{{kbd(C-c / d)}}} (~org-check-deadlines~) ::
+
+  #+kindex: C-c / d
+  #+findex: org-check-deadlines
+  #+cindex: sparse tree, for deadlines
+  #+vindex: org-deadline-warning-days
+  创建一个稀疏树，包含所有已逾期或将在 ~org-deadline-warning-days~ 天内到期的截止时间。使用 {{{kbd(C-u)}}} 前缀时，显示文件中的所有截止时间。使用数字前缀时，检查对应天数内的截止时间。例如，{{{kbd(C-1 C-c / d)}}} 会显示所有明天到期的截止时间。
+
+- {{{kbd(C-c / b)}}} (~org-check-before-date~) ::
+
+  #+kindex: C-c / b
+  #+findex: org-check-before-date
+  为给定日期之前的截止时间和计划事项生成稀疏树。
+
+- {{{kbd(C-c / a)}}} (~org-check-after-date~) ::
+
+  #+kindex: C-c / a
+  #+findex: org-check-after-date
+  为给定日期之后的截止时间和计划事项生成稀疏树。
+
+请注意，~org-schedule~ 和 ~org-deadline~ 支持通过指明相对时间来设置日期，例如，=+1d= 将日期设为今天之后的下一天，而 =--1w= 将日期设为当前任意时间戳之前的一周。
+
+*** 重复任务
+:PROPERTIES:
+:DESCRIPTION: 反复出现的事项。
+:ALT_TITLE: Repeated tasks
+:CUSTOM_ID: sec-repeated-tasks
+:END:
+#+cindex: tasks, repeated
+#+cindex: repeated tasks
+
+有些任务需要反复执行。Org 模式通过在 =DEADLINE=、=SCHEDULED= 或普通时间戳[fn:25]中使用所谓的重复器（repeater）来帮助组织此类任务。在下面的示例中：
+
+#+begin_example
+,** TODO Pay the rent
+   DEADLINE: <2005-10-01 Sat +1m>
+#+end_example
+
+#+texinfo: @noindent
+其中 =+1m= 是一个重复器；其预期含义是该任务的截止日期为 =<2005-10-01>=，并从该时间起每（一）个月重复一次。你可以使用字母 =y=、=m=、=w=、=d= 和 =h= 来分别指定按年、按月、按周、按天和按小时重复的标记。如果你在截止时间条目中同时需要重复器和特殊的提前警告期，重复器应放在前面，提前警告期放在最后
+
+: DEADLINE: <2005-10-01 Sat +1m -3d>
+
+#+vindex: org-todo-repeat-to-state
+当截止时间和计划事项逾期时，它们会在议程中生成条目，因此一旦完成，能够将此类条目设为已完成就非常重要。当你用 TODO 关键字 =DONE= 标记一个 =DEADLINE= 或 =SCHEDULED= 时，它就不再在议程中生成条目。然而，这样做的缺点是该重复条目的 /下一次/ 实例也不会处于活动状态。Org 模式通过以下方式处理这个问题：当你尝试使用 {{{kbd(C-c C-t)}}} 将此类条目设为已完成时，它会将重复时间戳的基准日期向后推移一个重复器间隔，并立即将条目状态设回 TODO[fn:: 事实上，目标状态按以下顺序确定：=REPEAT_TO_STATE= 属性、若变量 ~org-todo-repeat-to-state~ 为字符串则取其值、若 ~org-todo-repeat-to-state~ 为 ~t~ 则取先前的 TODO 状态，或者取 TODO 状态序列中的第一个状态。]。在上面的示例中，将状态设为 =DONE= 实际上会像下面这样改变日期：
+
+#+begin_example
+,** TODO Pay the rent
+   DEADLINE: <2005-11-01 Tue +1m>
+#+end_example
+
+当任务包含多个带有重复器间隔的时间戳时，所有这些时间戳都会被推移。
+
+要将带有重复器的任务真正标记为 DONE，请使用 {{{kbd(C-- 1 C-c C-t)}}}，即带数字前缀参数 =-1= 调用 ~org-todo~。
+
+#+vindex: org-log-repeat
+截止时间下方会添加一个时间戳[fn:26]，用来记录你确实处理了该截止时间的上一次实例。
+
+由于基准日期被推移，在检查过去的日期时，该条目在议程中将不再可见，但所有未来的实例都将可见。
+
+使用 =+1m= 标记时，日期推移总是严格的一个月。因此，如果你有三个月没有交房租，将该条目设为 DONE 仍然会使其保持为已逾期的截止时间。根据任务性质的不同，这可能并不是最好的处理方式。例如，如果你连续 3 周忘记给父亲打电话，那么一天之内打 3 次电话来弥补并没有意义。此外，还有些任务（比如更换电池）应当总是在你上次完成后的某段时间 /之后/ 再重复。对于这类任务，Org 模式提供了特殊的重复器 =++= 和 =.+=。例如：
+
+#+begin_example
+,** TODO Call Father
+   DEADLINE: <2008-02-10 Sun ++1w>
+   Marking this as DONE shifts the date by at least one week, but also
+   by as many weeks as it takes to get this date into the future.
+   However, it stays on a Sunday, even if you called and marked it
+   done on Saturday.
+
+,** TODO Empty kitchen trash
+   DEADLINE: <2008-02-08 Fri 20:00 ++1d>
+   Marking this as DONE shifts the date by at least one day, and also
+   by as many days as it takes to get the timestamp into the future.
+   Since there is a time in the timestamp, the next deadline in the
+   future will be on today's date if you complete the task before
+   20:00.
+
+,** TODO Check the batteries in the smoke detectors
+   DEADLINE: <2005-11-01 Tue .+1m>
+   Marking this as DONE shifts the date to one month after today.
+
+,** TODO Wash my hands
+   DEADLINE: <2019-04-05 08:00 Fri .+1h>
+   Marking this as DONE shifts the date to exactly one hour from now.
+#+end_example
+
+#+vindex: org-agenda-skip-scheduled-repeats-after-deadline
+你可能同时为某个特定任务设置了计划时间和截止时间信息。如果重复器仅设置在计划时间信息上，你可能希望在截止日期之后忽略该重复器。如果是这样，请将变量 ~org-agenda-skip-scheduled-repeats-after-deadline~ 设为 ~t~。不过，任何不带重复器的计划时间信息在任务完成一次后就不再相关，因此会在重复任务时被移除。如果你希望计划时间和截止时间信息都以相同的间隔重复，请为两个时间戳设置相同的重复器。
+
+除了使用重复器之外，另一种方法是为任务子树创建多个副本，并在每个副本中推移日期。{{{kbd(C-c C-x c)}}} 命令正是为此目的而创建的；有关说明见 [[#sec-structure-editing]]。

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>16.7 导出代码块 (Org 手册)</title>
+<meta content="Exporting Code Blocks (Org 手册)" name="description"/>
+<meta content="Exporting Code Blocks (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Working-with-Source-Code.html" rel="up" title="Working with Source Code"/>
+<link href="Extracting-Source-Code.html" rel="next" title="Extracting Source Code"/>
+<link href="Results-of-Evaluation.html" rel="prev" title="Results of Evaluation"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+ul.mark-bullet {list-style-type: disc}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Exporting-Code-Blocks.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="section-level-extent" id="Exporting-Code-Blocks">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Extracting-Source-Code.html" rel="next">提取源代码</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Results-of-Evaluation.html" rel="prev">求值结果</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Working-with-Source-Code.html" rel="up">处理源代码</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h3 class="section" id="g_t_5bfc_51fa_4ee3_7801_5757"><span>16.7 导出代码块<a class="copiable-link" href="#g_t_5bfc_51fa_4ee3_7801_5757"> ¶</a></span></h3>
+<a class="index-entry-id" id="index-code-block_002c-exporting"></a>
+<a class="index-entry-id" id="index-source-code_002c-exporting"></a>
+<p>可以导出代码块的 <em class="emph">代码</em>、代码块求值的 <em class="emph">结果</em>、<em class="emph">同时</em> 导出代码和代码块求值结果，或 <em class="emph">两者都不</em> 导出。对于大多数语言，Org 默认导出 <em class="emph">代码</em>，而对于行内代码块则默认导出 <em class="emph">结果</em>。对于某些语言（如 ditaa），Org 在普通代码块和行内代码块中都默认导出 <em class="emph">结果</em>。如果只导出代码块的主体，请参见 <a class="ref" href="Literal-Examples.html">原样示例</a>。要选择性地导出 Org 文档的子树，请参见 <a class="ref" href="Exporting.html">导出</a>。
+</p>
+<a class="index-entry-id" id="index-exports_002c-header-argument"></a>
+<p>‘<samp class="samp">exports</samp>’ 头参数用于指定 Org 文件的该部分是否导出为（例如）HTML 或 LaTeX 格式。
+</p>
+<dl class="table">
+<dt>‘<samp class="samp">code</samp>’</dt>
+<dd><p>默认值。代码主体会包含在导出的文件中。示例：‘<samp class="samp">:exports code</samp>’。
+</p>
+</dd>
+<dt>‘<samp class="samp">results</samp>’</dt>
+<dd><p>代码求值的结果会包含在导出的文件中。示例：‘<samp class="samp">:exports results</samp>’。
+</p>
+</dd>
+<dt>‘<samp class="samp">both</samp>’</dt>
+<dd><p>代码和求值结果都会包含在导出的文件中。示例：‘<samp class="samp">:exports both</samp>’。
+</p>
+</dd>
+<dt>‘<samp class="samp">none</samp>’</dt>
+<dd><p>代码和求值结果都不会包含在导出的文件中。代码是否会进行求值取决于其他选项。示例：‘<samp class="samp">:exports none</samp>’。
+</p></dd>
+</dl>
+<p>如果使用 ‘<samp class="samp">NAME</samp>’ 关键字为代码块命名，则相同的名称也会分配给求值结果。这样，指向使用 ‘<samp class="samp">:exports results</samp>’ 导出的具名代码块的模糊链接仍将有效，并指向求值结果。
+</p>
+<p>具名代码块的求值结果也可以使用单独的 ‘<samp class="samp">NAME</samp>’ 关键字显式命名。通过 ‘<samp class="samp">NAME</samp>’ 关键字设置的名称值将优先于父代码块的名称。
+</p>
+<div class="example">
+<pre class="example-preformatted">#+NAME: code name
+#+BEGIN_SRC emacs-lisp :exports both value
+(+ 1 2)
+#+END_SRC
+
+#+NAME: results name
+#+RESULTS: code name
+3
+
+This [[code name][link]] will point to the code block.
+Another [[results name][link]] will point to the results.
+</pre></div>
+<p>当使用 ‘<samp class="samp">:exports both</samp>’ 导出具名代码块时，可能需要显式设置结果名称。如果结果没有独立名称，指向此类代码块的链接可能会任意指向代码块本身或其结果。
+</p>
+<p>请注意，所有指向使用 ‘<samp class="samp">:exports none</samp>’ 导出的代码块的链接都将失效。这将导致导出过程失败，除非在导出期间允许失效链接（参见 <a class="ref" href="Export-Settings.html">导出设置</a>）。
+</p>
+<a class="index-entry-id" id="index-org_002dexport_002duse_002dbabel"></a>
+<p>出于速度或安全原因，你可以阻止 Org 对代码块求值：
+</p>
+<ul class="itemize mark-bullet">
+<li>要加快导出速度，请使用头参数 ‘<samp class="samp">:eval never-export</samp>’ （参见 <a class="ref" href="Evaluating-Code-Blocks.html">对代码块求值</a>）。
+</li><li>为了提高安全性，可将 <code class="code">org-export-use-babel</code> 变量设置为 <code class="code">nil</code>，但请注意，在这种情况下头参数将不起作用。
+</li></ul>
+<p>如果求值结果未标记为导出（‘<samp class="samp">:exports code</samp>’ 或 ‘<samp class="samp">:exports none</samp>’），即使设置了 ‘<samp class="samp">:eval yes</samp>’，Org 也不会对其求值。唯一的例外是当代码块使用 ‘<samp class="samp">:session</samp>’ 时——此类代码块会根据其 ‘<samp class="samp">:eval</samp>’ 头参数进行求值。
+</p>
+<p>在批处理时，关闭求值非常有用。例如，Wiki 的标记语言存在很高的不受信任代码风险。停止代码块求值也会停止代码块所有头参数的求值。在某些情况下这可能并不可取。因此，在导出期间，如果只允许对头参数求值而不对代码块中的任何代码求值，请设置 ‘<samp class="samp">:eval never-export</samp>’ （参见 <a class="ref" href="Evaluating-Code-Blocks.html">对代码块求值</a>）。
+</p>
+<p>导出时，Org 绝不会对已注释子树中的代码块求值（参见 <a class="ref" href="Comment-Lines.html">注释行</a>）。另一方面，对于被排除在导出之外的子树中的代码块，Org 确实会对其求值（参见 <a class="ref" href="Export-Settings.html">导出设置</a>）。
+</p>
+</div>
+<hr/>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a href="Extracting-Source-Code.html">提取源代码</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a href="Results-of-Evaluation.html">求值结果</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a href="Working-with-Source-Code.html">处理源代码</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<script defer="True" src="search.js"></script></body>
+</html>

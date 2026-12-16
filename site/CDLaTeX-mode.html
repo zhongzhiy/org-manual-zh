@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>12.5.3 使用 CDLaTeX 输入数学公式 (Org 手册)</title>
+<meta content="CDLaTeX mode (Org 手册)" name="description"/>
+<meta content="CDLaTeX mode (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Embedded-LaTeX.html" rel="up" title="Embedded LaTeX"/>
+<link href="Previewing-LaTeX-fragments.html" rel="prev" title="Previewing LaTeX fragments"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+kbd.key {font-style: normal}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/CDLaTeX-mode.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="subsection-level-extent" id="CDLaTeX-mode">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Previewing-LaTeX-fragments.html" rel="prev">预览 LaTeX 片段</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Embedded-LaTeX.html" rel="up">嵌入 LaTeX</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h4 class="subsection" id="g_t_4f7f_7528-CDLaTeX-_8f93_5165_6570_5b66_516c_5f0f"><span>12.5.3 使用 CDLaTeX 输入数学公式<a class="copiable-link" href="#g_t_4f7f_7528-CDLaTeX-_8f93_5165_6570_5b66_516c_5f0f"> ¶</a></span></h4>
+<a class="index-entry-id" id="index-CDLaTeX"></a>
+<p>CDLaTeX 模式是一种次模式，通常与 AUCTeX 等 LaTeX 主模式配合使用，以加快环境和数学模板的插入速度。在 Org 模式内部，你可以利用 CDLaTeX 模式的部分功能。你需要安装 ‘<samp class="samp">cdlatex.el</samp>’ 和 ‘<samp class="samp">texmathp.el</samp>’ （后者也随 AUCTeX 一同提供）。 ‘<samp class="samp">cdlatex</samp>’ 软件包可通过 <a class="uref" href="https://www.gnu.org/software/emacs/manual/html_node/emacs/Package-Installation.html">Emacs 软件包管理系统</a> 从 <a class="uref" href="https://elpa.nongnu.org/nongnu/cdlatex.html">NonGNU ELPA</a> 安装。在 Org 模式下请不要直接使用 CDLaTeX 模式本身，而应使用 Org 自带的专用版本 Org CDLaTeX 次模式。使用 <kbd class="kbd">M-x org-cdlatex-mode</kbd> 为当前缓冲区开启它，或通过以下配置为所有 Org 文件开启：
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted">(add-hook 'org-mode-hook #'turn-on-org-cdlatex)
+</pre></div>
+<p>启用该模式后，将具备以下功能（更多详情请参见 CDLaTeX 模式的文档）：
+</p>
+<dl class="table">
+<dt><a id="index-C_002dc-_007b-1"></a><span><kbd class="kbd">C-c {</kbd><a class="copiable-link" href="#index-C_002dc-_007b-1"> ¶</a></span></dt>
+<dd>
+<p>插入环境模板。
+</p>
+</dd>
+<dt><a id="index-TAB-7"></a><span><kbd class="kbd"><kbd class="key">TAB</kbd></kbd><a class="copiable-link" href="#index-TAB-7"> ¶</a></span></dt>
+<dd>
+<p>如果光标位置位于 LaTeX 片段内<a class="footnote" href="#FOOT116" id="DOCF116"><sup>116</sup></a>， <kbd class="kbd"><kbd class="key">TAB</kbd></kbd> 键会展开模板。例如， <kbd class="kbd"><kbd class="key">TAB</kbd></kbd> 会将 ‘<samp class="samp">fr</samp>’ 展开为 ‘<samp class="samp">\frac{}{}</samp>’ ，并将光标位置正确置于第一个花括号内。再按一次 <kbd class="kbd"><kbd class="key">TAB</kbd></kbd> 即可进入第二个花括号。
+</p>
+<p>即使在片段之外， <kbd class="kbd"><kbd class="key">TAB</kbd></kbd> 也会在行首展开环境缩写。例如，如果你在行首输入 ‘<samp class="samp">equ</samp>’ 并按 <kbd class="kbd"><kbd class="key">TAB</kbd></kbd> ，该缩写会展开为一个 ‘<samp class="samp">equation</samp>’ 环境。要获取所有缩写的列表，请输入 <kbd class="kbd">M-x cdlatex-command-help</kbd> 。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-_005e"></a>
+<a class="index-entry-id" id="index-cdlatex_002dsimplify_002dsub_002dsuper_002dscripts"></a>
+<a id="index-_005f"></a><span><kbd class="kbd">^</kbd> , <kbd class="kbd">_</kbd><a class="copiable-link" href="#index-_005f"> ¶</a></span></dt>
+<dd>
+<p>在 LaTeX 片段内按 <kbd class="kbd">_</kbd> 和 <kbd class="kbd">^</kbd> 会插入这些字符以及一对花括号。如果你使用 <kbd class="kbd"><kbd class="key">TAB</kbd></kbd> 移出花括号，且花括号内仅包含单个字符或宏，则花括号会被自动移除（取决于变量 <code class="code">cdlatex-simplify-sub-super-scripts</code> ）。
+</p>
+</dd>
+<dt><a id="index-_0060"></a><span><kbd class="kbd">`</kbd><a class="copiable-link" href="#index-_0060"> ¶</a></span></dt>
+<dd>
+<p>按下反引号后再输入一个字符可插入数学宏，这在 LaTeX 片段之外同样有效。如果在按下反引号后等待超过 1.5 秒，会弹出一个帮助窗口。
+</p>
+</dd>
+<dt><a id="index-_0027"></a><span><kbd class="kbd">'</kbd><a class="copiable-link" href="#index-_0027"> ¶</a></span></dt>
+<dd>
+<p>按下单引号后再输入另一个字符会为光标位置前的 LaTeX 符号添加重音或字体修饰。如果在按下单引号后等待超过 1.5 秒，会弹出一个帮助窗口。字符修饰功能仅在 LaTeX 片段内生效；在片段之外，单引号保持常规行为。
+</p></dd>
+</dl>
+</div>
+<div class="footnotes-segment">
+<hr/>
+<h4 class="footnotes-heading">Footnotes</h4>
+<h5 class="footnote-body-heading"><a href="#DOCF116" id="FOOT116">(116)</a></h5>
+<p>Org 模式提供了检测光标位置是否处于此类片段内的方法，详见函数 <code class="code">org-inside-LaTeX-fragment-p</code> 的文档。</p>
+</div>
+<hr/>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a href="Previewing-LaTeX-fragments.html">预览 LaTeX 片段</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a href="Embedded-LaTeX.html">嵌入 LaTeX</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<script defer="True" src="search.js"></script></body>
+</html>

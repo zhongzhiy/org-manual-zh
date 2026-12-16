@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>11.5 议程缓冲区中的命令 (Org 手册)</title>
+<meta content="Agenda Commands (Org 手册)" name="description"/>
+<meta content="Agenda Commands (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Agenda-Views.html" rel="up" title="Agenda Views"/>
+<link href="Custom-Agenda-Views.html" rel="next" title="Custom Agenda Views"/>
+<link href="Presentation-and-Sorting.html" rel="prev" title="Presentation and Sorting"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+kbd.key {font-style: normal}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Agenda-Commands.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="section-level-extent" id="Agenda-Commands">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Custom-Agenda-Views.html" rel="next">自定义议程视图</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Presentation-and-Sorting.html" rel="prev">展示与排序</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Agenda-Views.html" rel="up">议程视图</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h3 class="section" id="g_t_8bae_7a0b_7f13_51b2_533a_4e2d_7684_547d_4ee4"><span>11.5 议程缓冲区中的命令<a class="copiable-link" href="#g_t_8bae_7a0b_7f13_51b2_533a_4e2d_7684_547d_4ee4"> ¶</a></span></h3>
+<a class="index-entry-id" id="index-commands_002c-in-agenda-buffer"></a>
+<p>议程缓冲区中的条目会链接回其来源的 Org 文件或日记文件。你不能直接编辑议程缓冲区本身，但 Org 提供了用于显示并跳转到原始条目位置，以及从议程缓冲区“远程”编辑 Org 文件的命令。通过这种方式，所有信息都只存储在一处，从而消除了议程与笔记文件产生分歧的风险。
+</p>
+<p>某些命令可以通过在议程行上点击鼠标来执行。对于其他命令，光标位置（Point）需要位于目标行上。
+</p>
+<a class="anchor" id="Motion-_00281_0029"></a><h4 class="subheading" id="g_t_79fb_52a8"><span>移动<a class="copiable-link" href="#g_t_79fb_52a8"> ¶</a></span></h4>
+<a class="index-entry-id" id="index-motion-commands-in-agenda"></a>
+<dl class="table">
+<dt><a class="index-entry-id" id="index-org_002dagenda_002dnext_002dline"></a>
+<a id="index-n-1"></a><span><kbd class="kbd">n</kbd> (<code class="code">org-agenda-next-line</code>)<a class="copiable-link" href="#index-n-1"> ¶</a></span></dt>
+<dd><p>下一行（与 <kbd class="kbd"><kbd class="key">DOWN</kbd></kbd> 和 <kbd class="kbd">C-n</kbd> 相同）。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dagenda_002dprevious_002dline"></a>
+<a id="index-p-1"></a><span><kbd class="kbd">p</kbd> (<code class="code">org-agenda-previous-line</code>)<a class="copiable-link" href="#index-p-1"> ¶</a></span></dt>
+<dd><p>上一行（与 <kbd class="kbd"><kbd class="key">UP</kbd></kbd> 和 <kbd class="kbd">C-p</kbd> 相同）。
+</p></dd>
+</dl>
+<a class="anchor" id="View_002fGo-to-Org-file"></a><h4 class="subheading" id="g_t_67e5_770b_002f_8df3_8f6c_5230-Org-_6587_4ef6"><span>查看/跳转到 Org 文件<a class="copiable-link" href="#g_t_67e5_770b_002f_8df3_8f6c_5230-Org-_6587_4ef6"> ¶</a></span></h4>
+<a class="index-entry-id" id="index-view-file-commands-in-agenda"></a>
+<dl class="table">
+<dt><a class="index-entry-id" id="index-mouse_002d3-1"></a>
+<a class="index-entry-id" id="index-org_002dagenda_002dshow_002dand_002dscroll_002dup"></a>
+<a id="index-SPC-1"></a><span><kbd class="kbd"><kbd class="key">SPC</kbd></kbd> 或 <kbd class="kbd">mouse-3</kbd> (<code class="code">org-agenda-show-and-scroll-up</code>)<a class="copiable-link" href="#index-SPC-1"> ¶</a></span></dt>
+<dd><p>在另一个窗口中显示该项目的原始位置。带有前缀参数时，确保抽屉保持折叠状态。
+</p>
+</dd>
+<dt><a id="index-org_002dagenda_002drecenter"></a><span><kbd class="kbd">L</kbd> (<code class="code">org-agenda-recenter</code>)<a class="copiable-link" href="#index-org_002dagenda_002drecenter"> ¶</a></span></dt>
+<dd><p>显示原始位置并将该窗口重新居中。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-mouse_002d2-1"></a>
+<a class="index-entry-id" id="index-org_002dagenda_002dgoto"></a>
+<a id="index-TAB-6"></a><span><kbd class="kbd"><kbd class="key">TAB</kbd></kbd> 或 <kbd class="kbd">mouse-2</kbd> (<code class="code">org-agenda-goto</code>)<a class="copiable-link" href="#index-TAB-6"> ¶</a></span></dt>
+<dd><p>在另一个窗口中跳转到该项目的原始位置。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dagenda_002dswitch_002dto"></a>
+<a id="index-RET-4"></a><span><kbd class="kbd"><kbd class="key">RET</kbd></kbd> (<code class="code">org-agenda-switch-to</code>)<a class="copiable-link" href="#index-RET-4"> ¶</a></span></dt>
+<dd><p>跳转到该项目的原始位置并删除其他窗口。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dagenda_002dfollow_002dmode"></a>
+<a class="index-entry-id" id="index-org_002dagenda_002dstart_002dwith_002dfollow_002dmode"></a>
+<a id="index-F"></a><span><kbd class="kbd">F</kbd> (<code class="code">org-agenda-follow-mode</code>)<a class="copiable-link" href="#index-F"> ¶</a></span></dt>
+<dd><p>切换跟随模式（Follow mode）。在跟随模式下，当你在议程缓冲区中移动光标位置（Point）时，另一个窗口总是显示 Org 文件中的对应位置。新议程缓冲区中此模式的初始设置可以通过变量 <code class="code">org-agenda-start-with-follow-mode</code> 进行设置。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dagenda_002dtree_002dto_002dindirect_002dbuffer"></a>
+<a id="index-C_002dc-C_002dx-b-1"></a><span><kbd class="kbd">C-c C-x b</kbd> (<code class="code">org-agenda-tree-to-indirect-buffer</code>)<a class="copiable-link" href="#index-C_002dc-C_002dx-b-1"> ¶</a></span></dt>
+<dd><p>在一个间接缓冲区中显示当前项目的完整子树。带有数字前缀参数 N 时，向上跳转到第 N 级，然后提取该子树。如果 N 为负数，则向上跳转相应的层级数。带有 <kbd class="kbd">C-u</kbd> 前缀时，不移除之前使用的间接缓冲区。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dagenda_002dopen_002dlink"></a>
+<a id="index-C_002dc-C_002do-2"></a><span><kbd class="kbd">C-c C-o</kbd> (<code class="code">org-agenda-open-link</code>)<a class="copiable-link" href="#index-C_002dc-C_002do-2"> ¶</a></span></dt>
+<dd><p>跟随条目中的链接。这会提供所引用 Org 节点所属文本中所有链接的选项列表。如果只有一个链接，则不经选择提示直接打开它。
+</p></dd>
+</dl>
+<a class="anchor" id="Change-display"></a><h4 class="subheading" id="g_t_66f4_6539_663e_793a"><span>更改显示<a class="copiable-link" href="#g_t_66f4_6539_663e_793a"> ¶</a></span></h4>
+<a class="index-entry-id" id="index-change-agenda-display"></a>
+<a class="index-entry-id" id="index-display-changing_002c-in-agenda"></a>
+<dl class="table">
+<dt><a id="index-A"></a><span><kbd class="kbd">A</kbd><a class="copiable-link" href="#index-A"> ¶</a></span></dt>
+<dd><p>交互式选择另一个议程视图并将其追加到当前视图。
+</p>
+</dd>
+<dt><a id="index-o"></a><span><kbd class="kbd">o</kbd><a class="copiable-link" href="#index-o"> ¶</a></span></dt>
+<dd><p>删除其他窗口。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-d"></a>
+<a class="index-entry-id" id="index-org_002dagenda_002dday_002dview"></a>
+<a id="index-v-d"></a><span><kbd class="kbd">v d</kbd> 或简写为 <kbd class="kbd">d</kbd> (<code class="code">org-agenda-day-view</code>)<a class="copiable-link" href="#index-v-d"> ¶</a></span></dt>
+<dd><p>切换到日视图。切换到日视图后，此设置将成为后续议程刷新的默认视图。可以使用数字前缀参数直接跳转到一年中的特定某一天。例如，<kbd class="kbd">32 d</kbd> 会跳转到 2 月 1 日。设置日视图时，也可以在前缀参数中编码年份。例如，<kbd class="kbd">200712 d</kbd> 会跳转到 2007 年 1 月 12 日。如果此类年份指定只有一位或两位数字，它会被扩展为未来 30 年或过去 69 年中的某一年。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-w"></a>
+<a class="index-entry-id" id="index-org_002dagenda_002dweek_002dview"></a>
+<a id="index-v-w"></a><span><kbd class="kbd">v w</kbd> 或简写为 <kbd class="kbd">w</kbd> (<code class="code">org-agenda-week-view</code>)<a class="copiable-link" href="#index-v-w"> ¶</a></span></dt>
+<dd><p>切换到周视图。切换周视图后，此设置将成为后续议程刷新的默认视图。可以使用数字前缀参数直接跳转到 ISO 周的特定某一周。例如 <kbd class="kbd">9 w</kbd> 跳转到 ISO 第 9 周。设置周视图时，也可以在前缀参数中编码年份。例如，<kbd class="kbd">200712 w</kbd> 会跳转到 2007 年第 12 周。如果此类年份指定只有一位或两位数字，它会被扩展为未来 30 年或过去 69 年中的某一年。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dagenda_002dmonth_002dview"></a>
+<a id="index-v-m"></a><span><kbd class="kbd">v m</kbd> (<code class="code">org-agenda-month-view</code>)<a class="copiable-link" href="#index-v-m"> ¶</a></span></dt>
+<dd><p>切换到月视图。由于生成月视图较慢，它们不会成为后续议程刷新的默认视图。可以使用数字前缀参数直接跳转到某个月的特定日期。设置月视图时，也可以在前缀参数中编码年份。例如，<kbd class="kbd">200712 m</kbd> 会跳转到 2007 年 12 月。如果此类年份指定只有一位或两位数字，它会被扩展为未来 30 年或过去 69 年中的某一年。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dagenda_002dyear_002dview"></a>
+<a id="index-v-y"></a><span><kbd class="kbd">v y</kbd> (<code class="code">org-agenda-year-view</code>)<a class="copiable-link" href="#index-v-y"> ¶</a></span></dt>
+<dd><p>切换到年视图。由于生成年视图较慢，它们不会成为后续议程刷新的默认视图。可以使用数字前缀参数直接跳转到一年中的特定某一天。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dagenda_002dreset_002dview"></a>
+<a class="index-entry-id" id="index-org_002dagenda_002dspan-1"></a>
+<a id="index-v-SPC"></a><span><kbd class="kbd">v <kbd class="key">SPC</kbd></kbd> (<code class="code">org-agenda-reset-view</code>)<a class="copiable-link" href="#index-v-SPC"> ¶</a></span></dt>
+<dd><p>将当前视图重置为 <code class="code">org-agenda-span</code>。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dagenda_002dlater"></a>
+<a id="index-f"></a><span><kbd class="kbd">f</kbd> (<code class="code">org-agenda-later</code>)<a class="copiable-link" href="#index-f"> ¶</a></span></dt>
+<dd><p>在时间上向前移动，以显示紧接当前时间跨度的下一段跨度。例如，如果当前显示涵盖一周，则切换到下一周。带有前缀参数时，重复相应次数。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dagenda_002dearlier"></a>
+<a id="index-b"></a><span><kbd class="kbd">b</kbd> (<code class="code">org-agenda-earlier</code>)<a class="copiable-link" href="#index-b"> ¶</a></span></dt>
+<dd><p>在时间上向后移动，以显示更早的日期。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dagenda_002dgoto_002dtoday"></a>
+<a id="index-_002e-1"></a><span><kbd class="kbd">.</kbd> (<code class="code">org-agenda-goto-today</code>)<a class="copiable-link" href="#index-_002e-1"> ¶</a></span></dt>
+<dd><p>跳转到今天。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dagenda_002dgoto_002ddate"></a>
+<a id="index-j"></a><span><kbd class="kbd">j</kbd> (<code class="code">org-agenda-goto-date</code>)<a class="copiable-link" href="#index-j"> ¶</a></span></dt>
+<dd><p>提示输入一个日期并跳转到该日期。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dagenda_002dclock_002dgoto"></a>
+<a id="index-J"></a><span><kbd class="kbd">J</kbd> (<code class="code">org-agenda-clock-goto</code>)<a class="copiable-link" href="#index-J"> ¶</a></span></dt>
+<dd><p>跳转到 <em class="emph">议程缓冲区中</em> 当前正在计时的任务。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dagenda_002dtoggle_002ddiary"></a>
+<a id="index-D"></a><span><kbd class="kbd">D</kbd> (<code class="code">org-agenda-toggle-diary</code>)<a class="copiable-link" href="#index-D"> ¶</a></span></dt>
+<dd><p>切换是否包含日记条目。参见 <a class="ref" href="Weekly_002fdaily-agenda.html">每周/每日议程</a>。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-l"></a>
+<a class="index-entry-id" id="index-v-L"></a>
+<a class="index-entry-id" id="index-org_002dagenda_002dlog_002dmode"></a>
+<a class="index-entry-id" id="index-org_002dlog_002ddone-1"></a>
+<a class="index-entry-id" id="index-org_002dagenda_002dlog_002dmode_002ditems"></a>
+<a id="index-v-l"></a><span><kbd class="kbd">v l</kbd> 或 <kbd class="kbd">v L</kbd> 或简写为 <kbd class="kbd">l</kbd> (<code class="code">org-agenda-log-mode</code>)<a class="copiable-link" href="#index-v-l"> ¶</a></span></dt>
+<dd><p>切换日志簿模式（Logbook mode）。在日志簿模式下，开启记录时标记为完成的条目（参见变量 <code class="code">org-log-done</code>）会显示在议程中，当天曾进行过计时的条目也会一并显示。你可以使用变量 <code class="code">org-agenda-log-mode-items</code> 配置日志模式下应包含的条目类型。使用 <kbd class="kbd">C-u</kbd> 前缀参数调用时，显示所有可能的日志簿条目，包括状态变更。使用两个前缀参数 <kbd class="kbd">C-u C-u</kbd> 调用时，仅显示记录信息，不显示其他内容。<kbd class="kbd">v L</kbd> 等价于 <kbd class="kbd">C-u v l</kbd>。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-_005b"></a>
+<a class="index-entry-id" id="index-org_002dagenda_002dmanipulate_002dquery_002dadd"></a>
+<a id="index-v-_005b"></a><span><kbd class="kbd">v [</kbd> 或简写为 <kbd class="kbd">[</kbd> (<code class="code">org-agenda-manipulate-query-add</code>)<a class="copiable-link" href="#index-v-_005b"> ¶</a></span></dt>
+<dd><p>将非活动时间戳包含到当前视图中。仅适用于周/日议程。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dagenda_002darchives_002dmode"></a>
+<a class="index-entry-id" id="index-org_002dagenda_002dstart_002dwith_002darchives_002dmode"></a>
+<a id="index-v-a"></a><span><kbd class="kbd">v a</kbd> (<code class="code">org-agenda-archives-mode</code>)<a class="copiable-link" href="#index-v-a"> ¶</a></span></dt>
+<dd><p>切换归档模式。在归档模式下，生成议程时也会扫描已归档的树（参见 <a class="ref" href="Internal-archiving.html">内部归档</a>）。要退出归档模式，再次按 <kbd class="kbd">v a</kbd>。新议程缓冲区中此模式的初始设置可以通过变量 <code class="code">org-agenda-start-with-archives-mode</code> 进行设置，该变量可设置与 <code class="code">org-agenda-archives-mode</code> 相同的值。
+</p>
+</dd>
+<dt><a id="index-v-A"></a><span><kbd class="kbd">v A</kbd><a class="copiable-link" href="#index-v-A"> ¶</a></span></dt>
+<dd><p>切换归档模式。同时包含所有归档文件。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-R"></a>
+<a class="index-entry-id" id="index-org_002dagenda_002dclockreport_002dmode"></a>
+<a class="index-entry-id" id="index-org_002dagenda_002dstart_002dwith_002dclockreport_002dmode"></a>
+<a class="index-entry-id" id="index-org_002dclock_002dreport_002dinclude_002dclocking_002dtask"></a>
+<a id="index-v-R"></a><span><kbd class="kbd">v R</kbd> 或简写为 <kbd class="kbd">R</kbd> (<code class="code">org-agenda-clockreport-mode</code>)<a class="copiable-link" href="#index-v-R"> ¶</a></span></dt>
+<dd><p>切换计时报告模式（Clockreport mode）。在计时报告模式下，日/周议程总是显示一张表格，列出当前议程视图所涵盖时间跨度和文件范围内的已计时时间。新议程缓冲区中此模式的初始设置可以通过变量 <code class="code">org-agenda-start-with-clockreport-mode</code> 进行设置。在切换此模式时使用前缀参数（即 <kbd class="kbd">C-u R</kbd>），计时表将不显示被议程过滤隐藏的条目的贡献<a class="footnote" href="#FOOT100" id="DOCF100"><sup>100</sup></a>。另见变量 <code class="code">org-clock-report-include-clocking-task</code> 和 <code class="code">org-agenda-clock-report-header</code>。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dagenda_002dclock_002dconsistency_002dchecks"></a>
+<a id="index-v-c"></a><span><kbd class="kbd">v c</kbd><a class="copiable-link" href="#index-v-c"> ¶</a></span></dt>
+<dd><p>显示当前议程范围内重叠的计时条目、计时空隙以及其他计时问题。随后你可以访问相应的计时行并手动修复。关于如何自定义计时问题的判定标准，参见变量 <code class="code">org-agenda-clock-consistency-checks</code>。要返回正常的议程显示，按 <kbd class="kbd">l</kbd> 退出日志簿模式。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-E"></a>
+<a class="index-entry-id" id="index-org_002dagenda_002dentry_002dtext_002dmode"></a>
+<a class="index-entry-id" id="index-org_002dagenda_002dstart_002dwith_002dentry_002dtext_002dmode"></a>
+<a class="index-entry-id" id="index-org_002dagenda_002dentry_002dtext_002dmaxlines"></a>
+<a id="index-v-E"></a><span><kbd class="kbd">v E</kbd> 或简写为 <kbd class="kbd">E</kbd> (<code class="code">org-agenda-entry-text-mode</code>)<a class="copiable-link" href="#index-v-E"> ¶</a></span></dt>
+<dd><p>切换条目正文模式。在条目正文模式下，议程行下方会显示该议程行所引用 Org 标题下的若干行正文。最大行数由变量 <code class="code">org-agenda-entry-text-maxlines</code> 指定。使用数字前缀参数调用此命令会临时将该行数修改为前缀值。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dagenda_002duse_002dtime_002dgrid-1"></a>
+<a class="index-entry-id" id="index-org_002dagenda_002dtime_002dgrid-1"></a>
+<a id="index-G"></a><span><kbd class="kbd">G</kbd> (<code class="code">org-agenda-toggle-time-grid</code>)<a class="copiable-link" href="#index-G"> ¶</a></span></dt>
+<dd><p>打开或关闭时间网格。另见变量 <code class="code">org-agenda-use-time-grid</code> 和 <code class="code">org-agenda-time-grid</code>。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-g-1"></a>
+<a class="index-entry-id" id="index-org_002dagenda_002dredo"></a>
+<a id="index-r-2"></a><span><kbd class="kbd">r</kbd> (<code class="code">org-agenda-redo</code>), <kbd class="kbd">g</kbd><a class="copiable-link" href="#index-r-2"> ¶</a></span></dt>
+<dd><p>重新生成议程缓冲区，例如用于反映使用 <kbd class="kbd">S-<kbd class="key">LEFT</kbd></kbd> 和 <kbd class="kbd">S-<kbd class="key">RIGHT</kbd></kbd> 修改项目时间戳后的变化。当缓冲区为全局 TODO 列表时，前缀参数会被解释为针对特定 TODO 关键字创建选择性列表。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dsave_002dall_002dorg_002dbuffers"></a>
+<a class="index-entry-id" id="index-s-1"></a>
+<a id="index-C_002dx-C_002ds-1"></a><span><kbd class="kbd">C-x C-s</kbd> 或简写为 <kbd class="kbd">s</kbd> (<code class="code">org-save-all-org-buffers</code>)<a class="copiable-link" href="#index-C_002dx-C_002ds-1"> ¶</a></span></dt>
+<dd><p>保存当前 Emacs 会话中的所有 Org 缓冲区，以及各 ID 的位置。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dagenda_002dcolumns"></a>
+<a class="index-entry-id" id="index-org_002dcolumns_002ddefault_002dformat-2"></a>
+<a id="index-C_002dc-C_002dx-C_002dc-1"></a><span><kbd class="kbd">C-c C-x C-c</kbd> (<code class="code">org-agenda-columns</code>)<a class="copiable-link" href="#index-C_002dc-C_002dx-C_002dc-1"> ¶</a></span></dt>
+<dd><p>在议程缓冲区中调用列视图（参见 <a class="ref" href="Column-View.html">列视图</a>）。列视图格式取自光标位置（Point）处的条目；如果光标位置（Point）处没有条目，则取自议程视图中的第一个条目。因此，该条目在原始缓冲区中所使用的格式（来自属性、‘<samp class="samp">COLUMNS</samp>’ 关键字或默认变量 <code class="code">org-columns-default-format</code>）都会在议程中被采用。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dagenda_002dremove_002drestriction_002dlock-2"></a>
+<a id="index-C_002dc-C_002dx-_003e-1"></a><span><kbd class="kbd">C-c C-x &gt;</kbd> (<code class="code">org-agenda-remove-restriction-lock</code>)<a class="copiable-link" href="#index-C_002dc-C_002dx-_003e-1"> ¶</a></span></dt>
+<dd><p>如果议程当前被限制在某个文件或子树上，移除该议程限制锁（参见 <a class="ref" href="Agenda-Files.html">议程文件</a>）。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dagenda_002ddrag_002dline_002dbackward"></a>
+<a id="index-M_002dUP-5"></a><span><kbd class="kbd">M-<kbd class="key">UP</kbd></kbd> (<code class="code">org-agenda-drag-line-backward</code>)<a class="copiable-link" href="#index-M_002dUP-5"> ¶</a></span></dt>
+<dd><p>将光标位置（Point）所在行向后（向上）拖动一行。带有数字前缀参数时，向后拖动相应的行数。
+</p>
+<p>移动议程行在议程刷新后不会保留，也不会修改相关的 Org 文件。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dagenda_002ddrag_002dline_002dforward"></a>
+<a id="index-M_002dDOWN-5"></a><span><kbd class="kbd">M-<kbd class="key">DOWN</kbd></kbd> (<code class="code">org-agenda-drag-line-forward</code>)<a class="copiable-link" href="#index-M_002dDOWN-5"> ¶</a></span></dt>
+<dd><p>将光标位置（Point）所在行向前（向下）拖动一行。带有数字前缀参数时，向前拖动相应的行数。
+</p></dd>
+</dl>
+<a class="anchor" id="Remote-editing"></a><h4 class="subheading" id="g_t_8fdc_7a0b_7f16_8f91"><span>远程编辑<a class="copiable-link" href="#g_t_8fdc_7a0b_7f16_8f91"> ¶</a></span></h4>
+<a class="index-entry-id" id="index-remote-editing_002c-from-agenda"></a>
+<dl class="table">
+<dt><kbd class="kbd">0--9</kbd></dt>
+<dd><p>数字参数。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dagenda_002dundo"></a>
+<a class="index-entry-id" id="index-undoing-remote_002dediting-events"></a>
+<a class="index-entry-id" id="index-remote-editing_002c-undo"></a>
+<a id="index-C_002d_005f"></a><span><kbd class="kbd">C-_</kbd> (<code class="code">org-agenda-undo</code>)<a class="copiable-link" href="#index-C_002d_005f"> ¶</a></span></dt>
+<dd><p>撤销由远程编辑命令引起的变更。该变更会同时在议程缓冲区和远程缓冲区中被撤销。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dagenda_002dtodo"></a>
+<a id="index-t"></a><span><kbd class="kbd">t</kbd> (<code class="code">org-agenda-todo</code>)<a class="copiable-link" href="#index-t"> ¶</a></span></dt>
+<dd><p>同时在议程和原始 Org 文件中更改项目的 TODO 状态。前缀参数会传递给 <code class="code">org-todo</code> 命令，因此例如 <kbd class="kbd">C-u</kbd> 前缀参数会触发记录一条备注以说明状态变更。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dagenda_002dtodo_002dnextset"></a>
+<a id="index-C_002dS_002dRIGHT-1"></a><span><kbd class="kbd">C-S-<kbd class="key">RIGHT</kbd></kbd> (<code class="code">org-agenda-todo-nextset</code>)<a class="copiable-link" href="#index-C_002dS_002dRIGHT-1"> ¶</a></span></dt>
+<dd><p>切换到下一组 TODO 关键字。
+</p>
+</dd>
+<dt><a id="index-C_002dS_002dLEFT-1"></a><span><kbd class="kbd">C-S-<kbd class="key">LEFT</kbd></kbd>, <code class="code">org-agenda-todo-previousset</code><a class="copiable-link" href="#index-C_002dS_002dLEFT-1"> ¶</a></span></dt>
+<dd><p>切换到上一组 TODO 关键字。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dagenda_002dkill"></a>
+<a class="index-entry-id" id="index-org_002dagenda_002dconfirm_002dkill"></a>
+<a id="index-C_002dk"></a><span><kbd class="kbd">C-k</kbd> (<code class="code">org-agenda-kill</code>)<a class="copiable-link" href="#index-C_002dk"> ¶</a></span></dt>
+<dd><p>在原始 Org 文件中删除当前议程项目及其所属的整个子树。如果要远程删除的文本超过一行，该删除操作需要用户确认。参见变量 <code class="code">org-agenda-confirm-kill</code>。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dagenda_002drefile"></a>
+<a id="index-C_002dc-C_002dw-2"></a><span><kbd class="kbd">C-c C-w</kbd> (<code class="code">org-agenda-refile</code>)<a class="copiable-link" href="#index-C_002dc-C_002dw-2"> ¶</a></span></dt>
+<dd><p>归类（Refile）光标位置（Point）处的条目。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-a-1"></a>
+<a class="index-entry-id" id="index-org_002dagenda_002darchive_002ddefault_002dwith_002dconfirmation"></a>
+<a class="index-entry-id" id="index-org_002darchive_002ddefault_002dcommand-1"></a>
+<a id="index-C_002dc-C_002dx-C_002da-1"></a><span><kbd class="kbd">C-c C-x C-a</kbd> 或简写为 <kbd class="kbd">a</kbd> (<code class="code">org-agenda-archive-default-with-confirmation</code>)<a class="copiable-link" href="#index-C_002dc-C_002dx-C_002da-1"> ¶</a></span></dt>
+<dd><p>使用 <code class="code">org-archive-default-command</code> 中设置的默认归档命令归档光标位置（Point）处条目对应的子树。使用 <kbd class="kbd">a</kbd> 键时需要确认。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dagenda_002dtoggle_002darchive_002dtag"></a>
+<a id="index-C_002dc-C_002dx-a-1"></a><span><kbd class="kbd">C-c C-x a</kbd> (<code class="code">org-agenda-toggle-archive-tag</code>)<a class="copiable-link" href="#index-C_002dc-C_002dx-a-1"> ¶</a></span></dt>
+<dd><p>切换当前标题的归档标签（参见 <a class="ref" href="Internal-archiving.html">内部归档</a>）。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dagenda_002darchive_002dto_002darchive_002dsibling"></a>
+<a id="index-C_002dc-C_002dx-A-1"></a><span><kbd class="kbd">C-c C-x A</kbd> (<code class="code">org-agenda-archive-to-archive-sibling</code>)<a class="copiable-link" href="#index-C_002dc-C_002dx-A-1"> ¶</a></span></dt>
+<dd><p>将当前条目对应的子树移动到其 <em class="emph">归档兄弟节点</em>。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-_0024"></a>
+<a class="index-entry-id" id="index-org_002dagenda_002darchive"></a>
+<a id="index-C_002dc-C_002dx-C_002ds-1"></a><span><kbd class="kbd">C-c C-x C-s</kbd> 或简写为 <kbd class="kbd">$</kbd> (<code class="code">org-agenda-archive</code>)<a class="copiable-link" href="#index-C_002dc-C_002dx-C_002ds-1"> ¶</a></span></dt>
+<dd><p>归档当前标题对应的子树。这意味着该条目将被移动到所配置的归档位置，通常会是另一个文件。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dagenda_002dshow_002dtags"></a>
+<a class="index-entry-id" id="index-org_002dagenda_002dshow_002dinherited_002dtags"></a>
+<a id="index-T"></a><span><kbd class="kbd">T</kbd> (<code class="code">org-agenda-show-tags</code>)<a class="copiable-link" href="#index-T"> ¶</a></span></dt>
+<dd><p>显示与当前项目关联的所有标签。如果你关闭了 <code class="code">org-agenda-show-inherited-tags</code>，但偶尔仍想查看某个标题的所有标签，这会很有用。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dagenda_002dset_002dtags"></a>
+<a id="index-_003a"></a><span><kbd class="kbd">:</kbd> (<code class="code">org-agenda-set-tags</code>)<a class="copiable-link" href="#index-_003a"> ¶</a></span></dt>
+<dd><p>为当前标题设置标签。如果议程中有激活的选区（Region），则更改选区内所有标题的标签。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dagenda_002dpriority"></a>
+<a id="index-_002c"></a><span><kbd class="kbd">,</kbd> (<code class="code">org-agenda-priority</code>)<a class="copiable-link" href="#index-_002c"> ¶</a></span></dt>
+<dd><p>设置当前项目的优先级。Org 模式会提示输入优先级字符。如果你回复 <kbd class="kbd"><kbd class="key">SPC</kbd></kbd>，则会从条目中移除优先级标记。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-S_002dUP-6"></a>
+<a class="index-entry-id" id="index-org_002dagenda_002dpriority_002dup"></a>
+<a id="index-_002b"></a><span><kbd class="kbd">+</kbd> 或 <kbd class="kbd">S-<kbd class="key">UP</kbd></kbd> (<code class="code">org-agenda-priority-up</code>)<a class="copiable-link" href="#index-_002b"> ¶</a></span></dt>
+<dd><p>提高当前项目的优先级。优先级会在原始缓冲区中更改，但议程不会重新排序。为此请使用 <kbd class="kbd">r</kbd> 键。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-S_002dDOWN-6"></a>
+<a class="index-entry-id" id="index-org_002dagenda_002dpriority_002ddown"></a>
+<a id="index-_002d"></a><span><kbd class="kbd">-</kbd> 或 <kbd class="kbd">S-<kbd class="key">DOWN</kbd></kbd> (<code class="code">org-agenda-priority-down</code>)<a class="copiable-link" href="#index-_002d"> ¶</a></span></dt>
+<dd><p>降低当前项目的优先级。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-C_002dc-C_002dx-e-1"></a>
+<a class="index-entry-id" id="index-org_002dagenda_002dset_002deffort"></a>
+<a id="index-e-1"></a><span><kbd class="kbd">C-c C-x e</kbd> 或简写为 <kbd class="kbd">e</kbd> (<code class="code">org-agenda-set-effort</code>)<a class="copiable-link" href="#index-e-1"> ¶</a></span></dt>
+<dd><p>设置当前项目的 ‘<samp class="samp">Effort</samp>’ 属性（工作量预估）。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-C_002dc-C_002dz-1"></a>
+<a class="index-entry-id" id="index-org_002dagenda_002dadd_002dnote"></a>
+<a class="index-entry-id" id="index-org_002dlog_002dinto_002ddrawer-1"></a>
+<a id="index-z"></a><span><kbd class="kbd">C-c C-z</kbd> 或简写为 <kbd class="kbd">z</kbd> (<code class="code">org-agenda-add-note</code>)<a class="copiable-link" href="#index-z"> ¶</a></span></dt>
+<dd><p>为条目添加一条备注。该备注会被记录下来，并归档到存放状态变更备注的同一位置。根据 <code class="code">org-log-into-drawer</code> 的设置，它可能会放在抽屉内。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dattach-1"></a>
+<a id="index-C_002dc-C_002da-1"></a><span><kbd class="kbd">C-c C-a</kbd> (<code class="code">org-attach</code>)<a class="copiable-link" href="#index-C_002dc-C_002da-1"> ¶</a></span></dt>
+<dd><p>所有与附件相关命令的调度器。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dagenda_002dschedule"></a>
+<a id="index-C_002dc-C_002ds-1"></a><span><kbd class="kbd">C-c C-s</kbd> (<code class="code">org-agenda-schedule</code>)<a class="copiable-link" href="#index-C_002dc-C_002ds-1"> ¶</a></span></dt>
+<dd><p>为该项目安排计划时间（SCHEDULED）。带有前缀参数时，移除计划时间戳。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dagenda_002ddeadline"></a>
+<a id="index-C_002dc-C_002dd-1"></a><span><kbd class="kbd">C-c C-d</kbd> (<code class="code">org-agenda-deadline</code>)<a class="copiable-link" href="#index-C_002dc-C_002dd-1"> ¶</a></span></dt>
+<dd><p>为该项目设置截止时间（DEADLINE）。带有前缀参数时，移除截止时间。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dagenda_002ddo_002ddate_002dlater"></a>
+<a id="index-S_002dRIGHT-10"></a><span><kbd class="kbd">S-<kbd class="key">RIGHT</kbd></kbd> (<code class="code">org-agenda-do-date-later</code>)<a class="copiable-link" href="#index-S_002dRIGHT-10"> ¶</a></span></dt>
+<dd><p>将与当前行关联的时间戳向未来推迟一天。如果日期在过去，首次调用此命令会将其移动到今天。带有数字前缀参数时，推迟相应的天数。例如，<kbd class="kbd">3 6 5 S-<kbd class="key">RIGHT</kbd></kbd> 会将其推迟一年。带有 <kbd class="kbd">C-u</kbd> 前缀时，将时间推迟一小时。如果你紧接着重复该命令，即使不带前缀参数也会继续按小时修改。带有双重 <kbd class="kbd">C-u C-u</kbd> 前缀时，按同样方式修改分钟。时间戳会在原始 Org 文件中被修改，但更改不会直接反映在议程缓冲区中。使用 <kbd class="kbd">r</kbd> 或 <kbd class="kbd">g</kbd> 来更新缓冲区。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dagenda_002ddo_002ddate_002dearlier"></a>
+<a id="index-S_002dLEFT-10"></a><span><kbd class="kbd">S-<kbd class="key">LEFT</kbd></kbd> (<code class="code">org-agenda-do-date-earlier</code>)<a class="copiable-link" href="#index-S_002dLEFT-10"> ¶</a></span></dt>
+<dd><p>将与当前行关联的时间戳向过去提前一天。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dagenda_002ddate_002dprompt"></a>
+<a id="index-_003e-2"></a><span><kbd class="kbd">&gt;</kbd> (<code class="code">org-agenda-date-prompt</code>)<a class="copiable-link" href="#index-_003e-2"> ¶</a></span></dt>
+<dd><p>更改与当前行关联的时间戳。之所以选择 <kbd class="kbd">&gt;</kbd> 键，是因为它在我的键盘上与 <kbd class="kbd">S-.</kbd> 相同。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dagenda_002dclock_002din"></a>
+<a id="index-I"></a><span><kbd class="kbd">I</kbd> (<code class="code">org-agenda-clock-in</code>)<a class="copiable-link" href="#index-I"> ¶</a></span></dt>
+<dd><p>对当前项目开始计时。如果已有计时正在运行，会先停止该计时。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dagenda_002dclock_002dout"></a>
+<a id="index-O"></a><span><kbd class="kbd">O</kbd> (<code class="code">org-agenda-clock-out</code>)<a class="copiable-link" href="#index-O"> ¶</a></span></dt>
+<dd><p>停止之前开始的计时。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dagenda_002dclock_002dcancel"></a>
+<a id="index-X"></a><span><kbd class="kbd">X</kbd> (<code class="code">org-agenda-clock-cancel</code>)<a class="copiable-link" href="#index-X"> ¶</a></span></dt>
+<dd><p>取消当前正在运行的计时。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dagenda_002dclock_002dgoto-1"></a>
+<a id="index-J-1"></a><span><kbd class="kbd">J</kbd> (<code class="code">org-agenda-clock-goto</code>)<a class="copiable-link" href="#index-J-1"> ¶</a></span></dt>
+<dd><p>在另一个窗口中跳转到正在运行的计时。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dagenda_002dcapture"></a>
+<a class="index-entry-id" id="index-capturing_002c-from-agenda"></a>
+<a class="index-entry-id" id="index-org_002dcapture_002duse_002dagenda_002ddate"></a>
+<a id="index-k-1"></a><span><kbd class="kbd">k</kbd> (<code class="code">org-agenda-capture</code>)<a class="copiable-link" href="#index-k-1"> ¶</a></span></dt>
+<dd><p>与 <code class="code">org-capture</code> 类似，但使用光标位置（Point）处的日期作为捕获模板的默认日期。要使这成为 <code class="code">org-capture</code> 的默认行为，参见 <code class="code">org-capture-use-agenda-date</code>。
+</p></dd>
+</dl>
+<a class="anchor" id="Bulk-remote-editing-selected-entries"></a><h4 class="subheading" id="g_t_6279_91cf_8fdc_7a0b_7f16_8f91_9009_5b9a_6761_76ee"><span>批量远程编辑选定条目<a class="copiable-link" href="#g_t_6279_91cf_8fdc_7a0b_7f16_8f91_9009_5b9a_6761_76ee"> ¶</a></span></h4>
+<a class="index-entry-id" id="index-remote-editing_002c-bulk_002c-from-agenda"></a>
+<a class="index-entry-id" id="index-org_002dagenda_002dbulk_002dcustom_002dfunctions"></a>
+<dl class="table">
+<dt><a class="index-entry-id" id="index-org_002dagenda_002dbulk_002dmark"></a>
+<a id="index-m"></a><span><kbd class="kbd">m</kbd> (<code class="code">org-agenda-bulk-mark</code>)<a class="copiable-link" href="#index-m"> ¶</a></span></dt>
+<dd>
+<p>标记光标位置（Point）处的条目以进行批量操作。如果议程中有激活的选区（Region），则标记该选区内的条目。带有数字前缀参数时，连续标记相应数量的条目。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dagenda_002dbulk_002dmark_002dall"></a>
+<a id="index-_002a"></a><span><kbd class="kbd">*</kbd> (<code class="code">org-agenda-bulk-mark-all</code>)<a class="copiable-link" href="#index-_002a"> ¶</a></span></dt>
+<dd>
+<p>标记所有可见的议程条目以进行批量操作。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dagenda_002dbulk_002dunmark"></a>
+<a id="index-u"></a><span><kbd class="kbd">u</kbd> (<code class="code">org-agenda-bulk-unmark</code>)<a class="copiable-link" href="#index-u"> ¶</a></span></dt>
+<dd>
+<p>取消条目的批量操作标记。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dagenda_002dbulk_002dunmark_002dall"></a>
+<a id="index-U"></a><span><kbd class="kbd">U</kbd> (<code class="code">org-agenda-bulk-unmark-all</code>)<a class="copiable-link" href="#index-U"> ¶</a></span></dt>
+<dd>
+<p>取消所有已标记条目的批量操作标记。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dagenda_002dbulk_002dtoggle"></a>
+<a id="index-M_002dm"></a><span><kbd class="kbd">M-m</kbd> (<code class="code">org-agenda-bulk-toggle</code>)<a class="copiable-link" href="#index-M_002dm"> ¶</a></span></dt>
+<dd>
+<p>切换光标位置（Point）处条目的批量操作标记。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dagenda_002dbulk_002dtoggle_002dall"></a>
+<a id="index-M_002d_002a"></a><span><kbd class="kbd">M-*</kbd> (<code class="code">org-agenda-bulk-toggle-all</code>)<a class="copiable-link" href="#index-M_002d_002a"> ¶</a></span></dt>
+<dd>
+<p>切换每个条目的批量操作标记。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dagenda_002dbulk_002dmark_002dregexp"></a>
+<a id="index-_0025"></a><span><kbd class="kbd">%</kbd> (<code class="code">org-agenda-bulk-mark-regexp</code>)<a class="copiable-link" href="#index-_0025"> ¶</a></span></dt>
+<dd>
+<p>标记匹配正则表达式的条目以进行批量操作。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dagenda_002dbulk_002daction"></a>
+<a class="index-entry-id" id="index-org_002dagenda_002dbulk_002dpersistent_002dmarks"></a>
+<a id="index-B"></a><span><kbd class="kbd">B</kbd> (<code class="code">org-agenda-bulk-action</code>)<a class="copiable-link" href="#index-B"> ¶</a></span></dt>
+<dd>
+<p>批量操作：对议程中所有已标记的条目执行操作。这会提示再按一个键来选择要应用的操作。传递给 <kbd class="kbd">B</kbd> 的前缀参数会继续传递给 <kbd class="kbd">s</kbd> 和 <kbd class="kbd">d</kbd> 命令，用于批量移除这些特殊时间戳。默认情况下，标记会在批量操作后被移除。如果你希望保留它们，请将 <code class="code">org-agenda-bulk-persistent-marks</code> 设置为 <code class="code">t</code> 或在提示符处按 <kbd class="kbd">p</kbd>。
+</p>
+<dl class="table">
+<dt><kbd class="kbd">p</kbd></dt>
+<dd><p>切换持久化标记。
+</p>
+</dd>
+<dt><kbd class="kbd">$</kbd></dt>
+<dd><p>归档所有选定条目。
+</p>
+</dd>
+<dt><kbd class="kbd">A</kbd></dt>
+<dd><p>通过将条目移动到各自的归档兄弟节点来归档它们。
+</p>
+</dd>
+<dt><kbd class="kbd">t</kbd></dt>
+<dd><p>更改 TODO 状态。这会提示输入单个 TODO 关键字，并更改所有选定条目的状态，绕过阻塞并抑制记录备注——但不会抑制时间戳。
+</p>
+</dd>
+<dt><kbd class="kbd">+</kbd></dt>
+<dd><p>为所有选定条目添加一个标签。
+</p>
+</dd>
+<dt><kbd class="kbd">-</kbd></dt>
+<dd><p>从所有选定条目中移除一个标签。
+</p>
+</dd>
+<dt><kbd class="kbd">s</kbd></dt>
+<dd><p>将所有项目安排到新的计划时间（SCHEDULED）日期。要将现有的计划日期平移固定天数，请在提示符处使用以双加号开头的内容，例如 ‘<samp class="samp">++8d</samp>’ 或 ‘<samp class="samp">++2w</samp>’。
+</p>
+</dd>
+<dt><kbd class="kbd">d</kbd></dt>
+<dd><p>将截止时间（DEADLINE）设置为特定日期。
+</p>
+</dd>
+<dt><kbd class="kbd">r</kbd></dt>
+<dd><p>提示输入单个归类（Refile）目标并移动所有条目。这些条目将不再出现在议程中；刷新（<kbd class="kbd">g</kbd>）即可将其重新显示。
+</p>
+</dd>
+<dt><kbd class="kbd">S</kbd></dt>
+<dd><p>随机重新安排到未来 N 天内。会提示输入 N。带有前缀参数（<kbd class="kbd">C-u B S</kbd>）时，仅分散到工作日。
+</p>
+</dd>
+<dt><a id="index-org_002dagenda_002dbulk_002dcustom_002dfunctions-1"></a><span><kbd class="kbd">f</kbd><a class="copiable-link" href="#index-org_002dagenda_002dbulk_002dcustom_002dfunctions-1"> ¶</a></span></dt>
+<dd><p>对已标记的条目应用一个函数<a class="footnote" href="#FOOT101" id="DOCF101"><sup>101</sup></a>。例如，下面的函数将条目的 ‘<samp class="samp">CATEGORY</samp>’ 属性设置为 ‘<samp class="samp">web</samp>’。
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted">(defun set-category ()
+  (interactive "P")
+  (let ((marker (or (org-get-at-bol 'org-hd-marker)
+                    (org-agenda-error))))
+    (org-with-point-at marker
+      (org-back-to-heading t)
+      (org-set-property "CATEGORY" "web"))))
+</pre></div>
+</dd>
+</dl>
+</dd>
+</dl>
+<a class="anchor" id="Calendar-commands"></a><h4 class="subheading" id="g_t_65e5_5386_547d_4ee4"><span>日历命令<a class="copiable-link" href="#g_t_65e5_5386_547d_4ee4"> ¶</a></span></h4>
+<a class="index-entry-id" id="index-calendar-commands_002c-from-agenda"></a>
+<dl class="table">
+<dt><a class="index-entry-id" id="index-org_002dagenda_002dgoto_002dcalendar"></a>
+<a id="index-c"></a><span><kbd class="kbd">c</kbd> (<code class="code">org-agenda-goto-calendar</code>)<a class="copiable-link" href="#index-c"> ¶</a></span></dt>
+<dd><p>打开 Emacs 日历并跳转到议程中光标位置（Point）所在的日期。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dcalendar_002dgoto_002dagenda"></a>
+<a id="index-c-1"></a><span><kbd class="kbd">c</kbd> (<code class="code">org-calendar-goto-agenda</code>)<a class="copiable-link" href="#index-c-1"> ¶</a></span></dt>
+<dd><p>在日历中时，计算并显示光标位置（Point）所在日期的 Org 议程。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dagenda_002ddiary_002dentry"></a>
+<a id="index-i"></a><span><kbd class="kbd">i</kbd> (<code class="code">org-agenda-diary-entry</code>)<a class="copiable-link" href="#index-i"> ¶</a></span></dt>
+<dd>
+<a class="index-entry-id" id="index-diary-entries_002c-creating-from-agenda"></a>
+<p>使用光标位置（Point）处的日期以及（对于块级条目）标记（Mark）处的日期向日记中插入一个新条目。这会添加到 Emacs 日记文件<a class="footnote" href="#FOOT102" id="DOCF102"><sup>102</sup></a>中，方式类似于日历中的 <kbd class="kbd">i</kbd> 命令。日记文件会在另一个窗口中弹出，你可以在其中添加该条目。
+</p>
+<a class="index-entry-id" id="index-org_002dagenda_002ddiary_002dfile"></a>
+<p>如果你将 <code class="code">org-agenda-diary-file</code> 配置为指向一个 Org 文件，Org 就会改在该文件中创建条目。大多数条目会存储在一棵基于日期的大纲树中，这样以后就能轻松归档前几个月/前几年的预约。该树构建在带有 ‘<samp class="samp">DATE_TREE</samp>’ 属性的条目之下，否则则以年份作为顶级条目。Emacs 会提示你输入条目文本——如果指定了文本，条目就会直接创建在 <code class="code">org-agenda-diary-file</code> 中而无需进一步交互。如果在提示符下未输入文本而直接按 <kbd class="kbd"><kbd class="key">RET</kbd></kbd>，目标文件会在另一个窗口中显示，供你在其中完成条目编辑。另见 <kbd class="kbd">k r</kbd> 命令。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dagenda_002dphases_002dof_002dmoon"></a>
+<a id="index-M"></a><span><kbd class="kbd">M</kbd> (<code class="code">org-agenda-phases-of-moon</code>)<a class="copiable-link" href="#index-M"> ¶</a></span></dt>
+<dd><p>显示当前日期前后三个月的月相。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dagenda_002dsunrise_002dsunset"></a>
+<a id="index-S-1"></a><span><kbd class="kbd">S</kbd> (<code class="code">org-agenda-sunrise-sunset</code>)<a class="copiable-link" href="#index-S-1"> ¶</a></span></dt>
+<dd><p>显示日出和日落时间。必须通过日历变量设置地理位置，参见 Emacs 日历的文档。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dagenda_002dconvert_002ddate"></a>
+<a id="index-C-1"></a><span><kbd class="kbd">C</kbd> (<code class="code">org-agenda-convert-date</code>)<a class="copiable-link" href="#index-C-1"> ¶</a></span></dt>
+<dd><p>将光标位置（Point）处的日期转换为许多其他文化及历史历法。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dagenda_002dholidays"></a>
+<a id="index-H"></a><span><kbd class="kbd">H</kbd> (<code class="code">org-agenda-holidays</code>)<a class="copiable-link" href="#index-H"> ¶</a></span></dt>
+<dd><p>显示光标位置（Point）日期前后三个月的节假日。
+</p></dd>
+</dl>
+<a class="anchor" id="Quit-and-exit"></a><h4 class="subheading" id="g_t_9000_51fa_4e0e_79bb_5f00"><span>退出与离开<a class="copiable-link" href="#g_t_9000_51fa_4e0e_79bb_5f00"> ¶</a></span></h4>
+<dl class="table">
+<dt><a class="index-entry-id" id="index-org_002dagenda_002dquit"></a>
+<a id="index-q-2"></a><span><kbd class="kbd">q</kbd> (<code class="code">org-agenda-quit</code>)<a class="copiable-link" href="#index-q-2"> ¶</a></span></dt>
+<dd>
+<p>退出议程，移除议程缓冲区。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dagenda_002dexit"></a>
+<a id="index-x"></a><span><kbd class="kbd">x</kbd> (<code class="code">org-agenda-exit</code>)<a class="copiable-link" href="#index-x"> ¶</a></span></dt>
+<dd>
+<a class="index-entry-id" id="index-agenda-files_002c-removing-buffers"></a>
+<p>离开议程，移除议程缓冲区以及 Emacs 为编译议程而加载的所有缓冲区。用户为访问 Org 文件而创建的缓冲区不会被移除。
+</p></dd>
+</dl>
+</div>
+<div class="footnotes-segment">
+<hr/>
+<h4 class="footnotes-heading">Footnotes</h4>
+<h5 class="footnote-body-heading"><a href="#DOCF100" id="FOOT100">(100)</a></h5>
+<p>此处仅遵循标签过滤，工作量过滤会被忽略。</p>
+<h5 class="footnote-body-heading"><a href="#DOCF101" id="FOOT101">(101)</a></h5>
+<p>你也可以通过 <code class="code">org-agenda-bulk-custom-functions</code> 创建持久化的自定义函数。</p>
+<h5 class="footnote-body-heading"><a href="#DOCF102" id="FOOT102">(102)</a></h5>
+<p>当设置了 <code class="code">org-agenda-include-diary</code> 时，该文件会被解析用于生成议程。</p>
+</div>
+<hr/>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a href="Custom-Agenda-Views.html">自定义议程视图</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a href="Presentation-and-Sorting.html">展示与排序</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a href="Agenda-Views.html">议程视图</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<script defer="True" src="search.js"></script></body>
+</html>

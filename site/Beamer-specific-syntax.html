@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>13.8.4 Beamer 专用语法 (Org 手册)</title>
+<meta content="Beamer specific syntax (Org 手册)" name="description"/>
+<meta content="Beamer specific syntax (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Beamer-Export.html" rel="up" title="Beamer Export"/>
+<link href="Editing-support.html" rel="next" title="Editing support"/>
+<link href="Frames-and-Blocks-in-Beamer.html" rel="prev" title="Frames and Blocks in Beamer"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Beamer-specific-syntax.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="subsection-level-extent" id="Beamer-specific-syntax">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Editing-support.html" rel="next">编辑支持</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Frames-and-Blocks-in-Beamer.html" rel="prev">Beamer 中的帧与块</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Beamer-Export.html" rel="up">Beamer 导出</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h4 class="subsection" id="Beamer-_4e13_7528_8bed_6cd5"><span>13.8.4 Beamer 专用语法<a class="copiable-link" href="#Beamer-_4e13_7528_8bed_6cd5"> ¶</a></span></h4>
+<p>由于 Org 的 Beamer 导出后端是 LaTeX 后端的扩展，因此它也能识别其他 LaTeX 专用语法——例如 ‘<samp class="samp">#+LATEX:</samp>’ 或 ‘<samp class="samp">#+ATTR_LATEX:</samp>’。详情请参见 <a class="ref" href="LaTeX-Export.html">LaTeX 导出</a>。
+</p>
+<p>Beamer 导出会将通过 ‘<samp class="samp">toc:t</samp>’ ‘<samp class="samp">OPTION</samp>’ 关键字生成的目录包裹在 ‘<samp class="samp">frame</samp>’ 环境中。而通过 ‘<samp class="samp">TOC</samp>’ 关键字生成的目录则不会被 Beamer 导出包裹（参见 <a class="ref" href="Table-of-Contents.html">目录</a>）。请使用方括号指定选项。
+</p>
+<div class="example">
+<pre class="example-preformatted">#+TOC: headlines [currentsection]
+</pre></div>
+<p>使用以下语法结构可插入 Beamer 专用代码：
+</p>
+<a class="index-entry-id" id="index-BEAMER_002c-keyword"></a>
+<a class="index-entry-id" id="index-BEGIN_005fEXPORT-beamer"></a>
+<div class="example">
+<pre class="example-preformatted">#+BEAMER: \pause
+
+#+BEGIN_EXPORT beamer
+  Only Beamer export backend exports this.
+#+END_EXPORT
+
+Text @@beamer:some code@@ within a paragraph.
+</pre></div>
+<p>像上面最后一个这样的行内结构，对于为 <code class="code">bold</code>、<code class="code">item</code>、<code class="code">link</code>、<code class="code">radio-target</code> 和 <code class="code">target</code> 等类型的对象添加叠加规范非常有用。请将值用尖括号括起来，并将规范放在对象的开头，如下例所示：
+</p>
+<div class="example">
+<pre class="example-preformatted">A *@@beamer:&lt;2-&gt;@@useful* feature
+</pre></div>
+<a class="index-entry-id" id="index-ATTR_005fBEAMER_002c-keyword"></a>
+<p>Beamer 导出支持为 ‘<samp class="samp">ATTR_BEAMER</samp>’ 关键字使用以下来自 Beamer 配置的属性：‘<samp class="samp">:environment</samp>’ 用于更改局部 Beamer 环境，‘<samp class="samp">:overlay</samp>’ 用于以尖括号或方括号指定 Beamer 叠加，‘<samp class="samp">:options</samp>’ 用于插入可选参数。
+</p>
+<div class="example">
+<pre class="example-preformatted">#+ATTR_BEAMER: :environment nonindentlist
+- item 1, not indented
+- item 2, not indented
+- item 3, not indented
+</pre></div>
+<div class="example">
+<pre class="example-preformatted">#+ATTR_BEAMER: :overlay &lt;+-&gt;
+- item 1
+- item 2
+</pre></div>
+<div class="example">
+<pre class="example-preformatted">#+ATTR_BEAMER: :options [Lagrange]
+Let $G$ be a finite group, and let $H$ be
+a subgroup of $G$.  Then the order of $H$ divides the order of $G$.
+</pre></div>
+</div>
+<hr/>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a href="Editing-support.html">编辑支持</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a href="Frames-and-Blocks-in-Beamer.html">Beamer 中的帧与块</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a href="Beamer-Export.html">Beamer 导出</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<script defer="True" src="search.js"></script></body>
+</html>

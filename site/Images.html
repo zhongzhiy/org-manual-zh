@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>12.7.1 图片 (Org 手册)</title>
+<meta content="Images (Org 手册)" name="description"/>
+<meta content="Images (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Images-and-link-previews.html" rel="up" title="Images and link previews"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+ul.mark-bullet {list-style-type: disc}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Images.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="subsection-level-extent" id="Images">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Images-and-link-previews.html" rel="up">图片与链接预览</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h4 class="subsection" id="g_t_56fe_7247"><span>12.7.1 图片<a class="copiable-link" href="#g_t_56fe_7247"> ¶</a></span></h4>
+<a class="index-entry-id" id="index-inlining-images"></a>
+<a class="index-entry-id" id="index-images_002c-markup-rules"></a>
+<p>图片是指向图片文件<a class="footnote" href="#FOOT124" id="DOCF124"><sup>124</sup></a>且没有描述部分的链接，例如
+</p>
+<div class="example">
+<pre class="example-preformatted">./img/cat.jpg
+</pre></div>
+<p>如果你想为图片定义题注（参见 <a class="ref" href="Captions.html">题注</a>），或者为其定义用于内部交叉引用的标签（参见 <a class="ref" href="Internal-Links.html">内部链接</a>），请确保该链接单独占一行，并在其前面加上 ‘<samp class="samp">CAPTION</samp>’ 和 ‘<samp class="samp">NAME</samp>’ 关键字，如下所示：
+</p>
+<div class="example">
+<pre class="example-preformatted">#+CAPTION: This is the caption for the next figure link (or table)
+#+NAME:   fig:SED-HR4049
+[[./img/a.jpg]]
+</pre></div>
+<p>当链接预览显示为图片时，可以进一步自定义图片的大小和对齐方式。
+</p>
+<a class="index-entry-id" id="index-org_002dimage_002dactual_002dwidth"></a>
+<a class="index-entry-id" id="index-org_002dimage_002dmax_002dwidth"></a>
+<a class="index-entry-id" id="index-ORG_002dIMAGE_002dACTUAL_002dWIDTH_002c-property"></a>
+<p>默认情况下，Org 模式按实际宽度内联显示图片，但不超过 <code class="code">fill-column</code> 个字符的宽度。
+</p>
+<p>你可以使用 <code class="code">org-image-actual-width</code> 变量（全局）或 ‘<samp class="samp">ORG-IMAGE-ACTUAL-WIDTH</samp>’ 属性（子树级别）<a class="footnote" href="#FOOT125" id="DOCF125"><sup>125</sup></a>来自定义显示的图片宽度。它们的值可以是以下几种：
+</p><ul class="itemize mark-bullet">
+<li>（默认）非 <code class="code">nil</code> 值：内联显示图片时使用其实际宽度。如果实际宽度过宽，则根据 <code class="code">org-image-max-width</code> 进行限制。
+</li><li>当设为数字时：使用 ImageMagick（若可用）将图片宽度设为该值。
+</li><li>当设为列表中的数字时：尝试从任何 ‘<samp class="samp">#+ATTR.*</samp>’ 关键字中获取宽度，只要它匹配类似如下的宽度规范：
+<div class="example">
+<pre class="example-preformatted">#+ATTR_HTML: :width 300px
+</pre></div>
+<p>如果未找到，则回退到该数字。
+</p></li><li>当设为 <code class="code">nil</code> 时：尝试从 ‘<samp class="samp">#+ATTR.*</samp>’ 关键字中获取宽度，如果未找到，则回退到原始宽度或 <code class="code">org-image-max-width</code>。
+</li></ul>
+<p><code class="code">org-image-max-width</code> 用于限制显示图片的最大宽度，但仅在未显式设置图片宽度时生效。最大宽度可以设置为：
+</p><ul class="itemize mark-bullet">
+<li>（默认）<code class="code">fill-column</code>：将宽度限制为 <code class="code">fill-column</code> 个字符的宽度。
+</li><li><code class="code">window</code>：将宽度限制为当前窗口宽度。
+</li><li>整数：将宽度限制为指定的像素数。
+</li><li><code class="code">nil</code>：不限制宽度。
+</li></ul>
+<a class="index-entry-id" id="index-org_002dimage_002dalign"></a>
+<p>Org 模式可以左对齐、居中或右对齐显示内联图片。该设置由 <code class="code">org-image-align</code>（全局）控制。只有独立的图片会受影响，即其所在段落中除空白字符外没有周围文本的链接。它的值可以是以下几种：
+</p><ul class="itemize mark-bullet">
+<li>（默认）符号 <code class="code">left</code>：将图片插入到链接在缓冲区中出现的位置。
+</li><li>符号 <code class="code">center</code>：在 Emacs 窗口中居中预览链接。
+</li><li>符号 <code class="code">right</code>：在 Emacs 窗口中右对齐预览链接。
+</li></ul>
+<p>也可以使用 ‘<samp class="samp">#+ATTR.*</samp>’ 关键字为每个链接单独指定内联图片对齐方式，只要它匹配类似如下的对齐规范：
+</p><div class="example">
+<pre class="example-preformatted">#+ATTR_HTML: :align center
+</pre></div>
+<p>Org 会使用任意 ‘<samp class="samp">#+ATTR.*</samp>’ 关键字（如 ‘<samp class="samp">#+ATTR_HTML</samp>’ 或 ‘<samp class="samp">#+ATTR_LATEX</samp>’）中的对齐规范，但如果存在 ‘<samp class="samp">#+ATTR_ORG</samp>’，则会覆盖其他设置。例如，下面这个链接
+</p><div class="example">
+<pre class="example-preformatted">#+ATTR_HTML: :align right
+#+ATTR_ORG: :align center
+[[/path/to/image/file.png]]
+</pre></div>
+<p>在 Emacs 中会居中显示，但导出为 HTML 时会右对齐。
+</p>
+<p>当未设置 ‘<samp class="samp">#+ATTR_ORG</samp>’ 时，内联图片对齐方式也会从某些导出后端（如 HTML、LaTeX 和 Beamer）所支持的 ‘<samp class="samp">:center</samp>’ 属性中读取。
+</p>
+</div>
+<div class="footnotes-segment">
+<hr/>
+<h4 class="footnotes-heading">Footnotes</h4>
+<h5 class="footnote-body-heading"><a href="#DOCF124" id="FOOT124">(124)</a></h5>
+<p>Emacs 将什么视为图片取决于 <code class="code">image-file-name-extensions</code> 和 <code class="code">image-file-name-regexps</code>。</p>
+<h5 class="footnote-body-heading"><a href="#DOCF125" id="FOOT125">(125)</a></h5>
+<p>在编译时启用了 ImageMagick 支持的 Emacs &gt;= 24.1 中可以自定义宽度。</p>
+</div>
+<hr/>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a href="Images-and-link-previews.html">图片与链接预览</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<script defer="True" src="search.js"></script></body>
+</html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>7.5.3 捕获列视图 (Org 手册)</title>
+<meta content="Capturing column view (Org 手册)" name="description"/>
+<meta content="Capturing column view (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Column-View.html" rel="up" title="Column View"/>
+<link href="Using-column-view.html" rel="prev" title="Using column view"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Capturing-column-view.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="subsection-level-extent" id="Capturing-column-view">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Using-column-view.html" rel="prev">使用列视图</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Column-View.html" rel="up">列视图</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h4 class="subsection" id="g_t_6355_83b7_5217_89c6_56fe"><span>7.5.3 捕获列视图<a class="copiable-link" href="#g_t_6355_83b7_5217_89c6_56fe"> ¶</a></span></h4>
+<p>由于列视图只是缓冲区上的一个覆盖层（overlay），因此无法直接导出或打印。如果你想捕获列视图，请使用 ‘<samp class="samp">columnview</samp>’ 动态块（参见 <a class="ref" href="Dynamic-Blocks.html">动态块</a>）。该动态块的框架如下所示：
+</p>
+<a class="index-entry-id" id="index-BEGIN-columnview"></a>
+<div class="example">
+<pre class="example-preformatted">* The column view
+#+BEGIN: columnview :hlines 1 :id "label"
+
+#+END:
+</pre></div>
+<p>该动态块具有以下参数：
+</p>
+<dl class="table">
+<dt>‘<samp class="samp">:id</samp>’</dt>
+<dd><p>这是最重要的参数。列视图通常局限于某个特定（子）树，而捕获块可能位于文件中的不同位置。为了标识要捕获其视图的树，你可以使用四个值：
+</p>
+<dl class="table">
+<dt>‘<samp class="samp">local</samp>’</dt>
+<dd><p>使用捕获块所在的那棵树。
+</p>
+</dd>
+<dt>‘<samp class="samp">global</samp>’</dt>
+<dd><p>生成全局视图，包含文件中的所有标题。
+</p>
+</dd>
+<dt>‘<samp class="samp">file:FILENAME</samp>’</dt>
+<dd><p>在 <var class="var">FILENAME</var> 文件的顶层运行列视图。
+</p>
+</dd>
+<dt><a id="index-ID_002c-property-1"></a><span>‘<samp class="samp">LABEL</samp>’<a class="copiable-link" href="#index-ID_002c-property-1"> ¶</a></span></dt>
+<dd><p>在具有值为 <var class="var">LABEL</var> 的 ‘<samp class="samp">ID</samp>’ 属性的树中调用列视图。你可以使用 <kbd class="kbd">M-x org-id-copy</kbd> 为当前条目创建一个全局唯一 ID 并将其复制到剪切环（kill-ring）。
+</p></dd>
+</dl>
+</dd>
+<dt>‘<samp class="samp">:match</samp>’</dt>
+<dd><p>当设置为字符串时，将其用作标签/属性匹配过滤器，以仅选择由 <code class="code">:id</code> 参数设定的范围内的部分标题。
+</p></dd>
+</dl>
+<dl class="table">
+<dt>‘<samp class="samp">:hlines</samp>’</dt>
+<dd><p>当为 <code class="code">t</code> 时，在每一行之后插入一条水平线（hline）。当为数字 N 时，在每个层级 <code class="code">&lt;= N</code> 的标题之前插入一条水平线。
+</p>
+</dd>
+<dt>‘<samp class="samp">:vlines</samp>’</dt>
+<dd><p>当为非 <code class="code">nil</code> 时，强制为列组添加垂直线。
+</p>
+</dd>
+<dt>‘<samp class="samp">:maxlevel</samp>’</dt>
+<dd><p>当设置为数字时，不捕获低于该层级的条目。
+</p>
+</dd>
+<dt>‘<samp class="samp">:skip-empty-rows</samp>’</dt>
+<dd><p>当为非 <code class="code">nil</code> 时，跳过列视图中唯一非空说明符为 ‘<samp class="samp">ITEM</samp>’ 的行。
+</p>
+</dd>
+<dt>‘<samp class="samp">:exclude-tags</samp>’</dt>
+<dd><p>要从列视图表格中排除的标签列表：带有这些标签的条目将被排除在列视图之外。
+</p>
+</dd>
+<dt>‘<samp class="samp">:indent</samp>’</dt>
+<dd><p>当为非 <code class="code">nil</code> 时，根据层级对每个 ‘<samp class="samp">ITEM</samp>’ 字段进行缩进。
+</p>
+</dd>
+<dt>‘<samp class="samp">:link</samp>’</dt>
+<dd><p>当为非 <code class="code">nil</code> 时，将表格中的 ‘<samp class="samp">ITEM</samp>’ 标题链接到其原始位置。
+</p>
+</dd>
+<dt>‘<samp class="samp">:format</samp>’</dt>
+<dd><p>为动态块指定列属性（参见 <a class="ref" href="Column-attributes.html">列属性</a>）。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dcolumns_002ddblock_002dformatter"></a>
+<a id="index-formatter_002c-dynamic-block-parameter"></a><span>‘<samp class="samp">:formatter</samp>’<a class="copiable-link" href="#index-formatter_002c-dynamic-block-parameter"> ¶</a></span></dt>
+<dd><p>用于格式化列视图数据并将其插入缓冲区的函数。参见选项 <code class="code">org-columns-dblock-formatter</code>。
+</p></dd>
+</dl>
+<p>以下命令用于插入或更新动态块：
+</p>
+<dl class="table">
+<dt><a class="index-entry-id" id="index-org_002dcolumns_002dinsert_002ddblock"></a>
+<a id="index-C_002dc-C_002dx-x"></a><span><code class="code">org-columns-insert-dblock</code><a class="copiable-link" href="#index-C_002dc-C_002dx-x"> ¶</a></span></dt>
+<dd><p>插入一个用于捕获列视图的动态块，并提示输入视图的作用域或 ID。
+</p>
+<p>可以通过 <kbd class="kbd">C-c C-x x</kbd> 调用 <code class="code">org-dynamic-block-insert-dblock</code> 并选择“columnview”来执行此命令（参见 <a class="ref" href="Dynamic-Blocks.html">动态块</a>）。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-C_002dc-C_002dx-C_002du"></a>
+<a class="index-entry-id" id="index-org_002ddblock_002dupdate"></a>
+<a id="index-C_002dc-C_002dc-12"></a><span><kbd class="kbd">C-c C-c</kbd> <kbd class="kbd">C-c C-x C-u</kbd> (<code class="code">org-dblock-update</code>)<a class="copiable-link" href="#index-C_002dc-C_002dc-12"> ¶</a></span></dt>
+<dd><p>更新光标位置处的动态块。光标必须位于动态块的 ‘<samp class="samp">#+BEGIN</samp>’ 行上。
+</p>
+</dd>
+<dt><a id="index-C_002du-C_002dc-C_002dx-C_002du"></a><span><kbd class="kbd">C-u C-c C-x C-u</kbd> (<code class="code">org-update-all-dblocks</code>)<a class="copiable-link" href="#index-C_002du-C_002dc-C_002dx-C_002du"> ¶</a></span></dt>
+<dd><p>更新所有动态块（参见 <a class="ref" href="Dynamic-Blocks.html">动态块</a>）。如果缓冲区中有多个计时表块、列捕获块或其他动态块，这会非常有用。
+</p></dd>
+</dl>
+<p>你可以向列视图表格添加公式，也可以在表格前面添加绘图指令——这些内容在更新动态块后会保留下来。如果表格后面有 ‘<samp class="samp">TBLFM</samp>’ 关键字，表格会在更新后自动重新计算。
+</p>
+<p>Eric Schulte 的 ‘<samp class="samp">org-collector.el</samp>’ 提供了另一种将属性值捕获并处理为表格的方法，该包位于 ‘<samp class="samp">org-contrib</samp>’ 中<a class="footnote" href="#FOOT59" id="DOCF59"><sup>59</sup></a>。它提供了一个通用 API 来从特定作用域内的条目收集属性，并使用任意 Lisp 表达式处理这些值，然后再将其插入表格或动态块中。
+</p>
+</div>
+<div class="footnotes-segment">
+<hr/>
+<h4 class="footnotes-heading">Footnotes</h4>
+<h5 class="footnote-body-heading"><a href="#DOCF59" id="FOOT59">(59)</a></h5>
+<p>贡献包（contributed packages）不属于 Emacs 的一部分，但随 Org 的主发行版一同分发——请访问 <a class="uref" href="https://orgmode.org">https://orgmode.org</a>。</p>
+</div>
+<hr/>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a href="Using-column-view.html">使用列视图</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a href="Column-View.html">列视图</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<script defer="True" src="search.js"></script></body>
+</html>

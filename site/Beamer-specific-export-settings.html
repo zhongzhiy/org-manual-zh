@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>13.8.2 Beamer 专用导出设置 (Org 手册)</title>
+<meta content="Beamer specific export settings (Org 手册)" name="description"/>
+<meta content="Beamer specific export settings (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Beamer-Export.html" rel="up" title="Beamer Export"/>
+<link href="Frames-and-Blocks-in-Beamer.html" rel="next" title="Frames and Blocks in Beamer"/>
+<link href="Beamer-export-commands.html" rel="prev" title="Beamer export commands"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Beamer-specific-export-settings.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="subsection-level-extent" id="Beamer-specific-export-settings">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Frames-and-Blocks-in-Beamer.html" rel="next">Beamer 中的帧与块</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Beamer-export-commands.html" rel="prev">Beamer 导出命令</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Beamer-Export.html" rel="up">Beamer 导出</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h4 class="subsection" id="Beamer-_4e13_7528_5bfc_51fa_8bbe_7f6e"><span>13.8.2 Beamer 专用导出设置<a class="copiable-link" href="#Beamer-_4e13_7528_5bfc_51fa_8bbe_7f6e"> ¶</a></span></h4>
+<p>Beamer 导出后端提供了几个额外的关键字，用于自定义 Beamer 输出。这些关键字的工作方式与常规选项设置类似（参见 <a class="ref" href="Export-Settings.html">导出设置</a>）。
+</p>
+<dl class="table">
+<dt><a class="index-entry-id" id="index-org_002dbeamer_002dtheme"></a>
+<a id="index-BEAMER_005fTHEME_002c-keyword"></a><span>‘<samp class="samp">BEAMER_THEME</samp>’<a class="copiable-link" href="#index-BEAMER_005fTHEME_002c-keyword"> ¶</a></span></dt>
+<dd><p>Beamer 布局主题（<code class="code">org-beamer-theme</code>）。使用方括号指定选项。例如：
+</p>
+<div class="example">
+<pre class="example-preformatted">#+BEAMER_THEME: Rochester [height=20pt]
+</pre></div>
+</dd>
+<dt><a id="index-BEAMER_005fFONT_005fTHEME_002c-keyword"></a><span>‘<samp class="samp">BEAMER_FONT_THEME</samp>’<a class="copiable-link" href="#index-BEAMER_005fFONT_005fTHEME_002c-keyword"> ¶</a></span></dt>
+<dd><p>Beamer 字体主题。
+</p>
+</dd>
+<dt><a id="index-BEAMER_005fINNER_005fTHEME_002c-keyword"></a><span>‘<samp class="samp">BEAMER_INNER_THEME</samp>’<a class="copiable-link" href="#index-BEAMER_005fINNER_005fTHEME_002c-keyword"> ¶</a></span></dt>
+<dd><p>Beamer 内部主题（inner theme）。
+</p>
+</dd>
+<dt><a id="index-BEAMER_005fOUTER_005fTHEME_002c-keyword"></a><span>‘<samp class="samp">BEAMER_OUTER_THEME</samp>’<a class="copiable-link" href="#index-BEAMER_005fOUTER_005fTHEME_002c-keyword"> ¶</a></span></dt>
+<dd><p>Beamer 外部主题（outer theme）。
+</p>
+</dd>
+<dt><a id="index-BEAMER_005fHEADER_002c-keyword"></a><span>‘<samp class="samp">BEAMER_HEADER</samp>’<a class="copiable-link" href="#index-BEAMER_005fHEADER_002c-keyword"> ¶</a></span></dt>
+<dd><p>插入到导言区中的任意行，紧邻 ‘<samp class="samp">hyperref</samp>’ 设置之前。
+</p>
+</dd>
+<dt><a id="index-DESCRIPTION_002c-keyword"></a><span>‘<samp class="samp">DESCRIPTION</samp>’<a class="copiable-link" href="#index-DESCRIPTION_002c-keyword"> ¶</a></span></dt>
+<dd><p>文档描述。对于较长的描述，可使用多个 ‘<samp class="samp">DESCRIPTION</samp>’ 关键字。默认情况下，‘<samp class="samp">hyperref</samp>’ 会将 ‘<samp class="samp">DESCRIPTION</samp>’ 作为元数据插入。使用 <code class="code">org-latex-hyperref-template</code> 可配置文档元数据。使用 <code class="code">org-latex-title-command</code> 可配置将描述作为前置内容的一部分进行排版。
+</p>
+</dd>
+<dt><a id="index-KEYWORDS_002c-keyword"></a><span>‘<samp class="samp">KEYWORDS</samp>’<a class="copiable-link" href="#index-KEYWORDS_002c-keyword"> ¶</a></span></dt>
+<dd><p>用于定义文档内容的关键字。如有需要，可使用多个 ‘<samp class="samp">KEYWORDS</samp>’ 行。默认情况下，‘<samp class="samp">hyperref</samp>’ 会将 ‘<samp class="samp">KEYWORDS</samp>’ 作为元数据插入。使用 <code class="code">org-latex-hyperref-template</code> 可配置文档元数据。使用 <code class="code">org-latex-title-command</code> 可配置将关键字作为前置内容的一部分进行排版。
+</p>
+</dd>
+<dt><a id="index-SUBTITLE_002c-keyword-1"></a><span>‘<samp class="samp">SUBTITLE</samp>’<a class="copiable-link" href="#index-SUBTITLE_002c-keyword-1"> ¶</a></span></dt>
+<dd><p>文档副标题。排版时使用 <code class="code">org-beamer-subtitle-format</code> 字符串。使用 <code class="code">org-latex-hyperref-template</code> 可配置文档元数据。使用 <code class="code">org-latex-title-command</code> 可配置将副标题作为前置内容的一部分进行排版。
+</p></dd>
+</dl>
+</div>
+<script defer="True" src="search.js"></script></body>
+</html>

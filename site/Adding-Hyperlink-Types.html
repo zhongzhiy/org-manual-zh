@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>A.3 添加超链接类型 (Org 手册)</title>
+<meta content="Adding Hyperlink Types (Org 手册)" name="description"/>
+<meta content="Adding Hyperlink Types (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Hacking.html" rel="up" title="Hacking"/>
+<link href="Adding-Hyperlink-preview.html" rel="next" title="Adding Hyperlink preview"/>
+<link href="Add_002don-Packages.html" rel="prev" title="Add-on Packages"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Adding-Hyperlink-Types.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="appendixsec-level-extent" id="Adding-Hyperlink-Types">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Adding-Hyperlink-preview.html" rel="next">添加超链接预览</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Add_002don-Packages.html" rel="prev">附加包（Add-on Packages）</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Hacking.html" rel="up">定制与扩展（Hacking）</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h3 class="appendixsec" id="g_t_6dfb_52a0_8d85_94fe_63a5_7c7b_578b"><span>A.3 添加超链接类型<a class="copiable-link" href="#g_t_6dfb_52a0_8d85_94fe_63a5_7c7b_578b"> ¶</a></span></h3>
+<a class="index-entry-id" id="index-hyperlinks_002c-adding-new-types"></a>
+<p>Org 内置了许多超链接类型（参见 <a class="ref" href="Hyperlinks.html">超链接</a>），并提供了用于添加新链接类型的接口。下面的示例展示了如何添加指向 Unix man 手册页的 Org 链接，其形式如下
+</p>
+<div class="example">
+<pre class="example-preformatted">[[man:printf][The printf manual]]
+</pre></div>
+<p>以下 ‘<samp class="samp">ol-man.el</samp>’ 文件实现了该功能
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted">;;; ol-man.el - Support for links to man pages in Org mode
+(require 'ol)
+
+(org-link-set-parameters "man"
+                         :follow #'org-man-open
+                         :export #'org-man-export
+                         :store #'org-man-store-link)
+
+(defcustom org-man-command 'man
+  "The Emacs command to be used to display a man page."
+  :group 'org-link
+  :type '(choice (const man) (const woman)))
+
+(defun org-man-open (path _)
+  "Visit the manpage on PATH.
+PATH should be a topic that can be thrown at the man command."
+  (funcall org-man-command path))
+
+(defun org-man-store-link (&amp;optional _interactive?)
+  "Store a link to a man page."
+  (when (memq major-mode '(Man-mode woman-mode))
+    ;; This is a man page, we do make this link.
+    (let* ((page (org-man-get-page-name))
+           (link (concat "man:" page))
+           (description (format "Man page for %s" page)))
+      (org-link-store-props
+       :type "man"
+       :link link
+       :description description))))
+
+(defun org-man-get-page-name ()
+  "Extract the page name from the buffer name."
+  ;; This works for both `Man-mode' and `woman-mode'.
+  (if (string-match " \\(\\S-+\\)\\*" (buffer-name))
+      (match-string 1 (buffer-name))
+    (error "Cannot create link to this man page")))
+
+(defun org-man-export (link description format _)
+  "Export a man page link from Org files."
+  (let ((path (format "http://man.he.net/?topic=%s&amp;section=all" link))
+        (desc (or description link)))
+    (pcase format
+      (`html (format "&lt;a target=\"_blank\" href=\"%s\"&gt;%s&lt;/a&gt;" path desc))
+      (`latex (format "\\href{%s}{%s}" path desc))
+      (`texinfo (format "@uref{%s,%s}" path desc))
+      (`ascii (format "%s (%s)" desc path))
+      (t path))))
+
+(provide ol-man)
+;;; ol-man.el ends here
+</pre></div>
+<p>要在 Org 中激活指向 man 手册页的链接，请在 Emacs 初始化文件中输入以下内容：
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted">(require 'ol-man)
+</pre></div>
+<p>‘<samp class="samp">ol-man.el</samp>’ 代码解析：
+</p>
+<ol class="enumerate">
+<li> 首先，‘<samp class="samp">(require 'ol)</samp>’ 确保加载了 ‘<samp class="samp">ol.el</samp>’。
+
+</li><li> <a class="index-entry-id" id="index-org_002dlink_002dset_002dparameters"></a>
+<a class="index-entry-id" id="index-org_002dlink_002dparameters"></a>
+接着，<code class="code">org-link-set-parameters</code> 定义了一个以 ‘<samp class="samp">man</samp>’ 为前缀的新链接类型，并关联用于跟踪打开、导出和存储此类链接的函数。有关可关联参数的完整列表，请参见变量 <code class="code">org-link-parameters</code>。
+
+</li><li> 该文件的其余部分实现了必要的变量和函数。
+
+<p>例如，当在显示 man 手册页的缓冲区中调用 <code class="code">org-store-link</code> （参见 <a class="ref" href="Handling-Links.html">处理链接</a>）时，<code class="code">org-man-store-link</code> 负责存储链接。该函数会接收一个参数 <code class="code">interactive?</code>，虽然此处并未使用它，但其他存储函数过去在用户以交互方式存储链接时可能会有不同的行为。它首先检查主模式是否合适。如果检查失败，函数返回 <code class="code">nil</code>，表示它不负责为当前缓冲区创建链接。否则，函数会将 ‘<samp class="samp">man:</samp>’ 前缀与 man 主题组合起来生成一个链接字符串，同时还会提供一个默认描述。之后可以使用 <code class="code">org-insert-link</code> 函数将其插回 Org 缓冲区中。
+</p></li></ol>
+</div>
+<hr/>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a href="Adding-Hyperlink-preview.html">添加超链接预览</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a href="Add_002don-Packages.html">附加包（Add-on Packages）</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a href="Hacking.html">定制与扩展（Hacking）</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<script defer="True" src="search.js"></script></body>
+</html>

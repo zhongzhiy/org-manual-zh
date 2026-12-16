@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>12.3 下标与上标 (Org 手册)</title>
+<meta content="Subscripts and Superscripts (Org 手册)" name="description"/>
+<meta content="Subscripts and Superscripts (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Markup-for-Rich-Contents.html" rel="up" title="Markup for Rich Contents"/>
+<link href="Special-Symbols.html" rel="next" title="Special Symbols"/>
+<link href="Emphasis-and-Monospace.html" rel="prev" title="Emphasis and Monospace"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Subscripts-and-Superscripts.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="section-level-extent" id="Subscripts-and-Superscripts">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Special-Symbols.html" rel="next">特殊符号</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Emphasis-and-Monospace.html" rel="prev">强调格式与等宽字体</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Markup-for-Rich-Contents.html" rel="up">富文本内容标记语法</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h3 class="section" id="g_t_4e0b_6807_4e0e_4e0a_6807"><span>12.3 下标与上标<a class="copiable-link" href="#g_t_4e0b_6807_4e0e_4e0a_6807"> ¶</a></span></h3>
+<a class="index-entry-id" id="index-subscript"></a>
+<a class="index-entry-id" id="index-superscript"></a>
+<p>‘<samp class="samp">^</samp>’ 和 ‘<samp class="samp">_</samp>’ 分别用于表示上标和下标。为了提高纯 ASCII 文本的可读性，多字符的上下标并非必须使用花括号包裹，但加上花括号也是允许的。例如：
+</p>
+<div class="example">
+<pre class="example-preformatted">The radius of the sun is R_sun = 6.96 x 10^8 m.  On the other hand,
+the radius of Alpha Centauri is R_{Alpha Centauri} = 1.28 x R_{sun}.
+</pre></div>
+<a class="index-entry-id" id="index-org_002duse_002dsub_002dsuperscripts"></a>
+<a class="index-entry-id" id="index-org_002dexport_002dwith_002dsub_002dsuperscripts"></a>
+<p>如果你编写的文本中经常在其他语境下使用下划线，Org 默认始终将其解释为下标的惯例可能会带来困扰。你可以通过配置变量 <code class="code">org-use-sub-superscripts</code> 和/或 <code class="code">org-export-with-sub-superscripts</code> 来改变这一惯例。例如，将这些变量设为 <code class="code">{}</code> 时， ‘<samp class="samp">a_b</samp>’ 不会作为下标显示或导出<a class="footnote" href="#FOOT110" id="DOCF110"><sup>110</sup></a>，而 ‘<samp class="samp">a_{b}</samp>’ 会作为下标。
+</p>
+<p>你也可以使用导出选项 ‘<samp class="samp">^:</samp>’ 在单个文件中同时设置 <code class="code">org-use-sub-superscripts</code> 和 <code class="code">org-export-with-sub-superscripts</code> （参见 <a class="ref" href="Export-Settings.html">导出设置</a>）。例如， ‘<samp class="samp">#+OPTIONS: ^:{}</samp>’ 会将这两个选项设为 <code class="code">{}</code> ，从而将上下标限制为仅支持花括号记法。
+</p>
+<p>你还可以切换上下标的视觉显示：
+</p>
+<dl class="table">
+<dt><a class="index-entry-id" id="index-org_002dtoggle_002dpretty_002dentities"></a>
+<a id="index-C_002dc-C_002dx-_005c"></a><span><kbd class="kbd">C-c C-x \</kbd> (<code class="code">org-toggle-pretty-entities</code>)<a class="copiable-link" href="#index-C_002dc-C_002dx-_005c"> ¶</a></span></dt>
+<dd><p>此命令以“所见即所意”（WYSIWYM）的方式格式化上下标。
+</p></dd>
+</dl>
+<a class="index-entry-id" id="index-org_002dpretty_002dentities"></a>
+<a class="index-entry-id" id="index-org_002dpretty_002dentities_002dinclude_002dsub_002dsuperscripts"></a>
+<p>将 <code class="code">org-pretty-entities</code> 和 <code class="code">org-pretty-entities-include-sub-superscripts</code> 都设为 <code class="code">t</code> ，即可在打开文件时按照选项 <code class="code">org-use-sub-superscripts</code> 的规定以 <em class="emph">视觉</em> 方式解释上下标。
+</p>
+</div>
+<div class="footnotes-segment">
+<hr/>
+<h4 class="footnotes-heading">Footnotes</h4>
+<h5 class="footnote-body-heading"><a href="#DOCF110" id="FOOT110">(110)</a></h5>
+<p>底层的标记语法仍然表示上/下标，变化的只是视觉显示与导出行为。</p>
+</div>
+<script defer="True" src="search.js"></script></body>
+</html>

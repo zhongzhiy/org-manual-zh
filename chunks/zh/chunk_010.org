@@ -1,0 +1,373 @@
+** 进度记录
+:PROPERTIES:
+:DESCRIPTION: 记录进度的日期与备注。
+:ALT_TITLE: Progress Logging
+:END:
+#+cindex: progress logging
+#+cindex: logging, of progress
+
+要在更改 TODO 状态时记录时间戳和备注，请带前缀参数调用命令 ~org-todo~。
+
+- {{{kbd(C-u C-c C-t)}}} (~org-todo~) ::
+
+  #+kindex: C-u C-c C-t
+  提示输入备注并记录 TODO 状态更改的时间。备注会作为列表项插入到标题下方，也可以放入抽屉中，参见 [[#sec-tracking-todo-state-changes]]。
+
+如果你希望更有条理，Org 模式可以在你将待办事项标记为 DONE 时，甚至每次更改待办事项的状态时，自动记录时间戳以及可选的备注。这套系统高度可配置，设置可以针对单个关键字进行，也可以局限于某个文件甚至某个子树。有关如何为任务计时的信息，参见 [[#sec-clocking-work-time]]。
+
+*** 关闭事项
+:PROPERTIES:
+:DESCRIPTION: 此条目何时被标记为已完成？
+:ALT_TITLE: Closing items
+:END:
+
+最基本的自动记录是追踪某个待办事项 /何时/ 被标记为已完成。这可以通过以下设置实现[fn:: 对应的缓冲区内设置为：=#+STARTUP: logdone=。]：
+
+#+begin_src emacs-lisp
+(setq org-log-done 'time)
+#+end_src
+
+#+vindex: org-closed-keep-when-no-todo
+#+texinfo: @noindent
+此后，每当你将条目从 TODO（未完成）状态转为任意 DONE 状态时，标题正下方就会插入一行 =CLOSED: [timestamp]=。如果你通过进一步的状态循环将该条目转回待办事项，该行会被再次移除。如果你将该条目转回非 TODO 状态（例如按 {{{kbd(C-c C-t SPC)}}}），该行同样会被移除，除非你将 ~org-closed-keep-when-no-todo~ 设为非 ~nil~ 值。如果你想在记录时间戳的同时记录备注，请使用[fn:: 对应的缓冲区内设置为：=#+STARTUP: lognotedone=。]
+
+#+begin_src emacs-lisp
+(setq org-log-done 'note)
+#+end_src
+
+#+texinfo: @noindent
+届时会提示你输入备注，该备注将以 =Closing Note= 为标题存储在条目下方。
+
+*** 追踪 TODO 状态变更
+:PROPERTIES:
+:DESCRIPTION: 状态何时发生了变更？
+:ALT_TITLE: Tracking TODO state changes
+:CUSTOM_ID: sec-tracking-todo-state-changes
+:END:
+#+cindex: drawer, for state change recording
+
+#+vindex: org-log-states-order-reversed
+#+vindex: org-log-into-drawer
+#+cindex: @samp{LOG_INTO_DRAWER}, property
+你可能希望自动追踪状态变更发生的时间，并可能针对此变更记一条备注。你可以只记录时间戳，也可以记录带时间戳的备注。这些记录会作为项目列表插入到标题下方，最新的排在最前面[fn:: 参见变量 ~org-log-states-order-reversed~。]。当记录大量备注时，你可能希望把它们收进抽屉中以免占地方（参见 [[#sec-drawers]]）。自定义变量 ~org-log-into-drawer~ 即可启用此行为——推荐用于此目的的抽屉名为 =LOGBOOK=[fn:: 请注意，在议程中按 {{{kbd(SPC)}}} 显示条目时，=LOGBOOK= 抽屉会自动展开——在此处使用 {{{kbd(C-u SPC)}}} 可使其保持折叠。]。你也可以通过设置 =LOG_INTO_DRAWER= 属性来覆盖某个子树的此变量设置。
+
+由于通常没必要为每个状态都记录备注，Org 模式期望你针对每个关键字进行配置。这通过在每个关键字后的括号中添加特殊标记 =!=（表示时间戳）或 =@=（表示带时间戳的备注）来实现。例如，使用如下设置
+
+#+begin_src emacs-lisp
+(setq org-todo-keywords
+      '((sequence "TODO(t)" "WAIT(w@/!)" "|" "DONE(d!)" "CANCELED(c@)")))
+#+end_src
+
+#+vindex: org-log-done
+你不仅定义了全局 TODO 关键字和快速访问键，还要求在条目设为 =DONE= 时记录时间，并在切换到 =WAIT= 或 =CANCELED= 时记录备注[fn:15]。=WAIT= 的设置更加特殊：斜杠后的 =!= 表示除了进入该状态时记录备注外，在 /离开/ =WAIT= 状态时也应记录一个时间戳，且仅当 /目标/ 状态本身未配置进入时记录日志时才生效。因此从 =WAIT= 切换到 =DONE= 时它不起作用，因为 =DONE= 已配置为仅记录时间戳。但当从 =WAIT= 切回 =TODO= 时，尽管 =TODO= 未配置日志记录，=WAIT= 设置中的 =/!= 此时就会触发时间戳记录。
+
+你可以使用完全相同的语法来设置仅作用于当前缓冲区的日志偏好：
+
+: #+TODO: TODO(t) WAIT(w@/!) | DONE(d!) CANCELED(c@)
+
+对于配置了 =@= 的 TODO 关键字，若只想记录时间戳而不写备注，只需在提示时按 {{{kbd(C-c C-c)}}} 输入空备注即可。
+
+#+cindex: @samp{LOGGING}, property
+为了定义仅作用于某个子树或单个条目的日志设置，可以在该条目中定义一个 =LOGGING= 属性。任何非空的 =LOGGING= 属性都会将所有日志设置重置为 ~nil~。之后你可以利用 =STARTUP= 关键字（如 =lognotedone= 或 =logrepeat=）为该特定子树开启日志记录，也可以添加特定状态的设置（如 =TODO(!)=）。例如：
+
+#+begin_example
+,* TODO Log each state with only a time
+  :PROPERTIES:
+  :LOGGING: TODO(!) WAIT(!) DONE(!) CANCELED(!)
+  :END:
+,* TODO Only log when switching to WAIT, and when repeating
+  :PROPERTIES:
+  :LOGGING: WAIT(@) logrepeat
+  :END:
+,* TODO No logging at all
+  :PROPERTIES:
+  :LOGGING: nil
+  :END:
+#+end_example
+
+*** 追踪你的习惯
+:PROPERTIES:
+:DESCRIPTION: 你坚持得有多稳定？
+:ALT_TITLE: Tracking your habits
+:END:
+#+cindex: habits
+#+cindex: @samp{STYLE}, property
+
+Org 能够追踪一类特殊待办事项的坚持情况，称之为“习惯（habits）”。要使用习惯功能，你必须通过自定义变量 ~org-modules~ 来启用 ~habit~ 模块。
+
+习惯具有以下特性：
+
+1. 习惯是一个待办事项，其 TODO 关键字代表未完成状态。
+
+2. 属性 =STYLE= 的值设为 =habit= （参见 [[#sec-properties-and-columns]]）。
+
+3. 该待办事项带有计划日期，通常采用 =.+= 风格的重复间隔。对于有时间约束的习惯（例如必须在每周特定几天完成，如 =++1w=），=++= 风格可能更合适；而对于允许积压的特殊习惯（例如每周报告），则可使用 =+= 风格。有关重复间隔的更多详情，参见 [[#sec-repeated-tasks]]。
+
+4. 该待办事项还可以使用 =.+2d/3d= 语法指定最小和最大间隔范围，表示你希望至少每三天做一次该任务，但最多每两天做一次。
+
+5. 启用了 DONE 状态的状态日志记录（参见 [[#sec-tracking-todo-state-changes]]），以便在一致性图表中显示历史数据。如果未启用也不会报错，但一致性图表将基本失去意义。
+
+为了让你直观了解上述规则的实际效果，下面给出一个带有历史记录的实际习惯示例：
+
+#+begin_example
+,** TODO Shave
+   SCHEDULED: <2009-10-17 Sat .+2d/4d>
+   :PROPERTIES:
+   :STYLE:    habit
+   :LAST_REPEAT: [2009-10-19 Mon 00:36]
+   :END:
+   - State "DONE"       from "TODO"       [2009-10-15 Thu]
+   - State "DONE"       from "TODO"       [2009-10-12 Mon]
+   - State "DONE"       from "TODO"       [2009-10-10 Sat]
+   - State "DONE"       from "TODO"       [2009-10-04 Sun]
+   - State "DONE"       from "TODO"       [2009-10-02 Fri]
+   - State "DONE"       from "TODO"       [2009-09-29 Tue]
+   - State "DONE"       from "TODO"       [2009-09-25 Fri]
+   - State "DONE"       from "TODO"       [2009-09-19 Sat]
+   - State "DONE"       from "TODO"       [2009-09-16 Wed]
+   - State "DONE"       from "TODO"       [2009-09-12 Sat]
+#+end_example
+
+这个习惯的含义是：我想要刮胡子，最多每 2 天一次（由 =SCHEDULED= 日期和重复间隔给出），至少每 4 天一次。如果今天是 15 号，那么该习惯会在经过最短 2 天后的 10 月 17 日首次出现在议程中（参见 [[#sec-agenda-views]]），并在经过 4 天后的 10 月 19 日显示为已逾期。
+
+习惯真正有用的地方在于，它们会连同一致性图表一起显示，以展示你过去完成该任务的规律程度。该图表展示过去三周内任务完成的每一天，并用颜色标示每一天。所用颜色含义如下：
+
+- 蓝色 :: 如果当天尚无需完成该任务。
+- 绿色 :: 如果当天可以完成该任务。
+- 黄色 :: 如果该任务次日即将逾期。
+- 红色 :: 如果该任务当天已经逾期。
+
+除了为每天着色外，如果任务当天确实已完成，还会用一个星号标记该天，并用一个感叹号标示当前日期在图表中的位置。
+
+有几个配置变量可用于更改习惯在议程中的显示方式。
+
+- ~org-habit-graph-column~ ::
+
+  #+vindex: org-habit-graph-column
+  用于绘制一致性图表的缓冲区列位置。这会覆盖该列上的任何文本，因此建议将习惯的标题写得简明扼要。
+
+- ~org-habit-preceding-days~ ::
+
+  #+vindex: org-habit-preceding-days
+  一致性图表中显示今天之前的历史天数。
+
+- ~org-habit-following-days~ ::
+
+  #+vindex: org-habit-following-days
+  一致性图表中显示今天之后的天数。
+
+- ~org-habit-show-habits-only-for-today~ ::
+
+  #+vindex: org-habit-show-habits-only-for-today
+  如果非 ~nil~，则仅在今天的议程视图中显示习惯。默认值为 ~t~。在议程中按 {{{kbd(C-u K)}}} 可切换此变量。
+
+最后，在议程缓冲区中按 {{{kbd(K)}}} 会暂时禁用习惯，使其完全不显示。再次按 {{{kbd(K)}}} 即可恢复显示。习惯也受标签过滤的影响，例如当你有一些只应在特定情境下执行的习惯时。
+
+** 优先级
+:PROPERTIES:
+:DESCRIPTION: 有些事情比其他事情更重要。
+:ALT_TITLE: Priorities
+:CUSTOM_ID: sec-priorities
+:END:
+#+cindex: priorities
+#+cindex: priority cookie
+
+如果你大量使用 Org 模式，最终可能会积累足够多的待办事项，以至于有必要为它们排定优先级。设置优先级的方法是在待办事项标题中紧接 TODO 关键字之后放置一个 /优先级标记/，如下所示：
+
+: *** TODO [#A] Write letter to Sam Fortune
+
+#+vindex: org-priority-faces
+默认情况下，Org 模式支持三个优先级：=A=、=B= 和 =C=。=A= 是最高优先级。没有优先级标记的条目会被视同具有优先级 =B=。优先级仅在议程排序时起作用（参见 [[#sec-weekly-daily-agenda]]）。在议程之外，它们对 Org 模式没有固有含义。这些标记使用变量 ~org-priority-faces~ 定义的样式（Face）显示，该变量可自行定制。
+
+你也可以使用数字作为优先级，例如
+
+: *** TODO [#1] Write letter to Sam Fortune
+
+使用数字优先级时，你需要将 ~org-priority-highest~、~org-priority-lowest~ 和 ~org-priority-default~ 设为整数，且都必须是 0 到 64（含）之间的非负整数。
+
+优先级可以附加到任何标题上；它们不必非得是待办事项。
+
+#+attr_texinfo: :sep ;
+- {{{kbd(C-c \,)}}} (~org-priority~) ::
+
+  #+kindex: C-c ,
+  #+findex: org-priority
+  设置当前标题的优先级。该命令会提示输入优先级字符 =A=、=B= 或 =C=。如果改为按 {{{kbd(SPC)}}}，则会从标题中移除已设置的优先级标记。也可以在议程缓冲区中使用 {{{kbd(\,)}}} 命令“远程”更改优先级（参见 [[#sec-agenda-commands]]）。
+
+- {{{kbd(S-UP)}}} (~org-priority-up~); {{{kbd(S-DOWN)}}} (~org-priority-down~) ::
+
+  #+kindex: S-UP
+  #+kindex: S-DOWN
+  #+findex: org-priority-up
+  #+findex: org-priority-down
+  #+vindex: org-priority-start-cycle-with-default
+  提高或降低当前标题的优先级[fn:: 另请参见选项 ~org-priority-start-cycle-with-default~。]。请注意，这些按键也用于修改时间戳（参见 [[#sec-creating-timestamps]]）。有关与 Shift 选择交互的讨论，另请参见 [[#sec-conflicts]]。
+
+#+vindex: org-priority-highest
+#+vindex: org-priority-lowest
+#+vindex: org-priority-default
+你可以通过设置变量 ~org-priority-highest~、~org-priority-lowest~ 和 ~org-priority-default~ 来更改允许的优先级范围。有效的优先级值为单个大写拉丁字母 A-Z，以及 0 到 64（含）之间的非负整数。对于单个缓冲区，你可以像这样设置这些值（最高、最低、默认）（请确保最高优先级在字母表中排在最低优先级之前）：
+
+#+cindex: @samp{PRIORITIES}, keyword
+: #+PRIORITIES: A C B
+
+或者，使用数字值：
+
+: #+PRIORITIES: 1 10 5
+
+** 将任务拆分为子任务
+:PROPERTIES:
+:DESCRIPTION: 将任务分割为易于管理的小块。
+:ALT_TITLE: Breaking Down Tasks
+:END:
+#+cindex: tasks, breaking down
+#+cindex: statistics, for TODO items
+
+#+vindex: org-agenda-todo-list-sublevels
+通常建议将大型任务拆分为更小、更易管理的子任务。你可以通过在待办事项下方创建大纲树并在树上列出详细子任务来实现这一点[fn:: 要将子任务排除在全局 TODO 列表之外，请参见选项 ~org-agenda-todo-list-sublevels~。]。为了概览已标记为完成的子任务比例，可以在标题的任意位置插入 =[/]= 或 =[%]=。每当子项的 TODO 状态发生变化，或在统计标记上按 {{{kbd(C-c C-c)}}} 时，这些统计标记都会更新。例如：
+
+#+begin_example
+,* Organize Party [33%]
+,** TODO Call people [1/2]
+,*** TODO Peter
+,*** DONE Sarah
+,** TODO Buy food
+,** DONE Talk to neighbor
+#+end_example
+
+#+cindex: @samp{COOKIE_DATA}, property
+如果某个标题下方既有复选框又有 TODO 子项，统计标记的含义就会变得模棱两可。将属性 =COOKIE_DATA= 设为 =checkbox= 或 =todo= 即可解决此问题。
+
+#+vindex: org-hierarchical-todo-statistics
+如果你希望统计标记计入子树中的所有 TODO 条目（而不仅仅是直接子项），请配置变量 ~org-hierarchical-todo-statistics~。若要仅针对单个子树启用此行为，请将单词 =recursive= 包含在 =COOKIE_DATA= 属性的值中。
+
+#+begin_example
+,* Parent capturing statistics [2/20]
+  :PROPERTIES:
+  :COOKIE_DATA: todo recursive
+  :END:
+#+end_example
+
+如果你希望在所有子项都完成时，让 TODO 条目自动变为 DONE，可以使用如下设置：
+
+#+begin_src emacs-lisp
+(defun org-summary-todo (n-done n-not-done)
+  "Switch entry to DONE when all subentries are done, to TODO otherwise."
+  (let (org-log-done org-todo-log-states)   ; turn off logging
+    (org-todo (if (= n-not-done 0) "DONE" "TODO"))))
+
+(add-hook 'org-after-todo-statistics-hook #'org-summary-todo)
+#+end_src
+
+另一种可行方式是使用复选框来标识子任务（或其层级结构）（参见 [[#sec-checkboxes]]）。
+
+** 复选框
+:PROPERTIES:
+:DESCRIPTION: 逐项勾选的清单。
+:ALT_TITLE: Checkboxes
+:CUSTOM_ID: sec-checkboxes
+:END:
+#+cindex: checkboxes
+
+#+vindex: org-list-automatic-rules
+普通列表中的每一项[fn:16]（参见 [[#sec-plain-lists]]）都可以通过以字符串 =[ ]= 开头变成一个复选框。此功能与待办事项（参见 [[#sec-todo-items]]）类似，但更为轻量。复选框不会包含在全局 TODO 列表中，因此非常适合用来将任务拆分为若干简单步骤。或者你也可以在购物清单中使用它们。
+
+下面是一个复选框列表的示例。
+
+#+begin_example
+,* TODO Organize party [2/4]
+  - [-] call people [1/3]
+    - [ ] Peter
+    - [X] Sarah
+    - [ ] Sam
+  - [X] order food
+  - [ ] think about what music to play
+  - [X] talk to the neighbors
+#+end_example
+
+#+cindex: statistics, for checkboxes
+#+cindex: checkbox statistics
+#+cindex: @samp{COOKIE_DATA}, property
+#+vindex: org-checkbox-hierarchical-statistics
+第一行和第二行中的 =[2/4]= 和 =[1/3]= 是统计标记，用于指示此条目中有多少复选框已被勾选，以及复选框的总数。即使不展开已折叠的条目，这也能让你了解还剩多少复选框未完成。这些标记可以放在标题中，也可以放在普通列表项的（第一行）中。每个标记涵盖在结构上位于该标题/列表项正下方的直接子项中的复选框[fn:: 如果你希望这类标记统计其下方所有的复选框，而不仅仅限于直接子项，请设置变量 ~org-checkbox-hierarchical-statistics~。]。你必须自己输入 =[/]= 或 =[%]= 来插入统计标记。使用 =[/]= 可以得到如上例所示的“m 项中完成 n 项”（=n out of m=）的结果。使用 =[%]= 则可以得到已勾选复选框的百分比信息（在上例中将分别为 =[50%]= 和 =[33%]=）。在标题中，标记既可以统计标题下方的复选框，也可以统计子项的 TODO 状态，它会显示最近一次发生变化的那一方。将属性 =COOKIE_DATA= 设为 =checkbox= 或 =todo= 即可解决此问题。
+
+#+cindex: blocking, of checkboxes
+#+cindex: checkbox blocking
+#+cindex: @samp{ORDERED}, property
+如果当前标题具有 =ORDERED= 属性，复选框就必须按顺序勾选；如果在上方仍有未勾选的复选框时试图勾选下面的复选框，将会抛出错误。
+
+一个复选框可以处于以下三种状态之一：
+1. 未勾选 =[ ]=
+2. 部分勾选 =[-]=
+3. 已勾选 =[X]=
+
+复选框以层级方式工作，因此如果某个复选框项下面还有作为复选框的子项，切换其中一个子复选框的状态会使父复选框反映出子项是全部未勾选、部分勾选还是全部已勾选。
+
+如果所有子复选框均未勾选，父复选框也处于未勾选状态。
+#+begin_example
+- [ ] call people
+  - [ ] Peter
+  - [ ] Sarah
+#+end_example
+
+如果部分而非全部子复选框已勾选，父复选框处于部分勾选状态。
+#+begin_example
+- [-] call people
+  - [X] Peter
+  - [ ] Sarah
+#+end_example
+
+如果所有子复选框均已勾选，父复选框也处于已勾选状态。
+#+begin_example
+- [X] call people
+  - [X] Peter
+  - [X] Sarah
+#+end_example
+
+以下命令可用于操作复选框：
+
+- {{{kbd(C-c C-c)}}} (~org-toggle-checkbox~) ::
+
+  #+kindex: C-c C-c
+  #+findex: org-toggle-checkbox
+  切换光标位置（Point）处复选框的状态，或者——带前缀参数时——切换复选框的存在与否。带单重前缀参数时，添加一个空复选框或移除当前复选框[fn:: 在没有复选框的列表的 /第一/ 项上使用 {{{kbd(C-u C-c C-c)}}} 会为列表其余各项添加复选框。]。带双重前缀参数时，将其设为 =[-]=，该状态被视为一种中间状态。
+
+- {{{kbd(C-c C-x C-b)}}} (~org-toggle-checkbox~) ::
+
+  #+kindex: C-c C-x C-b
+  切换光标位置（Point）处复选框的状态，或者——带前缀参数时——切换复选框的存在与否。带双重前缀参数时，将其设为 =[-]=，该状态被视为一种中间状态。
+
+  - 如果存在激活的选区（Region），则切换选区内的第一个复选框，并将所有其余复选框设为与第一个相同的状态。带前缀参数时，为选区内的所有项添加或移除复选框。
+
+  - 如果光标位置（Point）位于标题上，则切换该标题与下一个标题之间区域内的复选框——即 /不是/ 整个子树。
+
+  - 如果没有激活的选区（Region），则仅切换光标位置（Point）处的复选框。
+
+- {{{kbd(C-c C-x C-r)}}} (~org-toggle-radio-button~) ::
+
+  #+kindex: C-c C-x C-r
+  #+findex: org-toggle-radio-button
+  #+cindex: radio button, checkbox as
+  将光标位置（Point）处列表项的复选框作为单选按钮来切换复选框状态：当该复选框被开启时，同一层级上的所有其他复选框都会被关闭。带通用前缀参数时，切换复选框的存在与否。带双重前缀参数时，将其设为 =[-]=。
+
+  #+findex: org-list-checkbox-radio-mode
+  可以通过在列表正上方设置 =#+ATTR_ORG: :radio t=，或调用 {{{kbd(M-x org-list-checkbox-radio-mode)}}} 激活此次模式，从而让 {{{kbd(C-c C-c)}}} 将复选框视作单选按钮。
+
+- {{{kbd(M-S-RET)}}} (~org-insert-todo-heading~) ::
+
+  #+kindex: M-S-RET
+  #+findex: org-insert-todo-heading
+  插入一个带有复选框的新项。仅当光标位置（Point）已经位于某个普通列表项中时有效（参见 [[#sec-plain-lists]]）。
+
+- {{{kbd(C-c C-x o)}}} (~org-toggle-ordered-property~) ::
+
+  #+kindex: C-c C-x o
+  #+findex: org-toggle-ordered-property
+  #+vindex: org-track-ordered-property-with-tag
+  切换条目的 =ORDERED= 属性，以切换是否必须按顺序勾选复选框。这里之所以使用属性来实现此行为，是因为它应该仅作用于当前条目，而不像标签那样会被继承。不过，如果你希望通过标签来 /追踪/ 此属性的值以获得更好的可见性，请自定义 ~org-track-ordered-property-with-tag~。
+
+- {{{kbd(C-c #)}}} (~org-update-statistics-cookies~) ::
+
+  #+kindex: C-c #
+  #+findex: org-update-statistics-cookies
+  更新当前大纲条目中的统计标记。带 {{{kbd(C-u)}}} 前缀参数调用时，更新整个文件。如果你用 {{{kbd(C-c C-c)}}} 切换复选框或用 {{{kbd(M-S-RET)}}} 新建复选框，复选框统计标记会自动更新。更改 TODO 状态时，TODO 统计标记也会随之更新。如果你手动删除了复选框/条目或手动添加/修改了它们，请使用此命令使其恢复同步。

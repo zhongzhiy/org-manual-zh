@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>8.2.2 自定义时间格式 (Org 手册)</title>
+<meta content="Custom time format (Org 手册)" name="description"/>
+<meta content="Custom time format (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Creating-Timestamps.html" rel="up" title="Creating Timestamps"/>
+<link href="The-date_002ftime-prompt.html" rel="prev" title="The date/time prompt"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+kbd.kbd {font-style: oblique}
+kbd.key {font-style: normal}
+span:hover a.copiable-link {visibility: visible}
+ul.mark-bullet {list-style-type: disc}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Custom-time-format.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="subsection-level-extent" id="Custom-time-format">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="The-date_002ftime-prompt.html" rel="prev">日期/时间提示</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Creating-Timestamps.html" rel="up">创建时间戳</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h4 class="subsection" id="g_t_81ea_5b9a_4e49_65f6_95f4_683c_5f0f"><span>8.2.2 自定义时间格式<a class="copiable-link" href="#g_t_81ea_5b9a_4e49_65f6_95f4_683c_5f0f"> ¶</a></span></h4>
+<a class="index-entry-id" id="index-custom-date_002ftime-format"></a>
+<a class="index-entry-id" id="index-time-format_002c-custom"></a>
+<a class="index-entry-id" id="index-date-format_002c-custom"></a>
+<a class="index-entry-id" id="index-org_002ddisplay_002dcustom_002dtimes"></a>
+<a class="index-entry-id" id="index-org_002dtime_002dstamp_002dcustom_002dformats"></a>
+<a class="index-entry-id" id="index-org_002dtimestamp_002dcustom_002dformats"></a>
+<p>Org 模式使用 ISO 8601 中定义的标准 ISO 表示法来表示日期和时间。如果你不习惯这种格式，需要另一种日期和时间的显示形式来让你称心如意，可以通过自定义变量 <code class="code">org-display-custom-times</code> 和 <code class="code">org-timestamp-custom-formats</code> 来实现。
+</p>
+<dl class="table">
+<dt><a class="index-entry-id" id="index-org_002dtoggle_002dtime_002dstamp_002doverlays"></a>
+<a class="index-entry-id" id="index-org_002dtoggle_002dtimestamp_002doverlays"></a>
+<a id="index-C_002dc-C_002dx-C_002dt"></a><span><kbd class="kbd">C-c C-x C-t</kbd> (<code class="code">org-toggle-timestamp-overlays</code>)<a class="copiable-link" href="#index-C_002dc-C_002dx-C_002dt"> ¶</a></span></dt>
+<dd><p>切换日期和时间的自定义格式显示。
+</p></dd>
+</dl>
+<p>Org 模式需要默认格式来进行扫描，因此自定义日期/时间格式并不会 <em class="emph">替换</em> 默认格式。相反，它是使用文本属性 <em class="emph">覆盖</em> 在默认格式之上的。这会带来以下影响：
+</p>
+<ul class="itemize mark-bullet">
+<li>你无法再将光标位置（Point）放到时间戳内部，只能放在它的前面或后面。
+
+</li><li><kbd class="kbd">S-<kbd class="key">UP</kbd></kbd> 和 <kbd class="kbd">S-<kbd class="key">DOWN</kbd></kbd> 键不能再用于调整时间戳的各个组成部分。如果光标位置（Point）在时间戳开头，<kbd class="kbd">S-<kbd class="key">UP</kbd></kbd> 和 <kbd class="kbd">S-<kbd class="key">DOWN</kbd></kbd> 会将时间戳增减一天，就像 <kbd class="kbd">S-<kbd class="key">LEFT</kbd></kbd> 和 <kbd class="kbd">S-<kbd class="key">RIGHT</kbd></kbd> 一样。如果在时间戳末尾，则将时间增减一分钟。
+
+</li><li>如果时间戳包含时钟时间范围或重复间隔，这些部分不会被覆盖，而是按原样保留在缓冲区中。
+
+</li><li>当你逐字符删除时间戳时，只有在属于 ISO 时间戳的 <em class="emph">所有</em>（不可见）字符都被移除后，它才会从缓冲区中消失。
+
+</li><li>如果自定义时间戳格式比默认格式长，且你在表格中使用日期，表格对齐将会被破坏。如果自定义格式更短，则一切都会按预期工作。
+</li></ul>
+</div>
+<script defer="True" src="search.js"></script></body>
+</html>

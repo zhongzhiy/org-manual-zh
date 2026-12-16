@@ -1,0 +1,247 @@
+** 展示与排序
+:PROPERTIES:
+:DESCRIPTION: 议程项如何准备显示。
+:ALT_TITLE: Presentation and Sorting
+:END:
+#+cindex: presentation, of agenda items
+
+#+vindex: org-agenda-prefix-format
+#+vindex: org-agenda-tags-column
+在议程视图中显示项目之前，Org 模式会对这些项目进行视觉准备并排序。每个项目占一行。该行以一个 /前缀/ 开头，其中包含项目的 /类别/（参见 [[#sec-categories]]）及其他重要信息。您可以通过 ~org-agenda-tags-column~ 自定义标签显示在哪一列。您还可以使用 ~org-agenda-prefix-format~ 选项自定义前缀。前缀之后是与该项目关联的大纲标题的精简版本。
+
+*** 类别
+:PROPERTIES:
+:DESCRIPTION: 并非所有任务都同等对待。
+:ALT_TITLE: Categories
+:CUSTOM_ID: sec-categories
+:END:
+#+cindex: category
+#+cindex: @samp{CATEGORY}, keyword
+
+类别是分配给每个议程项的宽泛标签。默认情况下，类别直接派生自文件名，但您也可以在缓冲区中使用如下特殊行来指定它：
+
+: #+CATEGORY: Thesis
+
+#+cindex: @samp{CATEGORY}, property
+如果您想为单个条目或（子）树设置特殊类别，请为该条目添加一个 =CATEGORY= 属性，并将您希望应用的特殊类别作为其值。
+
+#+vindex: org-agenda-category-icon-alist
+如果类别长度不超过 10 个字符，议程缓冲区中的显示效果最佳。您可以通过自定义 ~org-agenda-category-icon-alist~ 变量来为类别设置图标。
+
+*** 具体时间说明
+:PROPERTIES:
+:DESCRIPTION: 议程如何获知时间。
+:ALT_TITLE: Time-of-day specifications
+:END:
+#+cindex: time-of-day specification
+
+Org 模式会检查每个议程项是否包含具体时间说明。该时间可以是触发将其纳入议程的时间戳的一部分，例如
+
+: <2005-05-10 Tue 19:00>
+
+#+texinfo: @noindent
+时间范围可以使用两个时间戳来指定：
+
+: <2005-05-10 Tue 20:30>--<2005-05-10 Tue 22:15>
+
+#+vindex: org-agenda-search-headline-for-time
+在条目自身的标题中，时间（范围）——例如 =12:45= 或 =8:30-1pm=——也可以作为纯文本出现[fn:: 不过，您可以通过将 ~org-agenda-search-headline-for-time~ 变量设置为 ~nil~ 来禁用此功能。]。
+
+如果议程集成了 Emacs 日记（参见 [[#sec-weekly-daily-agenda]]），日记条目中的时间说明同样会被识别。
+
+在议程显示时，Org 模式会提取时间，并以标准的 24 小时制格式作为前缀的一部分进行显示。前文段落中的示例时间在议程中最终会显示如下：
+
+#+begin_example
+ 8:30-13:00 Arthur Dent lies in front of the bulldozer
+12:45...... Ford Prefect arrives and takes Arthur to the pub
+19:00...... The Vogon reads his poem
+20:30-22:15 Marvin escorts the Hitchhikers to the bridge
+#+end_example
+
+#+cindex: time grid
+如果议程处于单日模式，或者用于显示今日议程，带有时间的条目会嵌入到时间网格中，例如
+
+#+begin_example
+ 8:00...... ------------------
+ 8:30-13:00 Arthur Dent lies in front of the bulldozer
+10:00...... ------------------
+12:00...... ------------------
+12:45...... Ford Prefect arrives and takes Arthur to the pub
+14:00...... ------------------
+16:00...... ------------------
+18:00...... ------------------
+19:00...... The Vogon reads his poem
+20:00...... ------------------
+20:30-22:15 Marvin escorts the Hitchhikers to the bridge
+#+end_example
+
+#+vindex: org-agenda-use-time-grid
+#+vindex: org-agenda-time-grid
+时间网格可以通过变量 ~org-agenda-use-time-grid~ 开启和关闭，并可通过 ~org-agenda-time-grid~ 进行配置。
+
+*** 议程项的排序
+:PROPERTIES:
+:DESCRIPTION: 事物的顺序。
+:ALT_TITLE: Sorting of agenda items
+:END:
+#+cindex: sorting, of agenda items
+#+cindex: priorities, of agenda items
+
+在将项目插入视图之前，会对它们进行排序。具体如何排序取决于视图的类型。
+
+-
+  #+vindex: org-agenda-files
+  对于每日/每周议程，每天的项目都会进行排序。默认顺序是首先收集所有包含明确具体时间说明的项目。这些条目会显示在列表开头，作为当天的 /日程安排/。之后，项目仍按类别分组，并依照 ~org-agenda-files~ 给出的顺序排列。在每个类别内部，项目按紧急程度排序，紧急程度由优先级（参见 [[#sec-priorities]]）派生，并对过期的计划时间（SCHEDULED）或截止时间（DEADLINE）项目额外加分。最低优先级计为 0 分，上一级计为 1000 分，依次以 1000 为步长递增，直到最高优先级，例如 =C=、=B=、=A= 分别计为 0、1000 和 2000 分。
+
+- 对于 TODO 列表，项目仍保持类别顺序，但在每个类别内部，排序依据紧急程度进行。用于排序的紧急程度派生自优先级标记，并根据项目距离其截止日期或计划日期的接近程度进行额外加分。
+
+- 对于标签匹配，项目完全不进行排序，而是直接按照它们在议程文件中被找到的顺序出现。
+
+#+vindex: org-agenda-sorting-strategy
+可以使用变量 ~org-agenda-sorting-strategy~ 自定义排序方式，其中还可以包含基于条目预估工作量的条件（参见 [[#sec-effort-estimates]]）。
+
+*** 过滤/限制议程项
+:PROPERTIES:
+:DESCRIPTION: 动态缩小议程范围。
+:ALT_TITLE: Filtering/limiting agenda items
+:END:
+
+#+vindex: org-agenda-category-filter-preset
+#+vindex: org-agenda-tag-filter-preset
+#+vindex: org-agenda-effort-filter-preset
+#+vindex: org-agenda-regexp-filter-preset
+议程的内置或自定义命令是静态定义的。议程过滤器和限制条件允许灵活地缩小议程条目列表的范围。
+
+/过滤器/ 仅改变项目的可见性，速度非常快，且主要以交互方式使用[fn:34]。您可以在不同的过滤器之间快速切换，而无需重新生成议程。另一方面，/限制条件/ 在填充议程缓冲区之前生效，因此它们在作为自定义议程命令中的局部变量定义时最为有用。
+
+**** 在议程中过滤
+:PROPERTIES:
+:UNNUMBERED: notoc
+:ALT_TITLE: Filtering in the agenda
+:END:
+#+cindex: agenda filtering
+#+cindex: filtering entries, in agenda
+#+cindex: tag filtering, in agenda
+#+cindex: category filtering, in agenda
+#+cindex: top headline filtering, in agenda
+#+cindex: effort filtering, in agenda
+#+cindex: query editing, in agenda
+
+通用的过滤命令是 ~org-agenda-filter~，绑定到 {{{kbd(/)}}}。在介绍它之前，我们先说明针对各个过滤类型的命令。所有过滤命令处理前缀参数的方式相同：单个 {{{kbd(C-u)}}} 前缀会对过滤器取反，从而移除过滤器选中的行。双重前缀则将新的过滤条件添加到已有的条件中，从而使过滤元素不断累积。
+
+- {{{kbd(\)}}} (~org-agenda-filter-by-tag~) ::
+
+  #+findex: org-agenda-filter-by-tag
+  按标签过滤议程视图。系统会提示您输入标签选择字母；{{{kbd(SPC)}}} 表示任意标签。在该提示下按 {{{kbd(TAB)}}} 可提供补全以选择标签，包括没有任何选择字符的标签。随后，该命令会隐藏所有不包含或未继承此标签的条目。在提示下按 {{{kbd(+)}}} 或 {{{kbd(-)}}} 可在正向过滤和反向过滤下一个标签之间切换。要清除过滤器，请连续按两次 {{{kbd(\)}}}（一次用于再次调用该命令，一次用于在提示时清除）。
+
+- {{{kbd(<)}}} (~org-agenda-filter-by-category~) ::
+
+  #+findex: org-agenda-filter-by-category
+  按光标位置（Point）所在行的类别进行过滤，仅显示具有此类别的条目。当带前缀参数调用时，隐藏所有具有光标位置处类别的条目。要清除过滤器，请再次按 {{{kbd(<)}}} 调用此命令。
+
+- {{{kbd(=)}}} (~org-agenda-filter-by-regexp~) ::
+
+  #+findex: org-agenda-filter-by-regexp
+  按正则表达式过滤议程视图：仅显示与用户输入的正则表达式匹配的议程条目。要清除过滤器，请再次按 {{{kbd(=)}}} 调用此命令。
+
+- {{{kbd(_)}}} (~org-agenda-filter-by-effort~) ::
+
+  #+findex: org-agenda-filter-by-effort
+  根据工作量预估过滤议程视图，从而选择耗时合适的任务。您首先需要全局设置一个工作量列表，例如
+
+  #+begin_src emacs-lisp
+  (setq org-global-properties
+        '(("Effort_ALL". "0 0:10 0:30 1:00 2:00 3:00 4:00")))
+  #+end_src
+
+  #+vindex: org-agenda-sort-noeffort-is-high
+  #+vindex: org-sort-agenda-noeffort-is-high
+  然后，您可以先输入一个运算符（{{{kbd(<)}}}、{{{kbd(>)}}} 和 {{{kbd(=)}}} 之一），再输入允许值数组中工作量预估的一位数索引来进行过滤，其中 {{{kbd(0)}}} 表示第 10 个值。随后过滤器会将范围限制为工作量小于等于、等于或大于等于所选值的条目。在应用运算符时，未定义工作量的条目将根据 ~org-agenda-sort-noeffort-is-high~ 的值来处理。要清除过滤器，请连续按两次 {{{kbd(_)}}}（一次用于再次调用该命令，一次用于在第一个提示时清除）。
+
+- {{{kbd(^)}}} (~org-agenda-filter-by-top-headline~) ::
+
+  #+findex: org-agenda-filter-by-top-headline
+  过滤当前议程视图，仅显示归属于与当前条目相同顶级标题下的项目。要清除过滤器，请再次按 {{{kbd(^)}}} 调用此命令。
+
+- {{{kbd(/)}}} (~org-agenda-filter~) ::
+
+  #+findex: org-agenda-filter
+  这是上述五种过滤方法中四种的统一接口。在提示下，可以在单个字符串中指定不同的过滤元素，并支持完整补全。例如，
+
+  : +work-John+<0:10-/plot/
+
+  会选择类别为 =work= 且工作量预估低于 10 分钟的条目，并排除带有标签 =John= 或匹配正则表达式 =plot= 的条目（参见 [[#sec-regular-expressions]]）。在不引起歧义的情况下，您可以省略 =+=。元素的顺序是任意的。该过滤语法假设类别和标签之间没有重叠；否则，标签优先。如果您用空字符串回复提示，则会移除所有过滤。如果指定了过滤器，它将替换所有当前过滤器。但如果您使用双重前缀参数调用该命令，或者在字符串开头添加一个额外的 =+=（例如 =++work=），则新的过滤元素会被添加到当前激活的过滤器中。单个前缀参数会以反向方式应用整个过滤器。
+
+- {{{kbd(|)}}} (~org-agenda-filter-remove-all~) ::
+
+  移除当前议程视图中的所有过滤器。
+
+**** 计算标签过滤
+:PROPERTIES:
+:UNNUMBERED: notoc
+:ALT_TITLE: Computed tag filtering
+:END:
+
+#+vindex: org-agenda-auto-exclude-function
+如果将变量 ~org-agenda-auto-exclude-function~ 设置为用户自定义函数，该函数便可在需要时选择应用作标签过滤器的标签。调用该函数时，会传入当前视图中所有标签的小写版本。如果过滤器应当移除带有该标签的条目，该函数应返回 ="-tag"=；如果仅应保留带有该标签的条目，应返回 ="+tag"=；如果该标签无关紧要，则应返回 =nil=。例如，假设您使用 =Net= 标签标识需要网络访问的任务，使用 =Errand= 标签标识在城里跑腿的任务，使用 =Call= 标签标识打电话的任务。您可以根据互联网是否可用以及是否处于营业时间之外，像下面这样自动排除这些标签：
+
+#+begin_src emacs-lisp
+(defun my-auto-exclude-fn (tag)
+  (when (cond ((string= tag "net")
+               (/= 0 (call-process "/sbin/ping" nil nil nil
+                                   "-c1" "-q" "-t1" "mail.gnu.org")))
+              ((member tag '("errand" "call"))
+               (let ((hr (nth 2 (decode-time))))
+                 (or (< hr 8) (> hr 21)))))
+    (concat "-" tag)))
+
+(setq org-agenda-auto-exclude-function #'my-auto-exclude-fn)
+#+end_src
+
+您可以通过向 ~org-agenda-filter~ 传递三重前缀参数（即按 {{{kbd(C-u C-u C-u /)}}}），或者在 ~org-agenda-filter-by-tag~ 中按 {{{kbd(RET)}}}，来应用这种自适应过滤器。
+
+**** 为议程设置限制
+:PROPERTIES:
+:UNNUMBERED: notoc
+:ALT_TITLE: Setting limits for the agenda
+:END:
+#+cindex: limits, in agenda
+
+下面列出了您可以设置的选项，既可以全局设置，也可以在您的自定义议程视图中局部设置（参见 [[#sec-custom-agenda-views]]）。
+
+- ~org-agenda-max-entries~ ::
+
+  #+vindex: org-agenda-max-entries
+  限制条目数量。
+
+- ~org-agenda-max-effort~ ::
+
+  #+vindex: org-agenda-max-effort
+  限制累计工作量的时长（以分钟为单位）。
+
+- ~org-agenda-max-todos~ ::
+
+  #+vindex: org-agenda-max-todos
+  限制带有 TODO 关键字的条目数量。
+
+- ~org-agenda-max-tags~ ::
+
+  #+vindex: org-agenda-max-tags
+  限制带有标签的条目数量。
+
+当设置为正整数时，每个选项都会排除其他类别的条目：例如，=(setq org-agenda-max-effort 100)= 会将议程限制为 100 分钟的工作量，并排除任何没有工作量属性的条目。如果您希望包含没有工作量属性的条目，请为 ~org-agenda-max-effort~ 使用负值。一个有用的配置是在自定义命令中局部使用 ~org-agenda-max-entries~。例如，以下自定义命令会显示接下来的五个带有 =NEXT= TODO 关键字的条目。
+
+#+begin_src emacs-lisp
+(setq org-agenda-custom-commands
+      '(("n" todo "NEXT"
+         ((org-agenda-max-entries 5)))))
+#+end_src
+
+一旦您将这五个条目之一标记为 DONE，重新构建议程时就会再次显示接下来的五个条目，其中包含此前被排除的第一个条目。
+
+您还可以动态设置临时限制，这些限制在重新构建议程时会丢失：
+
+- {{{kbd(~ )}}} (~org-agenda-limit-interactively~) ::
+
+  #+findex: org-agenda-limit-interactively
+  此命令会提示输入要应用的限制类型及其值。

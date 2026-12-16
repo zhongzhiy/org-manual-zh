@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>14.1.2 文件的源目录与目标目录 (Org 手册)</title>
+<meta content="Sources and destinations (Org 手册)" name="description"/>
+<meta content="Sources and destinations (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Configuration.html" rel="up" title="Configuration"/>
+<link href="Selecting-files.html" rel="next" title="Selecting files"/>
+<link href="Project-alist.html" rel="prev" title="Project alist"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Sources-and-destinations.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="subsection-level-extent" id="Sources-and-destinations">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Selecting-files.html" rel="next">选择文件</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Project-alist.html" rel="prev">变量 <code class="code">org-publish-project-alist</code></a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Configuration.html" rel="up">配置</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h4 class="subsection" id="g_t_6587_4ef6_7684_6e90_76ee_5f55_4e0e_76ee_6807_76ee_5f55"><span>14.1.2 文件的源目录与目标目录<a class="copiable-link" href="#g_t_6587_4ef6_7684_6e90_76ee_5f55_4e0e_76ee_6807_76ee_5f55"> ¶</a></span></h4>
+<a class="index-entry-id" id="index-directories_002c-for-publishing"></a>
+<p>大多数属性都是可选的，但有些属性应当始终设置。特别是，Org 需要知道去哪里查找源文件，以及将发布后的文件放到哪里。
+</p>
+<dl class="table">
+<dt><code class="code">:base-directory</code></dt>
+<dd><p>包含发布源文件的目录。
+</p>
+</dd>
+<dt><code class="code">:publishing-directory</code></dt>
+<dd><p>输出文件发布到的目录。你可以使用适用于 Emacs tramp 包的文件名语法直接发布到 Web 服务器。或者，你可以先发布到本地目录，再使用外部工具上传你的网站（参见 <a class="ref" href="Uploading-Files.html">上传文件</a>）。
+</p>
+</dd>
+<dt><code class="code">:preparation-function</code></dt>
+<dd><p>在开始发布过程之前调用的函数或函数列表，例如运行 ‘<samp class="samp">make</samp>’ 来更新要发布的文件。每个准备函数都会以单个参数（项目属性列表）被调用。
+</p>
+</dd>
+<dt><code class="code">:completion-function</code></dt>
+<dd><p>在完成发布过程之后调用的函数或函数列表，例如更改生成文件的权限。每个完成函数都会以单个参数（项目属性列表）被调用。
+</p></dd>
+</dl>
+</div>
+<script defer="True" src="search.js"></script></body>
+</html>

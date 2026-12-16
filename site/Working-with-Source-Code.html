@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>16 处理源代码 (Org 手册)</title>
+<meta content="Working with Source Code (Org 手册)" name="description"/>
+<meta content="Working with Source Code (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="index.html" rel="up" title="Top"/>
+<link href="Miscellaneous.html" rel="next" title="Miscellaneous"/>
+<link href="Citation-handling.html" rel="prev" title="Citation handling"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Working-with-Source-Code.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="chapter-level-extent" id="Working-with-Source-Code">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Miscellaneous.html" rel="next">杂项</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Citation-handling.html" rel="prev">引文处理</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="index.html" rel="up">Org 手册</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h2 class="chapter" id="g_t_5904_7406_6e90_4ee3_7801"><span>16 处理源代码<a class="copiable-link" href="#g_t_5904_7406_6e90_4ee3_7801"> ¶</a></span></h2>
+<a class="index-entry-id" id="index-source-code_002c-working-with"></a>
+<p>这里的源代码是指使用人类可读的编程语言编写的任何计算机指令纯文本集合，其中可能包含注释。只要源代码带有起止标记，Org 就可以在 Org 文档中管理它们。处理源代码始于识别代码块。代码块几乎可以放置在 Org 文档的任意位置，既不限于文档导言部分，也不限于文档末尾。不过，如果代码块位于 Org 注释内或固定宽度区域内，Org 就无法对其进行管理。
+</p>
+<p>下面是一个用 Emacs Lisp 语言编写的代码块示例：
+</p>
+<div class="example">
+<pre class="example-preformatted">#+BEGIN_SRC emacs-lisp
+  (defun org-xor (a b)
+     "Exclusive or."
+     (if a (not b) b))
+#+END_SRC
+</pre></div>
+<p>代码块是众多 Org 块类型之一，其他类型还包括“center”、“comment”、“dynamic”、“example”、“export”、“quote”、“special”和“verse”。本节主要讨论位于 ‘<samp class="samp">#+BEGIN_SRC</samp>’ 和 ‘<samp class="samp">#+END_SRC</samp>’ 之间的代码块。
+</p>
+<p>以下各节将详细介绍 Org 用于处理源代码的各项功能。
+</p>
+<ul class="mini-toc">
+<li><a accesskey="1" href="Features-Overview.html">功能概览</a></li>
+<li><a accesskey="2" href="Structure-of-Code-Blocks.html">代码块的结构</a></li>
+<li><a accesskey="3" href="Using-Header-Arguments.html">使用头参数</a></li>
+<li><a accesskey="4" href="Environment-of-a-Code-Block.html">代码块的环境</a></li>
+<li><a accesskey="5" href="Evaluating-Code-Blocks.html">对代码块求值</a></li>
+<li><a accesskey="6" href="Results-of-Evaluation.html">求值结果</a></li>
+<li><a accesskey="7" href="Exporting-Code-Blocks.html">导出代码块</a></li>
+<li><a accesskey="8" href="Extracting-Source-Code.html">提取源代码</a></li>
+<li><a accesskey="9" href="Languages.html">语言</a></li>
+<li><a href="Editing-Source-Code.html">编辑源代码</a></li>
+<li><a href="Noweb-Reference-Syntax.html">Noweb 引用语法</a></li>
+<li><a href="Library-of-Babel.html">Babel 代码库</a></li>
+<li><a href="Key-bindings-and-Useful-Functions.html">按键绑定与常用函数</a></li>
+<li><a href="Batch-Execution.html">批处理执行</a></li>
+</ul>
+</div>
+<script defer="True" src="search.js"></script></body>
+</html>

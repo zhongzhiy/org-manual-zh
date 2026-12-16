@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>10.1.2 使用捕获 (Org 手册)</title>
+<meta content="Using capture (Org 手册)" name="description"/>
+<meta content="Using capture (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Capture.html" rel="up" title="Capture"/>
+<link href="Capture-templates.html" rel="next" title="Capture templates"/>
+<link href="Setting-up-capture.html" rel="prev" title="Setting up capture"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+kbd.kbd {font-style: oblique}
+span.r {font-family: initial; font-weight: normal; font-style: normal}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Using-capture.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="subsection-level-extent" id="Using-capture">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Capture-templates.html" rel="next">捕获模板</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Setting-up-capture.html" rel="prev">设置捕获</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Capture.html" rel="up">捕获</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h4 class="subsection" id="g_t_4f7f_7528_6355_83b7"><span>10.1.2 使用捕获<a class="copiable-link" href="#g_t_4f7f_7528_6355_83b7"> ¶</a></span></h4>
+<dl class="table">
+<dt><a id="index-org_002dcapture-1"></a><span><kbd class="kbd">M-x org-capture</kbd> (<code class="code">org-capture</code>)<a class="copiable-link" href="#index-org_002dcapture-1"> ¶</a></span></dt>
+<dd><p>显示捕获模板菜单。如果你已经定义了模板（参见 <a class="ref" href="Capture-templates.html">捕获模板</a>），它会提供这些模板供你选择。它会将模板插入目标文件，并切换到一个窄化（narrowed）到该新节点的间接缓冲区（indirect buffer）。随后你就可以在其中输入想要的信息。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dcapture_002dfinalize"></a>
+<a id="index-C_002dc-C_002dc-_0028Capture-buffer_0029"></a><span><kbd class="kbd">C-c C-c</kbd> (<code class="code">org-capture-finalize</code>)<a class="copiable-link" href="#index-C_002dc-C_002dc-_0028Capture-buffer_0029"> ¶</a></span></dt>
+<dd><p>在捕获缓冲区中输入完信息后，按 <kbd class="kbd">C-c C-c</kbd> 会恢复到捕获过程之前的窗口配置，从而让你不被继续打扰地恢复工作。如果带前缀参数调用该命令，则会在完成捕获后跳转到所捕获的条目。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dcapture_002drefile"></a>
+<a id="index-C_002dc-C_002dw-_0028Capture-buffer_0029"></a><span><kbd class="kbd">C-c C-w</kbd> (<code class="code">org-capture-refile</code>)<a class="copiable-link" href="#index-C_002dc-C_002dw-_0028Capture-buffer_0029"> ¶</a></span></dt>
+<dd><p>通过将笔记归类（Refile）到另一个位置来完成捕获过程（参见 <a class="ref" href="Refile-and-Copy.html">归类与复制</a>）。请注意，这里实际执行的是一个普通的归类命令——因此你运行该命令时当前的光标位置（Point）非常重要。如果你插入了一棵包含父节点和子节点的树，请先将光标移回父节点。传给该命令的任何前缀参数都会传递给 <code class="code">org-refile</code> 命令。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dcapture_002dkill"></a>
+<a id="index-C_002dc-C_002dk-_0028Capture-buffer_0029"></a><span><kbd class="kbd">C-c C-k</kbd> (<code class="code">org-capture-kill</code>)<a class="copiable-link" href="#index-C_002dc-C_002dk-_0028Capture-buffer_0029"> ¶</a></span></dt>
+<dd><p>中止捕获过程并回到先前的状态。
+</p></dd>
+</dl>
+<a class="index-entry-id" id="index-k-c-_0028Agenda_0029"></a>
+<p>你也可以在议程中以一种特殊方式调用 <code class="code">org-capture</code>，即使用 <kbd class="kbd">k c</kbd> 组合键。通过这种方式调用时，所选捕获模板中插入的任何时间戳都会默认使用议程中光标所在处的日期，而不是当前日期。
+</p>
+<p>要查找最近一次存储的捕获位置，可以使用带前缀参数的 <code class="code">org-capture</code> 命令：
+</p>
+<dl class="table">
+<dt><kbd class="kbd">C-u M-x org-capture</kbd></dt>
+<dd><p>访问某个捕获模板的目标位置。你可以按常规方式选择模板。
+</p>
+</dd>
+<dt><kbd class="kbd">C-u C-u M-x org-capture</kbd></dt>
+<dd><p>在缓冲区中访问最近一次存储的捕获条目。
+</p></dd>
+</dl>
+<a class="index-entry-id" id="index-org_002dbookmark_002dnames_002dplist"></a>
+<a class="index-entry-id" id="index-org_002dcapture_002dlast_002dstored"></a>
+<p>你也可以跳转到书签 <code class="code">org-capture-last-stored</code>，除非你自定义了 <code class="code">org-bookmark-names-plist</code>，否则该书签会自动创建。
+</p>
+<p>要在 Org 缓冲区中光标所在位置直接插入捕获内容，请带 <kbd class="kbd">C-0</kbd> 前缀参数调用 <code class="code">org-capture</code>。
+</p>
+</div>
+<script defer="True" src="search.js"></script></body>
+</html>

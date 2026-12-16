@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>3.6 Org 绘图 (Org 手册)</title>
+<meta content="Org Plot (Org 手册)" name="description"/>
+<meta content="Org Plot (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Tables.html" rel="up" title="Tables"/>
+<link href="The-Spreadsheet.html" rel="prev" title="The Spreadsheet"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+dt.def-line {font-size: 1rem}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+strong.def-name {font-family: monospace; font-weight: bold}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Org-Plot.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="section-level-extent" id="Org-Plot">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="The-Spreadsheet.html" rel="prev">电子表格</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Tables.html" rel="up">表格</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h3 class="section" id="Org-_7ed8_56fe"><span>3.6 Org 绘图<a class="copiable-link" href="#Org-_7ed8_56fe"> ¶</a></span></h3>
+<a class="index-entry-id" id="index-graph_002c-in-tables"></a>
+<a class="index-entry-id" id="index-plot-tables-using-Gnuplot"></a>
+<p>Org Plot 可以将存储在 Org 表格中的信息生成图表，既可以是图形方式，也可以是 ASCII 字符画形式。
+</p>
+<a class="anchor" id="Graphical-plots-using-Gnuplot"></a><h4 class="subheading" id="g_t_4f7f_7528-Gnuplot-_7ed8_5236_56fe_5f62_56fe_8868"><span>使用 Gnuplot 绘制图形图表<a class="copiable-link" href="#g_t_4f7f_7528-Gnuplot-_7ed8_5236_56fe_5f62_56fe_8868"> ¶</a></span></h4>
+<a class="index-entry-id" id="index-PLOT_002c-keyword"></a>
+<p>Org Plot 可以使用 <a class="uref" href="https://www.gnuplot.info/">Gnuplot</a> 和 <a class="uref" href="http://cars9.uchicago.edu/~ravel/software/gnuplot-mode.html">Gnuplot 模式</a> 将存储在 Org 表格中的信息绘制成 2D 和 3D 图表。要查看实际效果，请确保系统上已同时安装 Gnuplot 和 Gnuplot 模式，然后在以下表格上调用 <kbd class="kbd">C-c " g</kbd> 或 <kbd class="kbd">M-x org-plot/gnuplot</kbd>。
+</p>
+<div class="example">
+<pre class="example-preformatted">#+PLOT: title:"Citas" ind:1 deps:(3) type:2d with:histograms set:"yrange [0:]"
+| Sede      | Max cites | H-index |
+|-----------+-----------+---------|
+| Chile     |    257.72 |   21.39 |
+| Leeds     |    165.77 |   19.68 |
+| Sao Paolo |     71.00 |   11.50 |
+| Stockholm |    134.19 |   14.33 |
+| Morelia   |    257.56 |   17.67 |
+</pre></div>
+<p>Org Plot 支持多种图表类型，并且提供了添加更多类型的能力。例如，可以像这样生成雷达图：
+</p><div class="example">
+<pre class="example-preformatted">#+PLOT: title:"An evaluation of plaintext document formats" transpose:yes type:radar min:0 max:4
+| Format            | Fine-grained-control | Initial Effort | Syntax simplicity | Editor Support | Integrations | Ease-of-referencing | Versatility |
+|-------------------+----------------------+----------------+-------------------+----------------+--------------+---------------------+-------------|
+| Word              |                    2 |              4 |                 4 |              2 |            3 |                   2 |           2 |
+| LaTeX             |                    4 |              1 |                 1 |              3 |            2 |                   4 |           3 |
+| Org Mode          |                    4 |              2 |               3.5 |              1 |            4 |                   4 |           4 |
+| Markdown          |                    1 |              3 |                 3 |              4 |            3 |                   3 |           1 |
+| Markdown + Pandoc |                  2.5 |            2.5 |               2.5 |              3 |            3 |                   3 |           2 |
+</pre></div>
+<p>请注意，Org Plot 足够智能，能够将表格的表头用作标签。可以通过表格前面的 ‘<samp class="samp">PLOT</samp>’ 关键字进一步控制图表的标签、类型、内容和外观。有关 Org Plot 选项的完整列表，请参见下文。更多信息和示例请参见 <a class="uref" href="https://orgmode.org/worg/org-tutorials/org-plot.html">Org Plot 教程</a>。
+</p>
+<a class="anchor" id="Plot-options"></a><h4 class="subsubheading" id="g_t_7ed8_56fe_9009_9879"><span>绘图选项<a class="copiable-link" href="#g_t_7ed8_56fe_9009_9879"> ¶</a></span></h4>
+<dl class="table">
+<dt>‘<samp class="samp">set</samp>’</dt>
+<dd><p>指定在绘图时要设置的任意 Gnuplot 选项。
+</p>
+</dd>
+<dt>‘<samp class="samp">title</samp>’</dt>
+<dd><p>指定图表的标题。
+</p>
+</dd>
+<dt>‘<samp class="samp">ind</samp>’</dt>
+<dd><p>指定将表格的哪一列用作 ‘<samp class="samp">x</samp>’ 轴。
+</p>
+</dd>
+<dt>‘<samp class="samp">timeind</samp>’</dt>
+<dd><p>指定将表格的哪一列作为时间值用作 ‘<samp class="samp">x</samp>’ 轴。
+</p>
+</dd>
+<dt>‘<samp class="samp">deps</samp>’</dt>
+<dd><p>以 Lisp 风格的列表指定要绘制的列，用圆括号括起来并以空格分隔，例如 ‘<samp class="samp">dep:(3 4)</samp>’ 表示绘制第 3 列和第 4 列。默认绘制除 ‘<samp class="samp">ind</samp>’ 列以外的所有其他列。
+</p>
+</dd>
+<dt>‘<samp class="samp">transpose</samp>’</dt>
+<dd><p>当设为 ‘<samp class="samp">y</samp>’、‘<samp class="samp">yes</samp>’ 或 ‘<samp class="samp">t</samp>’ 时，尝试在绘图前转置表格数据。也可识别简写选项 ‘<samp class="samp">trans</samp>’。
+</p>
+</dd>
+<dt>‘<samp class="samp">type</samp>’</dt>
+<dd><p>指定图表的类型，默认可为 ‘<samp class="samp">2d</samp>’、‘<samp class="samp">3d</samp>’、‘<samp class="samp">radar</samp>’ 或 ‘<samp class="samp">grid</samp>’ 之一。可用类型可以通过 <code class="code">org-plot/preset-plot-types</code> 进行自定义。
+</p>
+</dd>
+<dt>‘<samp class="samp">with</samp>’</dt>
+<dd><p>指定要为每个待绘制列插入的 ‘<samp class="samp">with</samp>’ 选项，例如 ‘<samp class="samp">lines</samp>’、‘<samp class="samp">points</samp>’、‘<samp class="samp">boxes</samp>’、‘<samp class="samp">impulses</samp>’。默认为 ‘<samp class="samp">lines</samp>’。
+</p>
+</dd>
+<dt>‘<samp class="samp">file</samp>’</dt>
+<dd><p>如果要将图表输出到文件，请指定 ‘<samp class="samp">"path/to/desired/output-file"</samp>’。
+</p>
+</dd>
+<dt>‘<samp class="samp">labels</samp>’</dt>
+<dd><p>用于 ‘<samp class="samp">deps</samp>’ 的标签列表。如果存在列标题，则默认使用列标题。
+</p>
+</dd>
+<dt>‘<samp class="samp">line</samp>’</dt>
+<dd><p>指定要插入到 Gnuplot 脚本中的整行内容。
+</p>
+</dd>
+<dt>‘<samp class="samp">map</samp>’</dt>
+<dd><p>当绘制 ‘<samp class="samp">3d</samp>’ 或 ‘<samp class="samp">grid</samp>’ 类型时，将其设为 ‘<samp class="samp">t</samp>’ 可绘制平面映射图，而不是 ‘<samp class="samp">3d</samp>’ 斜面图。
+</p>
+</dd>
+<dt>‘<samp class="samp">min</samp>’</dt>
+<dd><p>提供图表类型可能使用的最小坐标轴值。隐式假定指的是 ‘<samp class="samp">y</samp>’ 轴。你也可以使用 ‘<samp class="samp">xmin</samp>’ 和 ‘<samp class="samp">ymin</samp>’ 显式提供 ‘<samp class="samp">x</samp>’ 轴或 ‘<samp class="samp">y</samp>’ 轴的值。
+</p>
+</dd>
+<dt>‘<samp class="samp">max</samp>’</dt>
+<dd><p>提供图表类型可能使用的最大坐标轴值。隐式假定指的是 ‘<samp class="samp">y</samp>’ 轴。你也可以使用 ‘<samp class="samp">xmax</samp>’ 和 ‘<samp class="samp">ymax</samp>’ 显式提供 ‘<samp class="samp">x</samp>’ 轴或 ‘<samp class="samp">y</samp>’ 轴的值。
+</p>
+</dd>
+<dt>‘<samp class="samp">ticks</samp>’</dt>
+<dd><p>提供要显示的期望坐标轴刻度数，可供图表类型使用。如果未给出，需要刻度的图表类型将使用 <code class="code">org--plot/sensible-tick-num</code> 尝试确定一个合适的值。
+</p>
+</dd>
+<dt>‘<samp class="samp">timefmt</samp>’</dt>
+<dd><p>指定 Gnuplot 将如何解析 Org 模式时间戳的格式。默认为 ‘<samp class="samp">%Y-%m-%d-%H:%M:%S</samp>’。
+</p>
+</dd>
+<dt>‘<samp class="samp">script</samp>’</dt>
+<dd><p>如果你想完全控制绘图过程，可以指定一个脚本文件——将文件名放在双引号中——该脚本将用于绘图。在绘图之前，指定脚本中的每一处 ‘<samp class="samp">$datafile</samp>’ 都会被替换为生成的数据文件路径。注意：即使设置了此选项，你可能仍然需要指定图表类型，因为这会影响数据文件的内容。
+</p></dd>
+</dl>
+<a class="anchor" id="ASCII-bar-plots"></a><h4 class="subheading" id="ASCII-_6761_5f62_56fe"><span>ASCII 条形图<a class="copiable-link" href="#ASCII-_6761_5f62_56fe"> ¶</a></span></h4>
+<p>当光标位置位于某一列上时，输入 <kbd class="kbd">C-c " a</kbd> 或 <kbd class="kbd">M-x orgtbl-ascii-plot</kbd> 会创建一个包含 ASCII 字符画条形图的新列。该绘图通过常规的列公式实现。当源列发生变化时，可以通过刷新表格来更新条形图，例如输入 <kbd class="kbd">C-u C-c *</kbd>。
+</p>
+<div class="example">
+<pre class="example-preformatted">| Sede          | Max cites |              |
+|---------------+-----------+--------------|
+| Chile         |    257.72 | WWWWWWWWWWWW |
+| Leeds         |    165.77 | WWWWWWWh     |
+| Sao Paolo     |     71.00 | WWW;         |
+| Stockholm     |    134.19 | WWWWWW:      |
+| Morelia       |    257.56 | WWWWWWWWWWWH |
+| Rochefourchat |      0.00 |              |
+#+TBLFM: $3='(orgtbl-ascii-draw $2 0.0 257.72 12)
+</pre></div>
+<p>该公式是一个 Elisp 调用。
+</p>
+<dl class="first-deffn first-defun-alias-first-deffn def-block">
+<dt class="deffn defun-alias-deffn def-line" id="index-orgtbl_002dascii_002ddraw"><span class="category-def">Function: </span><span><strong class="def-name">orgtbl-ascii-draw</strong> <var class="def-var-arguments">value min max &amp;optional width</var><a class="copiable-link" href="#index-orgtbl_002dascii_002ddraw"> ¶</a></span></dt>
+<dd><p>在表格中绘制一条 ASCII 条形。
+</p>
+<p><var class="var">VALUE</var> 是要绘制的值。
+</p>
+<p><var class="var">MIN</var> 是显示为空条形的值。<var class="var">MAX</var> 是填满整个 <var class="var">WIDTH</var> 的值。超出此范围的源值将显示为 ‘<samp class="samp">too small</samp>’ 或 ‘<samp class="samp">too large</samp>’。
+</p>
+<p><var class="var">WIDTH</var> 是条形图的字符数。默认为 ‘<samp class="samp">12</samp>’。
+</p></dd></dl>
+</div>
+<hr/>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a href="The-Spreadsheet.html">电子表格</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a href="Tables.html">表格</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<script defer="True" src="search.js"></script></body>
+</html>

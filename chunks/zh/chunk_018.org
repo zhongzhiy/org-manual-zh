@@ -1,0 +1,501 @@
+* 捕获与附件
+:PROPERTIES:
+:DESCRIPTION: 处理外部数据。
+:ALT_TITLE: Capture and Attachments
+:END:
+#+cindex: capture
+#+cindex: attachments
+#+cindex: RSS feeds
+#+cindex: Atom feeds
+#+cindex: protocols, for external access
+
+任何组织系统的重要组成部分，都是能够快速捕获新想法和任务，并将参考资料与它们关联起来。Org 通过称为 /捕获/（capture）的过程来实现这一点。它还可以将与任务相关的文件（/附件/）存储在一个专门的目录中。最后，它可以解析 RSS 订阅源以获取信息。要了解如何让外部程序（例如网页浏览器）触发 Org 来捕获资料，请参阅 [[#sec-protocols]]。
+
+** 捕获
+:PROPERTIES:
+:DESCRIPTION: 捕获新内容。
+:ALT_TITLE: Capture
+:CUSTOM_ID: sec-capture
+:END:
+#+cindex: capture
+
+捕获让你能够以极少打断工作流的方式快速存储笔记。Org 捕获新条目的方法深受 John Wiegley 优秀的 Remember 宏包的启发。
+
+*** 设置捕获
+:PROPERTIES:
+:DESCRIPTION: 笔记将存储在何处。
+:ALT_TITLE: Setting up capture
+:END:
+
+以下自定义设置用于指定笔记的默认目标文件。
+
+#+vindex: org-default-notes-file
+#+begin_src emacs-lisp
+(setq org-default-notes-file (concat org-directory "/notes.org"))
+#+end_src
+
+你也可以为捕获新资料定义一个全局快捷键（参见 [[#sec-activation]]）。
+
+*** 使用捕获
+:PROPERTIES:
+:DESCRIPTION: 调用和结束捕获的命令。
+:ALT_TITLE: Using capture
+:END:
+
+- {{{kbd(M-x org-capture)}}} (~org-capture~) ::
+
+  #+findex: org-capture
+  显示捕获模板菜单。如果你已经定义了模板（参见 [[#sec-capture-templates]]），它会提供这些模板供你选择。它会将模板插入目标文件，并切换到一个窄化（narrowed）到该新节点的间接缓冲区（indirect buffer）。随后你就可以在其中输入想要的信息。
+
+- {{{kbd(C-c C-c)}}} (~org-capture-finalize~) ::
+
+  #+kindex: C-c C-c @r{(Capture buffer)}
+  #+findex: org-capture-finalize
+  在捕获缓冲区中输入完信息后，按 {{{kbd(C-c C-c)}}} 会恢复到捕获过程之前的窗口配置，从而让你不被继续打扰地恢复工作。如果带前缀参数调用该命令，则会在完成捕获后跳转到所捕获的条目。
+
+- {{{kbd(C-c C-w)}}} (~org-capture-refile~) ::
+
+  #+kindex: C-c C-w @r{(Capture buffer)}
+  #+findex: org-capture-refile
+  通过将笔记归类（Refile）到另一个位置来完成捕获过程（参见 [[#sec-refile-and-copy]]）。请注意，这里实际执行的是一个普通的归类命令——因此你运行该命令时当前的光标位置（Point）非常重要。如果你插入了一棵包含父节点和子节点的树，请先将光标移回父节点。传给该命令的任何前缀参数都会传递给 ~org-refile~ 命令。
+
+- {{{kbd(C-c C-k)}}} (~org-capture-kill~) ::
+
+  #+kindex: C-c C-k @r{(Capture buffer)}
+  #+findex: org-capture-kill
+  中止捕获过程并回到先前的状态。
+
+#+kindex: k c @r{(Agenda)}
+你也可以在议程中以一种特殊方式调用 ~org-capture~，即使用 {{{kbd(k c)}}} 组合键。通过这种方式调用时，所选捕获模板中插入的任何时间戳都会默认使用议程中光标所在处的日期，而不是当前日期。
+
+要查找最近一次存储的捕获位置，可以使用带前缀参数的 ~org-capture~ 命令：
+
+- {{{kbd(C-u M-x org-capture)}}} ::
+
+  访问某个捕获模板的目标位置。你可以按常规方式选择模板。
+
+- {{{kbd(C-u C-u M-x org-capture)}}} ::
+
+  在缓冲区中访问最近一次存储的捕获条目。
+
+#+vindex: org-bookmark-names-plist
+#+vindex: org-capture-last-stored
+你也可以跳转到书签 ~org-capture-last-stored~，除非你自定义了 ~org-bookmark-names-plist~，否则该书签会自动创建。
+
+要在 Org 缓冲区中光标所在位置直接插入捕获内容，请带 {{{kbd(C-0)}}} 前缀参数调用 ~org-capture~。
+
+*** 捕获模板
+:PROPERTIES:
+:DESCRIPTION: 定义不同笔记类型的大纲结构。
+:ALT_TITLE: Capture templates
+:CUSTOM_ID: sec-capture-templates
+:END:
+#+cindex: templates, for Capture
+
+你可以为不同类型的捕获条目以及不同的目标位置使用模板。创建此类模板最简单的方法是通过 Customize 界面。
+
+- {{{kbd(C)}}} ::
+
+  #+kindex: C @r{(Capture menu}
+  #+vindex: org-capture-templates
+  自定义变量 ~org-capture-templates~。
+
+在正式给出模板定义的说明之前，我们先来看一个示例。假设你想用一个模板来创建普通的 TODO 条目，并希望把这些条目放到文件 =~/org/gtd.org= 中的 =Tasks= 标题下。此外，还希望将日志条目捕获到文件 =journal.org= 的日期树中。一个可能的配置如下所示：
+
+#+begin_src emacs-lisp
+(setq org-capture-templates
+      '(("t" "Todo" entry (file+headline "~/org/gtd.org" "Tasks")
+         "* TODO %?\n  %i\n  %a")
+        ("j" "Journal" entry (file+olp+datetree "~/org/journal.org")
+         "* %?\nEntered on %U\n  %i\n  %a")))
+#+end_src
+
+如果你随后在捕获菜单中按 {{{kbd(t)}}}，Org 会为你准备好如下模板：
+
+#+begin_example
+,* TODO
+  [[file:LINK TO WHERE YOU INITIATED CAPTURE]]
+#+end_example
+
+#+texinfo: @noindent
+在展开模板时，=%a= 已被替换为指向你调用捕获命令所在位置的链接。例如，这在从电子邮件派生任务时非常有用。你填好任务定义，按 {{{kbd(C-c C-c)}}}，Org 就会把你带回开始捕获过程时的那个位置。
+
+如果要为直接捕获到某个特定模板定义专门的快捷键，而不经过交互式模板选择，可以像这样创建快捷键绑定：
+
+#+begin_src emacs-lisp
+(define-key global-map (kbd "C-c x")
+  (lambda () (interactive) (org-capture nil "x")))
+#+end_src
+
+**** 模板元素
+:PROPERTIES:
+:DESCRIPTION: 一个完整模板条目所需的内容。
+:ALT_TITLE: Template elements
+:END:
+
+现在我们来看看模板定义的各个元素。~org-capture-templates~ 中的每个条目都是一个包含以下各项的列表：
+
+- 按键（keys） ::
+
+  用于选择该模板的按键，是一个仅包含字符的字符串，例如 ="a"= 表示通过单键选择的模板，或 ="bt"= 表示通过双键选择的模板。使用多个按键时，共享相同前缀键的按键必须在列表中连续排列，并且其前面必须有一个说明该前缀键的二元条目，例如：
+
+  #+begin_src emacs-lisp
+  ("b" "Templates for marking stuff to buy")
+  #+end_src
+
+  如果你没有为 {{{kbd(C)}}} 键定义模板，该按键会打开这个复杂变量的 Customize 缓冲区。
+
+- 描述（description） ::
+
+  描述该模板的简短字符串，会在选择时显示。
+
+- 类型（type） ::
+
+  条目的类型，为一个符号（symbol）。有效值有：
+
+  - ~entry~ ::
+
+    一个带有标题的 Org 模式节点。将被归入目标条目的子节点中，或作为顶层条目。目标文件应当是一个 Org 文件。
+
+  - ~item~ ::
+
+    一个普通列表项，放置在目标位置的第一个普通列表中。同样，目标文件应当是一个 Org 文件。
+
+  - ~checkitem~ ::
+
+    一个复选框项。它与普通列表项的区别仅在于默认模板不同。
+
+  - ~table-line~ ::
+
+    目标位置第一个表格中的新行。新行具体插入在何处取决于 ~:prepend~ 和 ~:table-line-pos~ 属性（见下文）。
+
+  - ~plain~ ::
+
+    按原样插入的纯文本。
+
+- 目标（target） ::
+
+  #+vindex: org-default-notes-file
+  #+vindex: org-directory
+  #+cindex: date tree
+  指定捕获的条目应当放置在哪里。在 Org 文件中，目标通常定义一个节点。条目将成为该节点的子节点。其他类型则会被添加到该节点正文中的表格或列表里。大多数目标规范包含一个 =<file-spec>=。如果它是空字符串，则默认为 ~org-default-notes-file~。文件也可以通过变量名或无参函数的形式给出。如果目标未指定绝对路径，则视作相对于 ~org-directory~。
+
+  有效值有：
+
+  - =(file <file-spec>)= ::
+
+    文本将放置在该文件的开头或结尾。
+
+  - =(id "id of existing org entry")= ::
+
+    作为该条目的子节点归入，或放入该条目的正文中。
+
+  - =(file+headline <file-spec> "node headline")= ::
+
+  - =(file+headline <file-spec> function-returning-string)= ::
+
+  - =(file+headline <file-spec> symbol-containing-string)= ::
+
+    如果目标标题在文件中是唯一的，这是一种快速配置方式。
+
+  - =(file+olp <file-spec> "Level 1 heading" "Level 2" ...)= ::
+
+  - =(file+olp <file-spec> function-returning-list-of-strings)= ::
+
+  - =(file+olp <file-spec> symbol-containing-list-of-strings)= ::
+
+    对于非唯一的标题，使用完整路径更为安全。
+
+  - =(file+regexp <file-spec> "regexp to find location")= ::
+
+    使用正则表达式来定位光标位置。
+
+  - =(file+olp+datetree <file-spec> [ "Level 1 heading" ...])= ::
+
+  - =(file+olp+datetree <file-spec> function-returning-list-of-strings)= ::
+
+  - =(file+olp+datetree <file-spec> symbol-containing-list-of-strings)= ::
+
+    该目标[fn:30]会在日期树[fn:31]中为今天的日期创建一个标题。如果给出了可选的大纲路径，则该树会构建在路径指向的节点之下，而不是顶层。另请查看下方的 ~:time-prompt~ 和 ~:tree-type~ 属性以了解其他选项。
+
+  - =(file+function <file-spec> function-finding-location)= ::
+
+    用于在文件中查找正确位置的函数。
+
+  - =(clock)= ::
+
+    归入当前正在计时的条目中。
+
+  - =(here)= ::
+
+    =point= 所在的位置。
+
+  - =(function function-finding-location)= ::
+
+    最通用的方式：编写你自己的函数，既负责访问文件，又负责将光标移动到正确的位置。
+
+- 模板（template） ::
+
+  用于创建捕获条目的模板。如果留空，将使用合适的默认模板。否则，这是一个包含转义代码的字符串，这些转义代码会根据调用捕获的时间和上下文进行替换。你也可以从文件[fn:: 当文件名不是绝对路径时，Org 会假定它相对于 ~org-directory~。]中获取该模板字符串，或者使用以下任一语法从函数动态获取：
+
+  : (file "/path/to/template-file")
+  : (function FUNCTION-RETURNING-THE-TEMPLATE)
+
+- 属性（properties） ::
+
+  条目的其余部分是一个包含附加选项的属性列表（property list）。可识别的属性有：
+
+  - ~:prepend~ ::
+
+    通常，新捕获的信息会追加在目标位置的末尾（最后一个子节点、最后一行表格、最后一项列表等）。设置该属性会改变这一行为（改为插入到开头）。
+
+  - ~:immediate-finish~ ::
+
+    设置该属性后，不会提供编辑信息的界面，而是立即完成归档。当模板只需要那些可以自动添加的信息时，这样做很有意义。
+
+  - ~:jump-to-captured~ ::
+
+    设置该属性后，捕获完成时跳转到已捕获的条目。
+
+  - ~:empty-lines~ ::
+
+    将其设为要在新条目前后插入的空行数。默认值为 0，另一个唯一常用的值是 1。
+
+  - ~:empty-lines-after~ ::
+
+    将其设为要在新条目之后插入的空行数。在条目后插入的空行数上覆盖 ~:empty-lines~ 的设置。
+
+  - ~:empty-lines-before~ ::
+
+    将其设为要在新条目之前插入的空行数。在条目之前插入的空行数上覆盖 ~:empty-lines~ 的设置。
+
+  - ~:clock-in~ ::
+
+    在此条目中开始计时。
+
+  - ~:clock-keep~ ::
+
+    在完成并归档所捕获的条目时保持计时继续运行。
+
+  - ~:clock-resume~ ::
+
+    如果开始捕获时中断了某个计时，在完成捕获后重新启动该计时。请注意 ~:clock-keep~ 的优先级高于 ~:clock-resume~。当两者都设为非 ~nil~ 值时，当前计时将继续运行，而之前的计时不会被恢复。
+
+  - ~:time-prompt~ ::
+
+    提示输入日期/时间，用于日期树/周树以及填充模板。如果不设置该属性，捕获将使用当前日期和时间。即使未设置该属性，也可以通过带 {{{kbd(C-1)}}} 前缀参数调用 ~org-capture~ 来强制启用相同行为。
+
+  - ~:tree-type~ ::
+
+    默认按天对条目进行分组。使用 ~week~ 可创建周树而不是月-日树，也就是说，把每天的标题放在带有当前 ISO 周数的标题之下。使用 ~month~ 仅按月对条目进行分组。使用 ~(year quarter month week day)~ 的任意子集可按指定层级进行分组。如果同时指定了 ~month~ 和 ~week~，周会归属到包含周四的那个月份，以符合 ISO 年-周规则。如果指定了 ~quarter~ 和 ~week~ 但未指定 ~month~，则季度为 13 周的周期；否则季度为 3 个月的周期。
+
+    #+findex: org-datetree-find-create-hierarchy
+    ~:tree-type~ 也可以是一个函数，此时它应当接收日期作为参数，并为 ~org-datetree-find-create-hierarchy~ 生成一个点对列表（list of pairs）。
+
+  - ~:unnarrowed~ ::
+
+    不窄化目标缓冲区，直接显示完整缓冲区。默认行为是将其窄化，以便你只看到新添加的内容。
+
+  - ~:table-line-pos~ ::
+
+    指定新行应当插入到表格中的哪个位置。它应是一个类似 =II-3= 的字符串，表示新行应当成为第二条水平分隔线之前的第三行。
+
+  - ~:kill-buffer~ ::
+
+    如果调用捕获时目标文件尚未被访问，则在捕获完成后再次关闭（kill）该缓冲区。
+
+  - ~:no-save~ ::
+
+    完成捕获后不保存目标文件。
+
+  - ~:refile-targets~ :: 临时将 ~org-refile-targets~ 设置为该属性的值。
+
+  - ~:hook~ ::
+
+    一个无参函数或无参函数列表，在选择该模板时先于 ~org-capture-mode-hook~ 运行。
+
+ - ~:prepare-finalize~ ::
+
+    一个无参函数或无参函数列表，在选择该模板时先于 ~org-capture-prepare-finalize-hook~ 运行。
+
+ - ~:before-finalize~ ::
+
+    一个无参函数或无参函数列表，在选择该模板时先于 ~org-capture-before-finalize-hook~ 运行。
+
+ - ~:after-finalize~ ::
+
+    一个无参函数或无参函数列表，在选择该模板时先于 ~org-capture-after-finalize-hook~ 运行。
+
+**** 模板展开
+:PROPERTIES:
+:DESCRIPTION: 填入时间与上下文信息。
+:ALT_TITLE: Template expansion
+:END:
+
+在模板本身中，特殊的“%-转义序列”[fn:: 如果你需要原样使用其中某个序列，请用反斜杠对 =%= 进行转义。]允许动态插入内容。模板按以下给出的顺序进行展开：
+
+- =%[FILE]= ::
+
+  插入由 {{{var(FILE)}}} 指定的文件的内容。
+
+- =%(EXP)= ::
+
+  求值 Elisp 表达式 ~(EXP)~ 并将其替换为求值结果。~(EXP)~ 形式必须返回一个字符串。只有原本已存在于模板中的占位符，或通过 =%[file]= 引入的占位符，才会以这种方式展开。由于这一步发生在非交互式“%-转义序列”展开之后，因此可以在表达式中使用那些转义序列的结果来填充。
+  示例：=%(org-id-new)=、=%(eval default-directory)=
+
+- =%<FORMAT>= ::
+
+  对 {{{var(FORMAT)}}} 规范调用 format-time-string 的结果。
+
+- =%t= ::
+
+  时间戳，仅日期。
+
+- =%T= ::
+
+  时间戳，包含日期和时间。
+
+- =%u=，=%U= ::
+
+  分别类似于上面的 =%t= 和 =%T=，但生成非活动时间戳。
+
+- =%i= ::
+
+  初始内容，即在选区（Region）处于激活状态时调用捕获的选区内容。如果同一行上 =%i= 前面还有文本（例如缩进），且 =%i= 不在 =%(exp)= 形式内部，则该前缀会被添加到所插入文本的每一行之前。
+
+- =%a= ::
+
+  批注（Annotation），通常是通过 ~org-store-link~ 创建的链接。
+
+- =%A= ::
+
+  类似于 =%a=，但会提示输入描述部分。
+
+- =%l= ::
+
+  类似于 =%a=，但仅插入字面链接（literal link）。
+
+- =%L= ::
+
+  类似于 =%l=，但不带方括号（即链接内容本身）。
+
+- =%c= ::
+
+  当前 kill ring 头部的内容。
+
+- =%x= ::
+
+  X 剪贴板的内容。
+
+- =%k= ::
+
+  当前正在计时的任务的标题。
+
+- =%K= ::
+
+  指向当前正在计时的任务的链接。
+
+- =%n= ::
+
+  用户名（取自 ~user-full-name~）。
+
+- =%f= ::
+
+  调用 org-capture 时当前缓冲区所访问的文件。
+
+- =%F= ::
+
+  当前缓冲区所访问的文件或目录的完整路径。
+
+- =%:keyword= ::
+
+  某些链接类型的特定信息，见下文。
+
+- =%^g= ::
+
+  提示输入标签，并基于目标文件中的标签提供补全。
+
+- =%^G= ::
+
+  提示输入标签，并基于所有议程文件中的所有标签提供补全。
+
+- =%^t= ::
+
+  类似于 =%t=，但会提示输入日期。同理还有 =%^T=、=%^u=、=%^U=。你可以像 =%^{Birthday}t= 这样定义提示文字。
+
+- =%^C= ::
+
+  交互式选择要使用哪个 kill 或剪贴板内容。
+
+- =%^L= ::
+
+  类似于 =%^C=，但作为链接插入。
+
+- =%^{PROP}p= ::
+
+  提示用户输入属性 {{{var(PROP)}}} 的值。你可以用 =%^{PROP|default}= 指定默认值。
+
+- =%^{PROMPT}X=，其中 X 为 g、G、t、T、u、U、C、L 之一 ::
+
+  像 =%^X= 一样提示用户输入，但使用自定义的提示字符串。你可以用 =%^{PROMPT|default|completion1|completion2|completion3...}X= 指定默认值和补全项。
+
+- =%^{PROMPT}= ::
+
+  提示用户输入一个字符串，并用它替换该序列。你可以用 =%^{prompt|default|completion2|completion3...}= 指定默认值和补全表。方向键可访问特定于该提示的历史记录。
+
+- =%\N= ::
+
+  插入在第 {{{var(N)}}} 个 =%^{PROMPT}=（但不包括 =%^{PROMPT}X=）处输入的文本，其中 {{{var(N)}}} 是从 1 开始的数字。
+
+- =%\*N= ::
+
+  与 =%\N= 相同，但包含所有提示。
+
+- =%?= ::
+
+  完成模板展开后，将光标定位到此处。
+
+#+vindex: org-store-link-props
+#+vindex: org-link-store-props
+针对特定链接类型，定义了以下关键字[fn:: 如果你定义了自己的链接类型（参见 [[#sec-adding-hyperlink-types]]），则通过 ~org-link-store-props~ 存储的任何属性都可以在捕获模板中以类似方式访问。]：
+
+#+vindex: org-link-from-user-regexp
+| 链接类型     | 可用关键字                                                |
+|--------------+-----------------------------------------------------------|
+| bbdb         | =%:name=, =%:company=                                     |
+| irc          | =%:server=, =%:port=, =%:nick=                            |
+| mh, rmail    | =%:type=, =%:subject=, =%:message-id=                     |
+|              | =%:from=, =%:fromname=, =%:fromaddress=                   |
+|              | =%:to=, =%:toname=, =%:toaddress=                         |
+|              | =%:date=（邮件日期头字段）                                |
+|              | =%:date-timestamp=（活动时间戳格式的日期）                |
+|              | =%:date-timestamp-inactive=（非活动时间戳格式的日期）     |
+|              | =%:fromto=（“to NAME”或“from NAME”）[fn:32]              |
+| gnus         | =%:group=，对于邮件还有所有电子邮件字段                   |
+| w3, w3m      | =%:url=                                                   |
+| info         | =%:file=, =%:node=                                        |
+| calendar     | =%:date=                                                  |
+| org-protocol | =%:link=, =%:description=, =%:annotation=                 |
+
+**** 上下文中的模板
+:PROPERTIES:
+:DESCRIPTION: 仅在特定上下文中显示模板。
+:ALT_TITLE: Templates in contexts
+:END:
+
+#+vindex: org-capture-templates-contexts
+要控制某个捕获模板是否可在特定上下文中访问，你可以自定义 ~org-capture-templates-contexts~。例如，假设你有一个用于存储包含补丁的 Gnus 邮件的捕获模板 "p"。那么你可以像这样配置该选项：
+
+#+begin_src emacs-lisp
+(setq org-capture-templates-contexts
+      '(("p" ((in-mode . "message-mode")))))
+#+end_src
+
+你也可以指定按键 {{{kbd(p)}}} 应当指向另一个模板。在这种情况下，可以像这样添加该按键：
+
+#+begin_src emacs-lisp
+(setq org-capture-templates-contexts
+      '(("p" "q" ((in-mode . "message-mode")))))
+#+end_src
+
+更多信息请参阅该变量的文档字符串（docstring）。

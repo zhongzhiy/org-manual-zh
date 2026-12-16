@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>17.16.1 store-link 协议 (Org 手册)</title>
+<meta content="The store-link protocol (Org 手册)" name="description"/>
+<meta content="The store-link protocol (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Protocols.html" rel="up" title="Protocols"/>
+<link href="The-capture-protocol.html" rel="next" title="The capture protocol"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/The-store_002dlink-protocol.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="subsection-level-extent" id="The-store_002dlink-protocol">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="The-capture-protocol.html" rel="next"><code class="code">capture</code> 协议</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Protocols.html" rel="up">用于外部访问的协议</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h4 class="subsection" id="store_002dlink-_534f_8bae"><span>17.16.1 <code class="code">store-link</code> 协议<a class="copiable-link" href="#store_002dlink-_534f_8bae"> ¶</a></span></h4>
+<a class="index-entry-id" id="index-store_002dlink-protocol"></a>
+<a class="index-entry-id" id="index-protocol_002c-store_002dlink"></a>
+<p>使用 <code class="code">store-link</code> 处理程序，你可以复制链接，以便随后通过 <kbd class="kbd">M-x org-insert-link</kbd> 或粘贴（yanking）操作将其插入。更确切地说，命令
+</p>
+<div class="example">
+<pre class="example-preformatted">emacsclient "org-protocol://store-link?url=URL&amp;title=TITLE"
+</pre></div>
+<p>会存储如下链接：
+</p>
+<div class="example">
+<pre class="example-preformatted">[[URL][TITLE]]
+</pre></div>
+<p>此外，<var class="var">URL</var> 会被压入删除环（kill-ring）以供粘贴。如果 <var class="var">URL</var> 和 <var class="var">TITLE</var> 中包含斜杠，你需要对其进行编码，并且可能还需要为 shell 对其加上引号。
+</p>
+<p>要在浏览器中使用该功能，请添加一个任意名称的书签，例如 ‘<samp class="samp">Org: store-link</samp>’，并将以下内容填入 <em class="emph">Location</em> （位置）：
+</p>
+<div class="example">
+<pre class="example-preformatted">javascript:location.href='org-protocol://store-link?' +
+      new URLSearchParams({url:location.href, title:document.title});void(0);
+</pre></div>
+<p>标题（Title）是一个可选参数。早期曾推荐使用另一个表达式：
+</p>
+<div class="example">
+<pre class="example-preformatted">javascript:location.href='org-protocol://store-link?url='+
+      encodeURIComponent(location.href);void(0);
+</pre></div>
+<p>后一种形式兼容 9.0 到 9.4 版本的旧版 Org。
+</p>
+</div>
+<script defer="True" src="search.js"></script></body>
+</html>

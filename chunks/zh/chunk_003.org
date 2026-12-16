@@ -1,0 +1,254 @@
+** 稀疏树
+:PROPERTIES:
+:DESCRIPTION: 嵌入上下文中的匹配项。
+:ALT_TITLE: Sparse Trees
+:CUSTOM_ID: sec-sparse-trees
+:END:
+#+cindex: sparse trees
+#+cindex: trees, sparse
+#+cindex: folding, sparse trees
+#+cindex: occur, command
+
+#+vindex: org-fold-show-context-detail
+#+vindex: org-show-context-detail
+Org 模式的一项重要特性是能够为大纲树中选定的信息构建 /稀疏树/，从而尽可能折叠整个文档，但使选定信息及其上方的标题结构保持可见[fn:: 另请参阅变量 ~org-fold-show-context-detail~，以决定每个匹配项周围显示多少上下文。]。只需亲手试一试，你就会立刻明白它的工作原理。
+
+Org 模式包含多个创建此类稀疏树的命令，所有这些命令都可以通过调度器访问：
+
+- {{{kbd(C-c /)}}} (~org-sparse-tree~) ::
+
+  #+kindex: C-c /
+  #+findex: org-sparse-tree
+  提示输入一个额外按键以选择创建稀疏树的命令。
+
+- {{{kbd(C-c / r)}}} 或 {{{kbd(C-c / /)}}} (~org-occur~) ::
+
+  #+kindex: C-c / r
+  #+kindex: C-c / /
+  #+findex: org-occur
+  #+vindex: org-remove-highlights-with-change
+  提示输入一个正则表达式（参见 [[#sec-regular-expressions]]），并显示包含所有匹配项的稀疏树。如果匹配项位于标题中，则该标题变为可见。如果匹配项位于条目的正文中，则该标题和正文都会变为可见。为了提供最基本的上下文，匹配项上方的完整标题层级以及紧随匹配项之后的标题也会一同显示。每个匹配项还会被高亮显示；当缓冲区被编辑命令修改，或按下 {{{kbd(C-c C-c)}}} 时，高亮显示就会消失[fn:: 这取决于选项 ~org-remove-highlights-with-change~。]。如果使用 {{{kbd(C-u)}}} 前缀参数调用，则会保留先前的高亮显示，因此可以多次叠加调用此命令。
+
+- {{{kbd(M-g n)}}} 或 {{{kbd(M-g M-n)}}} (~next-error~) ::
+
+  #+kindex: M-g n
+  #+kindex: M-g M-n
+  #+findex: next-error
+  跳转到当前缓冲区中的下一个稀疏树匹配项。
+
+- {{{kbd(M-g p)}}} 或 {{{kbd(M-g M-p)}}} (~previous-error~) ::
+
+  #+kindex: M-g p
+  #+kindex: M-g M-p
+  #+findex: previous-error
+  跳转到当前缓冲区中的上一个稀疏树匹配项。
+
+#+vindex: org-agenda-custom-commands
+对于针对特定搜索字符串的常用稀疏树，你可以使用变量 ~org-agenda-custom-commands~ 为特定稀疏树定义快捷键盘访问。这些命令随后可通过议程调度器（参见 [[#sec-agenda-dispatcher]]）访问。例如：
+
+#+begin_src emacs-lisp
+(setq org-agenda-custom-commands
+      '(("f" occur-tree "FIXME")))
+#+end_src
+
+#+texinfo: @noindent
+将按键 {{{kbd(f)}}} 定义为创建匹配字符串 =FIXME= 的稀疏树的快捷键。
+
+其他稀疏树命令会根据 TODO 关键字、标签或属性来选择标题，这些内容将在本手册后续部分讨论。
+
+#+kindex: C-c C-e C-v
+#+cindex: printing sparse trees
+#+cindex: visible text, printing
+要打印稀疏树，你可以使用 Emacs 命令 ~ps-print-buffer-with-faces~，该命令不会打印文档中不可见的部分。或者你也可以使用命令 {{{kbd(C-c C-e C-v)}}} 仅导出文档的可见部分并打印生成的文件。
+
+** 普通列表
+:PROPERTIES:
+:DESCRIPTION: 条目内的额外结构。
+:ALT_TITLE: Plain Lists
+:CUSTOM_ID: sec-plain-lists
+:END:
+#+cindex: plain lists
+#+cindex: lists, plain
+#+cindex: lists, ordered
+#+cindex: ordered lists
+
+在大纲树的条目内部，手动排版的列表可以提供额外的结构。它们还提供了一种创建复选框列表的方法（参见 [[#sec-checkboxes]]）。Org 支持编辑此类列表，并且每个导出器（参见 [[#sec-exporting]]）都能够解析并格式化它们。
+
+Org 识别有序列表、无序列表和描述列表。
+
+#+attr_texinfo: :indic @bullet
+- /无序/ 列表项以 =-=、=+= 或 =*=[fn:3] 作为项目符号开头。
+
+-
+  #+vindex: org-plain-list-ordered-item-terminator
+  #+vindex: org-alphabetical-lists
+  /有序/ 列表项以数字后跟句点或右括号开头[fn:: 你可以通过配置 ~org-plain-list-ordered-item-terminator~ 来过滤掉其中任意一种形式。]，例如 =1.= 或 =1)=[fn:4]。如果你希望列表从不同的数值开始——例如 20——则在该列表项的文本开头写上 =[@20]=[fn:5]。这些结构可以用于列表中的任意项，以强制指定特定的编号。
+
+- /描述/ 列表项是无序列表项，并包含分隔符 =::= 来区分描述 /术语/ 和描述文本。
+
+属于同一列表的列表项在第一行必须具有相同的缩进。特别是，如果一个有序列表达到编号 =10.=，那么两位数的编号必须与列表中的其他编号左对齐书写。当遇到下一行缩进小于或等于某列表项项目符号/编号的行时，该列表项即告结束。
+
+当所有列表项都已结束时，即在任何缩进小于或等于顶层列表项缩进的行之前，列表结束。列表也会在两个空行之前结束。在这种情况下，所有列表项都会关闭。示例如下：
+
+#+begin_example
+,* Lord of the Rings
+My favorite scenes are (in this order)
+1. The attack of the Rohirrim
+2. Eowyn's fight with the witch king
+   + this was already my favorite scene in the book
+   + I really like Miranda Otto.
+3. Peter Jackson being shot by Legolas
+   - on DVD only
+   He makes a really funny face when it happens.
+8. [@8] <favorite scenes 4 to 8 are skipped for brevity>
+But in the end, no individual scenes matter but the film as a whole.
+Important actors in this film are:
+- Elijah Wood :: He plays Frodo
+- Sean Astin :: He plays Sam, Frodo's friend.  I still remember him
+     very well from his role as Mikey Walsh in /The Goonies/.
+#+end_example
+
+Org 通过调整填充（filling）和换行命令来正确处理这些列表，并正确导出它们（参见 [[#sec-exporting]]）。由于缩进决定了这些列表的结构，因此许多结构性元素（如 =#+BEGIN_= 块）都可以通过缩进来表明它们属于特定的列表项。
+
+#+vindex: org-list-demote-modify-bullet
+#+vindex: org-list-indent-offset
+如果你发现为子列表使用与当前列表层级不同的项目符号能提高可读性，可以自定义变量 ~org-list-demote-modify-bullet~。若要在列表项与其子项之间获得更大的缩进差异，请自定义 ~org-list-indent-offset~。
+
+#+vindex: org-list-automatic-rules
+当光标位于列表项的第一行——即带有项目符号或编号的那一行——时，以下命令将作用于列表项。其中一些命令会自动应用规则以保持列表结构完整。如果其中某些行为妨碍了你，可以配置 ~org-list-automatic-rules~ 来逐一禁用它们。
+
+#+attr_texinfo: :sep ,
+- {{{kbd(TAB)}}} (~org-cycle~) ::
+
+  #+cindex: cycling, in plain lists
+  #+kindex: TAB
+  #+findex: org-cycle
+  #+vindex: org-cycle-include-plain-lists
+  列表项可以像标题层级一样被折叠。通常这仅在光标位于普通列表项上时有效。有关更多详情，请参阅变量 ~org-cycle-include-plain-lists~。如果此变量设置为 ~integrate~，普通列表项将被视为低层级标题。此时列表项的层级由项目符号/编号的缩进决定。不过，列表项始终隶属于真正的标题；两者的层级结构保持完全分离。在尚未输入文本的新列表项中，第一次按 {{{kbd(TAB)}}} 会将该列表项降级为前一项的子项。后续按 {{{kbd(TAB)}}} 会将列表项移动到列表中有意义的各层级，并最终使其回到初始位置。
+
+- {{{kbd(M-RET)}}} (~org-insert-item~) ::
+
+  #+kindex: M-RET
+  #+findex: org-insert-item
+  #+findex: org-meta-return
+  #+vindex: org-M-RET-may-split-line
+  在当前层级插入新的列表项。带有前缀参数时，强制插入一个新标题（参见 [[#sec-structure-editing]]）。如果在列表项中间使用此命令，该列表项会被 /拆分/ 成两部分，第二部分成为新的列表项[fn:: 如果你不希望拆分列表项，请自定义变量 ~org-M-RET-may-split-line~。]。如果在 /列表项正文之前/ 执行此命令，则新列表项会创建在当前列表项 /之前/。
+
+- {{{kbd(M-S-RET)}}} ::
+
+  #+kindex: M-S-RET
+  插入一个带复选框的新列表项（参见 [[#sec-checkboxes]]）。
+
+- {{{kbd(S-UP)}}}, {{{kbd(S-DOWN)}}} ::
+
+  #+kindex: S-UP
+  #+kindex: S-DOWN
+  #+cindex: shift-selection-mode
+  #+vindex: org-support-shift-select
+  #+vindex: org-list-use-circular-motion
+  跳转到当前列表中的上一个/下一个列表项，但仅当 ~org-support-shift-select~ 关闭时才有效[fn:: 如果你希望以这种方式在列表项间循环跳转，可以自定义 ~org-list-use-circular-motion~。]。如果未关闭，你仍然可以使用段落跳转命令（如 {{{kbd(C-UP)}}} 和 {{{kbd(C-DOWN)}}}）来达到非常相似的效果。
+
+- {{{kbd(M-UP)}}}, {{{kbd(M-DOWN)}}} ::
+
+  #+kindex: M-UP
+  #+kindex: M-DOWN
+  将包含子项在内的整个列表项向上/向下移动[fn:: 有关循环移动行为，请参阅 ~org-list-use-circular-motion~。]，即与具有相同缩进的上一个/下一个列表项交换位置。如果列表是有序列表，会自动重新编号。
+
+- {{{kbd(M-LEFT)}}}, {{{kbd(M-RIGHT)}}} ::
+
+  #+kindex: M-LEFT
+  #+kindex: M-RIGHT
+  减少/增加单个列表项的缩进，保持子项不变。
+
+- {{{kbd(M-S-LEFT)}}}, {{{kbd(M-S-RIGHT)}}} ::
+
+  #+kindex: M-S-LEFT
+  #+kindex: M-S-RIGHT
+  减少/增加包含子项在内的列表项缩进。最初，列表项树是根据当前缩进选定的。当连续多次直接执行这些命令时，系统会继续使用最初选定的区域，即使新的缩进意味着不同的层级结构。要使用新的层级结构，只需移动光标打断该命令链即可。
+
+  作为一种特殊情况，在列表的第一个列表项上使用此命令会移动整个列表。可以通过配置 ~org-list-automatic-rules~ 来禁用此行为。列表的全局缩进对列表 /之后/ 的文本没有影响。
+
+- {{{kbd(C-c C-c)}}} ::
+
+  #+kindex: C-c C-c
+  如果列表项行中存在复选框（参见 [[#sec-checkboxes]]），则切换复选框的状态。无论如何，都会验证整个列表中项目符号和缩进的一致性。
+
+- {{{kbd(C-c -)}}} ::
+
+  #+kindex: C-c -
+  #+vindex: org-plain-list-ordered-item-terminator
+  在整个列表层级中循环切换不同的无序/有序项目符号（=-=、=+=、=*=、=1.=、=1)=）或其子集，具体取决于 ~org-plain-list-ordered-item-terminator~、列表类型及其缩进。使用数字前缀参数 N 时，从该列表中选择第 N 个项目符号。如果调用时存在活动选区，所有行都会被转换为列表项。带有前缀参数时，所选文本会被转换为单个列表项。如果第一行已经是列表项，则会从列表中移除所有列表项标记。最后，即使没有活动选区，普通行也会被转换为列表项。
+
+- {{{kbd(C-c *)}}} ::
+
+  #+kindex: C-c *
+  将普通列表项转换为标题——使其在当前位置成为一个子标题。详细说明参见 [[#sec-structure-editing]]。
+
+- {{{kbd(C-c C-*)}}} ::
+
+  #+kindex: C-c C-*
+  将整个普通列表转换为当前标题的子树。复选框（参见 [[#sec-checkboxes]]）在未选中或选中时会分别变为 =TODO= 或 =DONE= 关键字。
+
+- {{{kbd(S-LEFT)}}}, {{{kbd(S-RIGHT)}}} ::
+
+  #+vindex: org-support-shift-select
+  #+kindex: S-LEFT
+  #+kindex: S-RIGHT
+  当光标位于项目符号上或列表项行的任意位置时，此命令也会循环切换项目符号样式，具体细节取决于 ~org-support-shift-select~。
+
+- {{{kbd(C-c ^)}}} ::
+
+  #+kindex: C-c ^
+  #+cindex: sorting, of plain list
+  对普通列表进行排序。提示选择排序方式：按数字、按字母、按时间或按自定义函数。
+
+** 抽屉
+:PROPERTIES:
+:DESCRIPTION: 收起隐藏内容。
+:ALT_TITLE: Drawers
+:CUSTOM_ID: sec-drawers
+:END:
+#+cindex: drawers
+#+cindex: visibility cycling, drawers
+
+有时你希望保留与某个条目相关的信息，但平时并不想看到它。为此，Org 模式提供了 /抽屉/。抽屉可以包含除标题和另一个抽屉之外的任何内容。抽屉的外观如下所示：
+
+#+begin_example
+,** This is a headline
+Still outside the drawer
+:DRAWERNAME:
+This is inside the drawer.
+:END:
+After the drawer.
+#+end_example
+
+#+kindex: C-c C-x d
+#+findex: org-insert-drawer
+你可以通过调用绑定到 {{{kbd(C-c C-x d)}}} 的 ~org-insert-drawer~ 在光标位置交互式地插入一个抽屉。如果存在活动选区，此命令会将选区内容放入抽屉中。带有前缀参数时，此命令会调用非交互式函数 ~org-insert-property-drawer~，在当前标题正下方创建一个 =PROPERTIES= 抽屉。Org 模式使用这个特殊的抽屉来存储属性（参见 [[#sec-properties-and-columns]]）。你不能将其用于其他任何用途。
+
+也可以使用 {{{kbd(M-TAB)}}} 对抽屉关键字进行补全[fn:6]。
+
+在标题上执行可见性循环（参见 [[#sec-visibility-cycling]]）会隐藏和显示条目，但会让抽屉保持折叠为单行的状态。要查看抽屉内部的内容，需要将光标移动到抽屉行并在该处按 {{{kbd(TAB)}}}。
+
+你还可以安排将状态变更备注（参见 [[#sec-tracking-todo-state-changes]]）和计时记录（参见 [[#sec-clocking-work-time]]）存储在 =LOGBOOK= 抽屉中。如果你想以类似状态变更的方式在其中快速存储一条备注，请使用
+
+- {{{kbd(C-c C-z)}}} ::
+
+  #+kindex: C-c C-z
+  向 =LOGBOOK= 抽屉添加一条带时间戳的备注。
+
+** 块
+:PROPERTIES:
+:DESCRIPTION: 折叠块。
+:ALT_TITLE: Blocks
+:END:
+#+vindex: org-hide-block-startup
+#+cindex: blocks, folding
+
+Org 模式将 =#+BEGIN= ... =#+END= 块用于各种用途，从包含源代码示例（参见 [[#sec-literal-examples]]）到捕获时间记录信息（参见 [[#sec-clocking-work-time]]）。在 =#+BEGIN= 行中按 {{{kbd(TAB)}}} 即可折叠和展开这些块。你也可以通过配置变量 ~org-hide-block-startup~ 或在单个文件中使用以下设置来在启动时折叠所有块：
+
+#+cindex: STARTUP, keyword
+#+begin_example
+,#+STARTUP: hideblocks
+,#+STARTUP: nohideblocks
+#+end_example

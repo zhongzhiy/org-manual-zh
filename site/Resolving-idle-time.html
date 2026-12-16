@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>8.4.3 处理空闲时间与连续计时 (Org 手册)</title>
+<meta content="Resolving idle time (Org 手册)" name="description"/>
+<meta content="Resolving idle time (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Clocking-Work-Time.html" rel="up" title="Clocking Work Time"/>
+<link href="The-clock-table.html" rel="prev" title="The clock table"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+kbd.kbd {font-style: oblique}
+kbd.key {font-style: normal}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Resolving-idle-time.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="subsection-level-extent" id="Resolving-idle-time">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="The-clock-table.html" rel="prev">计时表</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Clocking-Work-Time.html" rel="up">为工作时间计时</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h4 class="subsection" id="g_t_5904_7406_7a7a_95f2_65f6_95f4_4e0e_8fde_7eed_8ba1_65f6"><span>8.4.3 处理空闲时间与连续计时<a class="copiable-link" href="#g_t_5904_7406_7a7a_95f2_65f6_95f4_4e0e_8fde_7eed_8ba1_65f6"> ¶</a></span></h4>
+<a class="anchor" id="Resolving-idle-time-_00281_0029"></a><h4 class="subsubheading" id="g_t_5904_7406_7a7a_95f2_65f6_95f4"><span>处理空闲时间<a class="copiable-link" href="#g_t_5904_7406_7a7a_95f2_65f6_95f4"> ¶</a></span></h4>
+<a class="index-entry-id" id="index-resolve-idle-time"></a>
+<a class="index-entry-id" id="index-idle_002c-resolve_002c-dangling"></a>
+<p>如果你为某项工作签入了计时，然后离开电脑——比如去接电话——你通常需要“处理”（resolve）你离开期间的时间，要么从当前计时中减去它，要么将它计入另一个任务。
+</p>
+<a class="index-entry-id" id="index-org_002dclock_002didle_002dtime"></a>
+<a class="index-entry-id" id="index-org_002dclock_002dx11idle_002dprogram_002dname"></a>
+<p>通过将变量 <code class="code">org-clock-idle-time</code> 自定义为某个整数（例如 10 或 15），当你在电脑前空闲了这么多分钟<a class="footnote" href="#FOOT82" id="DOCF82"><sup>82</sup></a>并回来时，Emacs 可以提醒你，并询问你想如何处理这段空闲时间。当你回到电脑前时，屏幕上会等待着一个询问提示，显示已经过去了多少空闲时间（并随当前时长持续更新），以及一组用于修正差异的选项：
+</p>
+<dl class="table">
+<dt><a id="index-k"></a><span><kbd class="kbd">k</kbd><a class="copiable-link" href="#index-k"> ¶</a></span></dt>
+<dd><p>若要保留部分或全部空闲分钟数并继续保持计时状态，请按 <kbd class="kbd">k</kbd>。Org 会询问要保留多少分钟。按 <kbd class="kbd"><kbd class="key">RET</kbd></kbd> 可全部保留（相当于不做任何更改），或者输入一个数字以保留相应的分钟数。
+</p>
+</dd>
+<dt><a id="index-K"></a><span><kbd class="kbd">K</kbd><a class="copiable-link" href="#index-K"> ¶</a></span></dt>
+<dd><p>如果你按住 Shift 键按下 <kbd class="kbd">K</kbd>，它会保留你指定数量的分钟，然后立即为该任务签出计时。如果你保留全部时间，这就等同于直接为当前任务签出计时。
+</p>
+</dd>
+<dt><a id="index-s"></a><span><kbd class="kbd">s</kbd><a class="copiable-link" href="#index-s"> ¶</a></span></dt>
+<dd><p>若要一分钟都不保留，请使用 <kbd class="kbd">s</kbd> 从计时中减去全部离开时间，并从你返回的那一刻重新签入计时。
+</p>
+</dd>
+<dt><a id="index-S"></a><span><kbd class="kbd">S</kbd><a class="copiable-link" href="#index-S"> ¶</a></span></dt>
+<dd><p>若要一分钟都不保留，且仅在离开开始的那一刻签出计时，请按住 Shift 键按下 <kbd class="kbd">S</kbd>。请记住，无论选择哪个选项，使用 Shift 键总是会让你处于签出计时状态。
+</p>
+</dd>
+<dt><a id="index-C"></a><span><kbd class="kbd">C</kbd><a class="copiable-link" href="#index-C"> ¶</a></span></dt>
+<dd><p>若要彻底取消此次计时，请使用 <kbd class="kbd">C</kbd>。请注意，如果你没有取消而是减去了离开时间，但最终剩余的计时时长不足一分钟，该计时仍然会被取消，以免用空条目弄乱日志。
+</p></dd>
+</dl>
+<p>如果你从当前计时中减去了离开的分钟数，而现在想把它们计入一个新计时，该怎么办呢？只需在减去之后立即为任意任务签入计时即可。Org 会注意到你有一笔“记在账上”的已减去时间，并询问你是否想将这些分钟数应用到你接下来签入的任务上。
+</p>
+<p>还有另一种情况也会触发这种神奇的计时处理机制。假设你正在签入计时并埋头写代码，突然你的猫追着老鼠，老鼠吓到了仓鼠，仓鼠一头撞上了你 UPS 电源的开关按钮！你瞬间丢失了所有缓冲区，但多亏了自动保存，你仍然保留了最近的 Org 模式修改，包括你上次的签入计时。
+</p>
+<p>当你重启 Emacs 并为任意任务签入计时时，Org 会注意到你有一个来自上次会话、从未签出的悬空计时（dangling clock）。Org 会以该计时的开始时间作为这段未核算时段的起点，询问你如何处理这段时间。其逻辑和行为与处理因空闲导致的离开时间完全相同；只不过它是因恢复事件而触发，而非设定的空闲时长。
+</p>
+<p>你也可以随时使用 <kbd class="kbd">M-x org-resolve-clocks <kbd class="key">RET</kbd></kbd>（或 <kbd class="kbd">C-c C-x C-z</kbd>）检查你的 Org 议程所访问的所有文件中是否存在悬空计时。
+</p>
+<a class="anchor" id="Continuous-clocking"></a><h4 class="subsubheading" id="g_t_8fde_7eed_8ba1_65f6"><span>连续计时<a class="copiable-link" href="#g_t_8fde_7eed_8ba1_65f6"> ¶</a></span></h4>
+<a class="index-entry-id" id="index-continuous-clocking"></a>
+<a class="index-entry-id" id="index-org_002dclock_002dcontinuously-2"></a>
+<p>你可能希望从上一个任务签出计时的时间点开始新的计时。要系统地启用此功能，请将 <code class="code">org-clock-continuously</code> 设置为非 <code class="code">nil</code>。每次你签入计时时，Org 都会获取本次会话中上一个计时条目的签出时间，并从该时间点开始新的计时。
+</p>
+<p>如果你只是偶尔需要这样做，可以在调用 <code class="code">org-clock-in</code> 时使用三个通用前缀参数，或在调用 <code class="code">org-clock-in-last</code> 时使用两个 <kbd class="kbd">C-u C-u</kbd>。
+</p>
+<a class="anchor" id="Clocking-out-automatically-after-some-idle-time"></a><h4 class="subsubheading" id="g_t_7a7a_95f2_4e00_6bb5_65f6_95f4_540e_81ea_52a8_7b7e_51fa_8ba1_65f6"><span>空闲一段时间后自动签出计时<a class="copiable-link" href="#g_t_7a7a_95f2_4e00_6bb5_65f6_95f4_540e_81ea_52a8_7b7e_51fa_8ba1_65f6"> ¶</a></span></h4>
+<a class="index-entry-id" id="index-auto-clocking-out-after-idle-time"></a>
+<a class="index-entry-id" id="index-org_002dclock_002dauto_002dclockout_002dtimer"></a>
+<p>如果你经常在离开进入空闲状态前忘记签出计时，而且不想手动设置要计入的计时时间，可以将 <code class="code">org-clock-auto-clockout-timer</code> 设置为秒数，并在你的 ‘<samp class="samp">.emacs</samp>’ 文件中添加 ‘<samp class="samp">(org-clock-auto-clockout-insinuate)</samp>’。
+</p>
+<p>当计时正在运行且 Emacs 空闲时间超过该秒数时，计时将自动签出。
+</p>
+<p>使用 ‘<samp class="samp">M-x org-clock-toggle-auto-clockout RET</samp>’ 可临时开启或关闭此功能。
+</p>
+</div>
+<div class="footnotes-segment">
+<hr/>
+<h4 class="footnotes-heading">Footnotes</h4>
+<h5 class="footnote-body-heading"><a href="#DOCF82" id="FOOT82">(82)</a></h5>
+<p>在使用 macOS 的计算机上，空闲时间基于用户的实际空闲状态，而不仅仅是 Emacs 的空闲时间。对于 X11，你可以安装 ‘<samp class="samp">org-contrib/</samp>’ 仓库中提供的实用程序 ‘<samp class="samp">x11idle.c</samp>’；如果你运行的是 Debian，也可以安装 xprintidle 软件包并将其设置给变量 <code class="code">org-clock-x11idle-program-name</code>，从而获得同样通用的空闲时间处理方式。在其他系统上，空闲时间仅指 Emacs 的空闲时间。</p>
+</div>
+<hr/>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a href="The-clock-table.html">计时表</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a href="Clocking-Work-Time.html">为工作时间计时</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<script defer="True" src="search.js"></script></body>
+</html>

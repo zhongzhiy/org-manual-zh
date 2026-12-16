@@ -1,0 +1,207 @@
+** 图片与链接预览
+:PROPERTIES:
+:DESCRIPTION: 在缓冲区中预览链接
+:ALT_TITLE: Images and link previews
+:END:
+
+Org 模式可以在 Org 缓冲区中显示超链接（参见 [[#sec-hyperlinks]]）的预览。默认情况下，只有图片链接[fn:: 图片链接是指向现有图片文件的 =file:= 和 =attachment:= 链接；Emacs 只能显示 ~image-types~ 变量中列出的链接图片]可以内联预览，此时图片会替代链接路径显示。
+
+你可以按照 [[#sec-adding-hyperlink-preview]] 中的说明自定义预览。链接预览不一定非要显示图片——任何类型的显示修饰（参见 [[info:elisp#Overlay Properties]]）都可以使用。
+
+你可以使用以下命令在整个缓冲区、当前小节、活动选区或光标位置预览支持的链接类型：
+
+- {{{kbd(C-c C-x C-v)}}} (~org-link-preview~) ::
+
+  #+kindex: C-c C-x C-v
+  #+findex: org-link-preview
+  为活动选区内的外部链接（如果有）、光标位置处的链接（如果存在）或当前小节中的外部链接创建内联预览。带前缀参数时，清除光标位置处或当前条目中的链接预览。带双重前缀参数时，预览缓冲区中的所有链接。带三重前缀参数时，隐藏缓冲区中所有链接的预览。
+
+  默认情况下，仅预览不带描述的链接。你可以使用数字参数 ~1~ 强制显示所有受支持链接（包括带描述的链接）的预览。这将在活动选区、光标位置处的链接或当前小节中切换所有预览。数字前缀参数 ~11~ 则会在整个缓冲区中切换预览。
+
+  #+vindex: org-startup-with-link-previews
+  Org 模式可以在打开缓冲区时自动显示链接预览。可以通过自定义 ~org-startup-with-link-previews~ 或使用 =#+STARTUP: linkpreviews= 关键字，在打开该特定缓冲区时启用预览。=#+STARTUP: nolinkpreviews= 则会在启动时禁用该缓冲区中的预览。
+
+- {{{kbd(C-c C-x C-M-v)}}} (~org-link-preview-refresh~) ::
+
+  #+kindex: C-c C-x C-M-v
+  #+findex: org-link-preview-refresh
+  确保在整个缓冲区中内联显示外部链接预览并刷新它们。
+
+- {{{kbd(M-x org-link-preview-region)}}} ::
+
+  #+findex: org-link-preview-region
+  为活动选区或缓冲区中的外部链接创建内联预览。带前缀参数时，也预览带有文本描述部分的链接。
+
+- {{{kbd(M-x org-link-preview-clear)}}} ::
+
+  #+findex: org-link-preview-clear
+  清除活动选区或缓冲区中的外部链接预览。
+
+#+vindex: org-cycle-inline-images-display
+在循环切换折叠状态时也可以显示链接预览。当设置了自定义选项 ~org-cycle-link-previews-display~ 时，子树下受支持的链接类型（包括图片）将会自动显示。
+
+*** 图片
+:PROPERTIES:
+:DESCRIPTION: 显示图片。
+:ALT_TITLE: Images
+:CUSTOM_ID: sec-images
+:END:
+
+#+cindex: inlining images
+#+cindex: images, markup rules
+图片是指向图片文件[fn:: Emacs 将什么视为图片取决于 ~image-file-name-extensions~ 和 ~image-file-name-regexps~。]且没有描述部分的链接，例如
+
+: ./img/cat.jpg
+
+如果你想为图片定义题注（参见 [[#sec-captions]]），或者为其定义用于内部交叉引用的标签（参见 [[#sec-internal-links]]），请确保该链接单独占一行，并在其前面加上 =CAPTION= 和 =NAME= 关键字，如下所示：
+
+#+begin_example
+,#+CAPTION: This is the caption for the next figure link (or table)
+,#+NAME:   fig:SED-HR4049
+[[./img/a.jpg]]
+#+end_example
+
+当链接预览显示为图片时，可以进一步自定义图片的大小和对齐方式。
+
+#+vindex: org-image-actual-width
+#+vindex: org-image-max-width
+#+cindex: @samp{ORG-IMAGE-ACTUAL-WIDTH}, property
+默认情况下，Org 模式按实际宽度内联显示图片，但不超过 ~fill-column~ 个字符的宽度。
+
+你可以使用 ~org-image-actual-width~ 变量（全局）或 =ORG-IMAGE-ACTUAL-WIDTH= 属性（子树级别）[fn:: 在编译时启用了 ImageMagick 支持的 Emacs >= 24.1 中可以自定义宽度。]来自定义显示的图片宽度。它们的值可以是以下几种：
+- （默认）非 ~nil~ 值：内联显示图片时使用其实际宽度。如果实际宽度过宽，则根据 ~org-image-max-width~ 进行限制。
+- 当设为数字时：使用 ImageMagick（若可用）将图片宽度设为该值。
+- 当设为列表中的数字时：尝试从任何 =#+ATTR.*= 关键字中获取宽度，只要它匹配类似如下的宽度规范：
+  #+begin_example
+  ,#+ATTR_HTML: :width 300px
+  #+end_example
+  如果未找到，则回退到该数字。
+- 当设为 ~nil~ 时：尝试从 =#+ATTR.*= 关键字中获取宽度，如果未找到，则回退到原始宽度或 ~org-image-max-width~。
+
+~org-image-max-width~ 用于限制显示图片的最大宽度，但仅在未显式设置图片宽度时生效。最大宽度可以设置为：
+- （默认）~fill-column~：将宽度限制为 ~fill-column~ 个字符的宽度。
+- ~window~：将宽度限制为当前窗口宽度。
+- 整数：将宽度限制为指定的像素数。
+- ~nil~：不限制宽度。
+
+#+vindex: org-image-align
+Org 模式可以左对齐、居中或右对齐显示内联图片。该设置由 ~org-image-align~（全局）控制。只有独立的图片会受影响，即其所在段落中除空白字符外没有周围文本的链接。它的值可以是以下几种：
+- （默认）符号 ~left~：将图片插入到链接在缓冲区中出现的位置。
+- 符号 ~center~：在 Emacs 窗口中居中预览链接。
+- 符号 ~right~：在 Emacs 窗口中右对齐预览链接。
+
+也可以使用 =#+ATTR.*= 关键字为每个链接单独指定内联图片对齐方式，只要它匹配类似如下的对齐规范：
+#+begin_example
+,#+ATTR_HTML: :align center
+#+end_example
+Org 会使用任意 =#+ATTR.*= 关键字（如 =#+ATTR_HTML= 或 =#+ATTR_LATEX=）中的对齐规范，但如果存在 =#+ATTR_ORG=，则会覆盖其他设置。例如，下面这个链接
+#+begin_example
+,#+ATTR_HTML: :align right
+,#+ATTR_ORG: :align center
+[[/path/to/image/file.png]]
+#+end_example
+在 Emacs 中会居中显示，但导出为 HTML 时会右对齐。
+
+当未设置 =#+ATTR_ORG= 时，内联图片对齐方式也会从某些导出后端（如 HTML、LaTeX 和 Beamer）所支持的 =:center= 属性中读取。
+
+** 题注
+:PROPERTIES:
+:DESCRIPTION: 描述表格、图片……
+:ALT_TITLE: Captions
+:CUSTOM_ID: sec-captions
+:END:
+#+cindex: captions, markup rules
+#+cindex: @samp{CAPTION}, keyword
+
+你可以通过在文档特定部分的正前方插入 =CAPTION= 关键字来为其指定题注：
+
+#+begin_example
+,#+CAPTION: This is the caption for the next table (or link)
+| ... | ... |
+|-----+-----|
+#+end_example
+
+可选地，题注还可以采用如下形式：
+
+: #+CAPTION[Short caption]: Longer caption.
+
+虽然图片和表格是带有题注结构的典型例子，但同样的题注机制也适用于许多其他结构——例如 LaTeX 公式、代码块。具体能否处理，取决于所使用的导出后端。
+
+** 水平分隔线
+:PROPERTIES:
+:DESCRIPTION: 绘制一条线。
+:ALT_TITLE: Horizontal Rules
+:END:
+
+#+cindex: horizontal rules, markup rules
+由仅包含连字符且至少有 5 个连字符的行，在导出时会成为一条水平线。
+
+** 创建脚注
+:PROPERTIES:
+:DESCRIPTION: 编辑和阅读脚注。
+:ALT_TITLE: Creating Footnotes
+:CUSTOM_ID: sec-creating-footnotes
+:END:
+#+cindex: footnotes
+
+脚注由位于第 0 列、方括号内的脚注标记开始，不允许有缩进。它在下一个脚注定义、标题或连续两个空行之后结束。脚注引用就是正文内部放在方括号中的标记。标记始终以 =fn:= 开头。例如：
+
+#+begin_example
+The Org website[fn:1] now looks a lot better than it used to.
+...
+[fn:50] The link is: https://orgmode.org
+#+end_example
+
+Org 模式将基于数字的语法扩展为 /命名/ 脚注和可选的内联定义。以下是有效的引用形式：
+
+- =[fn:NAME]= ::
+
+  命名脚注引用，其中 {{{var(NAME)}}} 是一个唯一的标签词，或者为便于自动创建而使用的数字。
+
+- =[fn:: This is the inline definition of this footnote]= ::
+
+  匿名脚注，其定义直接写在引用位置处。
+
+- =[fn:NAME: a definition]= ::
+
+  脚注的内联定义，同时也为该脚注指定了名称。由于 Org 允许对同一个脚注进行多次引用，之后你可以使用 =[fn:NAME]= 来创建更多引用。
+
+#+vindex: org-footnote-auto-label
+脚注标签可以自动创建，也可以由你自己创建名称。这由变量 ~org-footnote-auto-label~ 及其对应的 =STARTUP= 关键字控制。详情请参见该变量的文档字符串。
+
+以下命令用于处理脚注：
+
+- {{{kbd(C-c C-x f)}}} ::
+
+  脚注操作命令。
+
+  #+kindex: C-c C-x f
+  当光标位置位于脚注引用上时，跳转到其定义。当它位于定义处时，跳转到——第一个——引用。
+
+  #+vindex: org-footnote-define-inline
+  #+vindex: org-footnote-section
+  否则，创建一个新脚注。根据变量 ~org-footnote-define-inline~[fn:: 对应的缓冲区内设置是：=#+STARTUP: fninline= 或 =#+STARTUP: nofninline=。]，定义会作为引用的一部分直接放入正文中，或者单独放入由变量 ~org-footnote-section~ 决定的位置。
+
+  当带前缀参数调用此命令时，会提供包含额外选项的菜单：
+
+  #+attr_texinfo: :columns 0.1 0.9
+  | {{{kbd(s)}}} | 按引用顺序对脚注定义进行排序。                        |
+  | {{{kbd(r)}}} | 对简单的 =fn:N= 脚注重新编号。                        |
+  | {{{kbd(S)}}} | 先执行 {{{kbd(r)}}}、再执行 {{{kbd(s)}}} 操作的简写。 |
+  | {{{kbd(n)}}} | 将所有脚注重命名为 =fn:1= ... =fn:n= 序列。           |
+  | {{{kbd(d)}}} | 删除光标位置处的脚注，包括其定义和引用。              |
+
+  #+vindex: org-footnote-auto-adjust
+  根据变量 ~org-footnote-auto-adjust~[fn:: 对应的缓冲区内选项是 =#+STARTUP: fnadjust= 和 =#+STARTUP: nofnadjust=。]，在每次插入或删除后可以自动对脚注重新编号和排序。
+
+- {{{kbd(C-c C-c)}}} ::
+
+  #+kindex: C-c C-c
+  如果光标位置位于脚注引用上，则跳转到定义。如果位于定义处，则跳回引用。在脚注位置带前缀参数调用时，提供与 {{{kbd(C-c C-x f)}}} 相同的菜单。
+
+- {{{kbd(C-c C-o)}}} 或 {{{kbd(mouse-1/2)}}} ::
+
+  #+kindex: C-c C-o
+  #+kindex: mouse-1
+  #+kindex: mouse-2
+  脚注标签也是指向相应定义或引用的链接，你可以使用常规命令来打开这些链接。

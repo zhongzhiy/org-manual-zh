@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>3.2 列宽与对齐 (Org 手册)</title>
+<meta content="Column Width and Alignment (Org 手册)" name="description"/>
+<meta content="Column Width and Alignment (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Tables.html" rel="up" title="Tables"/>
+<link href="Column-Groups.html" rel="next" title="Column Groups"/>
+<link href="Built_002din-Table-Editor.html" rel="prev" title="Built-in Table Editor"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+kbd.key {font-style: normal}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Column-Width-and-Alignment.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="section-level-extent" id="Column-Width-and-Alignment">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Column-Groups.html" rel="next">列组</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Built_002din-Table-Editor.html" rel="prev">内置表格编辑器</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Tables.html" rel="up">表格</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h3 class="section" id="g_t_5217_5bbd_4e0e_5bf9_9f50"><span>3.2 列宽与对齐<a class="copiable-link" href="#g_t_5217_5bbd_4e0e_5bf9_9f50"> ¶</a></span></h3>
+<a class="index-entry-id" id="index-narrow-columns-in-tables"></a>
+<a class="index-entry-id" id="index-alignment-in-tables"></a>
+<p>表格编辑器会自动决定列的宽度。列的对齐方式则根据该列中类数字字段与非数字字段的比例自动确定。
+</p>
+<a class="index-entry-id" id="index-org_002dtable_002dautomatic_002drealign"></a>
+<p>编辑字段可能会改变表格的对齐状态。移动到相邻的行或列——即使用 <kbd class="kbd"><kbd class="key">TAB</kbd></kbd> 或 <kbd class="kbd"><kbd class="key">RET</kbd></kbd>——会自动重新对齐表格。如果你想禁用此行为，请将 <code class="code">org-table-automatic-realign</code> 设为 <code class="code">nil</code>。无论如何，你始终可以手动对齐表格：
+</p>
+<dl class="table">
+<dt><a class="index-entry-id" id="index-org_002dtable_002dalign-1"></a>
+<a id="index-C_002dc-C_002dc-2"></a><span><kbd class="kbd">C-c C-c</kbd> (<code class="code">org-table-align</code>)<a class="copiable-link" href="#index-C_002dc-C_002dc-2"> ¶</a></span></dt>
+<dd><p>对齐当前表格。
+</p></dd>
+</dl>
+<a class="index-entry-id" id="index-org_002dstartup_002dalign_002dall_002dtables"></a>
+<p>设置选项 <code class="code">org-startup-align-all-tables</code> 可以在访问文件时重新对齐其中的所有表格。你也可以按文件设置此选项：
+</p>
+<div class="example">
+<pre class="example-preformatted">#+STARTUP: align
+#+STARTUP: noalign
+</pre></div>
+<p>有时单个字段或少数几个字段需要容纳更多文本，导致列宽变得大而不便。或许你希望将几列折叠隐藏，或者不顾内容长度而以固定宽度显示它们，如下例所示。
+</p>
+<div class="example">
+<pre class="example-preformatted">|---+---------------------+--------|           |---+-------…+…|
+|   | &lt;6&gt;                 |        |           |   | &lt;6&gt;   …|…|
+| 1 | one                 | some   |   ----\   | 1 | one   …|…|
+| 2 | two                 | boring |   ----/   | 2 | two   …|…|
+| 3 | This is a long text | column |           | 3 | This i…|…|
+|---+---------------------+--------|           |---+-------…+…|
+</pre></div>
+<p>要设置列宽，可以在该列的任意一个字段中仅包含字符串 ‘<samp class="samp">&lt;N&gt;</samp>’，其中 <var class="var">N</var> 以字符数指定宽度。你可以使用以下工具控制列的显示宽度：
+</p>
+<dl class="table">
+<dt><a class="index-entry-id" id="index-org_002dtable_002dtoggle_002dcolumn_002dwidth"></a>
+<a id="index-C_002dc-TAB-1"></a><span><kbd class="kbd">C-c <kbd class="key">TAB</kbd></kbd> (<code class="code">org-table-toggle-column-width</code>)<a class="copiable-link" href="#index-C_002dc-TAB-1"> ¶</a></span></dt>
+<dd><p>收缩或展开当前列。
+</p>
+<p>如果宽度标记（width cookie）为该列指定了宽度 W，则收缩时仅显示前 W 个可见字符。否则，该列将收缩为单个字符。
+</p>
+<p>当在第一列之前或最后一列之后调用时，会询问要操作的列范围列表。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dtable_002dshrink"></a>
+<a id="index-C_002du-C_002dc-TAB"></a><span><kbd class="kbd">C-u C-c <kbd class="key">TAB</kbd></kbd> (<code class="code">org-table-shrink</code>)<a class="copiable-link" href="#index-C_002du-C_002dc-TAB"> ¶</a></span></dt>
+<dd><p>收缩所有指定了列宽的列，并展开其余列。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dtable_002dexpand"></a>
+<a id="index-C_002du-C_002du-C_002dc-TAB"></a><span><kbd class="kbd">C-u C-u C-c <kbd class="key">TAB</kbd></kbd> (<code class="code">org-table-expand</code>)<a class="copiable-link" href="#index-C_002du-C_002du-C_002dc-TAB"> ¶</a></span></dt>
+<dd><p>展开所有列。
+</p></dd>
+</dl>
+<p>要查看被收缩字段的完整文本，只需将鼠标悬停在其上：随后会出现一个提示框（tooltip）窗口显示该字段的完整内容。或者，使用 <kbd class="kbd">C-h .</kbd> (<code class="code">display-local-help</code>) 同样可以显示它们。为了方便起见，在列的收缩部分附近进行任何更改都会将其展开。
+</p>
+<a class="index-entry-id" id="index-org_002dstartup_002dshrink_002dall_002dtables"></a>
+<p>设置选项 <code class="code">org-startup-shrink-all-tables</code> 可以在打开文件的瞬间立即收缩所有包含宽度标记的列。你也可以按文件设置此选项：
+</p>
+<div class="example">
+<pre class="example-preformatted">#+STARTUP: shrink
+</pre></div>
+<p>如果你想覆盖“数字居多列右对齐、字符串居多列左对齐”的自动对齐规则，可以用类似的方式使用 ‘<samp class="samp">&lt;r&gt;</samp>’、‘<samp class="samp">&lt;c&gt;</samp>’ 或 ‘<samp class="samp">&lt;l&gt;</samp>’。你还可以像这样组合对齐方式和字段宽度：‘<samp class="samp">&lt;r10&gt;</samp>’。
+</p>
+<p>仅包含这些格式标记（formatting cookies）的行会在导出文档时自动移除。
+</p>
+</div>
+<hr/>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a href="Column-Groups.html">列组</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a href="Built_002din-Table-Editor.html">内置表格编辑器</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a href="Tables.html">表格</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<script defer="True" src="search.js"></script></body>
+</html>

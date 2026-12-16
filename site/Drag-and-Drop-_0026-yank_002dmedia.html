@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>17.19 拖放与 yank-media (Org 手册)</title>
+<meta content="Drag and Drop &amp; yank-media (Org 手册)" name="description"/>
+<meta content="Drag and Drop &amp; yank-media (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Miscellaneous.html" rel="up" title="Miscellaneous"/>
+<link href="Repeating-commands.html" rel="next" title="Repeating commands"/>
+<link href="Org-Mobile.html" rel="prev" title="Org Mobile"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Drag-and-Drop-_0026-yank_002dmedia.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="section-level-extent" id="Drag-and-Drop-_0026-yank_002dmedia">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Repeating-commands.html" rel="next">重复命令</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Org-Mobile.html" rel="prev">移动端同步（Org Mobile）</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Miscellaneous.html" rel="up">杂项</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h3 class="section" id="g_t_62d6_653e_4e0e-yank_002dmedia"><span>17.19 拖放与 <code class="code">yank-media</code><a class="copiable-link" href="#g_t_62d6_653e_4e0e-yank_002dmedia"> ¶</a></span></h3>
+<a class="index-entry-id" id="index-dropping-files"></a>
+<a class="index-entry-id" id="index-dragging-files"></a>
+<a class="index-entry-id" id="index-drag-and-drop"></a>
+<a class="index-entry-id" id="index-dnd"></a>
+<a class="index-entry-id" id="index-org_002dyank_002ddnd_002dmethod"></a>
+<p>Org 模式支持文件的拖放（DnD）。默认情况下，Org 会询问用户对拖放的文件执行什么操作：作为附件添加、插入
+‘<samp class="samp">file:</samp>’ 链接，或打开该文件。自定义 <code class="code">org-yank-dnd-method</code> 可设置默认的拖放操作。
+</p>
+<p>当拖放方法为“attach”时，Org 模式首先会查阅拖放元数据以决定附件添加方式。例如，当从文件管理器拖放单个或多个文件时，Org
+可能会通过复制或移动的方式添加附件。
+</p>
+<a class="index-entry-id" id="index-org_002dyank_002ddnd_002ddefault_002dattach_002dmethod"></a>
+<p>如果 Org 无法从元数据中判断使用哪种附件添加方式，它会默认使用
+<code class="code">org-yank-dnd-default-attach-method</code> <a class="footnote" href="#FOOT173" id="DOCF173"><sup>173</sup></a>
+</p>
+<a class="index-entry-id" id="index-pasting-files_002c-images-from-clipboard"></a>
+<p>从 Emacs 29 开始，Org 模式支持使用 <code class="code">yank-media</code> 命令从剪贴板粘贴图片、从文件管理器粘贴文件以及粘贴从
+LibreOffice Calc 文档复制的表格。
+</p>
+<a class="index-entry-id" id="index-org_002dyank_002dimage_002dsave_002dmethod"></a>
+<p>从剪贴板粘贴图片时，Org 会将图片保存到磁盘并在 Org 缓冲区中插入图片链接。图片可以保存为标题的附件（默认）、保存到全局定义的目录，或保存到函数调用返回的目录。保存位置由
+<code class="code">org-yank-image-save-method</code> 控制。
+</p>
+<a class="index-entry-id" id="index-org_002dyank_002dimage_002dfile_002dname_002dfunction"></a>
+<p>粘贴的图片会以自动生成的名称保存。你可以自定义 <code class="code">org-yank-image-file-name-function</code>，让
+Org 询问图片名称或更改命名方案。
+</p>
+<p>当粘贴从文件管理器复制的文件时，Org 会遵循 <code class="code">org-yank-dnd-method</code> 的值。当要执行的操作为
+‘<samp class="samp">attach</samp>’ 时，以这种方式粘贴的图片文件也会遵循 <code class="code">org-yank-image-save-method</code> 的值。
+</p>
+<p>从 LibreOffice Calc 文档复制的表格会粘贴为 Org 表格。
+</p>
+</div>
+<div class="footnotes-segment">
+<hr/>
+<h4 class="footnotes-heading">Footnotes</h4>
+<h5 class="footnote-body-heading"><a href="#DOCF173" id="FOOT173">(173)</a></h5>
+<p>默认情况下，<code class="code">org-yank-dnd-default-attach-method</code>
+设为 nil——即使用与 <code class="code">org-attach-method</code> 相同的值（默认为 <code class="code">cp</code>）。</p>
+</div>
+<script defer="True" src="search.js"></script></body>
+</html>

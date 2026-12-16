@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>9.2.2 内部归档 (Org 手册)</title>
+<meta content="Internal archiving (Org 手册)" name="description"/>
+<meta content="Internal archiving (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Archiving.html" rel="up" title="Archiving"/>
+<link href="Moving-subtrees.html" rel="prev" title="Moving subtrees"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+kbd.kbd {font-style: oblique}
+kbd.key {font-style: normal}
+span:hover a.copiable-link {visibility: visible}
+ul.mark-bullet {list-style-type: disc}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Internal-archiving.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="subsection-level-extent" id="Internal-archiving">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Moving-subtrees.html" rel="prev">将树移动到归档文件</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Archiving.html" rel="up">归档</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h4 class="subsection" id="g_t_5185_90e8_5f52_6863"><span>9.2.2 内部归档<a class="copiable-link" href="#g_t_5185_90e8_5f52_6863"> ¶</a></span></h4>
+<a class="index-entry-id" id="index-ARCHIVE_002c-tag"></a>
+<p>如果你只想针对议程视图停用某些子树，而不将它们移动到其他文件中，可以使用 ‘<samp class="samp">ARCHIVE</samp>’ 标签。
+</p>
+<p>带有 ‘<samp class="samp">ARCHIVE</samp>’ 标签的标题（参见 <a class="ref" href="Tags.html">标签</a>）会保留在大纲树中的原位，但会表现出以下行为：
+</p>
+<ul class="itemize mark-bullet">
+<li><a class="index-entry-id" id="index-org_002dcycle_002dopen_002darchived_002dtrees"></a>
+当你尝试使用可见性循环命令（参见 <a class="ref" href="Visibility-Cycling.html">可见性循环</a>）展开它时，它不会打开。你可以使用 <kbd class="kbd">C-c C-<kbd class="key">TAB</kbd></kbd> 强制循环展开已归档的子树，或者通过设置选项 <code class="code">org-cycle-open-archived-trees</code> 来实现。此外，像 <code class="code">org-fold-show-all</code> 这样的常规大纲命令也会打开已归档的子树。
+
+</li><li><a class="index-entry-id" id="index-org_002dsparse_002dtree_002dopen_002darchived_002dtrees"></a>
+在构建稀疏树（参见 <a class="ref" href="Sparse-Trees.html">稀疏树</a>）期间，已归档子树中的匹配项不会被展开显示，除非你配置了选项 <code class="code">org-sparse-tree-open-archived-trees</code>。
+
+</li><li><a class="index-entry-id" id="index-org_002dagenda_002dskip_002darchived_002dtrees"></a>
+在构建议程视图（参见 <a class="ref" href="Agenda-Views.html">议程视图</a>）期间，已归档树的内容会被忽略，除非你配置了选项 <code class="code">org-agenda-skip-archived-trees</code>，在这种情况下这些树将始终被包含。在议程中，你可以按 <kbd class="kbd">v a</kbd> 来临时包含归档内容。
+
+</li><li><a class="index-entry-id" id="index-org_002dexport_002dwith_002darchived_002dtrees"></a>
+已归档的树不会被导出（参见 <a class="ref" href="Exporting.html">导出</a>），仅导出其标题。可使用变量 <code class="code">org-export-with-archived-trees</code> 配置具体细节。
+
+</li><li><a class="index-entry-id" id="index-org_002dcolumns_002dskip_002darchived_002dtrees"></a>
+除非将变量 <code class="code">org-columns-skip-archived-trees</code> 配置为 <code class="code">nil</code>，否则已归档的树将被排除在列视图之外。
+</li></ul>
+<p>以下命令有助于管理 ‘<samp class="samp">ARCHIVE</samp>’ 标签：
+</p>
+<dl class="table">
+<dt><a class="index-entry-id" id="index-org_002dtoggle_002darchive_002dtag"></a>
+<a id="index-C_002dc-C_002dx-a"></a><span><kbd class="kbd">C-c C-x a</kbd> (<code class="code">org-toggle-archive-tag</code>)<a class="copiable-link" href="#index-C_002dc-C_002dx-a"> ¶</a></span></dt>
+<dd><p>为当前标题切换归档标签。设置该标签后，标题会变为阴影样式（Face），其下的子树也会被隐藏。
+</p>
+</dd>
+<dt><a id="index-C_002du-C_002dc-C_002dx-a"></a><span><kbd class="kbd">C-u C-c C-x a</kbd><a class="copiable-link" href="#index-C_002du-C_002dc-C_002dx-a"> ¶</a></span></dt>
+<dd><p>检查当前标题的任意直接子标题是否应该归档。为此，会检查每个子树中是否存在未关闭的 TODO 条目。如果未找到，命令会提示为该子标题设置 ‘<samp class="samp">ARCHIVE</samp>’ 标签。如果调用此命令时光标位置 <em class="emph">不在</em> 标题上，则检查所有一级树。
+</p>
+</dd>
+<dt><a id="index-C_002dc-C_002dTAB"></a><span><kbd class="kbd">C-c C-<kbd class="key">TAB</kbd></kbd> (<code class="code">org-cycle-force-archived</code>)<a class="copiable-link" href="#index-C_002dc-C_002dTAB"> ¶</a></span></dt>
+<dd><p>即使树带有 ‘<samp class="samp">ARCHIVE</samp>’ 标签，也对其进行循环折叠/展开。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002darchive_002dto_002darchive_002dsibling"></a>
+<a id="index-C_002dc-C_002dx-A"></a><span><kbd class="kbd">C-c C-x A</kbd> (<code class="code">org-archive-to-archive-sibling</code>)<a class="copiable-link" href="#index-C_002dc-C_002dx-A"> ¶</a></span></dt>
+<dd><p>将当前条目移动到 <em class="emph">归档同级节点</em>（Archive Sibling）。这是该条目的一个同级节点，标题为 ‘<samp class="samp">Archive</samp>’ 并带有归档标签。该条目会成为该同级节点的子项，从而保留了大量原有上下文，包括继承的标签和在大纲中的大致位置。
+</p></dd>
+</dl>
+</div>
+<hr/>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a href="Moving-subtrees.html">将树移动到归档文件</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a href="Archiving.html">归档</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<script defer="True" src="search.js"></script></body>
+</html>

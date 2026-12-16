@@ -1,0 +1,280 @@
+** 附件
+:PROPERTIES:
+:DESCRIPTION: 将文件附加到大纲。
+:ALT_TITLE: Attachments
+:CUSTOM_ID: sec-attachments
+:END:
+#+cindex: attachments
+
+将参考资料与标题或子树关联起来通常很有用。小段纯文本可以直接存储在项目的子树中。超链接（参见 [[#sec-hyperlinks]]）可以与本地甚至远程计算机上其他位置的文件（例如属于某个项目的电子邮件或源代码文件）建立关联。
+
+另一种方法是使用 /附件/，即位于属于标题或子树的目录中的文件。Org 使用以标题的 =ID= 属性或 =DIR= 属性命名的目录。
+
+*** 附件默认设置与调度器
+:PROPERTIES:
+:DESCRIPTION: 如何访问附件命令
+:ALT_TITLE: Attachment defaults and dispatcher
+:END:
+
+默认情况下，Org 附件功能（Org attach）在向标题添加附件时使用 =ID= 属性。这使得处理附件可以完全自动化。无需为文件夹名称或位置做决定。基于 =ID= 的目录默认位于 =data/= 目录中，该目录与你的 Org 文件位于同一目录下[fn:: 如果你将条目或 Org 文件从一个目录移动到另一个目录，可能需要将 ~org-attach-id-dir~ 配置为包含绝对路径。]。
+
+使用 ~org-attach~ 添加附件时，会向接收附件的节点添加默认标签 =ATTACH=。
+
+有关设置的更多控制选项，参见 [[#sec-attachment-options]]。
+
+以下命令用于处理附件：
+
+- {{{kbd(C-c C-a)}}} (~org-attach~) ::
+
+  #+kindex: C-c C-a
+  #+findex: org-attach
+  附件系统相关命令的调度器。按下这些按键后，会显示一个命令列表，你必须再按一个键来选择命令：
+
+  - {{{kbd(a)}}} (~org-attach-attach~) ::
+
+    #+kindex: C-c C-a a
+    #+findex: org-attach-attach
+    #+vindex: org-attach-method
+    选择一个文件并将其移入任务的附件目录。文件会被复制、移动或链接，具体取决于 ~org-attach-method~。请注意，并非所有系统都支持硬链接。
+
+  - {{{kbd(c)}}}/{{{kbd(m)}}}/{{{kbd(l)}}} ::
+
+    #+kindex: C-c C-a c
+    #+kindex: C-c C-a m
+    #+kindex: C-c C-a l
+    使用复制/移动/链接方法附加文件。请注意，并非所有系统都支持硬链接。
+
+  - {{{kbd(b)}}} (~org-attach-buffer~) ::
+
+    #+kindex: C-c C-a b
+    #+findex: org-attach-buffer
+    选择一个缓冲区并将其作为文件保存在任务的附件目录中。
+
+  - {{{kbd(n)}}} (~org-attach-new~) ::
+
+    #+kindex: C-c C-a n
+    #+findex: org-attach-new
+    以 Emacs 缓冲区的形式创建一个新附件。
+
+  - {{{kbd(z)}}} (~org-attach-sync~) ::
+
+    #+kindex: C-c C-a z
+    #+findex: org-attach-sync
+    将当前任务与其附件目录同步，以防你自己手动添加了附件。
+
+  - {{{kbd(o)}}} (~org-attach-open~) ::
+
+    #+kindex: C-c C-a o
+    #+findex: org-attach-open
+    #+vindex: org-file-apps
+    打开当前任务的附件。如果有多个附件，会先提示输入文件名。打开方式遵循 ~org-file-apps~ 设定的规则。更多详情请参见关于打开超链接的信息（参见 [[#sec-handling-links]]）。
+
+  - {{{kbd(O)}}} (~org-attach-open-in-emacs~) ::
+
+    #+kindex: C-c C-a O
+    #+findex: org-attach-open-in-emacs
+    同样打开附件，但强制在 Emacs 中打开该文件。
+
+  - {{{kbd(f)}}} (~org-attach-reveal~) ::
+
+    #+kindex: C-c C-a f
+    #+findex: org-attach-reveal
+    打开当前任务的附件目录。
+
+  - {{{kbd(F)}}} (~org-attach-reveal-in-emacs~) ::
+
+    #+kindex: C-c C-a F
+    #+findex: org-attach-reveal-in-emacs
+    同样打开该目录，但强制在 Emacs 中使用 Dired 打开。
+
+  - {{{kbd(d)}}} (~org-attach-delete-one~) ::
+
+    #+kindex: C-c C-a d
+    选择并删除单个附件。
+
+  - {{{kbd(D)}}} (~org-attach-delete-all~) ::
+
+    #+kindex: C-c C-a D
+    删除任务的所有附件。更安全的做法是在 Dired 中打开该目录并在其中删除。
+
+  - {{{kbd(s)}}} (~org-attach-set-directory~) ::
+
+    #+kindex: C-c C-a s
+    #+cindex: @samp{DIR}, property
+    将特定目录设置为条目的附件目录。其原理是将该目录路径写入 =DIR= 属性中。
+
+  - {{{kbd(S)}}} (~org-attach-unset-directory~) ::
+
+    #+kindex: C-c C-a S
+    #+cindex: @samp{DIR}, property
+    移除附件目录。该命令会移除 =DIR= 属性，并询问用户是要移动该文件夹中的内容（如果设置了 =ID= 属性）、删除内容，还是保留附件目录原样但不再附加到该标题。
+
+*** 附件选项
+:PROPERTIES:
+:DESCRIPTION: 配置附件系统
+:ALT_TITLE: Attachment options
+:CUSTOM_ID: sec-attachment-options
+:END:
+
+有几个关于附件的选项值得一提。
+
+- ~org-attach-id-dir~ ::
+  #+vindex: org-attach-id-dir
+  使用 =ID= 作为方法时，用于存储附件的目录。
+
+- ~org-attach-dir-relative~ ::
+  #+vindex: org-attach-dir-relative
+  当使用 {{{kbd(C-c C-a s)}}} (~org-attach-set-directory~) 在节点上设置 =DIR= 属性时，默认输入的是绝对链接。此选项可将其更改为相对链接。
+
+- ~org-attach-use-inheritance~ ::
+  #+vindex: org-attach-use-inheritance
+  默认情况下，附加到标题的文件夹会根据 ~org-use-property-inheritance~ 从父节点继承。如果你想专门为 Org 附件功能设置继承，可以使用 ~org-attach-use-inheritance~。在大多数情况下，通过节点层级继承文档非常合理，尤其是在使用附件链接时（参见 [[#sec-attachment-links]]）。下面的示例展示了附件继承的一个用例：
+
+  #+begin_example
+  ,* Chapter A ...
+    :PROPERTIES:
+    :DIR: Chapter A/
+    :END:
+  ,** Introduction
+  Some text
+
+  #+NAME: Image 1
+  [[attachment:image 1.jpg]]
+  #+end_example
+
+  如果没有继承，就无法解析指向 =image 1.jpg= 的链接，因为该链接位于 =Chapter A= 的子标题内。
+
+  继承对 =ID= 和 =DIR= 属性的工作方式相同。如果在同一标题上同时定义了这两个属性，则 =DIR= 优先。即使启用了继承也是如此。如果 =DIR= 是从大纲中的父节点继承的，该属性仍然优先于节点自身定义的 =ID= 属性。
+
+- ~org-attach-method~ ::
+  #+vindex: org-attach-method
+  使用调度器 {{{kbd(C-c C-a)}}} 附加文件时，默认方式是复制文件。可以通过自定义 ~org-attach-method~ 来更改此行为。可选方式包括复制（Copy）、移动/重命名（Move/Rename）、硬链接（Hard link）或符号链接（Symbolic link）。
+
+- ~org-attach-preferred-new-method~ ::
+  #+vindex: org-attach-preferred-new-method
+  此自定义选项允许你选择向尚未设置 =ID= 和 =DIR= 属性的节点添加附件时的默认方式。它默认为 ~id~，但也可以设置为 ~dir~、~ask~ 或 ~nil~。
+
+- ~org-attach-archive-delete~ ::
+  #+vindex: org-attach-archive-delete
+  配置此选项可决定在归档带有附件的子树时是否删除附件。
+
+- ~org-attach-auto-tag~ ::
+  #+vindex: org-attach-auto-tag
+  向标题附加文件时，系统会根据此处的设置向其分配一个标签。
+
+- ~org-attach-id-to-path-function-list~ ::
+  #+vindex: org-attach-id-to-path-function-list
+  当使用 =ID= 进行附件管理时，ID 会被解析为目录路径的一部分。默认函数请参见 ~org-attach-id-uuid-folder-format~。如果你希望使用其他方式的文件夹结构，可以定义一个新函数并将其作为第一个元素添加到 ~org-attach-id-to-path-function-list~ 中。在将现有 ID 解析为路径时，会尝试此列表中的所有函数，以保持与系统中现有文件夹的向后兼容性。
+
+- ~org-attach-store-link-p~ ::
+  #+vindex: org-attach-store-link-p
+  存储指向正在附加的文件的链接。该链接存储在 ~org-stored-links~ 中，以便之后使用 {{{kbd(C-c C-l)}}} 插入（参见 [[#sec-handling-links]]）。根据 ~org-attach-store-link-p~ 中设置的选项，该链接会作为文件链接指向原始位置、作为附件链接指向附件位置，或作为文件链接指向附件位置进行存储。
+
+- ~org-attach-commands~ ::
+  #+vindex: org-attach-commands
+  附件调度器中使用的所有命令的列表。
+
+- ~org-attach-expert~ ::
+  #+vindex: org-attach-expert
+  当 ~org-attach-expert~ 设置为非 ~nil~ 时，不随附件调度器一起显示启动提示缓冲区（splash buffer）。
+
+如果你想更改默认设置，请参见自定义组 =Org Attach=。
+
+*** 附件链接
+:PROPERTIES:
+:DESCRIPTION: 通过超链接访问附件
+:ALT_TITLE: Attachment links
+:CUSTOM_ID: sec-attachment-links
+:END:
+
+可以使用附件链接来引用附加的文件和文件夹。这使得引用添加到标题/子树中的资料变得非常容易，尤其是当使用标题的唯一 =ID= 附加这些资料时！
+
+#+begin_example
+,* TODO Some task
+  :PROPERTIES:
+  :ID:       95d50008-c12e-479f-a4f2-cc0238205319
+  :END:
+See attached document for more information: [[attachment:info.org]]
+#+end_example
+
+有关这些链接的更多信息，请参见 [[#sec-external-links]]。
+
+*** 使用 Git 自动进行版本控制
+:PROPERTIES:
+:DESCRIPTION: 一切都安全存储
+:ALT_TITLE: Automatic version-control with Git
+:END:
+
+如果附加到标题的目录是一个 Git 仓库，可以配置 Org 在检测到更改时自动将这些更改提交到该仓库。
+
+要让 Org 模式为你管理附件的版本控制，请将以下内容添加到你的 Emacs 配置中：
+
+#+begin_src emacs-lisp
+(require 'org-attach-git)
+#+end_src
+
+*** 从 Dired 添加附件
+:PROPERTIES:
+:DESCRIPTION: 使用 dired 选择附件
+:ALT_TITLE: Attach from Dired
+:END:
+#+cindex: attach from Dired
+#+findex: org-attach-dired-to-subtree
+
+可以从 Dired 缓冲区将文件附加到子树。要使用此功能，请在一个窗口中以 Dired 模式打开包含待附加文件的目录，在另一个窗口中将光标位置（Point）置于要接收附件的子树内。在 Dired 窗口中，将光标位置置于某个文件上，运行 {{{kbd(M-x org-attach-dired-to-subtree)}}} 即可使用变量 ~org-attach-method~ 设定的附件方法将该文件附加到子树。如果在 Dired 窗口中标记了文件，则会附加所有已标记的文件。
+
+将以下几行添加到 Emacs 初始化文件中，即可在 Dired 缓冲区中使用 {{{kbd(C-c C-x a)}}} 附加文件。
+
+#+begin_src emacs-lisp
+(add-hook 'dired-mode-hook
+          (lambda ()
+            (define-key dired-mode-map
+              (kbd "C-c C-x a")
+              #'org-attach-dired-to-subtree)))
+#+end_src
+
+以下代码展示了如何将上述命令与特定的附件方法绑定。
+
+#+begin_src emacs-lisp
+(add-hook 'dired-mode-hook
+          (lambda ()
+            (define-key dired-mode-map (kbd "C-c C-x c")
+              (lambda ()
+                (interactive)
+                (let ((org-attach-method 'cp))
+                  (call-interactively #'org-attach-dired-to-subtree))))))
+#+end_src
+
+** RSS 订阅源
+:PROPERTIES:
+:DESCRIPTION: 从 RSS 订阅源获取输入。
+:ALT_TITLE: RSS Feeds
+:END:
+#+cindex: RSS feeds
+#+cindex: Atom feeds
+
+Org 可以根据在 RSS 订阅源和 Atom 订阅源中找到的信息添加和修改条目。你可以用它来将播客订阅源中的每一期新播客变成一个任务，或者使用基于手机的网页笔记创建服务将任务导入 Org。要访问订阅源，请配置变量 ~org-feed-alist~。该变量的文档字符串中提供了详细信息。通过以下配置
+
+#+begin_src emacs-lisp
+(setq org-feed-alist
+      '(("Slashdot"
+         "https://rss.slashdot.org/Slashdot/slashdot"
+         "~/txt/org/feeds.org" "Slashdot Entries")))
+#+end_src
+
+#+texinfo: @noindent
+每当使用以下命令时，来自 =rss.slashdot.org= 所提供订阅源的新条目都会在文件 =~/org/feeds.org= 中的 =Slashdot Entries= 标题下生成新条目：
+
+- {{{kbd(C-c C-x g)}}} (~org-feed-update-all~) ::
+
+  #+kindex: C-c C-x g
+  从 ~org-feed-alist~ 中配置的订阅源收集条目并对其进行处理。
+
+- {{{kbd(C-c C-x G)}}} (~org-feed-goto-inbox~) ::
+
+  #+kindex: C-c C-x G
+  提示输入订阅源名称并跳转到为该订阅源配置的收件箱（inbox）。
+
+在同一个标题下，Org 会创建一个 =FEEDSTATUS= 抽屉，在其中存储有关订阅源中条目状态的信息，以避免多次添加同一条目。
+
+有关更多信息（包括如何读取 Atom 订阅源），请参见 =org-feed.el= 以及 ~org-feed-alist~ 的文档字符串。

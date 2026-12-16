@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>13.12.5 应用自定义样式 (Org 手册)</title>
+<meta content="Applying custom styles (Org 手册)" name="description"/>
+<meta content="Applying custom styles (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="OpenDocument-Text-Export.html" rel="up" title="OpenDocument Text Export"/>
+<link href="Links-in-ODT-export.html" rel="next" title="Links in ODT export"/>
+<link href="Extending-ODT-export.html" rel="prev" title="Extending ODT export"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Applying-custom-styles.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="subsection-level-extent" id="Applying-custom-styles">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Links-in-ODT-export.html" rel="next">ODT 导出中的链接</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Extending-ODT-export.html" rel="prev">扩展 ODT 导出</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="OpenDocument-Text-Export.html" rel="up">OpenDocument Text 导出</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h4 class="subsection" id="g_t_5e94_7528_81ea_5b9a_4e49_6837_5f0f"><span>13.12.5 应用自定义样式<a class="copiable-link" href="#g_t_5e94_7528_81ea_5b9a_4e49_6837_5f0f"> ¶</a></span></h4>
+<a class="index-entry-id" id="index-styles_002c-custom"></a>
+<a class="index-entry-id" id="index-template_002c-custom"></a>
+<p>ODT 导出后端内置了许多 OpenDocument 样式（参见 <a class="ref" href="Advanced-topics-in-ODT-export.html#Working-with-OpenDocument-style-files">使用 OpenDocument 样式文件</a>）。要扩展或进一步自定义这些内置样式表，既可以直接编辑样式表，也可以使用 LibreOffice 等应用程序来生成它们。这里的示例演示了如何使用 LibreOffice 创建样式。
+</p>
+<a class="anchor" id="Applying-custom-styles-the-easy-way"></a><h4 class="subsubheading" id="g_t_5e94_7528_81ea_5b9a_4e49_6837_5f0f_7684_7b80_4fbf_65b9_6cd5"><span>应用自定义样式的简便方法<a class="copiable-link" href="#g_t_5e94_7528_81ea_5b9a_4e49_6837_5f0f_7684_7b80_4fbf_65b9_6cd5"> ¶</a></span></h4>
+<ol class="enumerate">
+<li> 创建一个示例文件 ‘<samp class="samp">example.org</samp>’ ，包含如下设置，并将其导出为 ODT 格式。
+
+<div class="example">
+<pre class="example-preformatted">#+OPTIONS: H:10 num:t
+</pre></div>
+</li><li> 使用 LibreOffice 打开上述 ‘<samp class="samp">example.odt</samp>’ 。使用 <em class="emph">Stylist</em> （样式管理器）找到目标样式，这些样式通常带有“Org”前缀。打开其中一个样式进行修改，然后将其保存为 OpenDocument Text（ODT）或 OpenDocument Template（OTT）文件。
+
+</li><li> <a class="index-entry-id" id="index-org_002dodt_002dstyles_002dfile-1"></a>
+自定义变量 <code class="code">org-odt-styles-file</code> 并使其指向新创建的文件。有关更多配置选项，参见 <a class="ref" href="Advanced-topics-in-ODT-export.html#x_002doverriding_002dfactory_002dstyles">覆盖出厂样式</a>。
+
+<a class="index-entry-id" id="index-ODT_005fSTYLES_005fFILE_002c-keyword-1"></a>
+<p>要将某个 ODT 样式应用于特定文件，请按如下示例使用 ‘<samp class="samp">ODT_STYLES_FILE</samp>’ 关键字：
+</p>
+<div class="example">
+<pre class="example-preformatted">#+ODT_STYLES_FILE: "/path/to/example.ott"
+</pre></div>
+<p>或者
+</p>
+<div class="example">
+<pre class="example-preformatted">#+ODT_STYLES_FILE: ("/path/to/file.ott" ("styles.xml" "image/hdr.png"))
+</pre></div>
+</li></ol>
+<a class="anchor" id="Using-third_002dparty-styles-and-templates"></a><h4 class="subsubheading" id="g_t_4f7f_7528_7b2c_4e09_65b9_6837_5f0f_548c_6a21_677f"><span>使用第三方样式和模板<a class="copiable-link" href="#g_t_4f7f_7528_7b2c_4e09_65b9_6837_5f0f_548c_6a21_677f"> ¶</a></span></h4>
+<p>ODT 导出后端依赖许多模板和样式名称。使用第三方样式和模板可能会导致不匹配。从内置 ODT 模板和样式派生出来的模板似乎较少出现问题。
+</p>
+</div>
+<script defer="True" src="search.js"></script></body>
+</html>

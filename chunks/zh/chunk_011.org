@@ -1,0 +1,288 @@
+* 标签
+:PROPERTIES:
+:DESCRIPTION: 为标题添加标签以及匹配标签集合。
+:ALT_TITLE: Tags
+:CUSTOM_ID: sec-tags
+:END:
+#+cindex: tags
+#+cindex: headline tagging
+#+cindex: matching, tags
+#+cindex: sparse tree, tag based
+
+为标题分配 /标签/ 是实现标记与上下文以进行信息交叉关联的绝佳方式。Org 模式对标签提供了广泛的支持。
+
+#+vindex: org-tag-faces
+每个标题都可以包含一个标签列表；它们位于标题的末尾。标签是由字母、数字、=_=、=@=、=#= 和 =%= 组成的普通单词。标签前后必须各有一个冒号，例如 =:work:=。可以同时指定多个标签，如 =:work:urgent:=。默认情况下，标签使用粗体样式，颜色与标题相同。你可以像为 TODO 关键字设置样式一样（参见 [[#sec-faces-for-todo-keywords]]），使用变量 ~org-tag-faces~ 为特定标签指定特殊样式（Face）。
+
+** 标签继承
+:PROPERTIES:
+:DESCRIPTION: 标签利用大纲的树形结构。
+:ALT_TITLE: Tag Inheritance
+:END:
+#+cindex: tag inheritance
+#+cindex: inheritance, of tags
+#+cindex: sublevels, inclusion into tags match
+
+/标签/ 利用了大纲树的层级结构。如果某个标题带有特定标签，那么所有子标题也会继承该标签。例如，在以下列表中：
+
+#+begin_example
+,* Meeting with the French group      :work:
+,** Summary by Frank                  :boss:notes:
+,*** TODO Prepare slides for him      :action:
+#+end_example
+
+#+texinfo: @noindent
+最后一个标题拥有标签 =work=、=boss=、=notes= 和 =action=，尽管它并未显式标注这些标签。你也可以设置让文件中的所有条目都继承的标签，就如同这些标签定义在包裹整个文件的假想第零级标题中一样。可以使用如下行[fn:: 与所有这类缓冲区内设置一样，按 {{{kbd(C-c C-c)}}} 即可激活该行中的任何更改。]：
+
+#+cindex: @samp{FILETAGS}, keyword
+: #+FILETAGS: :Peter:Boss:Secret:
+
+#+vindex: org-use-tag-inheritance
+#+vindex: org-tags-exclude-from-inheritance
+要将标签继承限制为特定标签，或完全关闭标签继承，请使用变量 ~org-use-tag-inheritance~ 和 ~org-tags-exclude-from-inheritance~。
+
+#+vindex: org-agenda-use-tag-inheritance
+当议程搜索尝试匹配标签时（在 ~tags~ 或 ~tags-todo~ 议程类型中），标签继承便会发挥作用。在其他议程类型中，~org-use-tag-inheritance~ 不起作用。不过，你可能仍希望在议程中正确设置标签，以便结合继承的标签正常进行标签过滤。可通过设置 ~org-agenda-use-tag-inheritance~ 来控制此行为：其默认值包含所有议程类型，但将其设为 ~nil~ 可以显著加快议程生成速度。
+
+** 设置标签
+:PROPERTIES:
+:DESCRIPTION: 如何为标题分配标签。
+:ALT_TITLE: Setting Tags
+:CUSTOM_ID: sec-setting-tags
+:END:
+#+cindex: setting tags
+#+cindex: tags, setting
+
+#+kindex: M-TAB
+标签可以直接输入到缓冲区中标题的末尾。在冒号之后，{{{kbd(M-TAB)}}} 会提供标签补全。此外还有一个专门用于插入标签的命令：
+
+- {{{kbd(C-c C-q)}}} (~org-set-tags-command~) ::
+
+  #+kindex: C-c C-q
+  #+findex: org-set-tags-command
+  #+cindex: completion, of tags
+  #+vindex: org-tags-column
+  为当前标题输入新标签。Org 模式既可以提供补全，也可以提供一个用于设置标签的特殊单键界面，参见下文。按下 {{{kbd(RET)}}} 后，标签将被插入并对齐到 ~org-tags-column~。当使用 {{{kbd(C-u)}}} 前缀参数调用时，当前缓冲区中的所有标签都会对齐到该列，使排版整洁美观。在标题升级、降级以及 TODO 状态变更后，标签会自动重新对齐（参见 [[#sec-todo-basics]]）。
+
+- {{{kbd(C-c C-c)}}} (~org-set-tags-command~) ::
+
+  #+kindex: C-c C-c
+  当光标位置位于标题上时，此快捷键的作用与 {{{kbd(C-c C-q)}}} 相同。
+
+#+vindex: org-complete-tags-always-offer-all-agenda-tags
+#+vindex: org-tag-alist
+#+cindex: @samp{TAGS}, keyword
+Org 支持基于 /标签列表/ 来插入标签。默认情况下，该列表是动态构建的，包含当前缓冲区中正在使用的所有标签[fn:: 要将此默认列表扩展至所有议程文件（参见 [[#sec-agenda-views]]）中使用的全部标签，请自定义变量 ~org-complete-tags-always-offer-all-agenda-tags~。]。你也可以通过变量 ~org-tag-alist~ 全局指定一个固定的标签列表。最后，你还可以使用 =TAGS= 关键字为指定文件设置默认标签，例如：
+
+#+begin_example
+,#+TAGS: @work @home @tennisclub
+,#+TAGS: laptop car pc sailboat
+#+end_example
+
+如果你已使用变量 ~org-tag-alist~ 全局定义了偏好的标签集合，但希望在某个特定文件中使用动态标签列表，可以在该文件中添加一个空的 =TAGS= 关键字：
+
+: #+TAGS:
+
+#+vindex: org-tag-persistent-alist
+如果你有一组希望在每个文件中都使用的偏好标签（除了通过 =TAGS= 关键字按文件定义的标签之外），那么可以使用变量 ~org-tag-persistent-alist~ 指定一个标签列表。你可以通过向该文件添加 =STARTUP= 关键字来按文件关闭此功能：
+
+: #+STARTUP: noptag
+
+默认情况下，Org 模式使用标准的迷你缓冲区补全功能来输入标签。不过，它还实现了另一种更快捷的标签选择方法，称为 /快速标签选择/（fast tag selection）。这使你只需按一下键即可选中或取消选中标签。为了使该功能顺畅运行，你应当为大多数常用标签分配唯一的字母。你可以在 Emacs 初始化文件中配置变量 ~org-tag-alist~ 来全局完成此设置。例如，你可能需要在不同文件中为许多条目添加 =@home= 标签。在这种情况下，你可以这样设置：
+
+#+begin_src emacs-lisp
+(setq org-tag-alist '(("@work" . ?w) ("@home" . ?h) ("laptop" . ?l)))
+#+end_src
+
+如果标签仅与你正在处理的文件相关，那么你可以改为设置 =TAGS= 关键字：
+
+: #+TAGS: @work(w)  @home(h)  @tennisclub(t)  laptop(l)  pc(p)
+
+标签界面会在一个弹出窗口中显示可用标签。如果你想在某个特定标签后换行，请在标签列表中插入 =\n=
+
+: #+TAGS: @work(w) @home(h) @tennisclub(t) \n laptop(l) pc(p)
+
+#+texinfo: @noindent
+或者将它们写成两行：
+
+#+begin_example
+,#+TAGS: @work(w)  @home(h)  @tennisclub(t)
+,#+TAGS: laptop(l)  pc(p)
+#+end_example
+
+你还可以使用花括号将互斥的标签组合在一起，如下所示：
+
+: #+TAGS: { @work(w)  @home(h)  @tennisclub(t) }  laptop(l)  pc(p)
+
+#+texinfo: @noindent
+这表示在 =@work=、=@home= 和 =@tennisclub= 中最多只能选择一个。允许定义多个这样的组。
+
+请不要忘记将光标放在这些行中的某一行上并按 {{{kbd(C-c C-c)}}} 以激活所有更改。
+
+要在变量 ~org-tags-alist~ 中设置这些互斥组，必须使用虚拟标签 ~:startgroup~ 和 ~:endgroup~ 来代替花括号。同样，你可以使用 ~:newline~ 来表示换行。上述示例可以通过以下配置进行全局设置：
+
+#+begin_src emacs-lisp
+(setq org-tag-alist '((:startgroup . nil)
+                      ("@work" . ?w) ("@home" . ?h)
+                      ("@tennisclub" . ?t)
+                      (:endgroup . nil)
+                      ("laptop" . ?l) ("pc" . ?p)))
+#+end_src
+
+如果至少有一个标签配置了选择键，那么按 {{{kbd(C-c C-c)}}} 会自动为你呈现一个专用界面，其中列出继承的标签、当前标题的标签，以及带有对应快捷键的所有有效标签列表[fn:: 未配置快捷键的标签会自动分配快捷键。]。
+
+按下分配给标签的按键，即可将其从当前行的标签列表中添加或移除。在互斥标签组中选择一个标签，会自动关闭该组中的其他所有标签。
+
+在此界面中，你还可以使用以下特殊按键：
+
+- {{{kbd(TAB)}}} ::
+
+  #+kindex: TAB
+  在迷你缓冲区中输入标签，即使该标签不在预定义列表中也可以。你可以基于当前缓冲区中的所有标签，以及 ~org-tag-alist~ 和 ~org-tag-persistent-alist~ 中的全局预定义标签进行补全。你也可以一次添加多个标签：只需用逗号分隔即可。
+
+- {{{kbd(SPC)}}} ::
+
+  #+kindex: SPC
+  清除当前行的所有标签。
+
+- {{{kbd(RET)}}} ::
+
+  #+kindex: RET
+  确认并应用修改后的标签集合。
+
+- {{{kbd(C-g)}}} ::
+
+  #+kindex: C-g
+  中止操作，不保存更改。
+
+- {{{kbd(q)}}} ::
+
+  #+kindex: q
+  如果 {{{kbd(q)}}} 未被分配给某个标签，它将像 {{{kbd(C-g)}}} 一样中止操作。
+
+- {{{kbd(!)}}} ::
+
+  #+kindex: !
+  关闭互斥标签组的限制。当你想（作为例外）从此类组中同时分配多个标签时，可使用此键。
+
+- {{{kbd(C-c)}}} ::
+
+  #+kindex: C-c C-c
+  切换是否在下次更改后自动退出（参见下文）。如果你正在使用专家模式（expert mode），第一次按 {{{kbd(C-c)}}} 会显示选择窗口。
+
+这种方法让你只需极少按键就能为标题分配标签。使用上述配置时，你只需按以下按键即可清除当前标签并设置 =@home=、=laptop= 和 =pc= 标签：{{{kbd(C-c C-c SPC h l p RET)}}}。从 =@home= 切换到 =@work= 可以通过 {{{kbd(C-c C-c w RET)}}} 完成，或者也可以使用 {{{kbd(C-c C-c C-c w)}}}。添加非预定义标签 =sarah= 可以通过 {{{kbd(C-c C-c TAB s a r a h RET)}}} 完成。
+
+#+vindex: org-fast-tag-selection-single-key
+如果你发现大多数时候只需要按一个键就能修改标签列表，可以设置变量 ~org-fast-tag-selection-single-key~。这样你就不再需要按 {{{kbd(RET)}}} 退出快速标签选择——它会在第一次更改后自动退出。如果你偶尔需要按更多键，可以按 {{{kbd(C-c)}}} 为当前标签选择过程关闭自动退出（实际上就是用 {{{kbd(C-c C-c C-c)}}} 而不是 {{{kbd(C-c C-c)}}} 来开始选择）。如果将该变量设为 ~expert~，那么在单键标签选择时甚至不会显示专用窗口，只有当你多按一次 {{{kbd(C-c)}}} 时它才会弹出。
+
+#+vindex: org-fast-tag-selection-maximum-tags
+为了避免用尽键盘按键，快速标签选择界面中显示的标签数量受 ~org-fast-tag-selection-maximum-tags~ 限制。你可以自定义此变量。
+
+** 标签层级
+:PROPERTIES:
+:DESCRIPTION: 创建标签层级结构。
+:ALT_TITLE: Tag Hierarchy
+:CUSTOM_ID: sec-tag-hierarchy
+:END:
+#+cindex: group tags
+#+cindex: tags, groups
+#+cindex: tags hierarchy
+
+标签可以按层级结构进行定义。一个标签可以被定义为一组其他标签的 /组标签/（group tag）。组标签可以看作是其所包含标签集合的“上位词”。定义多个组标签并将它们嵌套起来，即可创建标签层级。
+
+一种常见用例是创建一个术语（标签）分类体系，用于对单个文档或一组文档中的节点进行分类。
+
+当你搜索某个组标签时，它会返回该组及其子组中所有成员的匹配结果。在议程视图中，按组标签过滤会显示或隐藏至少带有一个该组或其任意子组成员标签的标题。这使得标签搜索和过滤更加灵活。
+
+你可以使用方括号并在组标签与其相关标签之间插入冒号来设置组标签——请注意所有空白字符都是必需的，这样 Org 才能正确解析该行：
+
+: #+TAGS: [ GTD : Control Persp ]
+
+在这个例子中，=GTD= 是组标签，它关联着另外两个标签：=Control=、=Persp=。将 =Control= 和 =Persp= 也定义为组标签，就可以创建一个标签层级：
+
+#+begin_example
+,#+TAGS: [ Control : Context Task ]
+,#+TAGS: [ Persp : Vision Goal AOF Project ]
+#+end_example
+
+这在概念上可以看作是一个标签层级结构：
+
+- =GTD=
+  - =Persp=
+    - =Vision=
+    - =Goal=
+    - =AOF=
+    - =Project=
+  - =Control=
+    - =Context=
+    - =Task=
+
+在直接设置 ~org-tag-alist~ 时，你可以直接使用 ~:startgrouptag~、~:grouptags~ 和 ~:endgrouptag~ 关键字：
+
+#+begin_src emacs-lisp
+(setq org-tag-alist '((:startgrouptag)
+                      ("GTD")
+                      (:grouptags)
+                      ("Control")
+                      ("Persp")
+                      (:endgrouptag)
+                      (:startgrouptag)
+                      ("Control")
+                      (:grouptags)
+                      ("Context")
+                      ("Task")
+                      (:endgrouptag)))
+#+end_src
+
+如果使用与互斥标签分组相同的语法（即使用花括号），组内的标签也可以是互斥的。
+
+: #+TAGS: { Context : @Home @Work @Call }
+
+在设置 ~org-tag-alist~ 时，可以使用 ~:startgroup~ 和 ~:endgroup~ 来代替 ~:startgrouptag~ 和 ~:endgrouptag~，以使这些标签互斥。
+
+此外，组标签的成员还可以是正则表达式，从而可以构建更加动态和基于规则的标签结构（参见 [[#sec-regular-expressions]]）。组中的正则表达式必须放在花括号内指定。下面是一个扩展示例：
+
+#+begin_example
+,#+TAGS: [ Vision : {V@.+} ]
+,#+TAGS: [ Goal : {G@.+} ]
+,#+TAGS: [ AOF : {AOF@.+} ]
+,#+TAGS: [ Project : {P@.+} ]
+#+end_example
+
+现在搜索标签 =Project= 时，也会列出所有匹配正则表达式 =P@.+= 的标签；对 =Vision=、=Goal= 和 =AOF= 进行标签搜索时也是如此。例如，这非常适合用于带有通用项目标识符标签的项目，如 =P@2014_OrgTags=。
+
+#+kindex: C-c C-x q
+#+findex: org-toggle-tags-groups
+#+vindex: org-group-tags
+如果你想临时忽略组标签，可以使用绑定到 {{{kbd(C-c C-x q)}}} 的 ~org-toggle-tags-groups~ 来切换组标签支持。如果你想完全禁用标签组，请将 ~org-group-tags~ 设为 ~nil~。
+
+** 标签搜索
+:PROPERTIES:
+:DESCRIPTION: 搜索标签组合。
+:ALT_TITLE: Tag Searches
+:CUSTOM_ID: sec-tag-searches
+:END:
+#+cindex: tag searches
+#+cindex: searching for tags
+
+一旦建立了一套标签系统，就可以利用它将相关信息收集到专门的列表中。
+
+- {{{kbd(C-c / m)}}} 或 {{{kbd(C-c \)}}} (~org-match-sparse-tree~) ::
+
+  #+kindex: C-c / m
+  #+kindex: C-c \
+  #+findex: org-match-sparse-tree
+  创建一个稀疏树，包含所有匹配标签搜索的标题。若带有 {{{kbd(C-u)}}} 前缀参数，则忽略非 TODO 行的标题。
+
+- {{{kbd(M-x org-agenda m)}}} (~org-tags-view~) ::
+
+  #+kindex: m @r{(Agenda dispatcher)}
+  #+findex: org-tags-view
+  从所有议程文件中创建一个全局的标签匹配列表。参见 [[#sec-matching-tags-and-properties]]。
+
+- {{{kbd(M-x org-agenda M)}}} (~org-tags-view~) ::
+
+  #+kindex: M @r{(Agenda dispatcher)}
+  从所有议程文件中创建一个全局的标签匹配列表，但仅检查待办事项（TODO items）。
+
+这些命令都会提示输入一个匹配字符串，支持基本的布尔逻辑，例如 =+boss+urgent-project1= 用于查找同时带有标签 =boss= 和 =urgent= 但不带 =project1= 的条目，或者 =Kathy|Sally= 用于查找带有 =Kathy= 或 =Sally= 标签的条目。搜索字符串的完整语法非常丰富，还支持对 TODO 关键字、条目层级和属性进行匹配。有关包含大量示例的完整说明，请参见 [[#sec-matching-tags-and-properties]]。

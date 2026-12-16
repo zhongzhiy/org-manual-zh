@@ -1,0 +1,437 @@
+* 文档结构
+:PROPERTIES:
+:DESCRIPTION: 树形结构就像你的大脑一样运作。
+:ALT_TITLE: Document Structure
+:CUSTOM_ID: sec-document-structure
+:END:
+
+#+cindex: document structure
+#+cindex: structure of document
+Org 是一个大纲工具。大纲允许将文档组织成层级结构，至少对我而言，这是表达笔记与思考的最佳方式。通过折叠可以概览这种结构——即隐藏文档的大部分内容，仅显示整体文档结构和当前正在处理的部分。Org 将显示与隐藏功能压缩到一个单独的命令 ~org-cycle~ 中，该命令绑定到 {{{kbd(TAB)}}} 键，极大地简化了大纲的使用。
+
+** 标题
+:PROPERTIES:
+:DESCRIPTION: 如何书写 Org 树形标题。
+:ALT_TITLE: Headlines
+:END:
+#+cindex: headlines
+#+cindex: outline tree
+#+vindex: org-special-ctrl-a/e
+#+vindex: org-special-ctrl-k
+#+vindex: org-ctrl-k-protect-subtree
+
+标题定义了大纲树的结构。Org 标题从左边界[fn:1]开始，由一个或多个星号后跟一个空格组成。例如：
+
+#+begin_example
+,* First (top) level headline
+,** Second level
+,*** Third level
+    some text
+,*** Third level
+    more text
+,* Another first (top) level headline
+#+end_example
+
+#+vindex: org-footnote-section
+~org-footnote-section~ 中定义的名称是保留名称。请勿将其用作你自己标题的名称。
+
+有些人觉得过多的星号显得杂乱，更希望用空白字符后跟单个星号作为标题标记。这可以通过使用 Org 缩进（Org Indent）次模式来实现。详情参见 [[#sec-clean-view]]。
+
+标题默认不编号。不过，你也可以动态地为部分或全部标题编号。参见 [[#sec-dynamic-headline-numbering]]。
+
+#+vindex: org-cycle-separator-lines
+子树末尾的空行被视为该子树的一部分，在折叠该子树时会被隐藏。不过，如果你至少保留两个空行，折叠子树后仍会保留一个空行可见，以便让折叠后的视图结构更清晰。参见变量 ~org-cycle-separator-lines~ 来修改此行为。
+
+** 可见性循环
+:PROPERTIES:
+:DESCRIPTION: 大幅简化的显示与隐藏操作。
+:ALT_TITLE: Visibility Cycling
+:CUSTOM_ID: sec-visibility-cycling
+:END:
+#+cindex: cycling, visibility
+#+cindex: visibility cycling
+#+cindex: trees, visibility
+#+cindex: show hidden text
+#+cindex: hide text
+
+*** 全局与局部循环
+:PROPERTIES:
+:DESCRIPTION: 在各种可见性状态之间循环切换。
+:ALT_TITLE: Global and local cycling
+:END:
+#+cindex: subtree visibility states
+#+cindex: subtree cycling
+#+cindex: folded, subtree visibility state
+#+cindex: children, subtree visibility state
+#+cindex: subtree, subtree visibility state
+
+大纲使得隐藏缓冲区中的部分文本成为可能。Org 仅使用分别绑定到 {{{kbd(TAB)}}} 和 {{{kbd(S-TAB)}}} 的两个命令，即可改变缓冲区中的可见性。
+
+#+attr_texinfo: :sep ,
+- {{{kbd(TAB)}}} (~org-cycle~) ::
+
+  #+kindex: TAB
+  #+findex: org-cycle
+  /子树循环/：在以下状态之间轮换当前子树
+
+  #+begin_example
+  ,-> FOLDED -> CHILDREN -> SUBTREE --.
+  '-----------------------------------'
+  #+end_example
+
+  #+vindex: org-cycle-emulate-tab
+  光标位置（Point）必须位于标题上，此命令才会生效[fn:: 不过，另请参见选项 ~org-cycle-emulate-tab~。]。
+
+- {{{kbd(S-TAB)}}} (~org-global-cycle~), {{{kbd(C-u TAB)}}} ::
+
+  #+cindex: global visibility states
+  #+cindex: global cycling
+  #+cindex: overview, global visibility state
+  #+cindex: contents, global visibility state
+  #+cindex: show all, global visibility state
+  #+kindex: C-u TAB
+  #+kindex: S-TAB
+  #+findex: org-global-cycle
+  /全局循环/：在以下状态之间轮换整个缓冲区
+
+  #+begin_example
+  ,-> OVERVIEW -> CONTENTS -> SHOW ALL --.
+  '--------------------------------------'
+  #+end_example
+
+  当带数字前缀参数 {{{var(N)}}} 调用 {{{kbd(S-TAB)}}} 时，仅查看至第 {{{var(N)}}} 级标题为止的内容。
+
+  注意，在表格内部（参见 [[#sec-tables]]），{{{kbd(S-TAB)}}} 会改为跳转到上一个单元格。
+
+  #+vindex: org-cycle-global-at-bob
+  只有当光标位置处于缓冲区的最开头且不在标题上，同时 ~org-cycle-global-at-bob~ 被设为非 ~nil~ 值时，才可以使用 {{{kbd(TAB)}}} 运行全局循环。
+
+- {{{kbd(C-u C-u TAB)}}} (~org-cycle-set-startup-visibility~) ::
+
+  #+cindex: startup visibility
+  #+kindex: C-u C-u TAB
+  #+findex: org-cycle-set-startup-visibility
+  切换回缓冲区的初始可见性状态（参见 [[#sec-initial-visibility]]）。
+
+- {{{kbd(C-u C-u C-u TAB)}}} (~org-fold-show-all~) ::
+
+  #+cindex: show all, command
+  #+kindex: C-u C-u C-u TAB
+  #+findex: org-show-all
+  #+findex: org-fold-show-all
+  显示全部内容，包括抽屉。
+
+- {{{kbd(C-c C-r)}}} (~org-reveal~) ::
+
+  #+cindex: revealing context
+  #+kindex: C-c C-r
+  #+findex: org-reveal
+  显示光标位置周围的上下文，展示当前条目、紧随其后的标题以及上层层级结构。这在稀疏树命令（参见 [[#sec-sparse-trees]]）或议程命令（参见 [[#sec-agenda-commands]]）展开的某处位置附近工作时非常有用。带一个前缀参数时，会显示每一层的所有同级标题；带两个前缀参数时，还会显示父标题的整个子树。
+
+- {{{kbd(C-c C-k)}}} (~org-show-branches~) ::
+
+  #+cindex: show branches, command
+  #+kindex: C-c C-k
+  #+findex: org-show-branches
+  展开该子树的所有标题，但不展开其正文内容。
+
+- {{{kbd(C-c TAB)}}} (~org-fold-show-children~) ::
+
+  #+cindex: show children, command
+  #+kindex: C-c TAB
+  #+findex: org-show-children
+  #+findex: org-fold-show-children
+  展开该子树的所有直接子标题。带数字前缀参数 {{{var(N)}}} 时，展开向下至第 {{{var(N)}}} 级的所有子标题。
+
+- {{{kbd(C-c C-x b)}}} (~org-tree-to-indirect-buffer~) ::
+
+  #+kindex: C-c C-x b
+  #+findex: org-tree-to-indirect-buffer
+  在间接缓冲区（indirect buffer）[fn:2]中显示当前子树。带数字前缀参数 {{{var(N)}}} 时，向上回到第 {{{var(N)}}} 级并取该子树；如果 {{{var(N)}}} 为负数，则向上回退相应级数。带 {{{kbd(C-u)}}} 前缀时，不移除此前使用过的间接缓冲区。
+
+- {{{kbd(C-c C-x v)}}} (~org-copy-visible~) ::
+
+  #+kindex: C-c C-x v
+  #+findex: org-copy-visible
+  将选区中 /可见的/ 文本复制到删除环（kill ring）中。
+
+*** 初始可见性
+:PROPERTIES:
+:DESCRIPTION: 设置初始可见性状态。
+:ALT_TITLE: Initial visibility
+:CUSTOM_ID: sec-initial-visibility
+:END:
+
+#+vindex: org-startup-folded
+当 Emacs 首次访问一个 Org 文件时，全局状态默认设置为 ~showeverything~，即所有文件内容均可见[fn:: 当 ~org-agenda-inhibit-startup~ 为非 ~nil~ 时，首次为议程打开文件时 Org 不会遵循默认的可见性状态（参见 [[#sec-speeding-up-your-agendas]]）。]。这可以通过变量 ~org-startup-folded~ 进行配置，也可以通过在缓冲区任意位置添加以下某一行来针对单个文件进行设置：
+
+#+cindex: @samp{STARTUP}, keyword
+#+begin_example
+,#+STARTUP: overview
+,#+STARTUP: content
+,#+STARTUP: showall
+,#+STARTUP: show2levels
+,#+STARTUP: show3levels
+,#+STARTUP: show4levels
+,#+STARTUP: show5levels
+,#+STARTUP: showeverything
+#+end_example
+
+#+cindex: @samp{VISIBILITY}, property
+此外，任何带有 =VISIBILITY= 属性的条目（参见 [[#sec-properties-and-columns]]）都会相应地调整其可见性。该属性允许的值为 =folded=、=children=、=content= 和 =all=。
+
+- {{{kbd(C-u C-u TAB)}}} (~org-cycle-set-startup-visibility~) ::
+
+  #+kindex: C-u C-u TAB
+  #+findex: org-cycle-set-startup-visibility
+  切换回缓冲区的初始可见性状态，即由启动选项及各个条目中的 =VISIBILITY= 属性所要求的状态。
+
+*** 捕获不可见编辑
+:PROPERTIES:
+:DESCRIPTION: 防止在编辑不可见部分时出错。
+:ALT_TITLE: Catching invisible edits
+:END:
+#+cindex: edits, catching invisible
+
+#+vindex: org-fold-catch-invisible-edits
+#+vindex: org-fold-catch-invisible-edits-commands
+有时你可能会无意中编辑到缓冲区中不可见的部分，从而搞不清楚究竟修改了什么以及该如何撤销误操作。默认情况下，Org 会针对有限的一组用户命令阻止此类编辑。用户可以通过自定义 ~org-fold-catch-invisible-edits-commands~ 来控制哪些命令受此限制。
+
+用于判定某次编辑是否危险的策略由 ~org-fold-catch-invisible-edits~ 控制。有关可用的策略，请参阅该选项的文档字符串（docstring）。将该选项设为 ~nil~ 可完全禁用捕获不可见编辑的功能。
+
+** 光标移动
+:PROPERTIES:
+:DESCRIPTION: 跳转到其他标题。
+:ALT_TITLE: Motion
+:END:
+#+cindex: motion, between headlines
+#+cindex: jumping, to headlines
+#+cindex: headline navigation
+
+以下命令用于跳转到缓冲区中的其他标题。
+
+- {{{kbd(C-c C-n)}}} (~org-next-visible-heading~) ::
+
+  #+kindex: C-c C-n
+  #+findex: org-next-visible-heading
+  下一个标题。
+
+- {{{kbd(C-c C-p)}}} (~org-previous-visible-heading~) ::
+
+  #+kindex: C-c C-p
+  #+findex: org-previous-visible-heading
+  上一个标题。
+
+- {{{kbd(C-c C-f)}}} (~org-forward-heading-same-level~) ::
+
+  #+kindex: C-c C-f
+  #+findex: org-forward-heading-same-level
+  同级下一个标题。
+
+- {{{kbd(C-c C-b)}}} (~org-backward-heading-same-level~) ::
+
+  #+kindex: C-c C-b
+  #+findex: org-backward-heading-same-level
+  同级上一个标题。
+
+- {{{kbd(C-c C-u)}}} (~outline-up-heading~) ::
+
+  #+kindex: C-c C-u
+  #+findex: outline-up-heading
+  向后跳转到上一级标题。
+
+- {{{kbd(C-c C-j)}}} (~org-goto~) ::
+
+  #+kindex: C-c C-j
+  #+findex: org-goto
+  #+vindex: org-goto-auto-isearch
+  在不改变当前大纲可见性的情况下跳转到其他位置。它会在临时缓冲区中显示文档结构，你可以在其中使用以下按键查找目标位置：
+
+  #+attr_texinfo: :columns 0.3 0.7
+  | {{{kbd(TAB)}}}            | 循环切换可见性。        |
+  | {{{kbd(DOWN)}}} / {{{kbd(UP)}}} | 下一个/上一个可见标题。 |
+  | {{{kbd(RET)}}}            | 选择此位置。            |
+  | {{{kbd(/)}}}              | 执行稀疏树搜索。        |
+
+  #+texinfo: @noindent
+  如果关闭 ~org-goto-auto-isearch~，以下按键也会生效。
+
+  #+attr_texinfo: :columns 0.3 0.7
+  | {{{kbd(n)}}} / {{{kbd(p)}}}   | 下一个/上一个可见标题。 |
+  | {{{kbd(f)}}} / {{{kbd(b)}}}   | 同级下一个/上一个标题。 |
+  | {{{kbd(u)}}}            | 上升一级。              |
+  | {{{kbd(0)}}} ... {{{kbd(9)}}} | 数字参数。              |
+  | {{{kbd(q)}}}            | 退出。                  |
+
+  #+vindex: org-goto-interface
+  #+texinfo: @noindent
+  另请参见变量 ~org-goto-interface~。
+
+** 结构编辑
+:PROPERTIES:
+:DESCRIPTION: 更改标题的顺序和层级。
+:ALT_TITLE: Structure Editing
+:CUSTOM_ID: sec-structure-editing
+:END:
+#+cindex: structure editing
+#+cindex: headline, promotion and demotion
+#+cindex: promotion, of subtrees
+#+cindex: demotion, of subtrees
+#+cindex: subtree, cut and paste
+#+cindex: pasting, of subtrees
+#+cindex: cutting, of subtrees
+#+cindex: copying, of subtrees
+#+cindex: sorting, of subtrees
+#+cindex: subtrees, cut and paste
+
+#+attr_texinfo: :sep ,
+- {{{kbd(M-RET)}}} (~org-meta-return~) ::
+
+  #+kindex: M-RET
+  #+findex: org-meta-return
+  #+vindex: org-M-RET-may-split-line
+  插入新的标题、列表项或表格行。
+
+  如果在 /行首/ 使用此命令，且光标处是一个标题或普通列表项（参见 [[#sec-plain-lists]]），则会在当前行 /之前/ 创建新标题或列表项。如果在普通文本行的行首使用，则会将该行转换为标题。
+
+  在行中位置使用此命令时，当前行会被拆分，余下部分成为新的列表项或标题。如果不希望拆分当前行，请自定义 ~org-M-RET-may-split-line~。
+
+  带 {{{kbd(C-u)}}} 前缀调用此命令时，会无条件在当前子树的末尾插入新标题，从而保留其原有内容。带双前缀 {{{kbd(C-u C-u)}}} 时，新标题则会创建在父子树的末尾。
+
+- {{{kbd(C-RET)}}} (~org-insert-heading-respect-content~) ::
+
+  #+kindex: C-RET
+  #+findex: org-insert-heading-respect-content
+  在当前子树的末尾插入新标题。
+
+- {{{kbd(M-S-RET)}}} (~org-insert-todo-heading~) ::
+
+  #+kindex: M-S-RET
+  #+findex: org-insert-todo-heading
+  #+vindex: org-treat-insert-todo-heading-as-state-change
+  插入与当前标题同级的新 TODO 条目。另请参见变量 ~org-treat-insert-todo-heading-as-state-change~。
+
+- {{{kbd(C-S-RET)}}} (~org-insert-todo-heading-respect-content~) ::
+
+  #+kindex: C-S-RET
+  #+findex: org-insert-todo-heading-respect-content
+  插入与当前标题同级的新 TODO 条目。与 {{{kbd(C-RET)}}} 类似，新标题会插入在当前子树之后。
+
+- {{{kbd(TAB)}}} (~org-cycle~) ::
+
+  #+kindex: TAB
+  #+findex: org-cycle
+  在尚未输入任何文本的新条目中，第一次按 {{{kbd(TAB)}}} 会将该条目降级，使其成为前一个条目的子级。接下来再按 {{{kbd(TAB)}}} 会使其成为父级，依此类推，一直升至顶级。再按一次 {{{kbd(TAB)}}}，则会回到初始层级。
+
+- {{{kbd(M-LEFT)}}} (~org-do-promote~), {{{kbd(M-RIGHT)}}} (~org-do-demote~) ::
+
+  #+kindex: M-LEFT
+  #+findex: org-do-promote
+  #+kindex: M-RIGHT
+  #+findex: org-do-demote
+  将当前标题升级或降级一个层级。
+
+  #+cindex: region, active
+  #+cindex: active region
+  #+cindex: transient mark mode
+  当存在活动选区（Region）——即启用了 Transient Mark 模式——时，升级和降级操作会作用于选区内的所有标题。要选中一段标题区域，最好将标记（mark）设在第一个标题的开头，并将光标位置设在最后一个要更改的标题之后的那一行。
+
+- {{{kbd(M-S-LEFT)}}} (~org-promote-subtree~) ::
+
+  #+kindex: M-S-LEFT
+  #+findex: org-promote-subtree
+  将当前子树升级一个层级。
+
+- {{{kbd(M-S-RIGHT)}}} (~org-demote-subtree~) ::
+
+  #+kindex: M-S-RIGHT
+  #+findex: org-demote-subtree
+  将当前子树降级一个层级。
+
+- {{{kbd(M-UP)}}} (~org-move-subtree-up~) ::
+
+  #+kindex: M-UP
+  #+findex: org-move-subtree-up
+  上移子树，即与上一个同级子树交换位置。
+
+- {{{kbd(M-DOWN)}}} (~org-move-subtree-down~) ::
+
+  #+kindex: M-DOWN
+  #+findex: org-move-subtree-down
+  下移子树，即与下一个同级子树交换位置。
+
+- {{{kbd(C-c @)}}} (~org-mark-subtree~) ::
+
+  #+kindex: C-c @@
+  #+findex: org-mark-subtree
+  选中光标位置所在的子树。重复按键会连续选中与已选子树同级的后续子树。
+
+- {{{kbd(C-c C-x C-w)}}} (~org-cut-subtree~) ::
+
+  #+kindex: C-c C-x C-w
+  #+findex: org-cut-subtree
+  剪切（Kill）子树，即将其从缓冲区中移除但保存到删除环中。带数字前缀参数 N 时，剪切连续的 N 个子树。
+
+- {{{kbd(C-c C-x M-w)}}} (~org-copy-subtree~) ::
+
+  #+kindex: C-c C-x M-w
+  #+findex: org-copy-subtree
+  将子树复制到删除环。带数字前缀参数 N 时，复制连续的 N 个子树。
+
+- {{{kbd(C-c C-x C-y)}}} (~org-paste-subtree~) ::
+
+  #+kindex: C-c C-x C-y
+  #+findex: org-paste-subtree
+  从删除环粘贴（Yank）子树。该操作会调整子树的层级，以确保其恰当地融入粘贴位置的结构中。粘贴层级也可以通过数字前缀参数来指定，或者通过在诸如 =****= 这样的标题标记之后粘贴来指定。带 {{{kbd(C-u)}}} 前缀时，强制作为同级插入；带 {{{kbd(C-u C-u)}}} 前缀参数时，强制作为子级插入。
+
+- {{{kbd(C-y)}}} (~org-yank~) ::
+
+  #+kindex: C-y
+  #+findex: org-yank
+  #+vindex: org-yank-adjusted-subtrees
+  #+vindex: org-yank-folded-subtrees
+  根据变量 ~org-yank-adjusted-subtrees~ 和 ~org-yank-folded-subtrees~ 的设置，Org 内置的 ~yank~ 命令会以折叠且智能的方式粘贴子树，所用的底层逻辑与 {{{kbd(C-c C-x C-y)}}} 相同。在默认设置下，不会进行层级调整，但粘贴进来的子树会被折叠，除非这样做会吞掉原先可见的文本。为该命令提供任何前缀参数都会强制执行普通的 ~yank~，并将该前缀传递过去。强制执行普通粘贴的一个好方法是 {{{kbd(C-u C-y)}}}。如果在粘贴后使用 ~yank-pop~，它会直接按原样粘贴更早的剪切内容，不进行层级调整和折叠。
+
+- {{{kbd(C-c C-x c)}}} (~org-clone-subtree-with-time-shift~) ::
+
+  #+kindex: C-c C-x c
+  #+findex: org-clone-subtree-with-time-shift
+  通过创建若干同级副本来克隆一个子树。系统会提示你输入要创建的副本数量，你还可以指定是否应平移条目中的任何时间戳。例如，这在为一系列待准备的课程创建多个相关任务时非常有用。更多详情请参阅命令 ~org-clone-subtree-with-time-shift~ 的文档字符串。
+
+- {{{kbd(C-c C-w)}}} (~org-refile~) ::
+
+  #+kindex: C-c C-w
+  #+findex: org-refile
+  将条目或选区归类（Refile）到其他位置。参见 [[#sec-refile-and-copy]]。
+
+- {{{kbd(C-c ^)}}} (~org-sort~) ::
+
+  #+kindex: C-c ^
+  #+findex: org-sort
+  对同级条目进行排序。当存在活动选区时，会对选区内的所有条目进行排序；否则，会对当前标题的子条目进行排序。该命令会提示选择排序方式，可以按字母顺序、数字大小、时间（优先取第一个活动时间戳、创建时间、计划时间、截止时间）、优先级、TODO 关键字（按照配置中定义关键字的顺序）或某个属性的值进行排序。也可以进行反向排序。你还可以提供自己的函数来提取排序键。带 {{{kbd(C-u)}}} 前缀时，排序区分大小写。
+
+- {{{kbd(C-x n s)}}} (~org-narrow-to-subtree~) ::
+
+  #+kindex: C-x n s
+  #+findex: org-narrow-to-subtree
+  将缓冲区收窄（narrow）到当前子树。
+
+- {{{kbd(C-x n b)}}} (~org-narrow-to-block~) ::
+
+  #+kindex: C-x n b
+  #+findex: org-narrow-to-block
+  将缓冲区收窄到当前块。
+
+- {{{kbd(C-x n w)}}} (~widen~) ::
+
+  #+kindex: C-x n w
+  #+findex: widen
+  放宽（widen）缓冲区以取消收窄。
+
+- {{{kbd(C-c *)}}} (~org-toggle-heading~) ::
+
+  #+kindex: C-c *
+  #+findex: org-toggle-heading
+  将普通行或普通列表项转换为标题——使其在当前位置成为一个子标题；也可以通过移除星号将标题转换为普通行。如果存在活动选区，则将选区内的所有行转换为标题。如果选区中的第一行是列表项，则仅将列表项行转换为标题。最后，如果第一行是标题，则移除选区内所有标题的星号。
+
+注意，当光标位置位于表格内部时（参见 [[#sec-tables]]），Meta-方向键具有不同的功能。

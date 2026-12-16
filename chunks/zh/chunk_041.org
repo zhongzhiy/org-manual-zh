@@ -1,0 +1,404 @@
+** Noweb 引用语法
+:PROPERTIES:
+:DESCRIPTION: Org 模式中的文学编程。
+:ALT_TITLE: Noweb Reference Syntax
+:CUSTOM_ID: sec-noweb-reference-syntax
+:END:
+#+cindex: code block, noweb reference
+#+cindex: syntax, noweb
+#+cindex: source code, noweb reference
+
+#+cindex: @samp{noweb-ref}, header argument
+代码块可以使用 noweb[fn:: 有关 noweb 文学编程的详细信息，请参见 https://www.cs.tufts.edu/~nr/noweb/] 风格的语法来引用其他代码块：
+
+: <<CODE-BLOCK-ID>>
+
+#+texinfo: @noindent
+其中 {{{var(CODE-BLOCK-ID)}}} 指向单个代码块的 =NAME=，或者共享同一个 =noweb-ref= 头参数的一组（一个或多个）代码块（参见 [[#sec-using-header-arguments]]）。Org 可以将此类引用替换为所引用代码块的源代码，或者在通过 =NAME= 命名的单个代码块的情况下，替换为该代码块的求值结果。
+
+#+cindex: @samp{noweb}, header argument
+=noweb= 头参数控制 noweb 语法引用的展开。展开会在代码块求值、代码提取（Tangling）或导出时发生。
+
+- =no= ::
+
+  默认值。在求值、代码提取或导出时，不展开代码正文中的 noweb 语法引用。
+
+- =yes= ::
+
+  在求值、代码提取或导出时，展开代码块正文中的 noweb 语法引用。
+
+- =tangle= ::
+
+  仅在代码提取时展开代码块正文中的 noweb 语法引用。求值或导出时不展开。
+
+- =strip-tangle= ::
+
+  在求值或导出时展开代码块正文中的 noweb 语法引用。导出时移除 noweb 语法引用。
+
+- =no-export= ::
+
+  在求值或代码提取时展开代码块正文中的 noweb 语法引用。导出时不展开。
+
+- =strip-export= ::
+
+  在求值或代码提取之前进行展开时，展开代码块正文中的 noweb 语法引用。导出时移除 noweb 语法引用。
+
+- =eval= ::
+
+  仅在求值之前展开代码块正文中的 noweb 语法引用。
+
+在最简单的情况下，单个代码块的内容会插入到其他代码块中。因此，在下面的示例中，
+
+#+begin_example
+,#+NAME: initialization
+,#+BEGIN_SRC emacs-lisp
+  (setq sentence "Never a foot too far, even.")
+,#+END_SRC
+
+,#+BEGIN_SRC emacs-lisp :noweb yes
+  <<initialization>>
+  (reverse sentence)
+,#+END_SRC
+#+end_example
+
+#+texinfo: @noindent
+第二个代码块会展开为
+
+#+begin_example
+,#+BEGIN_SRC emacs-lisp :noweb yes
+  (setq sentence "Never a foot too far, even.")
+  (reverse sentence)
+,#+END_SRC
+#+end_example
+
+请注意，noweb 展开不会自动继承 =:var= 头参数[fn:50]。
+
+你也可以包含共享同一 =noweb-ref= 头参数的多个代码块的内容，该参数可以在文件、子树或代码块级别进行设置。在下面展示的 Org 示例文件中，在代码提取时，每个代码块中的源代码正文都会被提取并拼接为一个纯代码文件。
+
+#+begin_example
+,#+BEGIN_SRC sh :tangle yes :noweb yes :shebang #!/bin/sh
+  <<fullest-disk>>
+,#+END_SRC
+,* the mount point of the fullest disk
+  :PROPERTIES:
+  :header-args: :noweb-ref fullest-disk
+  :END:
+
+,** query all mounted disks
+,#+BEGIN_SRC sh
+  df \
+,#+END_SRC
+
+,** strip the header row
+,#+BEGIN_SRC sh
+  |sed '1d' \
+,#+END_SRC
+
+,** output mount point of fullest disk
+,#+BEGIN_SRC sh
+  |awk '{if (u < +$5) {u = +$5; m = $6}} END {print m}'
+,#+END_SRC
+#+end_example
+
+#+cindex: @samp{noweb-sep}, header argument
+默认情况下，每次 noweb 引用拼接之间以换行符分隔。要使用不同的分隔符，请修改 =noweb-sep= 头参数。
+
+或者，Org 可以包含单个代码块的求值结果，而不是其正文[fn:: 该引用会在光标位于被引用代码块处时进行求值，并使用其头参数（包括继承的头参数）]。当代码块名称后附加括号（可能包含参数）时，就会触发求值，如下所示。
+
+: <<NAME(optional arguments)>>
+
+请注意，在这种情况下，必须使用由 =NAME= 关键字设置的代码块名称；如果需要求值，通过 =noweb-ref= 设置的引用将不起作用。
+
+下面的示例演示了使用带括号的 noweb 风格引用与不带括号时，导出内容会如何变化。给定：
+
+# We keep python blocks unindented on purpose - to keep the example
+# working even for users who changed the default value of ~org-src-preserve-indentation~
+#+begin_example
+,#+NAME: some-code
+,#+BEGIN_SRC python :var num=0 :results output :exports none
+print(num*10)
+,#+END_SRC
+#+end_example
+
+#+texinfo: @noindent
+这个代码块：
+
+#+begin_example
+,#+BEGIN_SRC text :noweb yes
+  <<some-code>>
+,#+END_SRC
+#+end_example
+
+#+texinfo: @noindent
+会展开为：
+
+: print(num*10)
+
+下面使用了类似的 noweb 风格引用，但带有括号，同时将变量 =num= 设为 10：
+
+#+begin_example
+,#+BEGIN_SRC text :noweb yes
+  <<some-code(num=10)>>
+,#+END_SRC
+#+end_example
+
+#+texinfo: @noindent
+请注意，此时展开内容包含的是代码块 =some-code= 的结果，而不是代码块本身：
+
+: 100
+
+Noweb 插入会保留出现在 noweb 语法引用之前的前缀字符。下面的示例说明了这一行为。由于 =<<example>>= noweb 引用出现在 SQL 注释语法之后，因此展开后的 noweb 引用的每一行都会被注释掉。给定：
+
+#+begin_example
+,#+NAME: example
+,#+BEGIN_SRC text
+  this is the
+  multi-line body of example
+,#+END_SRC
+#+end_example
+
+#+texinfo: @noindent
+这个代码块：
+
+#+begin_example
+,#+BEGIN_SRC sql :noweb yes
+ ---<<example>>
+,#+END_SRC
+#+end_example
+
+#+texinfo: @noindent
+会展开为：
+
+#+begin_example
+,#+BEGIN_SRC sql :noweb yes
+ ---this is the
+ ---multi-line body of example
+,#+END_SRC
+#+end_example
+
+由于这一机制不会影响不含换行符的 noweb 替换文本，因此行内 noweb 引用也是可以接受的。
+
+此功能还可用于管理导出代码片段中的缩进。给定：
+
+# We keep python blocks unindented on purpose - to keep the example
+# working even for users who changed the default value of ~org-src-preserve-indentation~
+#+begin_example
+,#+NAME: if-true
+,#+BEGIN_SRC python :exports none
+print('do things when true')
+,#+end_src
+
+,#+name: if-false
+,#+begin_src python :exports none
+print('do things when false')
+,#+end_src
+#+end_example
+
+#+texinfo: @noindent
+这个代码块：
+
+#+begin_example
+,#+begin_src python :noweb yes :results output
+if true:
+    <<if-true>>
+else:
+    <<if-false>>
+,#+end_src
+#+end_example
+
+#+texinfo: @noindent
+会展开为：
+
+#+begin_example
+if true:
+    print('do things when true')
+else:
+    print('do things when false')
+#+end_example
+
+通过在代码块中将 =noweb-prefix= 头参数设为 =no=，可以关闭这种前缀行为，例如：
+
+#+begin_example
+,#+BEGIN_SRC elisp :noweb-prefix no
+  (setq example-data "<<example>>")
+,#+END_SRC
+#+end_example
+
+#+texinfo: @noindent
+它会展开为：
+
+#+begin_example
+(setq example-data "this is the
+multi-line body of example")
+#+end_example
+
+当你不确定代码块展开的结果时，可以使用以下命令预览结果：
+
+- {{{kbd(C-c C-v v)}}} 或 {{{kbd(C-c C-v C-v)}}} (~org-babel-expand-src-block~) ::
+
+  #+findex: org-babel-expand-src-block
+  #+kindex: C-c C-v v
+  #+kindex: C-c C-v C-v
+  根据当前代码块的头参数展开它，并在预览缓冲区中弹出显示结果。
+
+** Babel 代码库
+:PROPERTIES:
+:DESCRIPTION: 使用有用的代码块库并为其做贡献。
+:ALT_TITLE: Library of Babel
+:CUSTOM_ID: sec-library-of-babel
+:END:
+#+cindex: babel, library of
+#+cindex: source code, library
+#+cindex: code block, library
+
+“Babel 代码库”（Library of Babel）是一个代码块的集合。与函数库类似，这些代码块可以从其他 Org 文件中调用。[[https://orgmode.org/worg/library-of-babel.html][Worg]] 上提供了一组有用的代码块。有关远程代码块求值语法，请参见 [[#sec-evaluating-code-blocks]]。
+
+#+kindex: C-c C-v i
+#+findex: org-babel-lob-ingest
+任何用户想要向该库添加代码，只需先将代码保存在 Org 文件的常规代码块中，然后使用绑定到 {{{kbd(C-c C-v i)}}} 的 ~org-babel-lob-ingest~ 加载该 Org 文件即可。
+
+** 按键绑定与常用函数
+:PROPERTIES:
+:DESCRIPTION: 快速操作代码块。
+:ALT_TITLE: Key bindings and Useful Functions
+:END:
+#+cindex: code block, key bindings
+
+许多常用的 Org 模式按键序列会根据上下文重新绑定。
+
+代码块中生效的按键绑定：
+
+#+kindex: C-c C-c
+#+findex: org-babel-execute-src-block
+#+kindex: C-c C-o
+#+findex: org-babel-open-src-block-result
+#+kindex: M-UP
+#+findex: org-babel-load-in-session
+#+kindex: M-DOWN
+#+findex: org-babel-pop-to-session
+#+attr_texinfo: :columns 0.2 0.55
+| 按键绑定           | 函数                              |
+|--------------------+-----------------------------------|
+| {{{kbd(C-c C-c)}}} | ~org-babel-execute-src-block~     |
+| {{{kbd(C-c C-o)}}} | ~org-babel-open-src-block-result~ |
+| {{{kbd(M-UP)}}}    | ~org-babel-load-in-session~       |
+| {{{kbd(M-DOWN)}}}  | ~org-babel-pop-to-session~        |
+
+Org 模式缓冲区中生效的按键绑定：
+
+#+kindex: C-c C-v p
+#+kindex: C-c C-v C-p
+#+kindex: C-c C-v n
+#+kindex: C-c C-v C-n
+#+kindex: C-c C-v e
+#+kindex: C-c C-v C-e
+#+kindex: C-c C-v o
+#+kindex: C-c C-v C-o
+#+kindex: C-c C-v v
+#+kindex: C-c C-v C-v
+#+kindex: C-c C-v u
+#+kindex: C-c C-v C-u
+#+kindex: C-c C-v g
+#+kindex: C-c C-v C-g
+#+kindex: C-c C-v r
+#+kindex: C-c C-v C-r
+#+kindex: C-c C-v b
+#+kindex: C-c C-v C-b
+#+kindex: C-c C-v s
+#+kindex: C-c C-v C-s
+#+kindex: C-c C-v d
+#+kindex: C-c C-v C-d
+#+kindex: C-c C-v t
+#+kindex: C-c C-v C-t
+#+kindex: C-c C-v f
+#+kindex: C-c C-v C-f
+#+kindex: C-c C-v c
+#+kindex: C-c C-v C-c
+#+kindex: C-c C-v j
+#+kindex: C-c C-v C-j
+#+kindex: C-c C-v l
+#+kindex: C-c C-v C-l
+#+kindex: C-c C-v i
+#+kindex: C-c C-v C-i
+#+kindex: C-c C-v I
+#+kindex: C-c C-v C-I
+#+kindex: C-c C-v z
+#+kindex: C-c C-v C-z
+#+kindex: C-c C-v a
+#+kindex: C-c C-v C-a
+#+kindex: C-c C-v h
+#+kindex: C-c C-v C-h
+#+kindex: C-c C-v x
+#+kindex: C-c C-v C-x
+#+findex: org-babel-previous-src-block
+#+findex: org-babel-next-src-block
+#+findex: org-babel-execute-maybe
+#+findex: org-babel-open-src-block-result
+#+findex: org-babel-expand-src-block
+#+findex: org-babel-goto-src-block-head
+#+findex: org-babel-goto-named-src-block
+#+findex: org-babel-goto-named-result
+#+findex: org-babel-execute-buffer
+#+findex: org-babel-execute-subtree
+#+findex: org-babel-demarcate-block
+#+findex: org-babel-tangle
+#+findex: org-babel-tangle-file
+#+findex: org-babel-check-src-block
+#+findex: org-babel-insert-header-arg
+#+findex: org-babel-load-in-session
+#+findex: org-babel-lob-ingest
+#+findex: org-babel-view-src-block-info
+#+findex: org-babel-switch-to-session-with-code
+#+findex: org-babel-sha1-hash
+#+findex: org-babel-describe-bindings
+#+findex: org-babel-do-key-sequence-in-edit-buffer
+#+attr_texinfo: :columns 0.45 0.55
+| 按键绑定                                       | 函数                                       |
+|------------------------------------------------+--------------------------------------------|
+| {{{kbd(C-c C-v p)}}} 或 {{{kbd(C-c C-v C-p)}}} | ~org-babel-previous-src-block~             |
+| {{{kbd(C-c C-v n)}}} 或 {{{kbd(C-c C-v C-n)}}} | ~org-babel-next-src-block~                 |
+| {{{kbd(C-c C-v e)}}} 或 {{{kbd(C-c C-v C-e)}}} | ~org-babel-execute-maybe~                  |
+| {{{kbd(C-c C-v o)}}} 或 {{{kbd(C-c C-v C-o)}}} | ~org-babel-open-src-block-result~          |
+| {{{kbd(C-c C-v v)}}} 或 {{{kbd(C-c C-v C-v)}}} | ~org-babel-expand-src-block~               |
+| {{{kbd(C-c C-v u)}}} 或 {{{kbd(C-c C-v C-u)}}} | ~org-babel-goto-src-block-head~            |
+| {{{kbd(C-c C-v g)}}} 或 {{{kbd(C-c C-v C-g)}}} | ~org-babel-goto-named-src-block~           |
+| {{{kbd(C-c C-v r)}}} 或 {{{kbd(C-c C-v C-r)}}} | ~org-babel-goto-named-result~              |
+| {{{kbd(C-c C-v b)}}} 或 {{{kbd(C-c C-v C-b)}}} | ~org-babel-execute-buffer~                 |
+| {{{kbd(C-c C-v s)}}} 或 {{{kbd(C-c C-v C-s)}}} | ~org-babel-execute-subtree~                |
+| {{{kbd(C-c C-v d)}}} 或 {{{kbd(C-c C-v C-d)}}} | ~org-babel-demarcate-block~                |
+| {{{kbd(C-c C-v t)}}} 或 {{{kbd(C-c C-v C-t)}}} | ~org-babel-tangle~                         |
+| {{{kbd(C-c C-v f)}}} 或 {{{kbd(C-c C-v C-f)}}} | ~org-babel-tangle-file~                    |
+| {{{kbd(C-c C-v c)}}} 或 {{{kbd(C-c C-v C-c)}}} | ~org-babel-check-src-block~                |
+| {{{kbd(C-c C-v j)}}} 或 {{{kbd(C-c C-v C-j)}}} | ~org-babel-insert-header-arg~              |
+| {{{kbd(C-c C-v l)}}} 或 {{{kbd(C-c C-v C-l)}}} | ~org-babel-load-in-session~                |
+| {{{kbd(C-c C-v i)}}} 或 {{{kbd(C-c C-v C-i)}}} | ~org-babel-lob-ingest~                     |
+| {{{kbd(C-c C-v I)}}} 或 {{{kbd(C-c C-v C-I)}}} | ~org-babel-view-src-block-info~            |
+| {{{kbd(C-c C-v z)}}} 或 {{{kbd(C-c C-v C-z)}}} | ~org-babel-switch-to-session-with-code~    |
+| {{{kbd(C-c C-v a)}}} 或 {{{kbd(C-c C-v C-a)}}} | ~org-babel-sha1-hash~                      |
+| {{{kbd(C-c C-v h)}}} 或 {{{kbd(C-c C-v C-h)}}} | ~org-babel-describe-bindings~              |
+| {{{kbd(C-c C-v x)}}} 或 {{{kbd(C-c C-v C-x)}}} | ~org-babel-do-key-sequence-in-edit-buffer~ |
+
+** 批处理执行
+:PROPERTIES:
+:DESCRIPTION: 从命令行调用函数。
+:ALT_TITLE: Batch Execution
+:END:
+#+cindex: code block, batch execution
+#+cindex: source code, batch execution
+
+包括源代码相关工具在内的 Org 模式功能都可以从命令行调用。这使得编写用于批处理的 shell 脚本、运行自动化系统任务以及扩展 Org 模式的用途成为可能。
+
+下面的示例脚本展示了如何使用 ~org-babel-tangle~ 批量处理多个文件。
+
+#+begin_example
+#!/bin/sh
+# Tangle files with Org mode
+#
+emacs -Q --batch --eval "
+    (progn
+      (require 'ob-tangle)
+      (dolist (file command-line-args-left)
+        (with-current-buffer (find-file-noselect file)
+          (org-babel-tangle))))
+  " "$@"
+#+end_example

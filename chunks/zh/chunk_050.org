@@ -1,0 +1,144 @@
+* Footnotes
+
+[fn:1] 请参阅变量 ~org-special-ctrl-a/e~、~org-special-ctrl-k~ 和 ~org-ctrl-k-protect-subtree~，以配置 {{{kbd(C-a)}}}、{{{kbd(C-e)}}} 和 {{{kbd(C-k)}}} 在标题中的特殊行为。此外请注意，计时仅对缩进少于 30 个星号的标题有效。
+
+[fn:2] 间接缓冲区包含整个缓冲区的内容，但被收窄（narrow）到了当前树。编辑间接缓冲区同样会修改原始缓冲区，但不会影响原始缓冲区中的可见性。有关间接缓冲区的更多信息，请参阅 [[info:emacs#Indirect Buffers][GNU Emacs 手册]]。
+
+[fn:3] 使用 =*= 作为列表符号时，必须将行缩进，以免被解析为标题。此外，当你隐藏前导星号以获得整洁的大纲视图时，以星号开头的普通列表项可能难以与真正的标题区分开来。简而言之：尽管支持使用 =*=，但最好不要将其用于普通列表项。
+
+[fn:4] 通过配置 ~org-list-allow-alphabetical~，你也可以使用 =a.=、=A.=、=a)= 和 =A)=。为尽量减少与普通文本混淆，这些标识符仅限于单个字符。超过该限制后，列表符号会自动变为数字。
+
+[fn:5] 如果列表项中有复选框，该计数器标记必须放在复选框 /之前/。如果你启用了字母列表，还可以使用诸如 =[@b]= 这样的计数器。
+
+[fn:6] 许多桌面环境会拦截 {{{kbd(M-TAB)}}} 用于切换窗口。请改用 {{{kbd(C-M-i)}}} 或 {{{kbd(ESC TAB)}}}。
+
+[fn:7] Org 能够识别用户输入的形如 =B4= 的引用，但在提供公式以供编辑时并不使用这种语法。你可以通过变量 ~org-table-use-standard-references~ 来自定义此行为。
+
+[fn:8] 文件 =constants.el= 可以提供两种不同单位制（=SI= 和 =cgs=）下的常量值。具体使用哪一种取决于变量 ~constants-unit-system~ 的值。你可以使用 =STARTUP= 选项 =constSI= 和 =constcgs= 来为当前缓冲区设置该值。
+
+[fn:9] ~format~ 类似于 ~C~ 等语言中的 ~printf~，但可以处理任意精度整数以及其他 Elisp 对象。详情请参阅 [[info:elisp#Formatting Strings]] 以及 ~format~ 的文档字符串。
+
+[fn:10] 仅对一组明确定义的方案（scheme）才会识别纯 URI。参见 [[#sec-external-links]]。与 URI 语法不同，它们也不能包含括号或空白字符。尖括号内的 URI 则没有此类限制。
+
+[fn:11] 要插入指向某个标题的链接，可以使用缓冲区内补全。只需在缓冲区中输入一个星号，后面跟上几个可选字母，然后按 {{{kbd(M-TAB)}}}。当前缓冲区中的所有标题都会作为补全项提供。
+
+[fn:12] 搜索的实际行为取决于变量 ~org-link-search-must-match-exact-headline~ 的值。如果其值为 ~nil~，则执行模糊文本搜索。如果为 ~t~，则仅精确匹配标题（忽略空格和统计标志）。如果该值为 ~query-to-create~，则会搜索精确匹配的标题；若未找到，则询问用户是否创建该标题。
+
+[fn:13] 请注意，你并非必须使用此命令来插入链接。Org 中的链接是纯文本，你可以直接将它们输入或粘贴到缓冲区中。而使用此命令时，链接会自动用双括号括起来，并且会询问你可选的描述文字。
+
+[fn:14] 插入已存储的链接后，该链接将从已存储链接列表中移除。若要将其保留在列表中以便后续使用，请在调用 {{{kbd(C-c C-l)}}} 时使用三重 {{{kbd(C-u)}}} 前缀参数，或配置选项 ~org-link-keep-stored-after-insertion~。
+
+[fn:15] 当你同时使用 ~org-log-done~ 和状态变更记录时，Org 模式可能会记录两个时间戳。不过，它绝不会提示输入两段笔记：如果你同时配置了这两者，状态变更记录的笔记会优先并取消关闭笔记。
+
+[fn:16] 描述列表除外。但你可以通过相应修改 ~org-list-automatic-rules~ 来允许这样做。
+
+[fn:17] 对于 =TIMESTAMP= 和 =TIMESTAMP_IA= 而言：“first（第一个）”指的是条目中首次出现的时间戳，而不是时间上最早的；在此上下文中，计时条目开头的 =CLOCK:= 前缀被视为关键字；且属性抽屉内的时间戳会被忽略。
+
+[fn:18] 年龄（age）可以定义为持续时间，使用 ~org-duration-units~ 中定义的单位，例如 =3d 1h=。如果列中的任何值采用这种形式，汇总结果也会以持续时间表示。
+
+[fn:19] Org 日期格式受标准 ISO 8601 日期/时间格式的启发。要使用其他格式，请参阅 [[#sec-custom-time-format]]。当你自己输入日期时，星期几名称是可选的。不过，由 Org 插入或修改的任何日期都会加上星期几名称，以方便阅读。
+
+[fn:20] 在使用标准日记（diary）表达式函数时，你需要非常小心参数的顺序。该顺序令人头疼地依赖于变量 ~calendar-date-style~。例如，要指定 2005 年 12 月 1 日这一日期，根据设置不同，调用可能形如 =(diary-date 12 1 2005)=、=(diary-date 1 12 2005)= 或 =(diary-date 2005 12 1)=。这曾引起诸多困惑。Org 模式用户可以改用这些函数的专用版本，即 ~org-date~、~org-anniversary~、~org-cyclic~ 和 ~org-block~。它们的工作方式与对应的 ~diary-~ 函数完全相同，但在适用的情况下始终采用稳定的 ISO 参数顺序（年、月、日），不受 ~calendar-date-style~ 的值影响。
+
+[fn:21] 请参阅变量 ~org-read-date-prefer-future~。你甚至可以将该变量设为符号 ~time~，使早于当前时间的时间点将日期顺延至明天。
+
+[fn:22] 你也可以使用日历命令 {{{kbd(.)}}} 跳转到今天的日期，但如果你正在为时间戳输入小时部分，{{{kbd(.)}}} 会在小时后面插入一个点号。相比之下，{{{kbd(C-.)}}} 始终会跳转到今天的日期。
+
+[fn:23] 在将其标记为已完成（done）之后，它仍会在该日期下列出。如果你不喜欢这样，请设置变量 ~org-agenda-skip-scheduled-if-done~。
+
+[fn:24] =SCHEDULED= 和 =DEADLINE= 日期会插入在标题正下方的那一行。请勿在该行与标题之间放入任何文本。
+
+[fn:25] 不过，Org 不会重复非活动时间戳。参见 [[#sec-timestamps]]。
+
+[fn:26] 你可以使用选项 ~org-log-repeat~，或者 =STARTUP= 选项 =logrepeat=、=lognoterepeat= 和 =nologrepeat= 来更改此行为。使用 =lognoterepeat= 时，还会提示你输入一段笔记。
+
+[fn:27] 只有当所有标题的缩进都少于 30 个星号时，计时才能正常工作。这是 ~org-clock-sum~ 中 ~lmax~ 的硬编码限制。
+
+[fn:28] 当使用 ~:step~ 时，~untilnow~ 从 2003 年初开始计算，而不是从时间的起点开始。
+
+[fn:29] 在使用 macOS 的计算机上，空闲时间基于用户的实际空闲状态，而不仅仅是 Emacs 的空闲时间。对于 X11，你可以安装 =org-contrib/= 仓库中提供的实用程序 =x11idle.c=；如果你运行的是 Debian，也可以安装 xprintidle 软件包并将其设置给变量 ~org-clock-x11idle-program-name~，从而获得同样通用的空闲时间处理方式。在其他系统上，空闲时间仅指 Emacs 的空闲时间。
+
+[fn:30] Org 过去曾为日期树/周树捕获提供四种不同的目标。现在，Org 会自动将这些目标转换为使用 ~file+olp+datetree~，并应用 ~:time-prompt~ 和 ~:tree-type~ 属性。由于旧的目标现已弃用，请使用 ~file+olp+datetree~ 重写你的日期/周树目标。
+
+[fn:31] 日期树是一种大纲结构，最高层级为年份，子层级为月份或 ISO 周，最底层为日期。
+
+#+begin_example
+,* 2022
+,** 2022-10 October
+,*** 2022-10-07 Friday
+,*** 2022-10-08 Saturday
+#+end_example
+
+树结构中允许包含 TODO 状态、优先级、标签、统计标志以及 COMMENT 关键字。
+
+[fn:32] 这始终是指对方，而不是用户本人。请参阅变量 ~org-link-from-user-regexp~。
+
+[fn:33] 出于向后兼容性考虑，通用前缀参数 {{{kbd(C-u)}}} 会使所有 TODO 条目列在议程之前。此功能已弃用，请改用专用的 TODO 列表或块议程（参见 [[#sec-block-agenda]]）。
+
+[fn:34] 自定义议程命令可以通过将变量 ~org-agenda-tag-filter-preset~、~org-agenda-category-filter-preset~、~org-agenda-effort-filter-preset~ 或 ~org-agenda-regexp-filter-preset~ 之一绑定为选项来预设过滤器。该过滤器随后会应用于视图，并在刷新和更多二级过滤期间作为基本过滤器保持有效。过滤器是整个议程视图的全局属性——在块议程中，你应该只在全局选项部分设置它，而不要在单个区块的设置部分中设置。
+
+[fn:35] 这里的 /已计划（Planned）/ 是指这些条目附加了某些计划信息，例如时间戳、计划时间或截止时间字符串。请参阅 ~org-agenda-entry-types~ 以了解如何设置将哪些计划信息纳入考虑。
+
+[fn:36] 要生成 PDF 输出，系统上必须安装 Ghostscript 的 ps2pdf 实用程序。选择 PDF 文件时也会生成 PostScript 文件。
+
+[fn:37] LaTeX 是基于 Donald\nbsp{}E.\nbsp{}Knuth 的 TeX 系统的宏系统。此处描述为“LaTeX”的许多特性实际上来自 TeX，但为简便起见，这里不作严格区分。
+
+[fn:38] 使用 MathJax 时，仅处理 MathJax 识别的环境。当使用 dvipng、dvisvgm 或 ImageMagick 套件生成图像时，任何 LaTeX 环境都会被处理。
+
+[fn:39] 它们分别可从 [[https://sourceforge.net/projects/dvipng/]]、[[http://dvisvgm.bplaced.net/]] 以及 ImageMagick 套件中获取。请相应地设置变量 ~org-preview-latex-default-process~ 来选择转换器。
+
+[fn:40] 这对于 HTML 后端会自动生效（需要 1.34 版本的 =htmlize.el= 宏包，你需要自行安装）。LaTeX 中高亮着色的代码块可以通过 [[https://www.ctan.org/pkg/listings][listings]] LaTeX 宏包、[[https://www.ctan.org/pkg/minted][minted]] LaTeX 宏包，或使用 [[https://elpa.gnu.org/packages/engrave-faces.html][engrave-faces]] 来实现。详情请参阅 ~org-latex-src-block-backend~。
+
+[fn:41] 代码块中的源代码也可以交互式地或在导出时进行求值。有关代码块求值的更多信息，请参阅 [[#sec-working-with-source-code]]。
+
+[fn:42] 若要导出为 LaTeX 格式——或与 LaTeX 相关的格式（如 Beamer）——，还需要进一步配置 =org-latex-package-alist= 变量。请参阅 [[#sec-latex-specific-export-settings]]。
+
+[fn:43] 目前，部分导出后端并不遵守此规范。例如，LaTeX 导出默认会将所有未编号标题从目录中排除，除非你将自定义变量 =org-latex-toc-include-unnumbered= 设为 =t=，或在章节属性中添加 =:UNNUMBERED: toc=。
+
+[fn:44] 请注意，~org-link-search-must-match-exact-headline~ 会被局部绑定为非 ~nil~ 值。因此，~org-link-search~ 仅匹配标题和已命名元素。
+
+[fn:45] 由于逗号用于分隔参数，参数内部的逗号必须使用反斜杠字符进行转义。因此，只有位于逗号前面的反斜杠字符才需要用另一个反斜杠字符来转义。
+
+[fn:46] 如果设置了 =BEAMER_ENV=，Org 导出会添加 =B_environment= 标签以使其可见。该标签仅起视觉辅助作用，没有任何语义相关性。
+
+[fn:47] 请注意，导出的公式是 HTML 文档的一部分，而诸如 =<=、=>= 或 =&= 等符号具有特殊含义。请参阅 [[https://docs.mathjax.org/en/latest/input/tex/html.html#tex-and-latex-in-html-documents][HTML 文档中的 MathJax TeX 与 LaTeX]]。
+
+[fn:48] 这不允许为不同的文件设置不同的参考文献编译器。不过，“智能”的 LaTeX 编译系统（例如 latexmk）能够自动选择正确的参考文献编译器。
+
+[fn:49] 实际上，=call_<name>()= 和 =src_<lang>{}= 结构在出现在关键字中时不会被求值（参见 [[#sec-in-buffer-settings]]）。
+
+[fn:50] 在下面的示例中，尝试对第二个代码块求值将会报错，因为在第一个代码块中定义的变量在第二个代码块中并未定义。
+
+#+begin_example
+,#+NAME: get-prompt
+,#+BEGIN_SRC emacs-lisp :var prompt="root> " :var command="ls"
+  (concat prompt command)
+,#+END_SRC
+
+,#+RESULTS: get-prompt
+: root> ls
+
+,#+BEGIN_SRC emacs-lisp :noweb yes
+  <<get-prompt>>
+,#+END_SRC
+#+end_example
+
+前一个代码块在展开时并未设置 ~prompt~ 和 ~command~ 的值。
+
+#+begin_example
+,#+BEGIN_SRC emacs-lisp
+  (concat prompt command)
+,#+END_SRC
+#+end_example
+
+[fn:51] Org Indent 模式还会正确设置 ~wrap-prefix~，以便对标题或文本的长行进行缩进与折行。该次模式同样能处理 Visual Line 模式以及通过 ~word-wrap~ 直接应用的设置。
+
+[fn:52] 这样做可行，但需要额外的精力。对于大多数应用场景而言，Org Indent 模式更加方便。
+
+[fn:53] 对于用于托管文件的服务器，可以考虑使用 WebDAV 服务器，例如 [[https://nextcloud.com][Nextcloud]]。更多帮助请参阅这份 [[https://orgmode.org/worg/org-faq.html#mobileorg_webdav][FAQ 条目]]。
+
+[fn:54] 在创建议程时，Org 模式会强制为所有引用的条目添加 =ID= 属性，以便在 Org Mobile 将这些条目标记为需要进一步操作时能够唯一识别它们。为避免设置属性，可将变量 ~org-mobile-force-id-on-agenda-items~ 配置为 ~nil~。此时，Org 模式会假定大纲路径是唯一的并以此为依据。
+
+[fn:55] 默认情况下，这仅适用于 LaTeX、HTML 和 Texinfo。请配置变量 ~orgtbl-radio-table-templates~ 以为其他模式安装模板。
+
+[fn:56] 如果 =TBLFM= 关键字包含奇数个美元符号，可能会在 LaTeX 模式下导致语法高亮（Font Lock）出现问题。如示例所示，你可以在 =comment= 环境内部额外添加一行，用来平衡美元符号表达式，从而解决此问题。如果你正在配合 font-latex 库使用 AUCTeX，更好的解决方案是将 =comment= 环境添加到变量 ~LaTeX-verbatim-environments~ 中。

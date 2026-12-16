@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>17.14.1 与 Org 协作的包 (Org 手册)</title>
+<meta content="Cooperation (Org 手册)" name="description"/>
+<meta content="Cooperation (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Interaction.html" rel="up" title="Interaction"/>
+<link href="Conflicts.html" rel="next" title="Conflicts"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Cooperation.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="subsection-level-extent" id="Cooperation">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Conflicts.html" rel="next">与 Org 模式冲突的包</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Interaction.html" rel="up">与其他包的交互</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h4 class="subsection" id="g_t_4e0e-Org-_534f_4f5c_7684_5305"><span>17.14.1 与 Org 协作的包<a class="copiable-link" href="#g_t_4e0e-Org-_534f_4f5c_7684_5305"> ¶</a></span></h4>
+<dl class="table">
+<dt><a id="index-calc_002eel"></a><span>‘<samp class="samp">calc.el</samp>’ （Dave Gillespie 编写）<a class="copiable-link" href="#index-calc_002eel"> ¶</a></span></dt>
+<dd>
+<p>Org 使用 Calc 包来实现表格中的电子表格功能（参见 <a class="ref" href="The-Spreadsheet.html">电子表格</a>）。Org 也使用 Calc 进行嵌入式计算。参见 <a data-manual="calc" href="https://www.gnu.org/software/emacs/manual/html_node/calc/Embedded-Mode.html#Embedded-Mode">GNU Emacs Calc 手册</a>。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dtable_002dformula_002dconstants-2"></a>
+<a id="index-constants_002eel"></a><span>‘<samp class="samp">constants.el</samp>’ （Carsten Dominik 编写）<a class="copiable-link" href="#index-constants_002eel"> ¶</a></span></dt>
+<dd>
+<p>Org 可以在表格公式中使用常量名称。Org 还可以使用单位的计算后缀，例如用 ‘<samp class="samp">M</samp>’ 表示 ‘<samp class="samp">Mega</samp>’。如需这类常量的标准集合，请安装 ‘<samp class="samp">constants</samp>’ 包。请安装该包的 2.0 版本，可从 <a class="uref" href="https://github.com/cdominik/constants-for-Emacs">https://github.com/cdominik/constants-for-Emacs</a> 获取。Org 会检查函数 <code class="code">constants-get</code> 是否已自动加载。安装说明位于文件 ‘<samp class="samp">constants.el</samp>’ 中。
+</p>
+</dd>
+<dt><a id="index-cdlatex_002eel"></a><span>‘<samp class="samp">cdlatex.el</samp>’ （Carsten Dominik 编写）<a class="copiable-link" href="#index-cdlatex_002eel"> ¶</a></span></dt>
+<dd>
+<p>Org 模式可以利用 CDLaTeX 包高效地在 Org 文件中输入 LaTeX 片段。参见 <a class="ref" href="CDLaTeX-mode.html">使用 CDLaTeX 输入数学公式</a>。
+</p>
+</dd>
+<dt><a id="index-imenu_002eel"></a><span>‘<samp class="samp">imenu.el</samp>’ （Ake Stenhoff 与 Lars Lindberg 编写）<a class="copiable-link" href="#index-imenu_002eel"> ¶</a></span></dt>
+<dd>
+<p>Imenu 会根据文件中的条目索引创建动态菜单。Org 模式支持 Imenu 菜单。可通过如下模式钩子（Hook）启用它：
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted">(add-hook 'org-mode-hook
+          (lambda () (imenu-add-to-menubar "Imenu")))
+</pre></div>
+<a class="index-entry-id" id="index-org_002dimenu_002ddepth"></a>
+<p>默认情况下索引深度为两级——你可以使用选项 <code class="code">org-imenu-depth</code> 修改该深度。
+</p>
+<p>Org 仅在加载 Imenu 库之后打开的缓冲区中激活 Imenu 支持。若要在已经打开的 Org 缓冲区中启用 Imenu 支持，请重新加载 Org。
+</p>
+</dd>
+<dt><a id="index-speedbar_002eel"></a><span>‘<samp class="samp">speedbar.el</samp>’ （Eric M. Ludlam 编写）<a class="copiable-link" href="#index-speedbar_002eel"> ¶</a></span></dt>
+<dd>
+<p>Speedbar 包会创建一个特殊的 Emacs 窗口框架，用于显示文件以及文件中的索引条目。Org 模式支持 Speedbar；用户可以直接从 Speedbar 深入浏览 Org 文件。在 Speedbar 窗口框架中按 <kbd class="kbd">&lt;</kbd> 可将议程命令调整到该文件或某个子树。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-table_002eel"></a>
+<a id="index-table-editor_002c-table_002eel"></a><span>‘<samp class="samp">table.el</samp>’ （Takaaki Ota 编写）<a class="copiable-link" href="#index-table-editor_002c-table_002eel"> ¶</a></span></dt>
+<dd>
+<p>使用 Takaaki Ota 编写的 Emacs table 包，可以创建支持自动换行、跨列与跨行以及对齐的复杂 ASCII 表格。Org 模式能够识别这类表格并正确导出它们。使用 <kbd class="kbd">C-c '</kbd> 可在专门的缓冲区中编辑这些表格，这与 Org 的代码块非常相似。由于会与其他 Org 模式功能产生干扰，Takaaki Ota 表格无法直接在 Org 缓冲区中编辑。
+</p>
+<dl class="table">
+<dt><a class="index-entry-id" id="index-org_002dedit_002dspecial-2"></a>
+<a id="index-C_002dc-_0027-4"></a><span><kbd class="kbd">C-c '</kbd> (<code class="code">org-edit-special</code>)<a class="copiable-link" href="#index-C_002dc-_0027-4"> ¶</a></span></dt>
+<dd><p>编辑一个 ‘<samp class="samp">table.el</samp>’ 表格。当光标位置（Point）位于 ‘<samp class="samp">table.el</samp>’ 表格中时生效。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dtable_002dcreate_002dwith_002dtable_002eel"></a>
+<a id="index-C_002dc-_007e"></a><span><kbd class="kbd">C-c ~​</kbd> (<code class="code">org-table-create-with-table.el</code>)<a class="copiable-link" href="#index-C_002dc-_007e"> ¶</a></span></dt>
+<dd><p>插入一个 ‘<samp class="samp">table.el</samp>’ 表格。如果光标位置处已存在表格，该命令会在 ‘<samp class="samp">table.el</samp>’ 格式与 Org 模式格式之间进行转换。有关允许执行此转换的限制条件，请参阅命令 <code class="code">org-convert-table</code> 的文档字符串。
+</p></dd>
+</dl>
+</dd>
+</dl>
+</div>
+<hr/>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a href="Conflicts.html">与 Org 模式冲突的包</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a href="Interaction.html">与其他包的交互</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<script defer="True" src="search.js"></script></body>
+</html>

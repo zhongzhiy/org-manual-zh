@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>17.20 重复命令 (Org 手册)</title>
+<meta content="Repeating commands (Org 手册)" name="description"/>
+<meta content="Repeating commands (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Miscellaneous.html" rel="up" title="Miscellaneous"/>
+<link href="Drag-and-Drop-_0026-yank_002dmedia.html" rel="prev" title="Drag and Drop &amp; yank-media"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Repeating-commands.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="section-level-extent" id="Repeating-commands">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Drag-and-Drop-_0026-yank_002dmedia.html" rel="prev">拖放与 <code class="code">yank-media</code></a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Miscellaneous.html" rel="up">杂项</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h3 class="section" id="g_t_91cd_590d_547d_4ee4"><span>17.20 重复命令<a class="copiable-link" href="#g_t_91cd_590d_547d_4ee4"> ¶</a></span></h3>
+<a class="index-entry-id" id="index-repeat_002dmode_002c-org_002dmode"></a>
+<a class="index-entry-id" id="index-repeating-navigation-commands"></a>
+<p>当开启 <code class="code">repeat-mode</code> 时，只需按单个按键即可重复执行标题移动命令以及链接和块导航命令。例如，不必重复输入
+<kbd class="kbd">C-c C-n</kbd>，只需输入 <kbd class="kbd">C-c C-n n n n p u …</kbd> 即可移动到不同的标题。当按下不在该映射中的按键时，会退出
+<code class="code">repeat-mode</code> 并执行该按键对应的命令（详见 <a data-manual="emacs" href="https://www.gnu.org/software/emacs/manual/html_node/emacs/Repeating.html#Repeating">Emacs 用户手册</a>）。
+</p>
+<p>默认情况下，以下命令在各自的键位映射中支持重复执行。
+</p>
+<p><code class="code">org-navigation-repeat-map</code>：
+</p>
+<table class="multitable">
+<thead><tr><th>命令</th><th>快捷键绑定</th><th>重复按键</th></tr></thead>
+<tbody><tr><td><code class="code">org-next-visible-heading</code></td><td><kbd class="kbd">C-c C-n</kbd></td><td><kbd class="kbd">n</kbd></td></tr>
+<tr><td><code class="code">org-previous-visible-heading</code></td><td><kbd class="kbd">C-c C-p</kbd></td><td><kbd class="kbd">p</kbd></td></tr>
+<tr><td><code class="code">org-forward-heading-same-level</code></td><td><kbd class="kbd">C-c C-f</kbd></td><td><kbd class="kbd">f</kbd></td></tr>
+<tr><td><code class="code">org-backward-heading-same-level</code></td><td><kbd class="kbd">C-c C-b</kbd></td><td><kbd class="kbd">b</kbd></td></tr>
+<tr><td><code class="code">org-up-heading</code></td><td><kbd class="kbd">C-c C-u</kbd></td><td><kbd class="kbd">u</kbd></td></tr>
+</tbody>
+</table>
+<p><code class="code">org-block-navigation-repeat-map</code>：
+</p>
+<table class="multitable">
+<thead><tr><th>命令</th><th>快捷键绑定</th><th>重复按键</th></tr></thead>
+<tbody><tr><td><code class="code">org-next-block</code></td><td><kbd class="kbd">C-c M-f</kbd></td><td><kbd class="kbd">f</kbd></td></tr>
+<tr><td><code class="code">org-previous-block</code></td><td><kbd class="kbd">C-c M-b</kbd></td><td><kbd class="kbd">b</kbd></td></tr>
+</tbody>
+</table>
+<p><code class="code">org-link-navigation-repeat-map</code>：
+</p>
+<table class="multitable">
+<thead><tr><th>命令</th><th>快捷键绑定</th><th>重复按键</th></tr></thead>
+<tbody><tr><td><code class="code">org-next-link</code></td><td><kbd class="kbd">C-c C-x C-n</kbd></td><td><kbd class="kbd">n</kbd></td></tr>
+<tr><td><code class="code">org-previous-link</code></td><td><kbd class="kbd">C-c C-x C-p</kbd></td><td><kbd class="kbd">p</kbd></td></tr>
+</tbody>
+</table>
+</div>
+<script defer="True" src="search.js"></script></body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>13.10 LaTeX 导出 (Org 手册)</title>
+<meta content="LaTeX Export (Org 手册)" name="description"/>
+<meta content="LaTeX Export (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Exporting.html" rel="up" title="Exporting"/>
+<link href="Markdown-Export.html" rel="next" title="Markdown Export"/>
+<link href="HTML-Export.html" rel="prev" title="HTML Export"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/LaTeX-Export.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="section-level-extent" id="LaTeX-Export">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Markdown-Export.html" rel="next">Markdown 导出</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="HTML-Export.html" rel="prev">HTML 导出</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Exporting.html" rel="up">导出</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h3 class="section" id="LaTeX-_5bfc_51fa"><span>13.10 LaTeX 导出<a class="copiable-link" href="#LaTeX-_5bfc_51fa"> ¶</a></span></h3>
+<a class="index-entry-id" id="index-LaTeX-export"></a>
+<a class="index-entry-id" id="index-PDF-export"></a>
+<p>LaTeX 导出后端能够处理复杂文档，整合标准或自定义的 LaTeX 文档类，使用不同的 LaTeX 引擎生成文档，并生成带有索引、参考文献和目录且包含完整链接的 PDF 文件，既可用于交互式在线浏览，也可用于高质量印刷出版。
+</p>
+<p>尽管本节会深入介绍各项细节，但这里为急于上手的读者提供几个变量速查参考：关于引擎，请参阅 <code class="code">org-latex-compiler</code>；关于构建流程，请参阅 <code class="code">org-latex-pdf-process</code>；关于宏包，请参阅 <code class="code">org-latex-default-packages-alist</code> 和 <code class="code">org-latex-packages-alist</code>。
+</p>
+<p>关于 LaTeX 导出后端有一点非常重要：它对 Org 文档中的空行非常敏感。这是因为 LaTeX 本身依赖空行来区分段落等语法元素。
+</p>
+<p>后续章节假定用户熟悉常见的 LaTeX 术语。你可以参考 <a class="uref" href="https://tug.org/begin.html">https://tug.org/begin.html</a> 来了解 LaTeX 基础知识。已安装 LaTeX 的用户也可以在终端中运行 ‘<samp class="samp">texdoc latex</samp>’ 来打开 LaTeX 简介<a class="footnote" href="#FOOT141" id="DOCF141"><sup>141</sup></a>。
+</p>
+<ul class="mini-toc">
+<li><a accesskey="1" href="LaTeX_002fPDF-export-commands.html">LaTeX/PDF 导出命令</a></li>
+<li><a accesskey="2" href="LaTeX-specific-export-settings.html">LaTeX 专用导出设置</a></li>
+<li><a accesskey="3" href="LaTeX-header-and-sectioning.html">LaTeX 头文件与章节结构</a></li>
+<li><a accesskey="4" href="Quoting-LaTeX-code.html">引用原生 LaTeX 代码</a></li>
+<li><a accesskey="5" href="Tables-in-LaTeX-export.html">LaTeX 导出中的表格</a></li>
+<li><a accesskey="6" href="Images-in-LaTeX-export.html">LaTeX 导出中的图像</a></li>
+<li><a accesskey="7" href="Plain-lists-in-LaTeX-export.html">LaTeX 导出中的普通列表</a></li>
+<li><a accesskey="8" href="Source-blocks-in-LaTeX-export.html">LaTeX 导出中的代码块</a></li>
+<li><a accesskey="9" href="Example-blocks-in-LaTeX-export.html">LaTeX 导出中的示例块</a></li>
+<li><a href="Special-blocks-in-LaTeX-export.html">LaTeX 导出中的特殊块</a></li>
+<li><a href="Horizontal-rules-in-LaTeX-export.html">LaTeX 导出中的水平分隔线</a></li>
+<li><a href="Verse-blocks-in-LaTeX-export.html">LaTeX 导出中的诗歌块</a></li>
+<li><a href="Quote-blocks-in-LaTeX-export.html">LaTeX 导出中的引用块</a></li>
+<li><a href="Controlling-the-way-the-table-of-contents-is-generated.html">控制目录的生成方式</a></li>
+</ul>
+</div>
+<div class="footnotes-segment">
+<hr/>
+<h4 class="footnotes-heading">Footnotes</h4>
+<h5 class="footnote-body-heading"><a href="#DOCF141" id="FOOT141">(141)</a></h5>
+<p>该命令会打开一个 PDF 文件，也可从 <a class="uref" href="https://mirrors.ctan.org/info/latex-doc-ptr/latex-doc-ptr.pdf">https://mirrors.ctan.org/info/latex-doc-ptr/latex-doc-ptr.pdf</a> 下载</p>
+</div>
+<script defer="True" src="search.js"></script></body>
+</html>

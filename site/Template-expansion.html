@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>10.1.3.2 模板展开 (Org 手册)</title>
+<meta content="Template expansion (Org 手册)" name="description"/>
+<meta content="Template expansion (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Capture-templates.html" rel="up" title="Capture templates"/>
+<link href="Templates-in-contexts.html" rel="next" title="Templates in contexts"/>
+<link href="Template-elements.html" rel="prev" title="Template elements"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Template-expansion.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="subsubsection-level-extent" id="Template-expansion">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Templates-in-contexts.html" rel="next">上下文中的模板</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Template-elements.html" rel="prev">模板元素</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Capture-templates.html" rel="up">捕获模板</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h4 class="subsubsection" id="g_t_6a21_677f_5c55_5f00"><span>10.1.3.2 模板展开<a class="copiable-link" href="#g_t_6a21_677f_5c55_5f00"> ¶</a></span></h4>
+<p>在模板本身中，特殊的“%-转义序列”<a class="footnote" href="#FOOT88" id="DOCF88"><sup>88</sup></a>允许动态插入内容。模板按以下给出的顺序进行展开：
+</p>
+<dl class="table">
+<dt>‘<samp class="samp">%[FILE]</samp>’</dt>
+<dd><p>插入由 <var class="var">FILE</var> 指定的文件的内容。
+</p>
+</dd>
+<dt>‘<samp class="samp">%(EXP)</samp>’</dt>
+<dd><p>求值 Elisp 表达式 <code class="code">(EXP)</code> 并将其替换为求值结果。<code class="code">(EXP)</code> 形式必须返回一个字符串。只有原本已存在于模板中的占位符，或通过 ‘<samp class="samp">%[file]</samp>’ 引入的占位符，才会以这种方式展开。由于这一步发生在非交互式“%-转义序列”展开之后，因此可以在表达式中使用那些转义序列的结果来填充。
+示例：‘<samp class="samp">%(org-id-new)</samp>’、‘<samp class="samp">%(eval default-directory)</samp>’
+</p>
+</dd>
+<dt>‘<samp class="samp">%&lt;FORMAT&gt;</samp>’</dt>
+<dd><p>对 <var class="var">FORMAT</var> 规范调用 format-time-string 的结果。
+</p>
+</dd>
+<dt>‘<samp class="samp">%t</samp>’</dt>
+<dd><p>时间戳，仅日期。
+</p>
+</dd>
+<dt>‘<samp class="samp">%T</samp>’</dt>
+<dd><p>时间戳，包含日期和时间。
+</p>
+</dd>
+<dt>‘<samp class="samp">%u</samp>’，‘<samp class="samp">%U</samp>’</dt>
+<dd><p>分别类似于上面的 ‘<samp class="samp">%t</samp>’ 和 ‘<samp class="samp">%T</samp>’，但生成非活动时间戳。
+</p>
+</dd>
+<dt>‘<samp class="samp">%i</samp>’</dt>
+<dd><p>初始内容，即在选区（Region）处于激活状态时调用捕获的选区内容。如果同一行上 ‘<samp class="samp">%i</samp>’ 前面还有文本（例如缩进），且 ‘<samp class="samp">%i</samp>’ 不在 ‘<samp class="samp">%(exp)</samp>’ 形式内部，则该前缀会被添加到所插入文本的每一行之前。
+</p>
+</dd>
+<dt>‘<samp class="samp">%a</samp>’</dt>
+<dd><p>批注（Annotation），通常是通过 <code class="code">org-store-link</code> 创建的链接。
+</p>
+</dd>
+<dt>‘<samp class="samp">%A</samp>’</dt>
+<dd><p>类似于 ‘<samp class="samp">%a</samp>’，但会提示输入描述部分。
+</p>
+</dd>
+<dt>‘<samp class="samp">%l</samp>’</dt>
+<dd><p>类似于 ‘<samp class="samp">%a</samp>’，但仅插入字面链接（literal link）。
+</p>
+</dd>
+<dt>‘<samp class="samp">%L</samp>’</dt>
+<dd><p>类似于 ‘<samp class="samp">%l</samp>’，但不带方括号（即链接内容本身）。
+</p>
+</dd>
+<dt>‘<samp class="samp">%c</samp>’</dt>
+<dd><p>当前 kill ring 头部的内容。
+</p>
+</dd>
+<dt>‘<samp class="samp">%x</samp>’</dt>
+<dd><p>X 剪贴板的内容。
+</p>
+</dd>
+<dt>‘<samp class="samp">%k</samp>’</dt>
+<dd><p>当前正在计时的任务的标题。
+</p>
+</dd>
+<dt>‘<samp class="samp">%K</samp>’</dt>
+<dd><p>指向当前正在计时的任务的链接。
+</p>
+</dd>
+<dt>‘<samp class="samp">%n</samp>’</dt>
+<dd><p>用户名（取自 <code class="code">user-full-name</code>）。
+</p>
+</dd>
+<dt>‘<samp class="samp">%f</samp>’</dt>
+<dd><p>调用 org-capture 时当前缓冲区所访问的文件。
+</p>
+</dd>
+<dt>‘<samp class="samp">%F</samp>’</dt>
+<dd><p>当前缓冲区所访问的文件或目录的完整路径。
+</p>
+</dd>
+<dt>‘<samp class="samp">%:keyword</samp>’</dt>
+<dd><p>某些链接类型的特定信息，见下文。
+</p>
+</dd>
+<dt>‘<samp class="samp">%^g</samp>’</dt>
+<dd><p>提示输入标签，并基于目标文件中的标签提供补全。
+</p>
+</dd>
+<dt>‘<samp class="samp">%^G</samp>’</dt>
+<dd><p>提示输入标签，并基于所有议程文件中的所有标签提供补全。
+</p>
+</dd>
+<dt>‘<samp class="samp">%^t</samp>’</dt>
+<dd><p>类似于 ‘<samp class="samp">%t</samp>’，但会提示输入日期。同理还有 ‘<samp class="samp">%^T</samp>’、‘<samp class="samp">%^u</samp>’、‘<samp class="samp">%^U</samp>’。你可以像 ‘<samp class="samp">%^{Birthday}t</samp>’ 这样定义提示文字。
+</p>
+</dd>
+<dt>‘<samp class="samp">%^C</samp>’</dt>
+<dd><p>交互式选择要使用哪个 kill 或剪贴板内容。
+</p>
+</dd>
+<dt>‘<samp class="samp">%^L</samp>’</dt>
+<dd><p>类似于 ‘<samp class="samp">%^C</samp>’，但作为链接插入。
+</p>
+</dd>
+<dt>‘<samp class="samp">%^{PROP}p</samp>’</dt>
+<dd><p>提示用户输入属性 <var class="var">PROP</var> 的值。你可以用 ‘<samp class="samp">%^{PROP|default}</samp>’ 指定默认值。
+</p>
+</dd>
+<dt>‘<samp class="samp">%^{PROMPT}X</samp>’，其中 X 为 g、G、t、T、u、U、C、L 之一</dt>
+<dd><p>像 ‘<samp class="samp">%^X</samp>’ 一样提示用户输入，但使用自定义的提示字符串。你可以用 ‘<samp class="samp">%^{PROMPT|default|completion1|completion2|completion3...}X</samp>’ 指定默认值和补全项。
+</p>
+</dd>
+<dt>‘<samp class="samp">%^{PROMPT}</samp>’</dt>
+<dd><p>提示用户输入一个字符串，并用它替换该序列。你可以用 ‘<samp class="samp">%^{prompt|default|completion2|completion3...}</samp>’ 指定默认值和补全表。方向键可访问特定于该提示的历史记录。
+</p>
+</dd>
+<dt>‘<samp class="samp">%\N</samp>’</dt>
+<dd><p>插入在第 <var class="var">N</var> 个 ‘<samp class="samp">%^{PROMPT}</samp>’（但不包括 ‘<samp class="samp">%^{PROMPT}X</samp>’）处输入的文本，其中 <var class="var">N</var> 是从 1 开始的数字。
+</p>
+</dd>
+<dt>‘<samp class="samp">%\*N</samp>’</dt>
+<dd><p>与 ‘<samp class="samp">%\N</samp>’ 相同，但包含所有提示。
+</p>
+</dd>
+<dt>‘<samp class="samp">%?</samp>’</dt>
+<dd><p>完成模板展开后，将光标定位到此处。
+</p></dd>
+</dl>
+<a class="index-entry-id" id="index-org_002dstore_002dlink_002dprops"></a>
+<a class="index-entry-id" id="index-org_002dlink_002dstore_002dprops"></a>
+<p>针对特定链接类型，定义了以下关键字<a class="footnote" href="#FOOT89" id="DOCF89"><sup>89</sup></a>：
+</p>
+<a class="index-entry-id" id="index-org_002dlink_002dfrom_002duser_002dregexp"></a>
+<table class="multitable">
+<thead><tr><th>链接类型</th><th>可用关键字</th></tr></thead>
+<tbody><tr><td>bbdb</td><td>‘<samp class="samp">%:name</samp>’, ‘<samp class="samp">%:company</samp>’</td></tr>
+<tr><td>irc</td><td>‘<samp class="samp">%:server</samp>’, ‘<samp class="samp">%:port</samp>’, ‘<samp class="samp">%:nick</samp>’</td></tr>
+<tr><td>mh, rmail</td><td>‘<samp class="samp">%:type</samp>’, ‘<samp class="samp">%:subject</samp>’, ‘<samp class="samp">%:message-id</samp>’</td></tr>
+<tr><td></td><td>‘<samp class="samp">%:from</samp>’, ‘<samp class="samp">%:fromname</samp>’, ‘<samp class="samp">%:fromaddress</samp>’</td></tr>
+<tr><td></td><td>‘<samp class="samp">%:to</samp>’, ‘<samp class="samp">%:toname</samp>’, ‘<samp class="samp">%:toaddress</samp>’</td></tr>
+<tr><td></td><td>‘<samp class="samp">%:date</samp>’（邮件日期头字段）</td></tr>
+<tr><td></td><td>‘<samp class="samp">%:date-timestamp</samp>’（活动时间戳格式的日期）</td></tr>
+<tr><td></td><td>‘<samp class="samp">%:date-timestamp-inactive</samp>’（非活动时间戳格式的日期）</td></tr>
+<tr><td></td><td>‘<samp class="samp">%:fromto</samp>’（“to NAME”或“from NAME”）<a class="footnote" href="#FOOT90" id="DOCF90"><sup>90</sup></a></td></tr>
+<tr><td>gnus</td><td>‘<samp class="samp">%:group</samp>’，对于邮件还有所有电子邮件字段</td></tr>
+<tr><td>w3, w3m</td><td>‘<samp class="samp">%:url</samp>’</td></tr>
+<tr><td>info</td><td>‘<samp class="samp">%:file</samp>’, ‘<samp class="samp">%:node</samp>’</td></tr>
+<tr><td>calendar</td><td>‘<samp class="samp">%:date</samp>’</td></tr>
+<tr><td>org-protocol</td><td>‘<samp class="samp">%:link</samp>’, ‘<samp class="samp">%:description</samp>’, ‘<samp class="samp">%:annotation</samp>’</td></tr>
+</tbody>
+</table>
+</div>
+<div class="footnotes-segment">
+<hr/>
+<h4 class="footnotes-heading">Footnotes</h4>
+<h5 class="footnote-body-heading"><a href="#DOCF88" id="FOOT88">(88)</a></h5>
+<p>如果你需要原样使用其中某个序列，请用反斜杠对 ‘<samp class="samp">%</samp>’ 进行转义。</p>
+<h5 class="footnote-body-heading"><a href="#DOCF89" id="FOOT89">(89)</a></h5>
+<p>如果你定义了自己的链接类型（参见 <a class="ref" href="Adding-Hyperlink-Types.html">添加超链接类型</a>），则通过 <code class="code">org-link-store-props</code> 存储的任何属性都可以在捕获模板中以类似方式访问。</p>
+<h5 class="footnote-body-heading"><a href="#DOCF90" id="FOOT90">(90)</a></h5>
+<p>这始终是指对方，而不是用户本人。请参阅变量 <code class="code">org-link-from-user-regexp</code>。</p>
+</div>
+<hr/>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a href="Templates-in-contexts.html">上下文中的模板</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a href="Template-elements.html">模板元素</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a href="Capture-templates.html">捕获模板</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<script defer="True" src="search.js"></script></body>
+</html>

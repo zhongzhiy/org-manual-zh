@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>4.9 自定义搜索 (Org 手册)</title>
+<meta content="Custom Searches (Org 手册)" name="description"/>
+<meta content="Custom Searches (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Hyperlinks.html" rel="up" title="Hyperlinks"/>
+<link href="Search-Options.html" rel="prev" title="Search Options"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Custom-Searches.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="section-level-extent" id="Custom-Searches">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Search-Options.html" rel="prev">文件链接中的搜索选项</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Hyperlinks.html" rel="up">超链接</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h3 class="section" id="g_t_81ea_5b9a_4e49_641c_7d22"><span>4.9 自定义搜索<a class="copiable-link" href="#g_t_81ea_5b9a_4e49_641c_7d22"> ¶</a></span></h3>
+<a class="index-entry-id" id="index-custom-search-strings"></a>
+<a class="index-entry-id" id="index-search-strings_002c-custom"></a>
+<p>与文件链接相关的用于创建搜索字符串和执行实际搜索的默认机制，并非在所有情况下都能正常工作。例如，BibTeX 数据库文件中包含许多诸如 <code class="code">year="1993"</code> 的条目，它们无法生成良好的搜索字符串，因为 BibTeX 条目的唯一标识是引文键（citation key）。
+</p>
+<a class="index-entry-id" id="index-org_002dcreate_002dfile_002dsearch_002dfunctions"></a>
+<a class="index-entry-id" id="index-org_002dexecute_002dfile_002dsearch_002dfunctions"></a>
+<p>如果你遇到此类问题，可以编写自定义函数来为特定文件类型设置正确的搜索字符串，并在文件中搜索该字符串。需要使用 <code class="code">add-hook</code> 将这些函数添加到钩子变量 <code class="code">org-create-file-search-functions</code> 和 <code class="code">org-execute-file-search-functions</code> 中。有关更多信息，请参阅这些变量的文档字符串。Org 实际上对 BibTeX 数据库文件就使用了这种机制，你可以将相应的代码作为实现示例。请参阅文件 ‘<samp class="samp">ol-bibtex.el</samp>’。
+</p>
+</div>
+<script defer="True" src="search.js"></script></body>
+</html>

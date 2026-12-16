@@ -1,0 +1,355 @@
+* 定制与扩展（Hacking）
+:PROPERTIES:
+:DESCRIPTION: 如何自行定制与扩展 Org。
+:APPENDIX: t
+:ALT_TITLE: Hacking
+:END:
+#+cindex: hacking
+
+本附录介绍用户扩展 Org 功能的几种方式。
+
+** 钩子（Hooks）
+:PROPERTIES:
+:DESCRIPTION: 如何介入 Org 的内部机制。
+:ALT_TITLE: Hooks
+:END:
+#+cindex: hooks
+
+Org 提供了大量用于添加功能的钩子变量。Worg 项目在 https://orgmode.org/worg/doc.html#hooks 维护了一份包含文档说明的完整钩子列表。
+
+** 附加包（Add-on Packages）
+:PROPERTIES:
+:DESCRIPTION: 可用的扩展包。
+:ALT_TITLE: Add-on Packages
+:END:
+#+cindex: add-on packages
+
+许多作者为 Org 编写了大量的附加包。其中一些包过去曾是 =org-mode= 仓库的一部分，但现在托管在独立的 =org-contrib= 仓库中（[[https://git.sr.ht/~bzg/org-contrib][此处]]）。包含更多信息的 Worg 页面位于：https://orgmode.org/worg/org-contrib/ 。
+
+** 添加超链接类型
+:PROPERTIES:
+:DESCRIPTION: 新的自定义链接类型。
+:ALT_TITLE: Adding Hyperlink Types
+:CUSTOM_ID: sec-adding-hyperlink-types
+:END:
+#+cindex: hyperlinks, adding new types
+
+Org 内置了许多超链接类型（参见 [[#sec-hyperlinks]]），并提供了用于添加新链接类型的接口。下面的示例展示了如何添加指向 Unix man 手册页的 Org 链接，其形式如下
+
+: [[man:printf][The printf manual]]
+
+#+texinfo: @noindent
+以下 =ol-man.el= 文件实现了该功能
+
+#+begin_src emacs-lisp
+;;; ol-man.el - Support for links to man pages in Org mode
+(require 'ol)
+
+(org-link-set-parameters "man"
+                         :follow #'org-man-open
+                         :export #'org-man-export
+                         :store #'org-man-store-link)
+
+(defcustom org-man-command 'man
+  "The Emacs command to be used to display a man page."
+  :group 'org-link
+  :type '(choice (const man) (const woman)))
+
+(defun org-man-open (path _)
+  "Visit the manpage on PATH.
+PATH should be a topic that can be thrown at the man command."
+  (funcall org-man-command path))
+
+(defun org-man-store-link (&optional _interactive?)
+  "Store a link to a man page."
+  (when (memq major-mode '(Man-mode woman-mode))
+    ;; This is a man page, we do make this link.
+    (let* ((page (org-man-get-page-name))
+           (link (concat "man:" page))
+           (description (format "Man page for %s" page)))
+      (org-link-store-props
+       :type "man"
+       :link link
+       :description description))))
+
+(defun org-man-get-page-name ()
+  "Extract the page name from the buffer name."
+  ;; This works for both `Man-mode' and `woman-mode'.
+  (if (string-match " \\(\\S-+\\)\\*" (buffer-name))
+      (match-string 1 (buffer-name))
+    (error "Cannot create link to this man page")))
+
+(defun org-man-export (link description format _)
+  "Export a man page link from Org files."
+  (let ((path (format "http://man.he.net/?topic=%s&section=all" link))
+        (desc (or description link)))
+    (pcase format
+      (`html (format "<a target=\"_blank\" href=\"%s\">%s</a>" path desc))
+      (`latex (format "\\href{%s}{%s}" path desc))
+      (`texinfo (format "@uref{%s,%s}" path desc))
+      (`ascii (format "%s (%s)" desc path))
+      (t path))))
+
+(provide ol-man)
+;;; ol-man.el ends here
+#+end_src
+
+#+texinfo: @noindent
+要在 Org 中激活指向 man 手册页的链接，请在 Emacs 初始化文件中输入以下内容：
+
+#+begin_src emacs-lisp
+(require 'ol-man)
+#+end_src
+
+#+texinfo: @noindent
+=ol-man.el= 代码解析：
+
+1. 首先，=(require 'ol)= 确保加载了 =ol.el=。
+
+2.
+
+   #+findex: org-link-set-parameters
+   #+vindex: org-link-parameters
+   接着，~org-link-set-parameters~ 定义了一个以 =man= 为前缀的新链接类型，并关联用于跟踪打开、导出和存储此类链接的函数。有关可关联参数的完整列表，请参见变量 ~org-link-parameters~。
+
+3. 该文件的其余部分实现了必要的变量和函数。
+
+   例如，当在显示 man 手册页的缓冲区中调用 ~org-store-link~ （参见 [[#sec-handling-links]]）时，~org-man-store-link~ 负责存储链接。该函数会接收一个参数 ~interactive?~，虽然此处并未使用它，但其他存储函数过去在用户以交互方式存储链接时可能会有不同的行为。它首先检查主模式是否合适。如果检查失败，函数返回 ~nil~，表示它不负责为当前缓冲区创建链接。否则，函数会将 =man:= 前缀与 man 主题组合起来生成一个链接字符串，同时还会提供一个默认描述。之后可以使用 ~org-insert-link~ 函数将其插回 Org 缓冲区中。
+
+** 添加超链接预览
+:PROPERTIES:
+:DESCRIPTION: 为新超链接类型添加预览行为。
+:ALT_TITLE: Adding Hyperlink preview
+:CUSTOM_ID: sec-adding-hyperlink-preview
+:END:
+#+cindex: hyperlinks, adding preview behavior
+
+默认情况下，Org 支持对指向图像文件的 =file= 和 =attachment= 类型外部链接进行预览。（参见 [[#sec-images]]。）
+
+可以通过以下方式在 Org 中添加对其他链接类型的内联预览支持：
+
+1. 使用 ~org-link-set-parameters~ 为链接类型添加 =:preview= 链接参数。作为示例，此处我们为 =docview= 链接类型添加预览支持。
+
+   #+begin_src emacs-lisp
+(org-link-set-parameters
+ "docview" :preview #'org-link-docview-preview)
+   #+end_src
+
+2. =:preview= 参数的值必须是一个接收三个参数的函数：
+   - 一个从链接开头覆盖到结尾的覆盖层（overlay），
+   - 字符串形式的链接路径，以及
+   - 该链接对应的语法节点。
+   该函数必须返回一个非 nil 值以表示预览成功。若返回值为 =nil=，则表示预览失败，放置在链接上的覆盖层将被移除。
+
+   在我们的示例中，我们使用 =convert= 程序（=imagemagick= 工具套件的一部分）来创建用于内联显示的缩略图。
+
+   #+begin_src emacs-lisp
+(defun org-link-docview-preview (ov path _elem)
+  "Preview file at PATH in overlay OV.
+
+_ELEM is the syntax node of the link element."
+  (when (executable-find "convert")
+    (let* ((path (expand-file-name (substitute-in-file-name path)))
+           (output-file (expand-file-name (concat "org-docview-preview-"
+                                                  (substring (sha1 path) 0 10)
+                                                  ".png")
+                                          temporary-file-directory)))
+      ;; Create or find preview for path
+      (when (or (file-readable-p output-file)
+                (= 0 (call-process
+                      "convert"
+                      nil (get-buffer-create "*Org Docview Preview Output*") nil
+                      "-thumbnail" "x320" "-colorspace" "rgb"
+                      "-background" "white" "-alpha" "remove" "-strip"
+                      (concat path "[0]") output-file)))
+        ;; If preview image is available, display it via the overlay
+        (overlay-put ov 'display (create-image output-file))))))
+   #+end_src
+
+3. 现在，调用 ~org-link-preview~ 时，受支持文档类型（PDF、djvu）的 docview 链接预览将会（连同图像文件预览一起）被生成。
+
+** 添加导出后端
+:PROPERTIES:
+:DESCRIPTION: 如何编写新的导出后端。
+:ALT_TITLE: Adding Export Backends
+:END:
+#+cindex: Export, writing backends
+
+Org 的导出引擎使得编写新后端变得非常容易。构建该引擎的框架也使得从现有后端派生新后端十分简便。
+
+#+findex: org-export-define-backend
+#+findex: org-export-define-derived-backend
+导出引擎的两个主要入口函数是：~org-export-define-backend~ 和 ~org-export-define-derived-backend~。要深入理解这些函数，可以查看 =ox-latex.el= 中从头定义新后端的示例，以及 =ox-beamer.el= 中从现有引擎派生后端的示例。
+
+若要从头创建一个新后端，首先在一个由元素与导出函数组成的关联列表（alist）中将其名称设为符号。要使该后端在导出调度器中可见，请设置 ~:menu-entry~ 关键字。对于专属于该后端的导出选项，请设置 ~:options-alist~。
+
+若要基于现有后端创建新后端，请将 ~:translate-alist~ 设为导出函数的关联列表。该关联列表将替换父后端的对应函数。
+
+有关完整文档，请参见 [[https://orgmode.org/worg/dev/org-export-reference.html][Worg 上的 Org 导出参考手册]]。
+
+** 任意语法中的表格
+:PROPERTIES:
+:DESCRIPTION: 面向 LaTeX 及其他程序的 Orgtbl。
+:ALT_TITLE: Tables in Arbitrary Syntax
+:CUSTOM_ID: sec-tables-in-arbitrary-syntax
+:END:
+#+cindex: tables, in other modes
+#+cindex: lists, in other modes
+#+cindex: Orgtbl mode
+
+由于 Org 在使用 Orgtbl 处理表格方面非常成功，用户经常希望能在其他模式（例如 LaTeX）中使用 Org 的表格功能。如果要以通用方式直接实现这一点，不仅十分困难，还会带来极其复杂的自定义噩梦。此外，这也会使 Org 偏离 Orgtbl 所印证的简洁根基。不过，还有另一种替代方法可以达到同样的目的。
+
+这种方法需要实现一个自定义的 /转换/ （translate）函数，对原生的 Org /源表格/ 进行处理，从而生成另一种格式的表格。这种策略能让运行良好的 Orgtbl 保持简洁，并将可能存在的复杂性隔离在转换函数内部。要支持更多外部表格格式，只需添加更多的转换函数即可。同时，为新表格格式开发自定义转换函数的工作，也可以交由最熟悉这些格式的人来完成。
+
+*** 广播表格（Radio tables）
+:PROPERTIES:
+:DESCRIPTION: 发送和接收广播表格。
+:ALT_TITLE: Radio tables
+:END:
+#+cindex: radio tables
+
+广播表格是那些与源表格不相邻的转换后表格的目标位置。Org 会找到该目标位置并插入转换后的表格。
+
+找到目标位置的关键在于特殊标记词 =BEGIN/END RECEIVE ORGTBL=。它们必须作为当前模式下的注释出现。例如在 C 模式中，形式如下：
+
+#+begin_example
+/* BEGIN RECEIVE ORGTBL table_name */
+/* END RECEIVE ORGTBL table_name */
+#+end_example
+
+在源表格所在的位置，Org 需要一条特殊指令行来指示 Orgtbl 进行转换并定位插入转换后表格的目标位置。例如：
+
+#+cindex: @samp{ORGTBL}, keyword
+: #+ORGTBL: SEND table_name translation_function arguments ...
+
+#+texinfo: @noindent
+=table_name= 是表格的引用名称（同样用于接收行中），而 =translation_function= 是执行转换的 Lisp 函数。此外，该行末尾还可以包含交替出现的键和值参数。转换函数会以属性列表（property list）的形式获取这些值。在调用转换函数之前，有几个标准参数就已经会被识别并处理：
+
+- =:skip N= ::
+
+  跳过表格的前 N 行。水平分隔线（hline）也计入行数；如果要跳过它们，需将其包含在内。
+
+- =:skipcols (n1 n2 ...)= ::
+
+  要跳过的列列表。Org 首先会自动丢弃带有计算标记的列，然后将表格发送给转换器函数，再由转换器函数按 =skipcols= 中指定的列跳过相应列。
+
+为了在缓冲区中保持源表格完整，使其在源文件被编译或进行其他编辑操作时不造成干扰，可以采用以下策略之一：
+
+- 将表格放入块注释中。例如，在 C 模式中可以将表格包裹在 =/*= 和 =*/= 行之间。
+
+- 将表格放在“结束”语句之后。例如在 TeX 中放在 ~\bye~ 之后，在 LaTeX 中放在 ~\end{document}~ 之后。
+
+- 在编辑期间对表格的每一行进行注释和取消注释。{{{kbd(M-x orgtbl-toggle-comment)}}} 命令让这种切换变得非常方便。
+
+*** 广播表格的 LaTeX 示例
+:PROPERTIES:
+:DESCRIPTION: 循序渐进，近乎教程般的示例。
+:ALT_TITLE: A LaTeX example
+:END:
+#+cindex: @LaTeX{}, and Orgtbl mode
+
+要在 LaTeX 中包裹源表格，请使用由 =comment.sty=[fn:: https://www.ctan.org/pkg/comment] 提供的 =comment= 环境。要启用它，请在文档导言区加入 ~\usepackage{comment}~。Orgtbl 模式使用 {{{kbd(M-x orgtbl-insert-radio-table)}}} 命令插入一个广播表格骨架[fn:55]，该命令会提示输入表格名称。例如，若名称为 =salesfigures=，模板会插入以下内容：
+
+#+begin_example
+% BEGIN RECEIVE ORGTBL salesfigures
+% END RECEIVE ORGTBL salesfigures
+\begin{comment}
+,#+ORGTBL: SEND salesfigures orgtbl-to-latex
+| | |
+\end{comment}
+#+end_example
+
+#+vindex: LaTeX-verbatim-environments
+#+texinfo: @noindent
+=#+ORGTBL: SEND= 这一行告诉 Orgtbl 模式使用函数 ~orgtbl-to-latex~ 将表格转换为 LaTeX 格式，然后将表格插入到名为 =salesfigures= 的目标（接收）位置。现在该表格已准备好录入数据，甚至还可以使用电子表格功能[fn:56]：
+
+#+begin_example
+% BEGIN RECEIVE ORGTBL salesfigures
+% END RECEIVE ORGTBL salesfigures
+\begin{comment}
+,#+ORGTBL: SEND salesfigures orgtbl-to-latex
+| Month | Days | Nr sold | per day |
+|-------+------+---------+---------|
+| Jan   |   23 |      55 |     2.4 |
+| Feb   |   21 |      16 |     0.8 |
+| March |   22 |     278 |    12.6 |
+,#+TBLFM: $4=$3/$2;%.1f
+% $ (optional extra dollar to keep Font Lock happy, see footnote)
+\end{comment}
+#+end_example
+
+编辑完成后，按 {{{kbd(C-c C-c)}}} 会将转换后的表格插入到目标位置的两条标记行之间。
+
+对于手动编写的自定义表格，请注意转换器需要跳过源表格的前两行。此外，该命令必须将不含表头和表尾的目标表格 /拼接/ （splice）出来。
+
+#+begin_example
+\begin{tabular}{lrrr}
+Month & \multicolumn{1}{c}{Days} & Nr.\ sold & per day\\
+% BEGIN RECEIVE ORGTBL salesfigures
+% END RECEIVE ORGTBL salesfigures
+\end{tabular}
+%
+\begin{comment}
+,#+ORGTBL: SEND salesfigures orgtbl-to-latex :splice t :skip 2
+| Month | Days | Nr sold | per day |
+|-------+------+---------+---------|
+| Jan   |   23 |      55 |     2.4 |
+| Feb   |   21 |      16 |     0.8 |
+| March |   22 |     278 |    12.6 |
+,#+TBLFM: $4=$3/$2;%.1f
+\end{comment}
+#+end_example
+
+LaTeX 转换器函数 ~orgtbl-to-latex~ 已经是 Orgtbl 模式的一部分，它使用 =tabular= 环境来排版表格，并用 ~\hline~ 标记水平线。有关控制输出的更多参数，请参见 [[#sec-translator-functions]]：
+
+- =:splice BOOLEAN= ::
+
+  当 {{{var(BOOLEAN}}} 为非 ~nil~ 时，仅返回表格主体行；即不用 =tabular= 环境包裹。默认值为 ~nil~。
+
+- =:fmt FMT= ::
+
+  用于包裹每个字段的格式字符串。其中应包含代表原始字段值的 =%s=。例如，要用美元符号包裹每个字段值，可以使用 =:fmt "$%s$"=。格式也可以是一个包含列号和格式的属性列表，例如 =:fmt (2 "$%s$" 4 "%s\\%%")=。也可以用接收一个参数的函数来替代字符串；该函数必须返回一个格式化后的字符串。
+
+- =:efmt EFMT= ::
+
+  将数字格式化为指数形式。该格式说明应包含两个 =%s=，分别用于插入尾数和指数，例如 ="%s\\times10^{%s}"=。这也可以是一个包含列号和格式的属性列表，例如 =:efmt (2 "$%s\\times10^{%s}$" 4 "$%s\\cdot10^{%s}$")=。在将 {{{var(EFMT)}}} 应用于数值之后，还会继续应用前文所述的 {{{var(FMT)}}}。也可以提供接收两个参数的函数来代替字符串。默认情况下不应用特殊格式。
+
+*** 转换器函数
+:PROPERTIES:
+:DESCRIPTION: 复制并修改。
+:ALT_TITLE: Translator functions
+:CUSTOM_ID: sec-translator-functions
+:END:
+#+cindex: HTML, and Orgtbl mode
+#+cindex: translator function
+
+#+findex: orgtbl-to-csv
+#+findex: orgtbl-to-tsv
+#+findex: orgtbl-to-latex
+#+findex: orgtbl-to-html
+#+findex: orgtbl-to-texinfo
+#+findex: orgtbl-to-unicode
+#+findex: orgtbl-to-orgtbl
+#+findex: orgtbl-to-generic
+Orgtbl 模式内置了以下转换器函数：~orgtbl-to-csv~ （逗号分隔值）、~orgtbl-to-tsv~ （制表符分隔值）、~orgtbl-to-latex~、~orgtbl-to-html~、~orgtbl-to-texinfo~、~orgtbl-to-unicode~ 和 ~orgtbl-to-orgtbl~。它们底层都使用通用转换器 ~orgtbl-to-generic~，该转换器会将转换工作委托给相应的导出后端。
+
+通过 =ORGTBL SEND= 行传递给函数的属性优先于函数内部定义的属性。例如，下面这行会用 ~\\[2mm]~ 覆盖默认的 LaTeX 行尾符号 ~\\~：
+
+: #+ORGTBL: SEND test orgtbl-to-latex :lend " \\\\[2mm]"
+
+要为新语言创建转换器，请定义一个转换函数。它可以是一个通用函数，如下例所示。它使用 =!BTBL!= 和 =!ETBL!= 标记表格的开头和结尾；使用 =!BL!= 和 =!EL!= 标记每行的开头和结尾；并使用制表符（TAB）作为字段分隔符：
+
+#+begin_src emacs-lisp
+(defun orgtbl-to-language (table params)
+  "Convert the orgtbl-mode TABLE to language."
+  (orgtbl-to-generic
+   table
+   (org-combine-plists
+    '(:tstart "!BTBL!" :tend "!ETBL!" :lstart "!BL!" :lend "!EL!" :sep "\t")
+    params)))
+#+end_src
+
+#+texinfo: @noindent
+~orgtbl-to-generic~ 函数的文档列出了完整的参数列表，其中每个参数都可以透传给 ~orgtbl-to-latex~、~orgtbl-to-texinfo~ 以及任何使用该通用函数的其他函数。
+
+对于复杂的转换需求，可以用自定义转换器函数替代通用转换器函数。此类自定义函数必须接收两个参数，并返回一个包含格式化表格的单个字符串。第一个参数是表格本身，其中的每一行要么是字段列表，要么是符号 ~hline~。第二个参数是由 =#+ORGTBL: SEND= 行中指定的参数组成的属性列表。欢迎将你的转换器函数发送至 Org 用户邮件列表 mailto:emacs-orgmode@gnu.org 进行分享。

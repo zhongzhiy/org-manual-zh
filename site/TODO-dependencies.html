@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>5.2.7 TODO 依赖关系 (Org 手册)</title>
+<meta content="TODO dependencies (Org 手册)" name="description"/>
+<meta content="TODO dependencies (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="TODO-Extensions.html" rel="up" title="TODO Extensions"/>
+<link href="Faces-for-TODO-keywords.html" rel="prev" title="Faces for TODO keywords"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/TODO-dependencies.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="subsection-level-extent" id="TODO-dependencies">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Faces-for-TODO-keywords.html" rel="prev">TODO 关键字的样式</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="TODO-Extensions.html" rel="up">TODO 关键字的扩展用法</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h4 class="subsection" id="TODO-_4f9d_8d56_5173_7cfb"><span>5.2.7 TODO 依赖关系<a class="copiable-link" href="#TODO-_4f9d_8d56_5173_7cfb"> ¶</a></span></h4>
+<a class="index-entry-id" id="index-TODO-dependencies"></a>
+<a class="index-entry-id" id="index-dependencies_002c-of-TODO-states"></a>
+<a class="index-entry-id" id="index-org_002denforce_002dtodo_002ddependencies"></a>
+<a class="index-entry-id" id="index-ORDERED_002c-property"></a>
+<p>Org 文件的结构（层级和列表）使得定义 TODO 依赖关系变得非常容易。通常，在所有 TODO 子任务（即子条目任务）被标记为完成之前，父级 TODO 任务不应被标记为完成。有时（子）任务之间存在逻辑顺序，因此在一个子任务上方的所有同级任务被标记为完成之前，无法处理该子任务。如果你自定义了变量 <code class="code">org-enforce-todo-dependencies</code>，当条目仍有未处于 DONE 状态的 TODO 子条目时，Org 会阻止该条目将状态更改为 DONE。此外，如果某个条目具有 ‘<samp class="samp">ORDERED</samp>’ 属性，则它的每个 TODO 子条目都会被阻塞，直到其前面所有的同级条目都被标记为完成。下面是一个例子：
+</p>
+<div class="example">
+<pre class="example-preformatted">* TODO Blocked until (two) is done
+** DONE one
+** TODO two
+
+* Parent
+:PROPERTIES:
+:ORDERED:  t
+:END:
+** TODO a
+** TODO b, needs to wait for (a)
+** TODO c, needs to wait for (a) and (b)
+</pre></div>
+<a class="index-entry-id" id="index-TODO-dependencies_002c-NOBLOCKING"></a>
+<a class="index-entry-id" id="index-NOBLOCKING_002c-property"></a>
+<p>你可以使用 ‘<samp class="samp">NOBLOCKING</samp>’ 属性来确保某个条目永远不会被阻塞（参见 <a class="ref" href="Properties-and-Columns.html">属性与列</a>）：
+</p>
+<div class="example">
+<pre class="example-preformatted">* This entry is never blocked
+:PROPERTIES:
+:NOBLOCKING: t
+:END:
+</pre></div>
+<dl class="table">
+<dt><a class="index-entry-id" id="index-org_002dtoggle_002dordered_002dproperty"></a>
+<a class="index-entry-id" id="index-org_002dtrack_002dordered_002dproperty_002dwith_002dtag"></a>
+<a id="index-C_002dc-C_002dx-o"></a><span><kbd class="kbd">C-c C-x o</kbd> (<code class="code">org-toggle-ordered-property</code>)<a class="copiable-link" href="#index-C_002dc-C_002dx-o"> ¶</a></span></dt>
+<dd><p>切换当前条目的 ‘<samp class="samp">ORDERED</samp>’ 属性。之所以用属性来实现这种行为，是因为它应当只作用于当前条目，而不像标签那样从上方条目继承（参见 <a class="ref" href="Tags.html">标签</a>）。不过，如果你想通过标签来 <em class="emph">追踪</em> 此属性的值以获得更好的可见性，可以自定义变量 <code class="code">org-track-ordered-property-with-tag</code>。
+</p>
+</dd>
+<dt><a id="index-C_002du-C_002du-C_002du-C_002du-C_002dc-C_002dt"></a><span><kbd class="kbd">C-u C-u C-u C-c C-t</kbd><a class="copiable-link" href="#index-C_002du-C_002du-C_002du-C_002du-C_002dc-C_002dt"> ¶</a></span></dt>
+<dd><p>更改 TODO 状态，无视任何状态阻塞。
+</p></dd>
+</dl>
+<a class="index-entry-id" id="index-org_002dagenda_002ddim_002dblocked_002dtasks"></a>
+<p>如果你设置了变量 <code class="code">org-agenda-dim-blocked-tasks</code>，那些因存在未完成子条目而无法标记为完成的 TODO 条目在议程视图中会以暗淡字体显示，甚至完全隐藏（参见 <a class="ref" href="Agenda-Views.html">议程视图</a>）。
+</p>
+<a class="index-entry-id" id="index-checkboxes-and-TODO-dependencies"></a>
+<a class="index-entry-id" id="index-org_002denforce_002dtodo_002ddependencies-1"></a>
+<p>你也可以通过使用复选框来阻塞 TODO 状态的更改（参见 <a class="ref" href="Checkboxes.html">复选框</a>）。如果你设置了变量 <code class="code">org-enforce-todo-checkbox-dependencies</code>，包含未勾选复选框的条目将被阻止切换到 DONE。
+</p>
+<p>如果你需要更复杂的依赖结构，例如不同树或不同文件中条目之间的依赖关系，请查看 ‘<samp class="samp">org-contrib</samp>’ 仓库中的 ‘<samp class="samp">org-depend.el</samp>’ 模块。
+</p>
+</div>
+<hr/>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a href="Faces-for-TODO-keywords.html">TODO 关键字的样式</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a href="TODO-Extensions.html">TODO 关键字的扩展用法</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<script defer="True" src="search.js"></script></body>
+</html>

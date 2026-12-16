@@ -1,0 +1,436 @@
+** 为工作时间计时
+:PROPERTIES:
+:DESCRIPTION: 追踪你在任务上花费的时间。
+:ALT_TITLE: Clocking Work Time
+:CUSTOM_ID: sec-clocking-work-time
+:END:
+#+cindex: clocking time
+#+cindex: time clocking
+
+Org 模式允许你为项目中特定任务所花费的时间进行计时。当你开始处理某一项任务时，可以启动计时器。当你停止处理该任务，或者将任务标记为完成时，计时器会停止，并记录下相应的时间间隔。它还会计算项目每棵子树[fn:27]上花费的总时间。此外，它还会记住最近计时的任务历史，使你能够快速切换于多个占用你时间的任务之间。
+
+要在多个 Emacs 会话之间保存计时历史，请使用：
+
+#+begin_src emacs-lisp
+(setq org-clock-persist 'history)
+(org-clock-persistence-insinuate)
+#+end_src
+
+#+vindex: org-clock-persist
+当你在恢复 Emacs 后开始为新任务计时时，未完成的计时[fn:: 若要假定你在离开 Emacs 期间仍一直在处理该任务并恢复计时，请使用 =(setq org-clock-persist t)=。]会被找回（参见 [[#sec-resolving-idle-time-1][处理空闲时间]]），系统会提示你如何处理它。
+
+*** 计时命令
+:PROPERTIES:
+:DESCRIPTION: 启动和停止计时。
+:ALT_TITLE: Clocking commands
+:END:
+
+#+attr_texinfo: :sep ,
+- {{{kbd(C-c C-x C-i)}}} (~org-clock-in~) ::
+
+  #+kindex: C-c C-x C-i
+  #+findex: org-clock-in
+  #+vindex: org-clock-into-drawer
+  #+vindex: org-clock-continuously
+  #+cindex: @samp{LOG_INTO_DRAWER}, property
+  启动当前条目的计时（签入计时，clock-in）。这会插入 =CLOCK= 关键字以及一个时间戳。如果这不是该条目的第一次计时，多条 =CLOCK= 行会被折叠进一个 =LOGBOOK= 抽屉中（另见变量 ~org-clock-into-drawer~）。你也可以通过设置 =CLOCK_INTO_DRAWER= 或 =LOG_INTO_DRAWER= 属性，为某棵子树覆盖该变量的设置。当带有一个 {{{kbd(C-u)}}} 前缀参数调用时，可从最近计时的任务列表中选择任务。带有两个 {{{kbd(C-u C-u)}}} 前缀参数时，为光标位置（Point）处的任务启动计时，并将其标记为默认任务；在选择计时任务时，始终可以通过字母 {{{kbd(d)}}} 来选择默认任务。带有三个 {{{kbd(C-u
+  C-u C-u)}}} 前缀参数时，会从上次计时停止的时间点开始计时，从而强制连续计时。
+
+  #+cindex: @samp{CLOCK_MODELINE_TOTAL}, property
+  #+cindex: @samp{LAST_REPEAT}, property
+  #+vindex: org-clock-mode-line-total
+  #+vindex: org-clock-in-prepare-hook
+  计时器运行时，Org 会在模式行（mode line）中显示当前计时时间以及任务标题。显示的计时时间是该任务及其子任务累计计时的全部时间。如果任务设有工作量预估（参见 [[#sec-effort-estimates]]），模式行会将其与当前计时时间一并对比显示[fn:: 若要“即时”添加工作量预估，可将执行此操作的函数挂载到 ~org-clock-in-prepare-hook~ 上。]。如果任务是重复任务（参见 [[#sec-repeated-tasks]]），则仅显示自上次重置该任务以来的时间[fn:: 任务的最近一次重置记录在 =LAST_REPEAT= 属性中。]。你可以使用 =CLOCK_MODELINE_TOTAL= 属性对显示的时间进行更精细的控制。它可以取值 =current= 以仅显示当前这一次计时；=today= 以显示今天在该任务上计时的全部时间——另见变量 ~org-extend-today-until~；~all~ 以包含所有时间；或使用默认值 ~auto~[fn:: 另见变量 ~org-clock-mode-line-total~。]。用 {{{kbd(mouse-1)}}} 点击模式行中的该条目会弹出一个包含计时选项的菜单。
+
+- {{{kbd(C-c C-x C-o)}}} (~org-clock-out~) ::
+
+  #+kindex: C-c C-x C-o
+  #+findex: org-clock-out
+  #+vindex: org-log-note-clock-out
+  停止计时（签出计时，clock-out）。这会在上次启动计时的同一位置插入另一个时间戳。它还会直接计算所得时长，并以 ==>HH:MM= 的形式插入到时间范围之后。有关随签出计时时间戳一起记录额外备注的功能，参见变量 ~org-log-note-clock-out~[fn:: 相应的缓冲区内设置为：=#+STARTUP: lognoteclock-out=。]。
+
+- {{{kbd(C-c C-x C-x)}}} (~org-clock-in-last~) ::
+
+  #+kindex: C-c C-x C-x
+  #+findex: org-clock-in-last
+  #+vindex: org-clock-continuously
+  重新为上次计时的任务开始计时。带有一个 {{{kbd(C-u)}}} 前缀参数时，从计时历史中选择任务。带有两个 {{{kbd(C-u)}}} 前缀参数时，从上次计时停止的时间点开始计时，从而强制连续计时。
+
+- {{{kbd(C-c C-x C-e)}}} (~org-clock-modify-effort-estimate~) ::
+
+  #+kindex: C-c C-x C-e
+  #+findex: org-clock-modify-effort-estimate
+  更新当前计时任务的工作量预估。
+
+- {{{kbd(C-c C-c)}}} 或 {{{kbd(C-c C-y)}}} (~org-evaluate-time-range~) ::
+
+  #+kindex: C-c C-c
+  #+kindex: C-c C-y
+  #+findex: org-evaluate-time-range
+  在修改其中一个时间戳后重新计算时间间隔。只有当你直接编辑时间戳时才需要这样做。如果使用 {{{kbd(S-<cursor>)}}} 键修改时间戳，则会自动更新。
+
+- {{{kbd(C-S-UP)}}} (~org-clock-timestamps-up~), {{{kbd(C-S-DOWN)}}} (~org-clock-timestamps-down~) ::
+
+  #+kindex: C-S-UP
+  #+findex: org-clock-timestamps-up
+  #+findex: org-shiftcontrolup
+  #+kindex: C-S-DOWN
+  #+findex: org-clock-timestamps-down
+  #+findex: org-shiftcontroldown
+  在 CLOCK 日志行上，同时增减两个时间戳，使计时持续时间保持不变。
+
+- {{{kbd(S-M-UP)}}} (~org-timestamp-up~), {{{kbd(S-M-DOWN)}}} (~org-timestamp-down~) ::
+
+  #+kindex: S-M-UP
+  #+findex: org-timestamp-up
+  #+findex: org-shiftmetaup
+  #+kindex: S-M-DOWN
+  #+findex: org-timestamp-down
+  #+findex: org-shiftmetadown
+  在 =CLOCK= 日志行上，将光标位置（Point）处的时间戳以及上一个或下一个计时时间戳同时增减相同的时长。例如，如果你按下 {{{kbd(S-M-UP)}}} 将某个签出计时时间戳增加五分钟，那么下一个计时的签入计时时间戳也会增加五分钟。
+
+  在调整下一个或上一个时间戳时，仅考虑当前 Emacs 会话期间创建的 =CLOCK= 日志。
+
+- {{{kbd(C-c C-t)}}} (~org-todo~) ::
+
+  #+kindex: C-c C-t
+  #+findex: org-todo
+  如果当前条目正在计时，将其 TODO 状态更改为 DONE 会自动停止该计时。
+
+- {{{kbd(C-c C-x C-q)}}} (~org-clock-cancel~) ::
+
+  #+kindex: C-c C-x C-q
+  #+findex: org-clock-cancel
+  取消当前计时。这在误启动计时器，或者最终改做其他事情时非常有用。
+
+- {{{kbd(C-c C-x C-j)}}} (~org-clock-goto~) ::
+
+  #+kindex: C-c C-x C-j
+  #+findex: or-clock-goto
+  跳转到当前正在计时的任务的标题。带有一个 {{{kbd(C-u)}}} 前缀参数时，从最近计时的任务列表中选择目标任务。
+
+- {{{kbd(C-c C-x C-d)}}} (~org-clock-display~) ::
+
+  #+kindex: C-c C-x C-d
+  #+findex: org-clock-display
+  #+vindex: org-remove-highlights-with-change
+  在当前缓冲区中显示每棵子树的时间汇总。这会在每个标题末尾放置覆盖层，显示该标题下记录的总时间，包括所有子标题的时间。你可以使用可见性循环来查看大纲树，但当你修改缓冲区（参见变量 ~org-remove-highlights-with-change~）或按下 {{{kbd(C-c C-c)}}} 时，这些覆盖层会消失。
+
+在议程（参见 [[#sec-weekly-daily-agenda]]）中可以使用 {{{kbd(l)}}} 键来显示一天内处理过或关闭了哪些任务。
+
+*重要提示*：请注意，~org-clock-out~ 和 ~org-clock-in-last~ 都可以设置全局键绑定，且不会改变窗口布局。
+
+*** 计时表
+:PROPERTIES:
+:DESCRIPTION: 详细报告。
+:ALT_TITLE: The clock table
+:END:
+#+cindex: clocktable, dynamic block
+#+cindex: report, of clocked time
+
+Org 模式可以根据计时信息生成相当复杂的报告。此类报告被称为 /计时表/ （clock table），因为它的格式是一个或多个 Org 表格。
+
+#+attr_texinfo: :sep ,
+- ~org-clock-report~ ::
+
+  #+kindex: C-c C-x x
+  #+findex: org-clock-report
+  插入或更新计时表。当带有前缀参数调用时，跳转到当前文档中的第一个计时表并更新它。计时表包含已归档的子树。
+
+  可以通过调用 ~org-dynamic-block-insert-dblock~ （{{{kbd(C-c C-x x)}}}）并选择“clocktable”来调用此命令（参见 [[#sec-dynamic-blocks]]）。
+
+- {{{kbd(C-c C-c)}}} 或 {{{kbd(C-c C-x C-u)}}} (~org-dblock-update~) ::
+
+  #+kindex: C-c C-c
+  #+kindex: C-c C-x C-u
+  #+findex: org-dblock-update
+  更新光标位置（Point）处的动态块。光标位置必须位于动态块的 =BEGIN= 行中。
+
+- {{{kbd(C-u C-c C-x C-u)}}} ::
+
+  #+kindex: C-u C-c C-x C-u
+  更新所有动态块（参见 [[#sec-dynamic-blocks]]）。如果缓冲区中有多个计时表块，这非常有用。
+
+- {{{kbd(S-LEFT)}}}, {{{kbd(S-RIGHT)}}} (~org-clocktable-try-shift~) ::
+
+  #+kindex: S-LEFT
+  #+kindex: S-RIGHT
+  #+findex: org-clocktable-try-shift
+  移动当前的 =:block= 时间区间并更新表格。执行此命令时，光标位置需要位于 =#+BEGIN: clocktable= 行中。如果 =:block= 为 =today=，则会移动为 =today-1=，依此类推。
+
+下面是由 ~org-clock-report~ 插入到缓冲区中的计时表框架示例：
+
+#+cindex: @samp{BEGIN clocktable}
+#+begin_example
+,#+BEGIN: clocktable :maxlevel 2 :emphasize nil :scope file
+,#+END:
+#+end_example
+
+#+vindex: org-clocktable-defaults
+=#+BEGIN= 行包含用于定义报告范围、结构和格式的选项。所有这些选项的默认值都可以在变量 ~org-clocktable-defaults~ 中配置。
+
+首先是用于决定选择哪些计时条目的选项：
+
+- =:maxlevel= ::
+
+  表格中列出时间的最大层级深度。更深层级的计时会累加到上一层级中。
+
+- =:scope= ::
+
+  要考虑的范围。可以是以下任意一种：
+
+  | =nil=                  | 当前缓冲区或收窄（narrow）区域                  |
+  | =file=                 | 整个当前缓冲区                                  |
+  | =subtree=              | 计时表所在的子树                                |
+  | =treeN=                | 外围的第 N 级子树，例如 =tree3=                 |
+  | =tree=                 | 外围的第 1 级子树                               |
+  | =agenda=               | 所有议程文件                                    |
+  | =("file" ...)=         | 扫描这些文件                                    |
+  | =FUNCTION=             | 扫描无参数调用 {{{var(FUNCTION)}}} 返回的文件   |
+  | =file-with-archives=   | 当前文件及其归档文件                            |
+  | =agenda-with-archives= | 所有议程文件，包括归档文件                      |
+
+- =:block= ::
+
+  要考虑的时间块。该时间块既可以绝对指定，也可以相对于当前时间指定，并且可以是以下任意格式：
+
+  | =2007-12-31=                            | 2007 年除夕（12 月 31 日） |
+  | =2007-12=                               | 2007 年 12 月              |
+  | =2007-W50=                              | 2007 年第 50 ISO 周        |
+  | =2007-Q2=                               | 2007 年第 2 季度           |
+  | =2007=                                  | 2007 年                    |
+  | =today=, =yesterday=, =today-N=         | 相对日期                   |
+  | =thisweek=, =lastweek=, =thisweek-N=    | 相对周                     |
+  | =thismonth=, =lastmonth=, =thismonth-N= | 相对月                     |
+  | =thisyear=, =lastyear=, =thisyear-N=    | 相对年                     |
+  | =untilnow=[fn:28]                       | 有史以来所有已计时的时间   |
+
+  #+vindex: org-clock-display-default-range
+  未设置此选项时，Org 会回退到 ~org-clock-display-default-range~ 中的值，该值默认为当年。
+
+  使用 {{{kbd(S-LEFT)}}} 或 {{{kbd(S-RIGHT)}}} 来移动时间区间。
+
+- =:tstart= ::
+
+  指定从何时开始统计时间的时间字符串。也可以使用诸如 ="<-2w>"= 的相对时间。有关相对时间语法，参见 [[#sec-matching-tags-and-properties]]。
+
+- =:tend= ::
+
+  指定在何时停止统计时间的时间字符串。也可以使用诸如 ="<now>"= 的相对时间。有关相对时间语法，参见 [[#sec-matching-tags-and-properties]]。
+
+- =:wstart= ::
+
+  每周的起始日。默认为 1（周一）。
+
+- =:mstart= ::
+
+  每月的起始日。默认为 1（每月一日）。
+
+- =:step= ::
+
+  设置为 =day=、=week=、=semimonth=、=month=、=quarter= 或 =year=，以将表格拆分为多个时段块。要使用此选项，必须同时提供 =:block=，或者 =:tstart= 和 =:tend=。
+
+- =:stepskip0= ::
+
+  当为非 ~nil~ 时，不显示时长为零的时段。
+
+- =:fileskip0= ::
+
+  当为非 ~nil~ 时，不显示未贡献任何时长的那部分文件表格。
+
+- =:match= ::
+
+  用于选择应计入统计的条目的标签匹配表达式。有关匹配语法，参见 [[#sec-matching-tags-and-properties]]。
+
+#+findex: org-clocktable-write-default
+接下来是决定表格格式的选项。这些选项由函数 ~org-clocktable-write-default~ 解析，但你也可以使用 =:formatter= 参数指定自己的函数。
+
+- =:emphasize= ::
+
+  当为非 ~nil~ 时，强调一级和二级条目。
+
+- =:lang= ::
+
+  用于诸如“Task”等描述性单元格的语言[fn:: 可通过变量 ~org-clock-clocktable-language-setup~ 设置各语言的术语。]。
+
+- =:link= ::
+
+  将表格中的条目标题链接到其原始位置。
+
+- =:narrow= ::
+
+  用于限制 Org 表格中标题列宽度的整数。如果你写作 =50!= 这样的形式，则在导出时也会缩短标题。
+
+- =:indent= ::
+
+  根据层级缩进每个标题字段。
+
+- =:filetitle= ::
+
+  如果文件包含 =#+title=，则在文件列中显示该标题。
+
+- =:hidefiles= ::
+
+  当使用多个文件生成表格时隐藏文件列。
+
+- =:tcolumns= ::
+
+  用于显示时间的列数。如果该值小于 =:maxlevel=，则更低层级的时间会被合并到同一列中。
+
+- =:level= ::
+
+  是否包含层级编号列？
+
+- =:sort= ::
+
+  一个包含待排序列和排序类型的点对（cons cell）。例如，=:sort (1 . ?a)= 按字母顺序对第一列进行排序。
+
+- =:compact= ::
+
+  =:level nil :indent t :narrow 40! :tcolumns 1= 的简写形式。除非显式指定了 =:narrow=，否则所有这些选项都会被覆盖。
+
+- =:timestamp= ::
+
+  当可用时显示条目的时间戳。按顺序查找 =SCHEDULED=、=DEADLINE=、=TIMESTAMP= 和 =TIMESTAMP_IA= 特殊属性（参见 [[#sec-special-properties]]）。
+
+- =:tags= ::
+
+  当此标志为非 ~nil~ 时，显示标题的标签。
+
+- =:properties= ::
+
+  要在表格中显示的属性列表。每个属性各占一列。
+
+- =:inherit-props= ::
+
+  当此标志为非 ~nil~ 时，=:properties= 的值会被继承。
+
+- =:formula= ::
+
+  要添加并求值的 =TBLFM= 关键字内容。作为特例，=:formula %= 会添加一个显示时间百分比（%）的列。如果你在此处未指定公式，计时表下方任何现有的公式在更新后都会保留并被求值。
+
+- =:formatter= ::
+
+  用于格式化计时数据并将其插入缓冲区的函数。
+
+要获取当前第 1 级子树在当天的计时汇总，你可以这样写：
+
+#+begin_example
+,#+BEGIN: clocktable :maxlevel 2 :block today :scope tree1 :link t
+,#+END:
+#+end_example
+
+#+texinfo: @noindent
+要使用特定的时间范围，你可以这样写[fn:: 请注意，所有参数都必须写在同一行中——此处换行仅是为了适应手册排版。]
+
+#+begin_example
+,#+BEGIN: clocktable :tstart "<2006-08-10 Thu 10:00>"
+                    :tend "<2006-08-10 Thu 12:00>"
+,#+END:
+#+end_example
+
+#+texinfo: @noindent
+从一周前开始到此时此刻结束的时间范围可以写作
+
+#+begin_example
+,#+BEGIN: clocktable :tstart "<-1w>" :tend "<now>"
+,#+END:
+#+end_example
+
+#+texinfo: @noindent
+带有百分比（%）时间的当前子树汇总可以写作
+
+#+begin_example
+,#+BEGIN: clocktable :scope subtree :link t :formula %
+,#+END:
+#+end_example
+
+#+texinfo: @noindent
+上周所有计时内容的横向紧凑表示可以写作
+
+#+begin_example
+,#+BEGIN: clocktable :scope agenda :block lastweek :compact t
+,#+END:
+#+end_example
+
+*** 处理空闲时间与连续计时
+:PROPERTIES:
+:DESCRIPTION: 处理你处于空闲状态期间的时间。
+:ALT_TITLE: Resolving idle time
+:END:
+
+**** 处理空闲时间
+:PROPERTIES:
+:UNNUMBERED: notoc
+:ALT_TITLE: Resolving idle time (1)
+:CUSTOM_ID: sec-resolving-idle-time-1
+:END:
+
+#+cindex: resolve idle time
+#+cindex: idle, resolve, dangling
+
+如果你为某项工作签入了计时，然后离开电脑——比如去接电话——你通常需要“处理”（resolve）你离开期间的时间，要么从当前计时中减去它，要么将它计入另一个任务。
+
+#+vindex: org-clock-idle-time
+#+vindex: org-clock-x11idle-program-name
+通过将变量 ~org-clock-idle-time~ 自定义为某个整数（例如 10 或 15），当你在电脑前空闲了这么多分钟[fn:29]并回来时，Emacs 可以提醒你，并询问你想如何处理这段空闲时间。当你回到电脑前时，屏幕上会等待着一个询问提示，显示已经过去了多少空闲时间（并随当前时长持续更新），以及一组用于修正差异的选项：
+
+- {{{kbd(k)}}} ::
+
+  #+kindex: k
+  若要保留部分或全部空闲分钟数并继续保持计时状态，请按 {{{kbd(k)}}}。Org 会询问要保留多少分钟。按 {{{kbd(RET)}}} 可全部保留（相当于不做任何更改），或者输入一个数字以保留相应的分钟数。
+
+- {{{kbd(K)}}} ::
+
+  #+kindex: K
+  如果你按住 Shift 键按下 {{{kbd(K)}}}，它会保留你指定数量的分钟，然后立即为该任务签出计时。如果你保留全部时间，这就等同于直接为当前任务签出计时。
+
+- {{{kbd(s)}}} ::
+
+  #+kindex: s
+  若要一分钟都不保留，请使用 {{{kbd(s)}}} 从计时中减去全部离开时间，并从你返回的那一刻重新签入计时。
+
+- {{{kbd(S)}}} ::
+
+  #+kindex: S
+  若要一分钟都不保留，且仅在离开开始的那一刻签出计时，请按住 Shift 键按下 {{{kbd(S)}}}。请记住，无论选择哪个选项，使用 Shift 键总是会让你处于签出计时状态。
+
+- {{{kbd(C)}}} ::
+
+  #+kindex: C
+  若要彻底取消此次计时，请使用 {{{kbd(C)}}}。请注意，如果你没有取消而是减去了离开时间，但最终剩余的计时时长不足一分钟，该计时仍然会被取消，以免用空条目弄乱日志。
+
+如果你从当前计时中减去了离开的分钟数，而现在想把它们计入一个新计时，该怎么办呢？只需在减去之后立即为任意任务签入计时即可。Org 会注意到你有一笔“记在账上”的已减去时间，并询问你是否想将这些分钟数应用到你接下来签入的任务上。
+
+还有另一种情况也会触发这种神奇的计时处理机制。假设你正在签入计时并埋头写代码，突然你的猫追着老鼠，老鼠吓到了仓鼠，仓鼠一头撞上了你 UPS 电源的开关按钮！你瞬间丢失了所有缓冲区，但多亏了自动保存，你仍然保留了最近的 Org 模式修改，包括你上次的签入计时。
+
+当你重启 Emacs 并为任意任务签入计时时，Org 会注意到你有一个来自上次会话、从未签出的悬空计时（dangling clock）。Org 会以该计时的开始时间作为这段未核算时段的起点，询问你如何处理这段时间。其逻辑和行为与处理因空闲导致的离开时间完全相同；只不过它是因恢复事件而触发，而非设定的空闲时长。
+
+你也可以随时使用 {{{kbd(M-x org-resolve-clocks
+RET)}}}（或 {{{kbd(C-c C-x C-z)}}}）检查你的 Org 议程所访问的所有文件中是否存在悬空计时。
+
+**** 连续计时
+:PROPERTIES:
+:UNNUMBERED: notoc
+:ALT_TITLE: Continuous clocking
+:END:
+#+cindex: continuous clocking
+
+#+vindex: org-clock-continuously
+你可能希望从上一个任务签出计时的时间点开始新的计时。要系统地启用此功能，请将 ~org-clock-continuously~ 设置为非 ~nil~。每次你签入计时时，Org 都会获取本次会话中上一个计时条目的签出时间，并从该时间点开始新的计时。
+
+如果你只是偶尔需要这样做，可以在调用 ~org-clock-in~ 时使用三个通用前缀参数，或在调用 ~org-clock-in-last~ 时使用两个 {{{kbd(C-u C-u)}}}。
+
+**** 空闲一段时间后自动签出计时
+:PROPERTIES:
+:UNNUMBERED: notoc
+:ALT_TITLE: Clocking out automatically after some idle time
+:END:
+#+cindex: auto clocking out after idle time
+
+#+vindex: org-clock-auto-clockout-timer
+如果你经常在离开进入空闲状态前忘记签出计时，而且不想手动设置要计入的计时时间，可以将 ~org-clock-auto-clockout-timer~ 设置为秒数，并在你的 =.emacs= 文件中添加 =(org-clock-auto-clockout-insinuate)=。
+
+当计时正在运行且 Emacs 空闲时间超过该秒数时，计时将自动签出。
+
+使用 =M-x org-clock-toggle-auto-clockout RET= 可临时开启或关闭此功能。

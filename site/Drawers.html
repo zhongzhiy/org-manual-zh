@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>2.7 抽屉 (Org 手册)</title>
+<meta content="Drawers (Org 手册)" name="description"/>
+<meta content="Drawers (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Document-Structure.html" rel="up" title="Document Structure"/>
+<link href="Blocks.html" rel="next" title="Blocks"/>
+<link href="Plain-Lists.html" rel="prev" title="Plain Lists"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+kbd.key {font-style: normal}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Drawers.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="section-level-extent" id="Drawers">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Blocks.html" rel="next">块</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Plain-Lists.html" rel="prev">普通列表</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Document-Structure.html" rel="up">文档结构</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h3 class="section" id="g_t_62bd_5c49"><span>2.7 抽屉<a class="copiable-link" href="#g_t_62bd_5c49"> ¶</a></span></h3>
+<a class="index-entry-id" id="index-drawers"></a>
+<a class="index-entry-id" id="index-visibility-cycling_002c-drawers"></a>
+<p>有时你希望保留与某个条目相关的信息，但平时并不想看到它。为此，Org 模式提供了 <em class="emph">抽屉</em>。抽屉可以包含除标题和另一个抽屉之外的任何内容。抽屉的外观如下所示：
+</p>
+<div class="example">
+<pre class="example-preformatted">** This is a headline
+Still outside the drawer
+:DRAWERNAME:
+This is inside the drawer.
+:END:
+After the drawer.
+</pre></div>
+<a class="index-entry-id" id="index-C_002dc-C_002dx-d"></a>
+<a class="index-entry-id" id="index-org_002dinsert_002ddrawer"></a>
+<p>你可以通过调用绑定到 <kbd class="kbd">C-c C-x d</kbd> 的 <code class="code">org-insert-drawer</code> 在光标位置交互式地插入一个抽屉。如果存在活动选区，此命令会将选区内容放入抽屉中。带有前缀参数时，此命令会调用非交互式函数 <code class="code">org-insert-property-drawer</code>，在当前标题正下方创建一个 ‘<samp class="samp">PROPERTIES</samp>’ 抽屉。Org 模式使用这个特殊的抽屉来存储属性（参见 <a class="ref" href="Properties-and-Columns.html">属性与列</a>）。你不能将其用于其他任何用途。
+</p>
+<p>也可以使用 <kbd class="kbd">M-<kbd class="key">TAB</kbd></kbd> 对抽屉关键字进行补全<a class="footnote" href="#FOOT16" id="DOCF16"><sup>16</sup></a>。
+</p>
+<p>在标题上执行可见性循环（参见 <a class="ref" href="Visibility-Cycling.html">可见性循环</a>）会隐藏和显示条目，但会让抽屉保持折叠为单行的状态。要查看抽屉内部的内容，需要将光标移动到抽屉行并在该处按 <kbd class="kbd"><kbd class="key">TAB</kbd></kbd>。
+</p>
+<p>你还可以安排将状态变更备注（参见 <a class="ref" href="Tracking-TODO-state-changes.html">追踪 TODO 状态变更</a>）和计时记录（参见 <a class="ref" href="Clocking-Work-Time.html">为工作时间计时</a>）存储在 ‘<samp class="samp">LOGBOOK</samp>’ 抽屉中。如果你想以类似状态变更的方式在其中快速存储一条备注，请使用
+</p>
+<dl class="table">
+<dt><a id="index-C_002dc-C_002dz"></a><span><kbd class="kbd">C-c C-z</kbd><a class="copiable-link" href="#index-C_002dc-C_002dz"> ¶</a></span></dt>
+<dd><p>向 ‘<samp class="samp">LOGBOOK</samp>’ 抽屉添加一条带时间戳的备注。
+</p></dd>
+</dl>
+</div>
+<div class="footnotes-segment">
+<hr/>
+<h4 class="footnotes-heading">Footnotes</h4>
+<h5 class="footnote-body-heading"><a href="#DOCF16" id="FOOT16">(16)</a></h5>
+<p>许多桌面环境会拦截 <kbd class="kbd">M-<kbd class="key">TAB</kbd></kbd> 用于切换窗口。请改用 <kbd class="kbd">C-M-i</kbd> 或 <kbd class="kbd"><kbd class="key">ESC</kbd> <kbd class="key">TAB</kbd></kbd>。</p>
+</div>
+<script defer="True" src="search.js"></script></body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>17.2 结构模板 (Org 手册)</title>
+<meta content="Structure Templates (Org 手册)" name="description"/>
+<meta content="Structure Templates (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Miscellaneous.html" rel="up" title="Miscellaneous"/>
+<link href="Speed-Keys.html" rel="next" title="Speed Keys"/>
+<link href="Completion.html" rel="prev" title="Completion"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+kbd.kbd {font-style: oblique}
+kbd.key {font-style: normal}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Structure-Templates.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="section-level-extent" id="Structure-Templates">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Speed-Keys.html" rel="next">快捷单键</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Completion.html" rel="prev">补全</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Miscellaneous.html" rel="up">杂项</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h3 class="section" id="g_t_7ed3_6784_6a21_677f"><span>17.2 结构模板<a class="copiable-link" href="#g_t_7ed3_6784_6a21_677f"> ¶</a></span></h3>
+<a class="index-entry-id" id="index-template-insertion"></a>
+<a class="index-entry-id" id="index-insertion_002c-of-templates"></a>
+<p>只需按几下按键，就可以插入空白的结构块（例如 ‘<samp class="samp">#+BEGIN_SRC</samp>’ … ‘<samp class="samp">#+END_SRC</samp>’），或将现有文本包裹在此类块中。
+</p>
+<dl class="table">
+<dt><a class="index-entry-id" id="index-C_002dc-C_002d_002c"></a>
+<a id="index-org_002dinsert_002dstructure_002dtemplate"></a><span><kbd class="kbd">C-c C-,</kbd> (<code class="code">org-insert-structure-template</code>)<a class="copiable-link" href="#index-org_002dinsert_002dstructure_002dtemplate"> ¶</a></span></dt>
+<dd><p>提示输入块结构类型，并在光标位置（Point）处插入该块。如果选区（Region）处于激活状态，则将该选区包裹在块中。首先会提示用户输入按键，用于从下面的变量中查找结构类型。如果按下的键是 <kbd class="kbd"><kbd class="key">TAB</kbd></kbd>、<kbd class="kbd"><kbd class="key">RET</kbd></kbd> 或 <kbd class="kbd"><kbd class="key">SPC</kbd></kbd>，则会提示用户输入块类型。
+</p></dd>
+</dl>
+<a class="index-entry-id" id="index-org_002dstructure_002dtemplate_002dalist"></a>
+<p>可用的结构类型定义在 <code class="code">org-structure-template-alist</code> 中，有关添加或更改值的方法，请参阅其文档字符串（docstring）。
+</p>
+<a class="index-entry-id" id="index-Tempo"></a>
+<a class="index-entry-id" id="index-template-expansion"></a>
+<a class="index-entry-id" id="index-insertion_002c-of-templates-1"></a>
+<a class="index-entry-id" id="index-org_002dtempo_002dkeywords_002dalist"></a>
+<p>Org Tempo 会将代码片段展开为 <code class="code">org-structure-template-alist</code> 和 <code class="code">org-tempo-keywords-alist</code> 中定义的结构。例如，<kbd class="kbd">&lt; s <kbd class="key">TAB</kbd></kbd> 会创建一个代码块。可通过定制 <code class="code">org-modules</code> 或在你的 Emacs 初始化文件中添加 ‘<samp class="samp">(require 'org-tempo)</samp>’ 来启用它<a class="footnote" href="#FOOT162" id="DOCF162"><sup>162</sup></a>。
+</p>
+<table class="multitable">
+<tbody><tr><td width="10%"><kbd class="kbd">a</kbd></td><td width="90%">‘<samp class="samp">#+BEGIN_EXPORT ascii</samp>’ … ‘<samp class="samp">#+END_EXPORT</samp>’</td></tr>
+<tr><td width="10%"><kbd class="kbd">c</kbd></td><td width="90%">‘<samp class="samp">#+BEGIN_CENTER</samp>’ … ‘<samp class="samp">#+END_CENTER</samp>’</td></tr>
+<tr><td width="10%"><kbd class="kbd">C</kbd></td><td width="90%">‘<samp class="samp">#+BEGIN_COMMENT</samp>’ … ‘<samp class="samp">#+END_COMMENT</samp>’</td></tr>
+<tr><td width="10%"><kbd class="kbd">e</kbd></td><td width="90%">‘<samp class="samp">#+BEGIN_EXAMPLE</samp>’ … ‘<samp class="samp">#+END_EXAMPLE</samp>’</td></tr>
+<tr><td width="10%"><kbd class="kbd">E</kbd></td><td width="90%">‘<samp class="samp">#+BEGIN_EXPORT</samp>’ … ‘<samp class="samp">#+END_EXPORT</samp>’</td></tr>
+<tr><td width="10%"><kbd class="kbd">h</kbd></td><td width="90%">‘<samp class="samp">#+BEGIN_EXPORT html</samp>’ … ‘<samp class="samp">#+END_EXPORT</samp>’</td></tr>
+<tr><td width="10%"><kbd class="kbd">l</kbd></td><td width="90%">‘<samp class="samp">#+BEGIN_EXPORT latex</samp>’ … ‘<samp class="samp">#+END_EXPORT</samp>’</td></tr>
+<tr><td width="10%"><kbd class="kbd">q</kbd></td><td width="90%">‘<samp class="samp">#+BEGIN_QUOTE</samp>’ … ‘<samp class="samp">#+END_QUOTE</samp>’</td></tr>
+<tr><td width="10%"><kbd class="kbd">s</kbd></td><td width="90%">‘<samp class="samp">#+BEGIN_SRC</samp>’ … ‘<samp class="samp">#+END_SRC</samp>’</td></tr>
+<tr><td width="10%"><kbd class="kbd">v</kbd></td><td width="90%">‘<samp class="samp">#+BEGIN_VERSE</samp>’ … ‘<samp class="samp">#+END_VERSE</samp>’</td></tr>
+</tbody>
+</table>
+</div>
+<div class="footnotes-segment">
+<hr/>
+<h4 class="footnotes-heading">Footnotes</h4>
+<h5 class="footnote-body-heading"><a href="#DOCF162" id="FOOT162">(162)</a></h5>
+<p>有关详细信息，请参阅 ‘<samp class="samp">org-tempo.el</samp>’ 中的注释部分。</p>
+</div>
+<hr/>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a href="Speed-Keys.html">快捷单键</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a href="Completion.html">补全</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a href="Miscellaneous.html">杂项</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<script defer="True" src="search.js"></script></body>
+</html>

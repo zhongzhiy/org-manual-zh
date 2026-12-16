@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>13.3 目录 (Org 手册)</title>
+<meta content="Table of Contents (Org 手册)" name="description"/>
+<meta content="Table of Contents (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Exporting.html" rel="up" title="Exporting"/>
+<link href="Include-Files.html" rel="next" title="Include Files"/>
+<link href="Export-Settings.html" rel="prev" title="Export Settings"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Table-of-Contents.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="section-level-extent" id="Table-of-Contents">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Include-Files.html" rel="next">包含文件</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Export-Settings.html" rel="prev">导出设置</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Exporting.html" rel="up">导出</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h3 class="section" id="g_t_76ee_5f55"><span>13.3 目录<a class="copiable-link" href="#g_t_76ee_5f55"> ¶</a></span></h3>
+<a class="index-entry-id" id="index-table-of-contents"></a>
+<a class="index-entry-id" id="index-list-of-tables"></a>
+<a class="index-entry-id" id="index-list-of-listings"></a>
+<a class="index-entry-id" id="index-toc_002c-in-OPTIONS-keyword"></a>
+<a class="index-entry-id" id="index-org_002dexport_002dwith_002dtoc-1"></a>
+<p>目录包含文档中的所有标题。因此，其深度与文件中的标题层级相同。如果你需要使用不同的深度，或完全关闭目录，请相应地设置 <code class="code">org-export-with-toc</code> 变量。你也可以针对单个文件，在 ‘<samp class="samp">OPTIONS</samp>’ 关键字中使用如下 ‘<samp class="samp">toc</samp>’ 项来达到相同效果：
+</p>
+<div class="example">
+<pre class="example-preformatted">#+OPTIONS: toc:2          (only include two levels in TOC)
+#+OPTIONS: toc:nil        (no default TOC at all)
+</pre></div>
+<a class="index-entry-id" id="index-excluding-entries-from-table-of-contents"></a>
+<a class="index-entry-id" id="index-table-of-contents_002c-exclude-entries"></a>
+<p>Org 会在目录中同时包含编号标题和未编号标题<a class="footnote" href="#FOOT131" id="DOCF131"><sup>131</sup></a>。如果你需要排除某个未编号标题及其所有子标题，请将 ‘<samp class="samp">UNNUMBERED</samp>’ 属性设置为 ‘<samp class="samp">notoc</samp>’ 值。
+</p>
+<div class="example">
+<pre class="example-preformatted">* Subtree not numbered, not in table of contents either
+  :PROPERTIES:
+  :UNNUMBERED: notoc
+  :END:
+</pre></div>
+<a class="index-entry-id" id="index-TOC_002c-keyword"></a>
+<p>Org 通常会将目录插入到导出文档的开头。要将目录移动到其他位置，请先通过 <code class="code">org-export-with-toc</code> 变量或 ‘<samp class="samp">#+OPTIONS: toc:nil</samp>’ 关闭默认目录。然后在所需的位置插入 ‘<samp class="samp">#+TOC: headlines N</samp>’。
+</p>
+<div class="example">
+<pre class="example-preformatted">#+OPTIONS: toc:nil
+...
+#+TOC: headlines 2
+</pre></div>
+<p>要为 Org 文档的特定章节调整目录深度，可以追加一个额外的 ‘<samp class="samp">local</samp>’ 参数。该参数会成为相对于当前层级的深度。下面的示例插入一个仅包含直接子标题的局部目录。
+</p>
+<div class="example">
+<pre class="example-preformatted">* Section
+#+TOC: headlines 1 local
+</pre></div>
+<p>请注意，为了让该功能在 LaTeX 导出中正常工作，Org 文件需要包含 titletoc 宏包。出于兼容性问题，titletoc 必须在 hyperref <em class="emph">之前</em> 加载。请自定义 <code class="code">org-latex-default-packages-alist</code> 变量。
+</p>
+<p>下面的示例插入一个链接到指定目标子标题的目录。
+</p>
+<div class="example">
+<pre class="example-preformatted">* Target
+  :PROPERTIES:
+  :CUSTOM_ID: TargetSection
+  :END:
+** Heading A
+** Heading B
+* Another section
+#+TOC: headlines 1 :target #TargetSection
+</pre></div>
+<p>‘<samp class="samp">:target</samp>’ 属性在 HTML、Markdown、ODT 和 ASCII 导出中受支持。
+</p>
+<p>使用 ‘<samp class="samp">TOC</samp>’ 关键字来生成带有题注的表格目录（或分别生成所有代码清单目录）。
+</p>
+<div class="example">
+<pre class="example-preformatted">#+TOC: listings
+#+TOC: tables
+</pre></div>
+<a class="index-entry-id" id="index-ALT_005fTITLE_002c-property"></a>
+<p>通常情况下，Org 使用标题本身作为其在目录中的条目。但通过 ‘<samp class="samp">ALT_TITLE</samp>’ 属性，可以为目录指定不同的条目名称。
+</p>
+</div>
+<div class="footnotes-segment">
+<hr/>
+<h4 class="footnotes-heading">Footnotes</h4>
+<h5 class="footnote-body-heading"><a href="#DOCF131" id="FOOT131">(131)</a></h5>
+<p>目前，部分导出后端并不遵守此规范。例如，LaTeX 导出默认会将所有未编号标题从目录中排除，除非你将自定义变量 ‘<samp class="samp">org-latex-toc-include-unnumbered</samp>’ 设为 ‘<samp class="samp">t</samp>’，或在章节属性中添加 ‘<samp class="samp">:UNNUMBERED: toc</samp>’。</p>
+</div>
+<hr/>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a href="Include-Files.html">包含文件</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a href="Export-Settings.html">导出设置</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a href="Exporting.html">导出</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<script defer="True" src="search.js"></script></body>
+</html>

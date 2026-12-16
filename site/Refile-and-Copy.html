@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>9.1 归类与复制 (Org 手册)</title>
+<meta content="Refile and Copy (Org 手册)" name="description"/>
+<meta content="Refile and Copy (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Refiling-and-Archiving.html" rel="up" title="Refiling and Archiving"/>
+<link href="Archiving.html" rel="next" title="Archiving"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Refile-and-Copy.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="section-level-extent" id="Refile-and-Copy">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Archiving.html" rel="next">归档</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Refiling-and-Archiving.html" rel="up">归类（Refile）与归档</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h3 class="section" id="g_t_5f52_7c7b_4e0e_590d_5236"><span>9.1 归类与复制<a class="copiable-link" href="#g_t_5f52_7c7b_4e0e_590d_5236"> ¶</a></span></h3>
+<a class="index-entry-id" id="index-refiling-notes-1"></a>
+<a class="index-entry-id" id="index-copying-notes-1"></a>
+<p>在审阅捕获的数据时，你可能希望将某些条目归类（Refile）或复制到不同的列表中，例如放入某个项目里。剪切、查找正确位置然后再粘贴笔记非常繁琐。为了简化这一过程，你可以使用以下专用命令：
+</p>
+<dl class="table">
+<dt><a class="index-entry-id" id="index-org_002drefile-1"></a>
+<a class="index-entry-id" id="index-org_002dreverse_002dnote_002dorder"></a>
+<a class="index-entry-id" id="index-org_002drefile_002dtargets"></a>
+<a class="index-entry-id" id="index-org_002drefile_002duse_002doutline_002dpath"></a>
+<a class="index-entry-id" id="index-org_002doutline_002dpath_002dcomplete_002din_002dsteps"></a>
+<a class="index-entry-id" id="index-org_002drefile_002dallow_002dcreating_002dparent_002dnodes"></a>
+<a class="index-entry-id" id="index-org_002dlog_002drefile"></a>
+<a id="index-C_002dc-C_002dw-1"></a><span><kbd class="kbd">C-c C-w</kbd> (<code class="code">org-refile</code>)<a class="copiable-link" href="#index-C_002dc-C_002dw-1"> ¶</a></span></dt>
+<dd><p>归类光标位置（Point）处的条目或选区。该命令会提供可供归类的目标位置，并让你通过补全进行选择。该条目（或选区中的所有条目）会作为子条目归类到目标标题之下。根据 <code class="code">org-reverse-note-order</code> 的设置，它会成为第一个或最后一个子条目。
+</p>
+<p>默认情况下，当前缓冲区中的所有一级标题都会被视为目标，但你也可以跨多个文件进行更复杂的定义。有关详情，请参阅变量 <code class="code">org-refile-targets</code>。如果你希望沿大纲路径通过类似文件路径的补全方式选择位置，请参阅变量 <code class="code">org-refile-use-outline-path</code> 和 <code class="code">org-outline-path-complete-in-steps</code>。如果你希望在归类时能够即时创建新节点作为新的父节点，请查看变量 <code class="code">org-refile-allow-creating-parent-nodes</code>。当设置了变量 <code class="code">org-log-refile</code><a class="footnote" href="#FOOT84" id="DOCF84"><sup>84</sup></a> 时，每次归类条目都会记录一个时间戳或一条笔记。
+</p>
+</dd>
+<dt><a id="index-C_002du-C_002dc-C_002dw"></a><span><kbd class="kbd">C-u C-c C-w</kbd><a class="copiable-link" href="#index-C_002du-C_002dc-C_002dw"> ¶</a></span></dt>
+<dd><p>使用归类界面跳转到某个标题。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002drefile_002dgoto_002dlast_002dstored"></a>
+<a id="index-C_002du-C_002du-C_002dc-C_002dw"></a><span><kbd class="kbd">C-u C-u C-c C-w</kbd> (<code class="code">org-refile-goto-last-stored</code>)<a class="copiable-link" href="#index-C_002du-C_002du-C_002dc-C_002dw"> ¶</a></span></dt>
+<dd><p>跳转到 <code class="code">org-refile</code> 上次将子树移动到的位置。
+</p>
+</dd>
+<dt><a id="index-C_002d2-C_002dc-C_002dw"></a><span><kbd class="kbd">C-2 C-c C-w</kbd><a class="copiable-link" href="#index-C_002d2-C_002dc-C_002dw"> ¶</a></span></dt>
+<dd><p>作为当前正在计时的条目的子项进行归类。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002drefile_002dkeep"></a>
+<a id="index-C_002d3-C_002dc-C_002dw"></a><span><kbd class="kbd">C-3 C-c C-w</kbd><a class="copiable-link" href="#index-C_002d3-C_002dc-C_002dw"> ¶</a></span></dt>
+<dd><p>归类并将原条目保留在原位。另请参阅 <code class="code">org-refile-keep</code> 以将其设为默认行为，并注意这可能会导致重复的 ‘<samp class="samp">ID</samp>’ 属性。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-C_002d0-C_002dc-C_002dw"></a>
+<a class="index-entry-id" id="index-org_002drefile_002dcache_002dclear"></a>
+<a class="index-entry-id" id="index-org_002drefile_002duse_002dcache"></a>
+<a id="index-C_002du-C_002du-C_002du-C_002dc-C_002dw"></a><span><kbd class="kbd">C-0 C-c C-w</kbd> 或 <kbd class="kbd">C-u C-u C-u C-c C-w</kbd> (<code class="code">org-refile-cache-clear</code>)<a class="copiable-link" href="#index-C_002du-C_002du-C_002du-C_002dc-C_002dw"> ¶</a></span></dt>
+<dd><p>清除目标缓存。可以通过设置 <code class="code">org-refile-use-cache</code> 来开启归类目标缓存。为了让该命令识别新的可用目标，你必须使用此命令清除缓存。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002drefile_002dcopy"></a>
+<a id="index-C_002dc-M_002dw"></a><span><kbd class="kbd">C-c M-w</kbd> (<code class="code">org-refile-copy</code>)<a class="copiable-link" href="#index-C_002dc-M_002dw"> ¶</a></span></dt>
+<dd><p>复制的工作方式与归类相同，只是原始笔记不会被删除。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002drefile_002dreverse"></a>
+<a id="index-C_002dc-C_002dM_002dw"></a><span><kbd class="kbd">C-c C-M-w</kbd> (<code class="code">org-refile-reverse</code>)<a class="copiable-link" href="#index-C_002dc-C_002dM_002dw"> ¶</a></span></dt>
+<dd><p>工作方式与归类相同，只是它会临时反转 <code class="code">org-reverse-note-order</code> 的值在当前缓冲区中的适用方式。因此，如果 <code class="code">org-refile</code> 本来会将条目作为最后一项追加到目标标题下，那么 <code class="code">org-refile-reverse</code> 会将其作为第一项前置插入，反之亦然。
+</p></dd>
+</dl>
+</div>
+<div class="footnotes-segment">
+<hr/>
+<h4 class="footnotes-heading">Footnotes</h4>
+<h5 class="footnote-body-heading"><a href="#DOCF84" id="FOOT84">(84)</a></h5>
+<p>请注意相应的 ‘<samp class="samp">STARTUP</samp>’ 选项 ‘<samp class="samp">logrefile</samp>’、‘<samp class="samp">lognoterefile</samp>’ 和 ‘<samp class="samp">nologrefile</samp>’。</p>
+</div>
+<hr/>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a href="Archiving.html">归档</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a href="Refiling-and-Archiving.html">归类（Refile）与归档</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<script defer="True" src="search.js"></script></body>
+</html>

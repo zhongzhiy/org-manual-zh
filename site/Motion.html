@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>2.3 光标移动 (Org 手册)</title>
+<meta content="Motion (Org 手册)" name="description"/>
+<meta content="Motion (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Document-Structure.html" rel="up" title="Document Structure"/>
+<link href="Structure-Editing.html" rel="next" title="Structure Editing"/>
+<link href="Visibility-Cycling.html" rel="prev" title="Visibility Cycling"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+kbd.kbd {font-style: oblique}
+kbd.key {font-style: normal}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Motion.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="section-level-extent" id="Motion">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Structure-Editing.html" rel="next">结构编辑</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Visibility-Cycling.html" rel="prev">可见性循环</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Document-Structure.html" rel="up">文档结构</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h3 class="section" id="g_t_5149_6807_79fb_52a8"><span>2.3 光标移动<a class="copiable-link" href="#g_t_5149_6807_79fb_52a8"> ¶</a></span></h3>
+<a class="index-entry-id" id="index-motion_002c-between-headlines"></a>
+<a class="index-entry-id" id="index-jumping_002c-to-headlines"></a>
+<a class="index-entry-id" id="index-headline-navigation"></a>
+<p>以下命令用于跳转到缓冲区中的其他标题。
+</p>
+<dl class="table">
+<dt><a class="index-entry-id" id="index-org_002dnext_002dvisible_002dheading"></a>
+<a id="index-C_002dc-C_002dn"></a><span><kbd class="kbd">C-c C-n</kbd> (<code class="code">org-next-visible-heading</code>)<a class="copiable-link" href="#index-C_002dc-C_002dn"> ¶</a></span></dt>
+<dd><p>下一个标题。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dprevious_002dvisible_002dheading"></a>
+<a id="index-C_002dc-C_002dp"></a><span><kbd class="kbd">C-c C-p</kbd> (<code class="code">org-previous-visible-heading</code>)<a class="copiable-link" href="#index-C_002dc-C_002dp"> ¶</a></span></dt>
+<dd><p>上一个标题。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dforward_002dheading_002dsame_002dlevel"></a>
+<a id="index-C_002dc-C_002df"></a><span><kbd class="kbd">C-c C-f</kbd> (<code class="code">org-forward-heading-same-level</code>)<a class="copiable-link" href="#index-C_002dc-C_002df"> ¶</a></span></dt>
+<dd><p>同级下一个标题。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dbackward_002dheading_002dsame_002dlevel"></a>
+<a id="index-C_002dc-C_002db"></a><span><kbd class="kbd">C-c C-b</kbd> (<code class="code">org-backward-heading-same-level</code>)<a class="copiable-link" href="#index-C_002dc-C_002db"> ¶</a></span></dt>
+<dd><p>同级上一个标题。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-outline_002dup_002dheading"></a>
+<a id="index-C_002dc-C_002du"></a><span><kbd class="kbd">C-c C-u</kbd> (<code class="code">outline-up-heading</code>)<a class="copiable-link" href="#index-C_002dc-C_002du"> ¶</a></span></dt>
+<dd><p>向后跳转到上一级标题。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dgoto"></a>
+<a class="index-entry-id" id="index-org_002dgoto_002dauto_002disearch"></a>
+<a id="index-C_002dc-C_002dj"></a><span><kbd class="kbd">C-c C-j</kbd> (<code class="code">org-goto</code>)<a class="copiable-link" href="#index-C_002dc-C_002dj"> ¶</a></span></dt>
+<dd><p>在不改变当前大纲可见性的情况下跳转到其他位置。它会在临时缓冲区中显示文档结构，你可以在其中使用以下按键查找目标位置：
+</p>
+<table class="multitable">
+<tbody><tr><td width="30%"><kbd class="kbd"><kbd class="key">TAB</kbd></kbd></td><td width="70%">循环切换可见性。</td></tr>
+<tr><td width="30%"><kbd class="kbd"><kbd class="key">DOWN</kbd></kbd> / <kbd class="kbd"><kbd class="key">UP</kbd></kbd></td><td width="70%">下一个/上一个可见标题。</td></tr>
+<tr><td width="30%"><kbd class="kbd"><kbd class="key">RET</kbd></kbd></td><td width="70%">选择此位置。</td></tr>
+<tr><td width="30%"><kbd class="kbd">/</kbd></td><td width="70%">执行稀疏树搜索。</td></tr>
+</tbody>
+</table>
+<p>如果关闭 <code class="code">org-goto-auto-isearch</code>，以下按键也会生效。
+</p>
+<table class="multitable">
+<tbody><tr><td width="30%"><kbd class="kbd">n</kbd> / <kbd class="kbd">p</kbd></td><td width="70%">下一个/上一个可见标题。</td></tr>
+<tr><td width="30%"><kbd class="kbd">f</kbd> / <kbd class="kbd">b</kbd></td><td width="70%">同级下一个/上一个标题。</td></tr>
+<tr><td width="30%"><kbd class="kbd">u</kbd></td><td width="70%">上升一级。</td></tr>
+<tr><td width="30%"><kbd class="kbd">0</kbd> … <kbd class="kbd">9</kbd></td><td width="70%">数字参数。</td></tr>
+<tr><td width="30%"><kbd class="kbd">q</kbd></td><td width="70%">退出。</td></tr>
+</tbody>
+</table>
+<a class="index-entry-id" id="index-org_002dgoto_002dinterface"></a>
+<p>另请参见变量 <code class="code">org-goto-interface</code>。
+</p></dd>
+</dl>
+</div>
+<hr/>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a href="Structure-Editing.html">结构编辑</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a href="Visibility-Cycling.html">可见性循环</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a href="Document-Structure.html">文档结构</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<script defer="True" src="search.js"></script></body>
+</html>

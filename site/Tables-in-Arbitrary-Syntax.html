@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>A.6 任意语法中的表格 (Org 手册)</title>
+<meta content="Tables in Arbitrary Syntax (Org 手册)" name="description"/>
+<meta content="Tables in Arbitrary Syntax (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Hacking.html" rel="up" title="Hacking"/>
+<link href="Dynamic-Blocks.html" rel="next" title="Dynamic Blocks"/>
+<link href="Adding-Export-Backends.html" rel="prev" title="Adding Export Backends"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Tables-in-Arbitrary-Syntax.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="appendixsec-level-extent" id="Tables-in-Arbitrary-Syntax">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Dynamic-Blocks.html" rel="next">动态块</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Adding-Export-Backends.html" rel="prev">添加导出后端</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Hacking.html" rel="up">定制与扩展（Hacking）</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h3 class="appendixsec" id="g_t_4efb_610f_8bed_6cd5_4e2d_7684_8868_683c"><span>A.6 任意语法中的表格<a class="copiable-link" href="#g_t_4efb_610f_8bed_6cd5_4e2d_7684_8868_683c"> ¶</a></span></h3>
+<a class="index-entry-id" id="index-tables_002c-in-other-modes"></a>
+<a class="index-entry-id" id="index-lists_002c-in-other-modes"></a>
+<a class="index-entry-id" id="index-Orgtbl-mode-1"></a>
+<p>由于 Org 在使用 Orgtbl 处理表格方面非常成功，用户经常希望能在其他模式（例如 LaTeX）中使用 Org 的表格功能。如果要以通用方式直接实现这一点，不仅十分困难，还会带来极其复杂的自定义噩梦。此外，这也会使 Org 偏离 Orgtbl 所印证的简洁根基。不过，还有另一种替代方法可以达到同样的目的。
+</p>
+<p>这种方法需要实现一个自定义的 <em class="emph">转换</em> （translate）函数，对原生的 Org <em class="emph">源表格</em> 进行处理，从而生成另一种格式的表格。这种策略能让运行良好的 Orgtbl 保持简洁，并将可能存在的复杂性隔离在转换函数内部。要支持更多外部表格格式，只需添加更多的转换函数即可。同时，为新表格格式开发自定义转换函数的工作，也可以交由最熟悉这些格式的人来完成。
+</p>
+<ul class="mini-toc">
+<li><a accesskey="1" href="Radio-tables.html">广播表格（Radio tables）</a></li>
+<li><a accesskey="2" href="A-LaTeX-example.html">广播表格的 LaTeX 示例</a></li>
+<li><a accesskey="3" href="Translator-functions.html">转换器函数</a></li>
+</ul>
+</div>
+<script defer="True" src="search.js"></script></body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>3.5.9 更新表格 (Org 手册)</title>
+<meta content="Updating the table (Org 手册)" name="description"/>
+<meta content="Updating the table (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="The-Spreadsheet.html" rel="up" title="The Spreadsheet"/>
+<link href="Advanced-features.html" rel="next" title="Advanced features"/>
+<link href="Editing-and-debugging-formulas.html" rel="prev" title="Editing and debugging formulas"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Updating-the-table.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="subsection-level-extent" id="Updating-the-table">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Advanced-features.html" rel="next">高级特性</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Editing-and-debugging-formulas.html" rel="prev">编辑和调试公式</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="The-Spreadsheet.html" rel="up">电子表格</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h4 class="subsection" id="g_t_66f4_65b0_8868_683c"><span>3.5.9 更新表格<a class="copiable-link" href="#g_t_66f4_65b0_8868_683c"> ¶</a></span></h4>
+<a class="index-entry-id" id="index-recomputing-table-fields"></a>
+<a class="index-entry-id" id="index-updating_002c-table"></a>
+<p>表格的重新计算通常不是自动的，而是需要通过命令触发。要使重新计算至少达到半自动，请参见 <a class="ref" href="Advanced-features.html">高级特性</a>。
+</p>
+<p>要重新计算表格中的一行或整个表格，请使用以下命令：
+</p>
+<dl class="table">
+<dt><a class="index-entry-id" id="index-org_002dtable_002drecalculate"></a>
+<a id="index-C_002dc-_002a-2"></a><span><kbd class="kbd">C-c *</kbd> (<code class="code">org-table-recalculate</code>)<a class="copiable-link" href="#index-C_002dc-_002a-2"> ¶</a></span></dt>
+<dd><p>通过先从左到右应用已保存的列公式，再应用当前行中的所有字段/范围公式，来重新计算当前行。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-C_002du-C_002dc-C_002dc"></a>
+<a id="index-C_002du-C_002dc-_002a"></a><span><kbd class="kbd">C-u C-c *</kbd> 或 <kbd class="kbd">C-u C-c C-c</kbd><a class="copiable-link" href="#index-C_002du-C_002dc-_002a"> ¶</a></span></dt>
+<dd><p>逐行重新计算整个表格。第一条水平分隔线之前的任何行都会保持不变，因为假定这些行属于表头。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-C_002du-C_002du-C_002dc-C_002dc"></a>
+<a class="index-entry-id" id="index-org_002dtable_002diterate"></a>
+<a id="index-C_002du-C_002du-C_002dc-_002a"></a><span><kbd class="kbd">C-u C-u C-c *</kbd> 或 <kbd class="kbd">C-u C-u C-c C-c</kbd> (<code class="code">org-table-iterate</code>)<a class="copiable-link" href="#index-C_002du-C_002du-C_002dc-_002a"> ¶</a></span></dt>
+<dd><p>迭代重新计算表格，直到不再发生变化为止。如果某些计算字段使用了在计算顺序中 <em class="emph">较晚</em> 才被计算的其他字段的值，这可能是必要的。
+</p>
+</dd>
+<dt><a id="index-org_002dtable_002drecalculate_002dbuffer_002dtables"></a><span><kbd class="kbd">M-x org-table-recalculate-buffer-tables</kbd><a class="copiable-link" href="#index-org_002dtable_002drecalculate_002dbuffer_002dtables"> ¶</a></span></dt>
+<dd><p>重新计算当前缓冲区中的所有表格。
+</p>
+</dd>
+<dt><a id="index-org_002dtable_002diterate_002dbuffer_002dtables"></a><span><kbd class="kbd">M-x org-table-iterate-buffer-tables</kbd><a class="copiable-link" href="#index-org_002dtable_002diterate_002dbuffer_002dtables"> ¶</a></span></dt>
+<dd><p>迭代计算当前缓冲区中的所有表格，以使表与表之间的依赖关系收敛。
+</p></dd>
+</dl>
+</div>
+<script defer="True" src="search.js"></script></body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>8.2 创建时间戳 (Org 手册)</title>
+<meta content="Creating Timestamps (Org 手册)" name="description"/>
+<meta content="Creating Timestamps (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Dates-and-Times.html" rel="up" title="Dates and Times"/>
+<link href="Deadlines-and-Scheduling.html" rel="next" title="Deadlines and Scheduling"/>
+<link href="Timestamps.html" rel="prev" title="Timestamps"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+kbd.kbd {font-style: oblique}
+kbd.key {font-style: normal}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Creating-Timestamps.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="section-level-extent" id="Creating-Timestamps">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Deadlines-and-Scheduling.html" rel="next">截止时间与计划时间</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Timestamps.html" rel="prev">时间戳</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Dates-and-Times.html" rel="up">日期与时间</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h3 class="section" id="g_t_521b_5efa_65f6_95f4_6233"><span>8.2 创建时间戳<a class="copiable-link" href="#g_t_521b_5efa_65f6_95f4_6233"> ¶</a></span></h3>
+<p>为了让 Org 模式能够识别时间戳，它们必须符合特定的格式。下面列出的所有命令都会生成格式正确的时间戳。
+</p>
+<dl class="table">
+<dt><a class="index-entry-id" id="index-org_002dtime_002dstamp"></a>
+<a class="index-entry-id" id="index-org_002dtimestamp"></a>
+<a id="index-C_002dc-_002e"></a><span><kbd class="kbd">C-c .</kbd> (<code class="code">org-timestamp</code>)<a class="copiable-link" href="#index-C_002dc-_002e"> ¶</a></span></dt>
+<dd><p>提示输入日期并插入相应的时间戳。当光标位置（Point）位于缓冲区中已有的时间戳上时，该命令用于修改此时间戳，而不是插入新的时间戳。连续两次使用此命令时，会插入一个时间范围。
+</p>
+<a class="index-entry-id" id="index-C_002du-C_002dc-_002e"></a>
+<a class="index-entry-id" id="index-org_002dtime_002dstamp_002drounding_002dminutes"></a>
+<p>当带有前缀参数调用时，使用包含日期和时间的替代格式。默认时间可以舍入为 5 分钟的倍数。参见选项 <code class="code">org-time-stamp-rounding-minutes</code>。
+</p>
+<a class="index-entry-id" id="index-C_002du-C_002du-C_002dc-_002e"></a>
+<p>使用两个前缀参数时，直接插入包含当前时间的活动时间戳，不再进行提示。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-C_002du-C_002dc-_0021"></a>
+<a class="index-entry-id" id="index-C_002du-C_002du-C_002dc-_0021"></a>
+<a class="index-entry-id" id="index-org_002dtime_002dstamp_002dinactive"></a>
+<a class="index-entry-id" id="index-org_002dtimestamp_002dinactive"></a>
+<a id="index-C_002dc-_0021"></a><span><kbd class="kbd">C-c !</kbd> (<code class="code">org-timestamp-inactive</code>)<a class="copiable-link" href="#index-C_002dc-_0021"> ¶</a></span></dt>
+<dd><p>与 <kbd class="kbd">C-c .</kbd> 类似，但插入的是不会产生议程条目的非活动时间戳。
+</p>
+</dd>
+<dt><a id="index-C_002dc-C_002dc-13"></a><span><kbd class="kbd">C-c C-c</kbd><a class="copiable-link" href="#index-C_002dc-C_002dc-13"> ¶</a></span></dt>
+<dd><p>规范化时间戳，在缺少或错误时插入或修正星期名称。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002ddate_002dfrom_002dcalendar"></a>
+<a id="index-C_002dc-_003c"></a><span><kbd class="kbd">C-c &lt;</kbd> (<code class="code">org-date-from-calendar</code>)<a class="copiable-link" href="#index-C_002dc-_003c"> ¶</a></span></dt>
+<dd><p>插入与日历中光标位置（Point）所在日期对应的时间戳。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dgoto_002dcalendar"></a>
+<a id="index-C_002dc-_003e"></a><span><kbd class="kbd">C-c &gt;</kbd> (<code class="code">org-goto-calendar</code>)<a class="copiable-link" href="#index-C_002dc-_003e"> ¶</a></span></dt>
+<dd><p>打开对应当前日期的 Emacs 日历。如果当前行中有时间戳，则跳转到其对应的日期。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dopen_002dat_002dpoint-1"></a>
+<a id="index-C_002dc-C_002do-1"></a><span><kbd class="kbd">C-c C-o</kbd> (<code class="code">org-open-at-point</code>)<a class="copiable-link" href="#index-C_002dc-C_002do-1"> ¶</a></span></dt>
+<dd><p>打开光标位置（Point）处的时间戳或时间范围所给定日期的议程（参见 <a class="ref" href="Weekly_002fdaily-agenda.html">每周/每日议程</a>）。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-S_002dRIGHT-7"></a>
+<a class="index-entry-id" id="index-org_002dtimestamp_002ddown_002dday"></a>
+<a class="index-entry-id" id="index-org_002dtimestamp_002dup_002dday"></a>
+<a id="index-S_002dLEFT-7"></a><span><kbd class="kbd">S-<kbd class="key">LEFT</kbd></kbd> (<code class="code">org-timestamp-down-day</code>), <kbd class="kbd">S-<kbd class="key">RIGHT</kbd></kbd> (<code class="code">org-timestamp-up-day</code>)<a class="copiable-link" href="#index-S_002dLEFT-7"> ¶</a></span></dt>
+<dd><p>将光标位置（Point）处的日期增减一天。这些按键绑定会与 shift-selection 及相关模式冲突（参见 <a class="ref" href="Conflicts.html">与 Org 模式冲突的包</a>）。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-S_002dDOWN-4"></a>
+<a id="index-S_002dUP-4"></a><span><kbd class="kbd">S-<kbd class="key">UP</kbd></kbd> (<code class="code">org-timestamp-up</code>), <kbd class="kbd">S-<kbd class="key">DOWN</kbd></kbd> (<code class="code">org-timestamp-down</code>)<a class="copiable-link" href="#index-S_002dUP-4"> ¶</a></span></dt>
+<dd><p>在时间戳的开头或外围括号处，更改其类型。在时间戳内部，更改光标位置（Point）下的项目。光标位置（Point）可以位于年、月、日、时或分上。当时间戳包含像 ‘<samp class="samp">15:30-16:30</samp>’ 这样的时间范围时，修改第一个时间也会同时平移第二个时间，从而在保持时长不变的情况下移动整个时间块。若要更改时长，请修改第二个时间。请注意，如果光标位置（Point）在标题中且不在时间戳上，这些相同的按键会修改条目的优先级（参见 <a class="ref" href="Priorities.html">优先级</a>）。这些按键绑定也会与 shift-selection 及相关模式冲突（参见 <a class="ref" href="Conflicts.html">与 Org 模式冲突的包</a>）。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002devaluate_002dtime_002drange"></a>
+<a class="index-entry-id" id="index-evaluate-time-range"></a>
+<a id="index-C_002dc-C_002dy"></a><span><kbd class="kbd">C-c C-y</kbd> (<code class="code">org-evaluate-time-range</code>)<a class="copiable-link" href="#index-C_002dc-C_002dy"> ¶</a></span></dt>
+<dd><p>通过计算开始时间与结束时间的差值来求值时间范围。带有前缀参数时，将结果插入到时间范围之后（在表格中：插入到下一列）。
+</p></dd>
+</dl>
+<ul class="mini-toc">
+<li><a accesskey="1" href="The-date_002ftime-prompt.html">日期/时间提示</a></li>
+<li><a accesskey="2" href="Custom-time-format.html">自定义时间格式</a></li>
+</ul>
+</div>
+<hr/>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a href="Deadlines-and-Scheduling.html">截止时间与计划时间</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a href="Timestamps.html">时间戳</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a href="Dates-and-Times.html">日期与时间</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<script defer="True" src="search.js"></script></body>
+</html>

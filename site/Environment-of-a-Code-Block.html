@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>16.4 代码块的环境 (Org 手册)</title>
+<meta content="Environment of a Code Block (Org 手册)" name="description"/>
+<meta content="Environment of a Code Block (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Working-with-Source-Code.html" rel="up" title="Working with Source Code"/>
+<link href="Evaluating-Code-Blocks.html" rel="next" title="Evaluating Code Blocks"/>
+<link href="Using-Header-Arguments.html" rel="prev" title="Using Header Arguments"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+kbd.key {font-style: normal}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Environment-of-a-Code-Block.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="section-level-extent" id="Environment-of-a-Code-Block">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Evaluating-Code-Blocks.html" rel="next">对代码块求值</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Using-Header-Arguments.html" rel="prev">使用头参数</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Working-with-Source-Code.html" rel="up">处理源代码</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h3 class="section" id="g_t_4ee3_7801_5757_7684_73af_5883"><span>16.4 代码块的环境<a class="copiable-link" href="#g_t_4ee3_7801_5757_7684_73af_5883"> ¶</a></span></h3>
+<a class="anchor" id="Passing-arguments"></a><h4 class="subheading" id="g_t_4f20_9012_53c2_6570"><span>传递参数<a class="copiable-link" href="#g_t_4f20_9012_53c2_6570"> ¶</a></span></h4>
+<a class="index-entry-id" id="index-passing-arguments-to-code-blocks"></a>
+<a class="index-entry-id" id="index-arguments_002c-in-code-blocks"></a>
+<a class="index-entry-id" id="index-var_002c-header-argument"></a>
+<p>使用 ‘<samp class="samp">var</samp>’ 向代码块传递参数。代码块中变量的具体细节因源语言而异，相关内容将在各语言的专门文档中介绍。不过，‘<samp class="samp">var</samp>’ 的语法对所有语言都是相同的。这包括声明变量和赋予默认值。
+</p>
+<p>使用 ‘<samp class="samp">var</samp>’ 头参数向代码块传递参数的语法如下：
+</p>
+<div class="example">
+<pre class="example-preformatted">:var NAME=ASSIGN
+</pre></div>
+<p><var class="var">NAME</var> 是在代码块主体中绑定的变量名称。<var class="var">ASSIGN</var> 是一个字面值（例如字符串、数字）、对表格、列表、原样示例（literal example）、另一个代码块（带参数或不带参数）的引用，或者是某个代码块的求值结果。<var class="var">ASSIGN</var> 可以指定一个文件名，用于引用不同文件中的元素，并使用 ‘<samp class="samp">:</samp>’ 分隔文件名和引用名。
+</p>
+<div class="example">
+<pre class="example-preformatted">:var NAME=FILE:REFERENCE
+</pre></div>
+<p>当 ‘<samp class="samp">FILE</samp>’ 不存在时，Org 会在当前文件中按原样引用名称进行搜索。这样，‘<samp class="samp">:var table=tbl:example</samp>’ 就会在当前缓冲区内进行搜索。
+</p>
+<p>以下是通过引用传递值的示例：
+</p>
+<dl class="table">
+<dt>表格</dt>
+<dd><p>使用 ‘<samp class="samp">NAME</samp>’ 关键字命名的表格。
+</p>
+<div class="example">
+<pre class="example-preformatted">#+NAME: example-table
+| 1 |
+| 2 |
+| 3 |
+| 4 |
+
+#+NAME: table-length
+#+BEGIN_SRC emacs-lisp :var table=example-table
+  (length table)
+#+END_SRC
+
+#+RESULTS: table-length
+: 4
+</pre></div>
+<p>传递表格时，你可以对表格中包含列标签或行标签的行或列进行特殊处理。
+</p>
+<a class="index-entry-id" id="index-colnames_002c-header-argument"></a>
+<p>‘<samp class="samp">colnames</samp>’ 头参数接受 ‘<samp class="samp">yes</samp>’、‘<samp class="samp">no</samp>’ 或 ‘<samp class="samp">nil</samp>’ 值。默认值为 ‘<samp class="samp">nil</samp>’：如果输入表格包含列名——即第二行是一条水平分隔线——那么 Org 会先移除列名，处理表格，再放回列名，然后将表格写入结果块。当设为 ‘<samp class="samp">yes</samp>’ 时，即使初始表格不包含任何水平分隔线，Org 也会对第一行非水平分隔线的内容执行同样操作。当设为 ‘<samp class="samp">no</samp>’ 时，Org 完全不对列名进行预处理。
+</p>
+<div class="example">
+<pre class="example-preformatted">#+NAME: less-cols
+| a |
+|---|
+| b |
+| c |
+
+#+BEGIN_SRC python :var tab=less-cols :colnames nil
+return [[val + '*' for val in row] for row in tab]
+#+END_SRC
+
+#+RESULTS:
+| a  |
+|----|
+| b* |
+| c* |
+</pre></div>
+<a class="index-entry-id" id="index-rownames_002c-header-argument"></a>
+<p>类似地，‘<samp class="samp">rownames</samp>’ 头参数可以取两个值：‘<samp class="samp">yes</samp>’ 或 ‘<samp class="samp">no</samp>’。当设为 ‘<samp class="samp">yes</samp>’ 时，Org 会移除第一列，处理表格，再放回第一列，然后将表格写入结果块。默认值为 ‘<samp class="samp">no</samp>’，表示 Org 不对第一列进行预处理。请注意，由于在 Emacs 中处理表格十分方便，Emacs Lisp 代码块会忽略 ‘<samp class="samp">rownames</samp>’ 头参数。
+</p>
+<div class="example">
+<pre class="example-preformatted">#+NAME: with-rownames
+| one | 1 | 2 | 3 | 4 |  5 |
+| two | 6 | 7 | 8 | 9 | 10 |
+
+#+BEGIN_SRC python :var tab=with-rownames :rownames yes
+return [[val + 10 for val in row] for row in tab]
+#+END_SRC
+
+#+RESULTS:
+| one | 11 | 12 | 13 | 14 | 15 |
+| two | 16 | 17 | 18 | 19 | 20 |
+</pre></div>
+</dd>
+</dl>
+<p>要引用另一个文件中的表格，请用冒号连接文件名和表格名，例如：‘<samp class="samp">:var table=other-file.org:example-table</samp>’。
+</p>
+<dl class="table">
+<dt>列表</dt>
+<dd><p>一个简单的命名列表。
+</p>
+<div class="example">
+<pre class="example-preformatted">#+NAME: example-list
+- simple
+  - not
+  - nested
+- list
+
+#+BEGIN_SRC emacs-lisp :var x=example-list
+  (print x)
+#+END_SRC
+
+#+RESULTS:
+| simple | list |
+</pre></div>
+<p>请注意，只有顶层列表项会被传递过去。嵌套列表项会被忽略。
+</p>
+</dd>
+<dt>不带参数的代码块</dt>
+<dd><p>如上例中通过 ‘<samp class="samp">NAME</samp>’ 关键字指定的代码块名称，后面可选择加上圆括号。
+</p>
+<div class="example">
+<pre class="example-preformatted">#+BEGIN_SRC emacs-lisp :var length=table-length()
+  (* 2 length)
+#+END_SRC
+
+#+RESULTS:
+: 8
+</pre></div>
+</dd>
+<dt>带参数的代码块</dt>
+<dd><p>通过 ‘<samp class="samp">NAME</samp>’ 关键字指定的代码块名称，后跟圆括号以及在圆括号内传递的可选参数。该代码块会在光标位置（Point）位于其所在处时被求值。
+</p>
+<div class="example">
+<pre class="example-preformatted">#+NAME: double
+#+BEGIN_SRC emacs-lisp :var input=8
+  (* 2 input)
+#+END_SRC
+
+#+RESULTS: double
+: 16
+
+#+NAME: squared
+#+BEGIN_SRC emacs-lisp :var input=double(input=1)
+  (* input input)
+#+END_SRC
+
+#+RESULTS: squared
+: 4
+</pre></div>
+</dd>
+<dt>原样示例或代码块内容</dt>
+<dd><p>使用 ‘<samp class="samp">NAME</samp>’ 关键字命名的代码块或原样示例块，后面跟方括号（对于示例块可选）。
+</p>
+<div class="example">
+<pre class="example-preformatted">#+NAME: literal-example
+#+BEGIN_EXAMPLE
+  A literal example
+  on two lines
+#+END_EXAMPLE
+
+#+NAME: read-literal-example
+#+BEGIN_SRC emacs-lisp :var x=literal-example[]
+  (concatenate #'string x " for you.")
+#+END_SRC
+
+#+RESULTS: read-literal-example
+: A literal example
+: on two lines for you.
+</pre></div>
+</dd>
+</dl>
+<p>对变量值进行索引可以引用变量的某一部分。索引从 0 开始，负值表示从末尾反向计数。如果索引之间用逗号分隔，则随后的每一段都作为下一个维度进行索引。请注意，这种索引发生在应用其他与表格相关的头参数（如 ‘<samp class="samp">hlines</samp>’、‘<samp class="samp">colnames</samp>’ 和 ‘<samp class="samp">rownames</samp>’）<em class="emph">之前</em>。以下示例将表格 ‘<samp class="samp">example-table</samp>’ 第一行的最后一个单元格赋值给变量 ‘<samp class="samp">data</samp>’：
+</p>
+<div class="example">
+<pre class="example-preformatted">#+NAME: example-table
+| 1 | a |
+| 2 | b |
+| 3 | c |
+| 4 | d |
+
+#+BEGIN_SRC emacs-lisp :var data=example-table[0,-1]
+  data
+#+END_SRC
+
+#+RESULTS:
+: a
+</pre></div>
+<p>用冒号分隔的两个整数表示引用一段范围内的变量值。在这种情况下，会引用包含两端在内的整个闭区间。例如，以下示例将 ‘<samp class="samp">example-table</samp>’ 中间的三行赋值给 ‘<samp class="samp">data</samp>’。
+</p>
+<div class="example">
+<pre class="example-preformatted">#+NAME: example-table
+| 1 | a |
+| 2 | b |
+| 3 | c |
+| 4 | d |
+| 5 | 3 |
+
+#+BEGIN_SRC emacs-lisp :var data=example-table[1:3]
+  data
+#+END_SRC
+
+#+RESULTS:
+| 2 | b |
+| 3 | c |
+| 4 | d |
+</pre></div>
+<p>要选取整个范围，请使用空索引或单个字符 ‘<samp class="samp">*</samp>’。‘<samp class="samp">0:-1</samp>’ 也有同样的效果。下面的示例展示了如何只引用第一列。
+</p>
+<div class="example">
+<pre class="example-preformatted">#+NAME: example-table
+| 1 | a |
+| 2 | b |
+| 3 | c |
+| 4 | d |
+
+#+BEGIN_SRC emacs-lisp :var data=example-table[,0]
+  data
+#+END_SRC
+
+#+RESULTS:
+| 1 | 2 | 3 | 4 |
+</pre></div>
+<p>索引引用可用于表格和代码块。索引引用可以处理任意数量的维度。逗号用于分隔多个维度，如下所示。
+</p>
+<div class="example">
+<pre class="example-preformatted">#+NAME: 3D
+#+BEGIN_SRC emacs-lisp
+  '(((1  2  3)  (4  5  6)  (7  8  9))
+    ((10 11 12) (13 14 15) (16 17 18))
+    ((19 20 21) (22 23 24) (25 26 27)))
+#+END_SRC
+
+#+BEGIN_SRC emacs-lisp :var data=3D[1,,1]
+  data
+#+END_SRC
+
+#+RESULTS:
+| 11 | 14 | 17 |
+</pre></div>
+<p>请注意，在进行变量索引之前，行名和列名并不会被移除。即使 ‘<samp class="samp">colnames</samp>’ 或 ‘<samp class="samp">rownames</samp>’ 头参数会移除它们，你仍需要将其考虑在内。
+</p>
+<p>Emacs Lisp 代码也可以用来设置变量的值。为了将普通值与 Lisp 代码区分开来，Org 会将任何以 ‘<samp class="samp">(</samp>’、‘<samp class="samp">[</samp>’、‘<samp class="samp">'</samp>’ 或 ‘<samp class="samp">`</samp>’ 开头的值解释为 Emacs Lisp 代码。随后将该代码的求值结果赋给该变量。以下示例展示了如何使用头参数可靠地查询 Org 模式缓冲区的文件名并将其传递给代码块。这里需要可靠性，因为一旦代码块中的代码开始执行，文件名就可能会发生变化。
+</p>
+<div class="example">
+<pre class="example-preformatted">#+BEGIN_SRC sh :var filename=(buffer-file-name) :exports both
+  wc -w $filename
+#+END_SRC
+</pre></div>
+<p>请注意，从表格和列表中读取的值不会被误当作 Emacs Lisp 代码来求值，如下例所示。
+</p>
+<div class="example">
+<pre class="example-preformatted">#+NAME: table
+| (a b c) |
+
+#+HEADER: :var data=table[0,0]
+#+BEGIN_SRC perl
+  $data
+#+END_SRC
+
+#+RESULTS:
+: (a b c)
+</pre></div>
+<a class="anchor" id="Using-sessions"></a><h4 class="subheading" id="g_t_4f7f_7528_4f1a_8bdd"><span>使用会话<a class="copiable-link" href="#g_t_4f7f_7528_4f1a_8bdd"> ¶</a></span></h4>
+<a class="index-entry-id" id="index-using-sessions-in-code-blocks"></a>
+<a class="index-entry-id" id="index-session_002c-header-argument"></a>
+<p>两个代码块可以共享同一个环境。‘<samp class="samp">session</samp>’ 头参数用于在同一个会话下运行多个代码块。Org 会在同一个解释器进程中运行具有相同会话名称的代码块。
+</p>
+<dl class="table">
+<dt>‘<samp class="samp">none</samp>’</dt>
+<dd><p>默认值。每个代码块都会获得一个新的解释器进程来执行。一旦代码块求值完成，该进程就会终止。
+</p>
+</dd>
+<dt><var class="var">STRING</var></dt>
+<dd><p>除 ‘<samp class="samp">none</samp>’ 之外的任何字符串都会将该字符串变成该会话的名称。例如，‘<samp class="samp">:session STRING</samp>’ 会将其命名为 ‘<samp class="samp">STRING</samp>’。如果 ‘<samp class="samp">session</samp>’ 没有值，那么会话名称将由源语言标识符派生。随后具有相同源代码语言的代码块会使用同一个会话。根据语言的不同，状态变量、来自其他代码块的代码以及整个解释器环境都可以被共享。当后续代码块更改会话名称时，部分解释型语言支持并发会话。
+</p></dd>
+</dl>
+<p>只有提供交互式求值的语言才支持会话。并非所有语言都提供这种支持，例如 C 和 ditaa。即使是支持交互式求值的语言（如 Python 和 Haskell），也会对能够以交互方式运行的语言结构施加限制。Org 会对在会话中运行的这些代码块继承这些限制。
+</p>
+<a class="anchor" id="Choosing-a-working-directory"></a><h4 class="subheading" id="g_t_9009_62e9_5de5_4f5c_76ee_5f55"><span>选择工作目录<a class="copiable-link" href="#g_t_9009_62e9_5de5_4f5c_76ee_5f55"> ¶</a></span></h4>
+<a class="index-entry-id" id="index-working-directory_002c-in-a-code-block"></a>
+<a class="index-entry-id" id="index-dir_002c-header-argument"></a>
+<a class="index-entry-id" id="index-mkdirp_002c-header-argument"></a>
+<p>‘<samp class="samp">dir</samp>’ 头参数指定代码块执行期间的默认目录。如果未指定，则使用与当前缓冲区关联的目录。换句话说，提供 ‘<samp class="samp">:dir DIRECTORY</samp>’ 的临时效果与使用 <kbd class="kbd">M-x cd <kbd class="key">RET</kbd> DIRECTORY</kbd> 更改当前目录而不设置 ‘<samp class="samp">dir</samp>’ 相同。在底层，‘<samp class="samp">dir</samp>’ 只是设置了 Emacs 变量 <code class="code">default-directory</code> 的值。将 ‘<samp class="samp">mkdirp</samp>’ 头参数设为非 <code class="code">nil</code> 值会在必要时创建该目录。
+</p>
+<p>将 ‘<samp class="samp">dir</samp>’ 设为符号 <code class="code">attach</code> 或字符串 <code class="code">"'attach"</code> 会将 ‘<samp class="samp">dir</samp>’ 设为 <code class="code">(org-attach-dir)</code> 返回的目录，设置 ‘<samp class="samp">:mkdirp yes</samp>’，并且（就像使用 ‘<samp class="samp">:results file</samp>’ 时那样）对于位于节点附件目录下的任何文件路径，会使用 ‘<samp class="samp">attachment:</samp>’ 链接而非通常的 ‘<samp class="samp">file:</samp>’ 链接来插入。位于附件目录之外的任何返回路径将照常使用 ‘<samp class="samp">file:</samp>’ 链接。
+</p>
+<p>例如，要将绘图文件保存在主目录的 ‘<samp class="samp">Work/</samp>’ 文件夹中——请注意波浪号会被展开：
+</p>
+<div class="example">
+<pre class="example-preformatted">#+BEGIN_SRC R :file myplot.png :dir ~/Work
+  matplot(matrix(rnorm(100), 10), type="l")
+#+END_SRC
+</pre></div>
+<p>要在远程计算机上求值代码块，请使用 Tramp 语法提供远程目录名称。例如：
+</p>
+<div class="example">
+<pre class="example-preformatted">#+BEGIN_SRC R :file plot.png :dir /scp:dand@yakuba.princeton.edu:
+  plot(1:10, main=system("hostname", intern=TRUE))
+#+END_SRC
+</pre></div>
+<p>Org 首先像往常一样捕获文本结果以插入到 Org 文件中。然后，得益于 Emacs Tramp，Org 还会插入一个指向该远程文件的链接。Org 根据 ‘<samp class="samp">dir</samp>’ 和 <code class="code">default-directory</code> 构造指向文件名的远程路径，如下所示：
+</p>
+<div class="example">
+<pre class="example-preformatted">[[file:/scp:dand@yakuba.princeton.edu:/home/dand/plot.png][plot.png]]
+</pre></div>
+<p>当 ‘<samp class="samp">dir</samp>’ 与 ‘<samp class="samp">session</samp>’ 一起使用时，Org 会为新会话设置起始目录。但 Org 不会更改已经存在的会话的目录。
+</p>
+<p>请勿将 ‘<samp class="samp">dir</samp>’ 与 ‘<samp class="samp">:exports results</samp>’ 或 ‘<samp class="samp">:exports both</samp>’ 一起使用，以免 Org 插入指向远程文件的错误链接。这是因为 Org 为了避免某些底层的可移植性问题，不会展开 <code class="code">default directory</code>。
+</p>
+<a class="anchor" id="Inserting-headers-and-footers"></a><h4 class="subheading" id="g_t_63d2_5165_5934_90e8_548c_5c3e_90e8"><span>插入头部和尾部<a class="copiable-link" href="#g_t_63d2_5165_5934_90e8_548c_5c3e_90e8"> ¶</a></span></h4>
+<a class="index-entry-id" id="index-headers_002c-in-code-blocks"></a>
+<a class="index-entry-id" id="index-footers_002c-in-code-blocks"></a>
+<a class="index-entry-id" id="index-prologue_002c-header-argument"></a>
+<p>‘<samp class="samp">prologue</samp>’ 头参数用于在执行时将内容附加到代码块的顶部，例如重置指令。例如，你可以在 Gnuplot 代码块中使用 ‘<samp class="samp">:prologue "reset"</samp>’，或者为每个此类代码块设置：
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted">(add-to-list 'org-babel-default-header-args:gnuplot
+             '((:prologue . "reset")))
+
+</pre></div>
+<a class="index-entry-id" id="index-epilogue_002c-header-argument"></a>
+<p>同样，‘<samp class="samp">epilogue</samp>’ 头参数的值用于在执行时附加到代码块的末尾。
+</p>
+</div>
+<hr/>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a href="Evaluating-Code-Blocks.html">对代码块求值</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a href="Using-Header-Arguments.html">使用头参数</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a href="Working-with-Source-Code.html">处理源代码</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<script defer="True" src="search.js"></script></body>
+</html>

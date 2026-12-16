@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>17.14.2 与 Org 模式冲突的包 (Org 手册)</title>
+<meta content="Conflicts (Org 手册)" name="description"/>
+<meta content="Conflicts (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Interaction.html" rel="up" title="Interaction"/>
+<link href="Cooperation.html" rel="prev" title="Cooperation"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+kbd.key {font-style: normal}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Conflicts.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="subsection-level-extent" id="Conflicts">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Cooperation.html" rel="prev">与 Org 协作的包</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Interaction.html" rel="up">与其他包的交互</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h4 class="subsection" id="g_t_4e0e-Org-_6a21_5f0f_51b2_7a81_7684_5305"><span>17.14.2 与 Org 模式冲突的包<a class="copiable-link" href="#g_t_4e0e-Org-_6a21_5f0f_51b2_7a81_7684_5305"> ¶</a></span></h4>
+<a class="index-entry-id" id="index-shift_002dselection"></a>
+<a class="index-entry-id" id="index-org_002dsupport_002dshift_002dselect-2"></a>
+<p>在 Emacs 中，shift-selection（Shift 选择）将光标移动与 Shift 键结合起来以扩大选区（Region）。Emacs 默认启用该模式。这与 Org 使用 <kbd class="kbd">S-&lt;cursor&gt;</kbd> 命令来更改时间戳、TODO 关键字、优先级以及列表项项目符号类型等操作相冲突。由于 <kbd class="kbd">S-&lt;cursor&gt;</kbd> 命令在特定上下文之外不会执行任何操作，Org 提供了变量 <code class="code">org-support-shift-select</code> 供自定义。Org 模式通过以下方式兼容 shift-selection：（i）在特殊命令生效的特定上下文之外使其可用；（ii）即使光标移动跨越了特定上下文，也会继续扩展当前已激活的选区。
+</p>
+<dl class="table">
+<dt><a class="index-entry-id" id="index-org_002dreplace_002ddisputed_002dkeys"></a>
+<a id="index-cua_002eel"></a><span>‘<samp class="samp">cua.el</samp>’ （Kim F. Storm 编写）<a class="copiable-link" href="#index-cua_002eel"> ¶</a></span></dt>
+<dd><p>Org 的快捷键绑定与 CUA 模式使用的 <kbd class="kbd">S-&lt;cursor&gt;</kbd> 按键冲突。若要让 Org 将这些绑定让位给 CUA 模式，请配置变量 <code class="code">org-replace-disputed-keys</code>。设置该变量后，Org 会在 Org 文件以及议程缓冲区中移动以下快捷键绑定——但在日期选择期间除外。
+</p>
+<table class="multitable">
+<tbody><tr><td width="40%"><kbd class="kbd">S-<kbd class="key">UP</kbd></kbd>      ⇒  <kbd class="kbd">M-p</kbd></td><td width="40%"><kbd class="kbd">S-<kbd class="key">DOWN</kbd></kbd>     ⇒  <kbd class="kbd">M-n</kbd></td></tr>
+<tr><td width="40%"><kbd class="kbd">S-<kbd class="key">LEFT</kbd></kbd>    ⇒  <kbd class="kbd">M--</kbd></td><td width="40%"><kbd class="kbd">S-<kbd class="key">RIGHT</kbd></kbd>    ⇒  <kbd class="kbd">M-+</kbd></td></tr>
+<tr><td width="40%"><kbd class="kbd">C-S-<kbd class="key">LEFT</kbd></kbd>  ⇒  <kbd class="kbd">M-S--</kbd></td><td width="40%"><kbd class="kbd">C-S-<kbd class="key">RIGHT</kbd></kbd>  ⇒  <kbd class="kbd">M-S-+</kbd></td></tr>
+</tbody>
+</table>
+<a class="index-entry-id" id="index-org_002ddisputed_002dkeys"></a>
+<p>没错，这些替代按键确实更难记住。如果你想使用其他替代按键，请查看变量 <code class="code">org-disputed-keys</code>。
+</p>
+</dd>
+<dt><a id="index-ecomplete_002eel"></a><span>‘<samp class="samp">ecomplete.el</samp>’ （Lars Magne Ingebrigtsen 编写）<a class="copiable-link" href="#index-ecomplete_002eel"> ¶</a></span></dt>
+<dd><p>Ecomplete 在消息缓冲区（message buffer）的地址头行中提供“即时（electric）”地址补全功能。遗憾的是，Orgtbl 模式会切断 Ecomplete 的“电源”：在消息缓冲区中启用 Orgtbl 模式时，在地址头行中输入文本不会触发任何补全。如果想使用 ecomplete，就 <em class="emph">不应</em> 遵循“在消息缓冲区中自动开启 Orgtbl 模式”的建议（参见 <a class="ref" href="Orgtbl-Mode.html">Orgtbl 次模式</a>），而应在填写完消息头之后，在消息正文中需要时手动开启 Orgtbl 模式。
+</p>
+</dd>
+<dt><a id="index-filladapt_002eel"></a><span>‘<samp class="samp">filladapt.el</samp>’ （Kyle Jones 编写）<a class="copiable-link" href="#index-filladapt_002eel"> ¶</a></span></dt>
+<dd><p>Org 模式在填充段落、列表项和其他元素时会尽量做到准确无误。许多用户报告同时使用 ‘<samp class="samp">filladapt.el</samp>’ 和 Org 模式时会出现问题，因此稳妥的做法是按如下方式禁用 filladapt：
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted">(add-hook 'org-mode-hook 'turn-off-filladapt-mode)
+</pre></div>
+</dd>
+<dt><a class="index-entry-id" id="index-C_002dc-_002f-1"></a>
+<a id="index-viper_002eel"></a><span>‘<samp class="samp">viper.el</samp>’ （Michael Kifer 编写）<a class="copiable-link" href="#index-viper_002eel"> ¶</a></span></dt>
+<dd>
+<p>Viper 使用了 <kbd class="kbd">C-c /</kbd>，从而导致该按键无法访问对应的 Org 模式命令 <code class="code">org-sparse-tree</code>。你需要为该命令另找一个按键，或者使用以下配置在 <code class="code">viper-vi-global-user-map</code> 中覆盖该按键：
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted">(define-key viper-vi-global-user-map "C-c /" 'org-sparse-tree)
+</pre></div>
+</dd>
+<dt><a id="index-windmove_002eel"></a><span>‘<samp class="samp">windmove.el</samp>’ （Hovav Shacham 编写）<a class="copiable-link" href="#index-windmove_002eel"> ¶</a></span></dt>
+<dd>
+<p>该包同样使用了 <kbd class="kbd">S-&lt;cursor&gt;</kbd> 按键，因此上文关于 CUA 模式的段落中所写的一切也同样适用于此。如果你想在 Org 模式对 <kbd class="kbd">S-&lt;cursor&gt;</kbd> 没有特殊功能的位置启用 windmove 功能，请将以下内容添加到你的配置中：
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted">;; Make windmove work in Org mode:
+(add-hook 'org-shiftup-final-hook 'windmove-up)
+(add-hook 'org-shiftleft-final-hook 'windmove-left)
+(add-hook 'org-shiftdown-final-hook 'windmove-down)
+(add-hook 'org-shiftright-final-hook 'windmove-right)
+</pre></div>
+</dd>
+<dt><a id="index-yasnippet_002eel"></a><span>‘<samp class="samp">yasnippet.el</samp>’<a class="copiable-link" href="#index-yasnippet_002eel"> ¶</a></span></dt>
+<dd><p>Org 模式绑定 <kbd class="kbd"><kbd class="key">TAB</kbd></kbd> 键的方式（绑定到 <code class="code">[tab]</code> 而非 <code class="code">"\t"</code>）会覆盖 YASnippet 对该按键的访问。以下代码可解决此问题：
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted">(add-hook 'org-mode-hook
+          (lambda ()
+            (setq-local yas/trigger-key [tab])
+            (define-key yas/keymap [tab] 'yas/next-field-or-maybe-expand)))
+</pre></div>
+<p>最新版本的 YASnippet 与 Org 模式配合得不太好。如果上述代码未能解决冲突，请先定义以下函数：
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted">(defun yas/org-very-safe-expand ()
+  (let ((yas/fallback-behavior 'return-nil)) (yas/expand)))
+</pre></div>
+<p>然后，告诉 Org 模式使用该函数：
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted">(add-hook 'org-mode-hook
+          (lambda ()
+            (make-variable-buffer-local 'yas/trigger-key)
+            (setq yas/trigger-key [tab])
+            (add-to-list 'org-tab-first-hook 'yas/org-very-safe-expand)
+            (define-key yas/keymap [tab] 'yas/next-field)))
+</pre></div>
+</dd>
+</dl>
+</div>
+<hr/>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a href="Cooperation.html">与 Org 协作的包</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a href="Interaction.html">与其他包的交互</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<script defer="True" src="search.js"></script></body>
+</html>

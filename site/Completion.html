@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>17.1 补全 (Org 手册)</title>
+<meta content="Completion (Org 手册)" name="description"/>
+<meta content="Completion (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Miscellaneous.html" rel="up" title="Miscellaneous"/>
+<link href="Structure-Templates.html" rel="next" title="Structure Templates"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+kbd.kbd {font-style: oblique}
+kbd.key {font-style: normal}
+span:hover a.copiable-link {visibility: visible}
+ul.mark-bullet {list-style-type: disc}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Completion.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="section-level-extent" id="Completion">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Structure-Templates.html" rel="next">结构模板</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Miscellaneous.html" rel="up">杂项</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h3 class="section" id="g_t_8865_5168"><span>17.1 补全<a class="copiable-link" href="#g_t_8865_5168"> ¶</a></span></h3>
+<a class="index-entry-id" id="index-completion_002c-of-TeX-symbols"></a>
+<a class="index-entry-id" id="index-completion_002c-of-TODO-keywords-1"></a>
+<a class="index-entry-id" id="index-completion_002c-of-dictionary-words"></a>
+<a class="index-entry-id" id="index-completion_002c-of-option-keywords-1"></a>
+<a class="index-entry-id" id="index-completion_002c-of-tags-1"></a>
+<a class="index-entry-id" id="index-completion_002c-of-property-keys"></a>
+<a class="index-entry-id" id="index-completion_002c-of-link-abbreviations"></a>
+<a class="index-entry-id" id="index-TeX-symbol-completion"></a>
+<a class="index-entry-id" id="index-TODO-keywords-completion"></a>
+<a class="index-entry-id" id="index-dictionary-word-completion"></a>
+<a class="index-entry-id" id="index-option-keyword-completion"></a>
+<a class="index-entry-id" id="index-tag-completion"></a>
+<a class="index-entry-id" id="index-link-abbreviations_002c-completion-of"></a>
+<p>Org 支持缓冲区内补全。与适用于快速命令交互的迷你缓冲区补全不同，Org 的缓冲区内补全更适合在 Org 文档中创作内容。输入一个或多个字母并按下热键即可原地补全文本。根据上下文和按键的不同，Org 会提供不同类型的补全，整个过程不涉及迷你缓冲区。此类特定于模式的热键已成为 Emacs 不可或缺的一部分，Org 也提供了多个快捷键。
+</p>
+<dl class="table">
+<dt><a id="index-M_002dTAB-4"></a><span><kbd class="kbd">M-<kbd class="key">TAB</kbd></kbd><a class="copiable-link" href="#index-M_002dTAB-4"> ¶</a></span></dt>
+<dd>
+<p>补全光标位置（Point）处的单词。
+</p>
+<ul class="itemize mark-bullet">
+<li>在空标题的开头，补全 TODO 关键字。
+
+</li><li>在 ‘<samp class="samp">\</samp>’ 之后，补全导出器支持的 TeX 符号。
+
+</li><li>在标题中的 ‘<samp class="samp">:</samp>’ 之后，补全标签。Org 会根据 ‘<samp class="samp">TAGS</samp>’ 缓冲区内选项（参见 <a class="ref" href="Setting-Tags.html">设置标签</a>）、变量 <code class="code">org-tag-alist</code> 或当前缓冲区中使用的所有标签来推导标签列表。
+
+</li><li>在非标题处的 ‘<samp class="samp">:</samp>’ 之后，补全属性键名。键名列表会根据当前缓冲区中使用的所有键名动态构建。
+
+</li><li>在 ‘<samp class="samp">[[</samp>’ 之后，补全链接缩写（参见 <a class="ref" href="Link-Abbreviations.html">链接缩写</a>）。
+
+</li><li>在 ‘<samp class="samp">[[*</samp>’ 之后，补全当前缓冲区中的标题，以便在诸如 ‘<samp class="samp">[[*find this headline]]</samp>’ 的搜索链接中使用。
+
+</li><li>在 ‘<samp class="samp">#+</samp>’ 之后，补全诸如 ‘<samp class="samp">TYP_TODO</samp>’ 或文件专属 ‘<samp class="samp">OPTIONS</samp>’ 等特殊关键字。在选项关键字补全后，再次按 <kbd class="kbd">M-<kbd class="key">TAB</kbd></kbd> 会插入该关键字的示例设置。
+
+</li><li>在 ‘<samp class="samp">STARTUP</samp>’ 关键字之后，补全启动选项。
+
+</li><li>当光标位置（Point）在其他任何位置时，使用 Ispell 补全词典单词。
+</li></ul>
+</dd>
+</dl>
+</div>
+<script defer="True" src="search.js"></script></body>
+</html>

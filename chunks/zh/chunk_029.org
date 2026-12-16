@@ -1,0 +1,236 @@
+** Beamer 导出
+:PROPERTIES:
+:DESCRIPTION: 制作演示文稿和幻灯片。
+:ALT_TITLE: Beamer Export
+:END:
+#+cindex: Beamer export
+
+Org 使用 Beamer 导出功能，将 Org 文件的树形结构转换为高质量的交互式演示幻灯片。Beamer 是一个用于在 PDF、HTML 和其他常见展示格式中创建演示文稿的 LaTeX 文档类。
+
+在阅读本章其余内容之前，我们强烈建议先熟悉 Beamer 相关术语。参见 <https://en.wikipedia.org/wiki/Beamer_(LaTeX)> 及其中的参考文献。
+
+*** Beamer 导出命令
+:PROPERTIES:
+:DESCRIPTION: 用于创建 Beamer 文档。
+:ALT_TITLE: Beamer export commands
+:END:
+
+- {{{kbd(C-c C-e l b)}}} (~org-beamer-export-to-latex~) ::
+  #+kindex: C-c C-e l b
+  #+findex: org-beamer-export-to-latex
+
+  导出为扩展名为 =.tex= 的 LaTeX 文件。对于 =myfile.org=，Org 会导出为 =myfile.tex=，并在不提示的情况下直接覆盖已有文件。
+
+- {{{kbd(C-c C-e l B)}}} (~org-beamer-export-as-latex~) ::
+  #+kindex: C-c C-e l B
+  #+findex: org-beamer-export-as-latex
+
+  导出到临时缓冲区。不会创建文件。
+
+- {{{kbd(C-c C-e l P)}}} (~org-beamer-export-to-pdf~) ::
+  #+kindex: C-c C-e l P
+  #+findex: org-beamer-export-to-pdf
+
+  导出为 LaTeX 文件，然后将其转换为 PDF 格式。
+
+- {{{kbd(C-c C-e l O)}}} ::
+  #+kindex: C-c C-e l O
+
+  导出为 LaTeX 文件，将其转换为 PDF 格式，然后打开该 PDF 文件。
+
+*** Beamer 专用导出设置
+:PROPERTIES:
+:DESCRIPTION: 用于自定义 Beamer 导出。
+:ALT_TITLE: Beamer specific export settings
+:END:
+
+Beamer 导出后端提供了几个额外的关键字，用于自定义 Beamer 输出。这些关键字的工作方式与常规选项设置类似（参见 [[#sec-export-settings]]）。
+
+- =BEAMER_THEME= ::
+
+  #+cindex: @samp{BEAMER_THEME}, keyword
+  #+vindex: org-beamer-theme
+  Beamer 布局主题（~org-beamer-theme~）。使用方括号指定选项。例如：
+
+  : #+BEAMER_THEME: Rochester [height=20pt]
+
+- =BEAMER_FONT_THEME= ::
+
+  #+cindex: @samp{BEAMER_FONT_THEME}, keyword
+  Beamer 字体主题。
+
+- =BEAMER_INNER_THEME= ::
+
+  #+cindex: @samp{BEAMER_INNER_THEME}, keyword
+  Beamer 内部主题（inner theme）。
+
+- =BEAMER_OUTER_THEME= ::
+
+  #+cindex: @samp{BEAMER_OUTER_THEME}, keyword
+  Beamer 外部主题（outer theme）。
+
+- =BEAMER_HEADER= ::
+
+  #+cindex: @samp{BEAMER_HEADER}, keyword
+  插入到导言区中的任意行，紧邻 =hyperref= 设置之前。
+
+- =DESCRIPTION= ::
+
+  #+cindex: @samp{DESCRIPTION}, keyword
+  文档描述。对于较长的描述，可使用多个 =DESCRIPTION= 关键字。默认情况下，=hyperref= 会将 =DESCRIPTION= 作为元数据插入。使用 ~org-latex-hyperref-template~ 可配置文档元数据。使用 ~org-latex-title-command~ 可配置将描述作为前置内容的一部分进行排版。
+
+- =KEYWORDS= ::
+
+  #+cindex: @samp{KEYWORDS}, keyword
+  用于定义文档内容的关键字。如有需要，可使用多个 =KEYWORDS= 行。默认情况下，=hyperref= 会将 =KEYWORDS= 作为元数据插入。使用 ~org-latex-hyperref-template~ 可配置文档元数据。使用 ~org-latex-title-command~ 可配置将关键字作为前置内容的一部分进行排版。
+
+- =SUBTITLE= ::
+
+  #+cindex: @samp{SUBTITLE}, keyword
+  文档副标题。排版时使用 ~org-beamer-subtitle-format~ 字符串。使用 ~org-latex-hyperref-template~ 可配置文档元数据。使用 ~org-latex-title-command~ 可配置将副标题作为前置内容的一部分进行排版。
+
+*** Beamer 中的帧与块
+:PROPERTIES:
+:DESCRIPTION: 用于编写 Beamer 幻灯片。
+:ALT_TITLE: Frames and Blocks in Beamer
+:END:
+
+Org 将标题层级转换为 Beamer 的章节元素、帧（frame）和块（block）。原则上，任何嵌套层级不过深的 Org 树都应该可以导出为 Beamer 演示文稿。
+
+-
+  #+vindex: org-beamer-frame-level
+  当 Org 中的标题层级等于 ~org-beamer-frame-level~ 或 =OPTIONS= 行中的 =H= 值时，Org 标题会转换为 Beamer 帧（参见 [[#sec-export-settings]]）。
+
+  #+cindex: @samp{BEAMER_ENV}, property
+  如果 Org 文件当前树中的某个标题设置了 =BEAMER_ENV= 属性且值为 =frame= 或 =fullframe=，Org 会覆盖标题到帧的转换规则。此时 Org 会忽略该标题层级在 Org 树中原本对应的 ~org-beamer-frame-level~ 设置。在 Beamer 术语中，完整帧（full frame）是指没有标题的帧。
+
+- Org 会将 Beamer 帧中的对象导出为块环境。当设置了 =BEAMER_ENV= 属性时，Org 可以强制将其包装在特殊块类型中[fn:46]。有关有效值，请参见 ~org-beamer-environments-default~。要添加更多值，请参见 ~org-beamer-environments-extra~。
+  #+vindex: org-beamer-environments-default
+  #+vindex: org-beamer-environments-extra
+
+-
+  #+cindex: @samp{BEAMER_REF}, property
+  如果 =BEAMER_ENV= 设置为 =appendix=，Org 会将该条目导出为附录。如果设置为 =note=，Org 会根据条目的标题层级，将其导出为帧内注释或帧间注释。如果设置为 =noteNH=，Org 会将该条目导出为不带标题的注释。如果设置为 =againframe=，Org 会使用 =\againframe= 命令导出该条目，此时必须设置 =BEAMER_REF= 属性，因为 =\againframe= 需要指定要继续的帧。
+
+  如果设置了 =ignoreheading=，Org 导出会忽略该条目的标题，但保留其内容。这在帧之间插入内容时非常有用，也适用于正确关闭 =column= 环境。
+
+  #+cindex: @samp{BEAMER_SUBTITLE}, property
+  如果设置了 =BEAMER_SUBTITLE=，Org 会将其值导出为该标题对应帧的副标题。对于不会导出为帧的标题，此属性无效。
+
+  #+cindex: @samp{BEAMER_ACT}, property
+  #+cindex: @samp{BEAMER_OPT}, property
+  当为标题设置了 =BEAMER_ACT= 时，Org 导出会将其转换为叠加（overlay）或动作规范（action specification）。如果用方括号括起来，Org 导出会将该叠加规范设为默认值。使用 =BEAMER_OPT= 可设置适用于当前 Beamer 帧或块的任何选项。Beamer 导出后端会自动用适当的尖括号或方括号将其包裹起来。对于可能需要原样文本块的代码，它还会添加 =fragile= 选项。
+
+  #+cindex: @samp{BEAMER_COL}, property
+  要在 Beamer 幻灯片上创建分栏，可在 Org 文件中为相应标题使用 =BEAMER_COL= 属性。将 =BEAMER_COL= 的值设置为一个小数，表示占总文本宽度的比例。Beamer 导出会使用该值设置栏宽，并用该 Org 条目的内容填充该栏。如果该 Org 条目没有定义特定环境，Beamer 导出会忽略其标题。如果该 Org 条目定义了环境，Beamer 导出会将该标题用作标题。在后台，Beamer 导出会自动处理连续标题之间的 LaTeX 分栏分隔。如需针对任何特殊配置需求手动调整它们，请使用 =BEAMER_ENV= 属性。
+
+*** Beamer 专用语法
+:PROPERTIES:
+:DESCRIPTION: 用于 Org 文档中的专用语法。
+:ALT_TITLE: Beamer specific syntax
+:END:
+
+由于 Org 的 Beamer 导出后端是 LaTeX 后端的扩展，因此它也能识别其他 LaTeX 专用语法——例如 =#+LATEX:= 或 =#+ATTR_LATEX:=。详情请参见 [[#sec-latex-export]]。
+
+Beamer 导出会将通过 =toc:t= =OPTION= 关键字生成的目录包裹在 =frame= 环境中。而通过 =TOC= 关键字生成的目录则不会被 Beamer 导出包裹（参见 [[#sec-table-of-contents]]）。请使用方括号指定选项。
+
+: #+TOC: headlines [currentsection]
+
+使用以下语法结构可插入 Beamer 专用代码：
+
+#+cindex: @samp{BEAMER}, keyword
+#+cindex: @samp{BEGIN_EXPORT beamer}
+#+begin_example
+,#+BEAMER: \pause
+
+,#+BEGIN_EXPORT beamer
+  Only Beamer export backend exports this.
+,#+END_EXPORT
+
+Text @@beamer:some code@@ within a paragraph.
+#+end_example
+
+像上面最后一个这样的行内结构，对于为 ~bold~、~item~、~link~、~radio-target~ 和 ~target~ 等类型的对象添加叠加规范非常有用。请将值用尖括号括起来，并将规范放在对象的开头，如下例所示：
+
+:  A *@@beamer:<2->@@useful* feature
+
+#+cindex: @samp{ATTR_BEAMER}, keyword
+Beamer 导出支持为 =ATTR_BEAMER= 关键字使用以下来自 Beamer 配置的属性：=:environment= 用于更改局部 Beamer 环境，=:overlay= 用于以尖括号或方括号指定 Beamer 叠加，=:options= 用于插入可选参数。
+
+#+begin_example
+,#+ATTR_BEAMER: :environment nonindentlist
+- item 1, not indented
+- item 2, not indented
+- item 3, not indented
+#+end_example
+
+#+begin_example
+,#+ATTR_BEAMER: :overlay <+->
+- item 1
+- item 2
+#+end_example
+
+#+begin_example
+,#+ATTR_BEAMER: :options [Lagrange]
+Let $G$ be a finite group, and let $H$ be
+a subgroup of $G$.  Then the order of $H$ divides the order of $G$.
+#+end_example
+
+*** 编辑支持
+:PROPERTIES:
+:DESCRIPTION: 编辑支持。
+:ALT_TITLE: Editing support
+:END:
+
+Org Beamer 模式是一种用于更快编辑 Beamer 文档的专用次模式。
+
+: #+STARTUP: beamer
+
+- {{{kbd(C-c C-b)}}} (~org-beamer-select-environment~) ::
+  #+kindex: C-c C-b
+  #+findex: org-beamer-select-environment
+
+  Org Beamer 模式提供了此快捷键，用于快速选择 Beamer 常规环境，以及选择 =BEAMER_COL= 属性。
+
+*** Beamer 示例
+:PROPERTIES:
+:DESCRIPTION: 一个完整的演示文稿。
+:ALT_TITLE: A Beamer example
+:END:
+
+下面是一个可用于 Beamer 导出的 Org 文档示例。
+
+#+begin_example
+,#+TITLE: Example Presentation
+,#+AUTHOR: Carsten Dominik
+,#+OPTIONS: H:2 toc:t num:t
+,#+LATEX_CLASS: beamer
+,#+STARTUP: beamer
+,#+LATEX_CLASS_OPTIONS: [presentation]
+,#+BEAMER_THEME: Madrid
+,#+COLUMNS: %45ITEM %10BEAMER_ENV(Env) %10BEAMER_ACT(Act) %4BEAMER_COL(Col)
+
+,* This is the first structural section
+
+,** Frame 1
+,*** Thanks to Eric Fraga                                           :B_block:
+    :PROPERTIES:
+    :BEAMER_COL: 0.48
+    :BEAMER_ENV: block
+    :END:
+    for the first viable Beamer setup in Org
+,*** Thanks to everyone else                                        :B_block:
+    :PROPERTIES:
+    :BEAMER_COL: 0.48
+    :BEAMER_ACT: <2->
+    :BEAMER_ENV: block
+    :END:
+    for contributing to the discussion
+,**** This will be formatted as a beamer note                       :B_note:
+     :PROPERTIES:
+     :BEAMER_env: note
+     :END:
+,** Frame 2 (where we will not use columns)
+,*** Request
+    Please test this stuff!
+#+end_example

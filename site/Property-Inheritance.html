@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>7.4 属性继承 (Org 手册)</title>
+<meta content="Property Inheritance (Org 手册)" name="description"/>
+<meta content="Property Inheritance (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Properties-and-Columns.html" rel="up" title="Properties and Columns"/>
+<link href="Column-View.html" rel="next" title="Column View"/>
+<link href="Property-Searches.html" rel="prev" title="Property Searches"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Property-Inheritance.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="section-level-extent" id="Property-Inheritance">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Column-View.html" rel="next">列视图</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Property-Searches.html" rel="prev">属性搜索</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Properties-and-Columns.html" rel="up">属性与列</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h3 class="section" id="g_t_5c5e_6027_7ee7_627f"><span>7.4 属性继承<a class="copiable-link" href="#g_t_5c5e_6027_7ee7_627f"> ¶</a></span></h3>
+<a class="index-entry-id" id="index-properties_002c-inheritance"></a>
+<a class="index-entry-id" id="index-inheritance_002c-of-properties"></a>
+<a class="index-entry-id" id="index-org_002duse_002dproperty_002dinheritance"></a>
+<p>Org 文档的大纲结构天然适合采用属性的继承模型：如果树中的父节点具有某个属性，子节点就可以继承该属性。Org 模式默认不开启此功能，因为它会显著降低属性搜索的速度，而且通常并不需要。不过，如果你觉得继承很有用，可以通过设置变量 <code class="code">org-use-property-inheritance</code> 来开启它。该变量可以设为 <code class="code">t</code>（表示所有属性都从父节点继承）、一个需要继承的属性列表，或者一个用于匹配可继承属性的正则表达式。如果某个属性的值为 <code class="code">nil</code>，这会被解释为显式取消该属性的定义，从而使继承搜索在此值处停止并返回 <code class="code">nil</code>。
+</p>
+<p>Org 模式有少数几个属性，其继承行为是硬编码的，至少在它们所用于的特定功能中是如此：
+</p>
+<dl class="table">
+<dt><a id="index-COLUMNS_002c-property"></a><span><code class="code">COLUMNS</code><a class="copiable-link" href="#index-COLUMNS_002c-property"> ¶</a></span></dt>
+<dd><p>‘<samp class="samp">COLUMNS</samp>’ 属性定义了列视图的格式（参见 <a class="ref" href="Column-View.html">列视图</a>）。它的继承性体现在：无论从子树中的哪个位置开启列视图，定义了 ‘<samp class="samp">COLUMNS</samp>’ 属性的那个层级都会被用作列视图表格的起点。
+</p>
+</dd>
+<dt><a id="index-CATEGORY_002c-property"></a><span><code class="code">CATEGORY</code><a class="copiable-link" href="#index-CATEGORY_002c-property"> ¶</a></span></dt>
+<dd><p>对于议程视图，通过 ‘<samp class="samp">CATEGORY</samp>’ 属性设置的类别会应用于整个子树。
+</p>
+</dd>
+<dt><a id="index-ARCHIVE_002c-property"></a><span><code class="code">ARCHIVE</code><a class="copiable-link" href="#index-ARCHIVE_002c-property"> ¶</a></span></dt>
+<dd><p>对于归档操作，‘<samp class="samp">ARCHIVE</samp>’ 属性可以为整个子树定义归档位置（参见 <a class="ref" href="Moving-subtrees.html">将树移动到归档文件</a>）。
+</p>
+</dd>
+<dt><a id="index-LOGGING_002c-property-1"></a><span><code class="code">LOGGING</code><a class="copiable-link" href="#index-LOGGING_002c-property-1"> ¶</a></span></dt>
+<dd><p>‘<samp class="samp">LOGGING</samp>’ 属性可以为单个条目或子树定义记录设置（参见 <a class="ref" href="Tracking-TODO-state-changes.html">追踪 TODO 状态变更</a>）。
+</p></dd>
+</dl>
+</div>
+<script defer="True" src="search.js"></script></body>
+</html>

@@ -1,0 +1,257 @@
+* 属性与列
+:PROPERTIES:
+:DESCRIPTION: 存储条目的相关信息。
+:ALT_TITLE: Properties and Columns
+:CUSTOM_ID: sec-properties-and-columns
+:END:
+#+cindex: properties
+
+属性是与条目关联的键值对。你可以设置属性，使其关联到单个条目、树中的每个条目，或者整个缓冲区。
+
+在 Org 模式中，属性主要有两种用途。首先，属性类似于带有值的标签。想象你在维护一个用于记录某款软件的缺陷并规划发布版本的文件。与其使用 =release_1=、=release_2= 这样的标签，不如使用一个属性，例如 =Release=，在不同的子树中赋予它不同的值，如 =1.0= 或 =2.0=。其次，你可以使用属性在 Org 缓冲区中实现（非常基础的）数据库功能。比如管理你的音乐 CD 收藏，其中的属性可以是专辑名称、艺术家、发行日期、曲目数等。
+
+在列视图（参见 [[#sec-column-view]]）中可以方便地编辑和查看属性。
+
+** 属性语法
+:PROPERTIES:
+:DESCRIPTION: 属性的书写方式。
+:ALT_TITLE: Property Syntax
+:CUSTOM_ID: sec-property-syntax
+:END:
+#+cindex: property syntax
+#+cindex: drawer, for properties
+
+属性是键值对。当属性关联到单个条目或一棵树时，必须将其插入名为 =PROPERTIES= 的特殊抽屉中（参见 [[#sec-drawers]]），该抽屉必须紧位于标题下方，并在适用时位于计划信息行（参见 [[#sec-deadlines-and-scheduling]]）之后。每个属性占一行，键名（两侧用冒号包围）在前，属性值在后。键名不区分大小写。下面是一个示例：
+
+#+begin_example
+,* CD collection
+,** Classic
+,*** Goldberg Variations
+    :PROPERTIES:
+    :Title:     Goldberg Variations
+    :Composer:  J.S. Bach
+    :Artist:    Glenn Gould
+    :Publisher: Deutsche Grammophon
+    :NDisks:    1
+    :END:
+#+end_example
+
+根据 ~org-use-property-inheritance~ 的值不同，以这种方式设置的属性既可以仅关联到单个条目，也可以关联到由该条目定义的子树，参见 [[#sec-property-inheritance]]。
+
+你可以通过设置 =Xyz_ALL= 属性来为特定属性 =Xyz= 定义允许的值。这个特殊属性是 /可继承的/，因此如果你在 1 级条目中设置了它，它将应用于整棵树。定义了允许的值之后，设置对应属性会更加方便，也更不容易输入出错。以之前的 CD 收藏为例，我们可以像这样预先定义发行商和盒装光盘数量：
+
+#+begin_example
+,* CD collection
+  :PROPERTIES:
+  :NDisks_ALL:  1 2 3 4
+  :Publisher_ALL: "Deutsche Grammophon" Philips EMI
+  :END:
+#+end_example
+
+属性也可以在缓冲区级别插入。这意味着它们在第一个标题之前生效，并且可以被文件中的所有条目继承。定义在第一个标题之前的属性块必须位于缓冲区顶部，其上方只能有注释。
+
+属性也可以通过类似下面这样的行来定义：
+
+#+cindex: @samp{_ALL} suffix, in properties
+#+cindex: @samp{PROPERTY}, keyword
+: #+PROPERTY: NDisks_ALL 1 2 3 4
+
+#+cindex: @samp{+} suffix, in properties
+如果你想向已有属性的值中追加内容，可以在属性名后加上 =+=。下面的设置会使属性 =var= 同时具有 =foo= 和 =bar= 两个值。
+
+#+begin_example
+,#+PROPERTY: var  foo
+,#+PROPERTY: var+ bar
+#+end_example
+
+通过在属性名后追加 =+=，还可以向继承的属性值中追加内容。下面的设置会使 =Goldberg Variations= 子树下的 =Genres= 属性具有 =Classic=、=Baroque= 和 =Keyboard music= 这些值。
+
+#+begin_example
+,* CD collection
+,** Classic
+    :PROPERTIES:
+    :Genres: Classic
+    :END:
+,*** Goldberg Variations
+    :PROPERTIES:
+    :Title:     Goldberg Variations
+    :Composer:  J.S. Bach
+    :Artist:    Glenn Gould
+    :Publisher: Deutsche Grammophon
+    :NDisks:    1
+    :Genres+:   Baroque
+    :Genres+:   Keyboard music
+    :END:
+#+end_example
+
+注意，只有在属性名后追加 =+= 时，一个属性才能在同一个抽屉中拥有多个条目。如果一个属性在没有 =+= 的情况下出现多个条目，结果将是未定义的。
+
+#+vindex: org-global-properties
+通过全局变量 ~org-global-properties~ 设置的属性值可以被所有 Org 文件中的所有条目继承。
+
+以下命令有助于操作属性：
+
+#+attr_texinfo: :sep ,
+- {{{kbd(M-TAB)}}} (~pcomplete~) ::
+
+  #+kindex: M-TAB
+  #+findex: pcomplete
+  在行首冒号之后补全属性键名。当前文件中用过的所有键名都会作为候选项提供。
+
+- {{{kbd(C-c C-x p)}}} (~org-set-property~) ::
+
+  #+kindex: C-c C-x p
+  #+findex: org-set-property
+  设置属性。该命令会提示输入属性名和属性值。如有必要，还会自动创建属性抽屉。
+
+- {{{kbd(C-u M-x org-insert-drawer)}}} ::
+
+  #+findex: org-insert-drawer
+  在当前条目中插入一个属性抽屉。抽屉会被插入到条目的靠前位置，但位于截止时间等计划信息行之后。如果位于第一个标题之前，抽屉会被插入到顶部，位于任何可能存在的注释之后。
+
+- {{{kbd(C-c C-c)}}} (~org-property-action~) ::
+
+  #+kindex: C-c C-c
+  #+findex: org-property-action
+  当光标位于属性抽屉中时，执行属性相关命令。
+
+- {{{kbd(C-c C-c s)}}} (~org-set-property~) ::
+
+  #+kindex: C-c C-c s
+  #+findex: org-set-property
+  在当前条目中设置属性。属性名和属性值都可以通过补全输入。
+
+- {{{kbd(S-RIGHT)}}} (~org-property-next-allowed-value~),  {{{kbd(S-LEFT)}}} (~org-property-previous-allowed-value~) ::
+
+  #+kindex: S-RIGHT
+  #+kindex: S-LEFT
+  将光标处的属性切换到下一个／上一个允许的值。
+
+- {{{kbd(C-c C-c d)}}} (~org-delete-property~) ::
+
+  #+kindex: C-c C-c d
+  #+findex: org-delete-property
+  从当前条目中删除一个属性。
+
+- {{{kbd(C-c C-c D)}}} (~org-delete-property-globally~) ::
+
+  #+kindex: C-c C-c D
+  #+findex: org-delete-property-globally
+  全局删除一个属性，即从当前文件的所有条目中移除该属性。
+
+- {{{kbd(C-c C-c c)}}} (~org-compute-property-at-point~) ::
+
+  #+kindex: C-c C-c c
+  #+findex: org-compute-property-at-point
+  使用最近的列格式定义中的运算符和作用域，计算光标位置处的属性。
+
+** 特殊属性
+:PROPERTIES:
+:DESCRIPTION: 访问其他 Org 模式功能。
+:ALT_TITLE: Special Properties
+:CUSTOM_ID: sec-special-properties
+:END:
+#+cindex: properties, special
+
+特殊属性为访问前几章讨论的 Org 模式功能（如条目的 TODO 状态或优先级）提供了另一种途径。提供该接口的目的是让你能够将这些状态包含在列视图中（参见 [[#sec-column-view]]），或在查询中使用它们。以下属性名属于特殊属性，不应在属性抽屉中用作键名：
+
+#+cindex: @samp{ALLTAGS}, special property
+#+cindex: @samp{BLOCKED}, special property
+#+cindex: @samp{CLOCKSUM}, special property
+#+cindex: @samp{CLOCKSUM_T}, special property
+#+cindex: @samp{CLOSED}, special property
+#+cindex: @samp{DEADLINE}, special property
+#+cindex: @samp{FILE}, special property
+#+cindex: @samp{ITEM}, special property
+#+cindex: @samp{PRIORITY}, special property
+#+cindex: @samp{SCHEDULED}, special property
+#+cindex: @samp{TAGS}, special property
+#+cindex: @samp{TIMESTAMP}, special property
+#+cindex: @samp{TIMESTAMP_IA}, special property
+#+cindex: @samp{TODO}, special property
+| =ALLTAGS=      | 所有标签，包括继承的标签。                                                                   |
+| =BLOCKED=      | 如果任务当前被子任务或同级任务阻塞，则为 ~t~。                                               |
+| =CATEGORY=     | 条目的类别。                                                                                 |
+| =CLOCKSUM=     | 子树中 CLOCK 时间段的总和。必须先运行 ~org-clock-sum~ 才能计算当前缓冲区中的值。             |
+| =CLOCKSUM_T=   | 子树中今天的 CLOCK 时间段的总和。必须先运行 ~org-clock-sum-today~ 才能计算当前缓冲区中的值。 |
+| =CLOSED=       | 该条目何时关闭？                                                                             |
+| =DEADLINE=     | 截止时间（DEADLINE）时间戳。                                                                 |
+| =FILE=         | 该条目所在的文件名。                                                                         |
+| =ITEM=         | 该条目的标题。                                                                               |
+| =PRIORITY=     | 该条目的优先级，为单个字母组成的字符串。                                                     |
+| =SCHEDULED=    | 计划时间（SCHEDULED）时间戳。                                                                |
+| =TAGS=         | 直接在标题中定义的标签。                                                                     |
+| =TIMESTAMP=    | 条目中第一个不带关键字的活动时间戳。[fn:17]                                                  |
+| =TIMESTAMP_IA= | 条目中第一个不带关键字的非活动时间戳。                                                       |
+| =TODO=         | 该条目的 TODO 关键字。                                                                       |
+
+** 属性搜索
+:PROPERTIES:
+:DESCRIPTION: 匹配属性值。
+:ALT_TITLE: Property Searches
+:END:
+#+cindex: properties, searching
+#+cindex: searching, of properties
+
+要基于属性筛选并创建稀疏树和特殊列表，所用的命令与标签搜索（参见 [[#sec-tag-searches]]）相同。
+
+- {{{kbd(C-c / m)}}} 或 {{{kbd(C-c \)}}} (~org-match-sparse-tree~) ::
+
+  #+kindex: C-c / m
+  #+kindex: C-c \
+  #+findex: org-match-sparse-tree
+  创建一个包含所有匹配条目的稀疏树。如果带有 {{{kbd(C-u)}}} 前缀参数，则会忽略非 TODO 行的标题。
+
+- {{{kbd(M-x org-agenda m)}}} (~org-tags-view~) ::
+
+  #+kindex: m @r{(Agenda dispatcher)}
+  #+findex: org-tags-view
+  从所有议程文件中创建一个全局的标签/属性匹配列表。
+
+- {{{kbd(M-x org-agenda M)}}} (~org-tags-view~) ::
+
+  #+kindex: M @r{(Agenda dispatcher)}
+  从所有议程文件中创建一个全局的标签匹配列表，但仅检查待办事项。
+
+搜索字符串的语法在 [[#sec-matching-tags-and-properties]] 中有详细说明。
+
+此外还有一个专门的命令，用于基于单个属性创建稀疏树：
+
+- {{{kbd(C-c / p)}}} ::
+
+  #+kindex: C-c / p
+  基于某个属性的值创建稀疏树。该命令会先提示输入属性名，然后提示输入属性值。随后会创建一个稀疏树，包含所有将该属性定义为给定值的条目。如果你用花括号将值括起来，它会被解释为正则表达式，并与属性值进行匹配（参见 [[#sec-regular-expressions]]）。
+
+** 属性继承
+:PROPERTIES:
+:DESCRIPTION: 将值沿树向下传递。
+:ALT_TITLE: Property Inheritance
+:CUSTOM_ID: sec-property-inheritance
+:END:
+#+cindex: properties, inheritance
+#+cindex: inheritance, of properties
+
+#+vindex: org-use-property-inheritance
+Org 文档的大纲结构天然适合采用属性的继承模型：如果树中的父节点具有某个属性，子节点就可以继承该属性。Org 模式默认不开启此功能，因为它会显著降低属性搜索的速度，而且通常并不需要。不过，如果你觉得继承很有用，可以通过设置变量 ~org-use-property-inheritance~ 来开启它。该变量可以设为 ~t~（表示所有属性都从父节点继承）、一个需要继承的属性列表，或者一个用于匹配可继承属性的正则表达式。如果某个属性的值为 ~nil~，这会被解释为显式取消该属性的定义，从而使继承搜索在此值处停止并返回 ~nil~。
+
+Org 模式有少数几个属性，其继承行为是硬编码的，至少在它们所用于的特定功能中是如此：
+
+- ~COLUMNS~ ::
+
+  #+cindex: @samp{COLUMNS}, property
+  =COLUMNS= 属性定义了列视图的格式（参见 [[#sec-column-view]]）。它的继承性体现在：无论从子树中的哪个位置开启列视图，定义了 =COLUMNS= 属性的那个层级都会被用作列视图表格的起点。
+
+- ~CATEGORY~ ::
+
+  #+cindex: @samp{CATEGORY}, property
+  对于议程视图，通过 =CATEGORY= 属性设置的类别会应用于整个子树。
+
+- ~ARCHIVE~ ::
+
+  #+cindex: @samp{ARCHIVE}, property
+  对于归档操作，=ARCHIVE= 属性可以为整个子树定义归档位置（参见 [[#sec-moving-subtrees]]）。
+
+- ~LOGGING~ ::
+
+  #+cindex: @samp{LOGGING}, property
+  =LOGGING= 属性可以为单个条目或子树定义记录设置（参见 [[#sec-tracking-todo-state-changes]]）。

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>12.7 图片与链接预览 (Org 手册)</title>
+<meta content="Images and link previews (Org 手册)" name="description"/>
+<meta content="Images and link previews (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Markup-for-Rich-Contents.html" rel="up" title="Markup for Rich Contents"/>
+<link href="Captions.html" rel="next" title="Captions"/>
+<link href="Literal-Examples.html" rel="prev" title="Literal Examples"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Images-and-link-previews.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="section-level-extent" id="Images-and-link-previews">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Captions.html" rel="next">题注</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Literal-Examples.html" rel="prev">原样示例</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Markup-for-Rich-Contents.html" rel="up">富文本内容标记语法</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h3 class="section" id="g_t_56fe_7247_4e0e_94fe_63a5_9884_89c8"><span>12.7 图片与链接预览<a class="copiable-link" href="#g_t_56fe_7247_4e0e_94fe_63a5_9884_89c8"> ¶</a></span></h3>
+<p>Org 模式可以在 Org 缓冲区中显示超链接（参见 <a class="ref" href="Hyperlinks.html">超链接</a>）的预览。默认情况下，只有图片链接<a class="footnote" href="#FOOT123" id="DOCF123"><sup>123</sup></a>可以内联预览，此时图片会替代链接路径显示。
+</p>
+<p>你可以按照 <a class="ref" href="Adding-Hyperlink-preview.html">添加超链接预览</a> 中的说明自定义预览。链接预览不一定非要显示图片——任何类型的显示修饰（参见 <a data-manual="elisp" href="https://www.gnu.org/software/emacs/manual/html_node/elisp/Overlay-Properties.html#Overlay-Properties">(elisp)Overlay Properties</a>）都可以使用。
+</p>
+<p>你可以使用以下命令在整个缓冲区、当前小节、活动选区或光标位置预览支持的链接类型：
+</p>
+<dl class="table">
+<dt><a class="index-entry-id" id="index-org_002dlink_002dpreview"></a>
+<a id="index-C_002dc-C_002dx-C_002dv"></a><span><kbd class="kbd">C-c C-x C-v</kbd> (<code class="code">org-link-preview</code>)<a class="copiable-link" href="#index-C_002dc-C_002dx-C_002dv"> ¶</a></span></dt>
+<dd><p>为活动选区内的外部链接（如果有）、光标位置处的链接（如果存在）或当前小节中的外部链接创建内联预览。带前缀参数时，清除光标位置处或当前条目中的链接预览。带双重前缀参数时，预览缓冲区中的所有链接。带三重前缀参数时，隐藏缓冲区中所有链接的预览。
+</p>
+<p>默认情况下，仅预览不带描述的链接。你可以使用数字参数 <code class="code">1</code> 强制显示所有受支持链接（包括带描述的链接）的预览。这将在活动选区、光标位置处的链接或当前小节中切换所有预览。数字前缀参数 <code class="code">11</code> 则会在整个缓冲区中切换预览。
+</p>
+<a class="index-entry-id" id="index-org_002dstartup_002dwith_002dlink_002dpreviews"></a>
+<p>Org 模式可以在打开缓冲区时自动显示链接预览。可以通过自定义 <code class="code">org-startup-with-link-previews</code> 或使用 ‘<samp class="samp">#+STARTUP: linkpreviews</samp>’ 关键字，在打开该特定缓冲区时启用预览。‘<samp class="samp">#+STARTUP: nolinkpreviews</samp>’ 则会在启动时禁用该缓冲区中的预览。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dlink_002dpreview_002drefresh"></a>
+<a id="index-C_002dc-C_002dx-C_002dM_002dv"></a><span><kbd class="kbd">C-c C-x C-M-v</kbd> (<code class="code">org-link-preview-refresh</code>)<a class="copiable-link" href="#index-C_002dc-C_002dx-C_002dM_002dv"> ¶</a></span></dt>
+<dd><p>确保在整个缓冲区中内联显示外部链接预览并刷新它们。
+</p>
+</dd>
+<dt><a id="index-org_002dlink_002dpreview_002dregion"></a><span><kbd class="kbd">M-x org-link-preview-region</kbd><a class="copiable-link" href="#index-org_002dlink_002dpreview_002dregion"> ¶</a></span></dt>
+<dd><p>为活动选区或缓冲区中的外部链接创建内联预览。带前缀参数时，也预览带有文本描述部分的链接。
+</p>
+</dd>
+<dt><a id="index-org_002dlink_002dpreview_002dclear"></a><span><kbd class="kbd">M-x org-link-preview-clear</kbd><a class="copiable-link" href="#index-org_002dlink_002dpreview_002dclear"> ¶</a></span></dt>
+<dd><p>清除活动选区或缓冲区中的外部链接预览。
+</p></dd>
+</dl>
+<a class="index-entry-id" id="index-org_002dcycle_002dinline_002dimages_002ddisplay"></a>
+<p>在循环切换折叠状态时也可以显示链接预览。当设置了自定义选项 <code class="code">org-cycle-link-previews-display</code> 时，子树下受支持的链接类型（包括图片）将会自动显示。
+</p>
+<ul class="mini-toc">
+<li><a accesskey="1" href="Images.html">图片</a></li>
+</ul>
+</div>
+<div class="footnotes-segment">
+<hr/>
+<h4 class="footnotes-heading">Footnotes</h4>
+<h5 class="footnote-body-heading"><a href="#DOCF123" id="FOOT123">(123)</a></h5>
+<p>图片链接是指向现有图片文件的 ‘<samp class="samp">file:</samp>’ 和 ‘<samp class="samp">attachment:</samp>’ 链接；Emacs 只能显示 <code class="code">image-types</code> 变量中列出的链接图片</p>
+</div>
+<script defer="True" src="search.js"></script></body>
+</html>

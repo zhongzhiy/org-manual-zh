@@ -1,0 +1,297 @@
+** 导出代码块
+:PROPERTIES:
+:DESCRIPTION: 导出内容和/或结果。
+:ALT_TITLE: Exporting Code Blocks
+:CUSTOM_ID: sec-exporting-code-blocks
+:END:
+#+cindex: code block, exporting
+#+cindex: source code, exporting
+
+可以导出代码块的 /代码/、代码块求值的 /结果/、/同时/ 导出代码和代码块求值结果，或 /两者都不/ 导出。对于大多数语言，Org 默认导出 /代码/，而对于行内代码块则默认导出 /结果/。对于某些语言（如 ditaa），Org 在普通代码块和行内代码块中都默认导出 /结果/。如果只导出代码块的主体，请参见 [[#sec-literal-examples]]。要选择性地导出 Org 文档的子树，请参见 [[#sec-exporting]]。
+
+#+cindex: @samp{exports}, header argument
+=exports= 头参数用于指定 Org 文件的该部分是否导出为（例如）HTML 或 LaTeX 格式。
+
+- =code= ::
+
+  默认值。代码主体会包含在导出的文件中。示例：=:exports code=。
+
+- =results= ::
+
+  代码求值的结果会包含在导出的文件中。示例：=:exports results=。
+
+- =both= ::
+
+  代码和求值结果都会包含在导出的文件中。示例：=:exports both=。
+
+- =none= ::
+
+  代码和求值结果都不会包含在导出的文件中。代码是否会进行求值取决于其他选项。示例：=:exports none=。
+
+如果使用 =NAME= 关键字为代码块命名，则相同的名称也会分配给求值结果。这样，指向使用 =:exports results= 导出的具名代码块的模糊链接仍将有效，并指向求值结果。
+
+具名代码块的求值结果也可以使用单独的 =NAME= 关键字显式命名。通过 =NAME= 关键字设置的名称值将优先于父代码块的名称。
+
+: #+NAME: code name
+: #+BEGIN_SRC emacs-lisp :exports both value
+: (+ 1 2)
+: #+END_SRC
+:
+: #+NAME: results name
+: #+RESULTS: code name
+: 3
+:
+: This [[code name][link]] will point to the code block.
+: Another [[results name][link]] will point to the results.
+
+当使用 =:exports both= 导出具名代码块时，可能需要显式设置结果名称。如果结果没有独立名称，指向此类代码块的链接可能会任意指向代码块本身或其结果。
+
+请注意，所有指向使用 =:exports none= 导出的代码块的链接都将失效。这将导致导出过程失败，除非在导出期间允许失效链接（参见 [[#sec-export-settings]]）。
+
+#+vindex: org-export-use-babel
+出于速度或安全原因，你可以阻止 Org 对代码块求值：
+
+- 要加快导出速度，请使用头参数 =:eval never-export= （参见 [[#sec-evaluating-code-blocks]]）。
+- 为了提高安全性，可将 ~org-export-use-babel~ 变量设置为 ~nil~，但请注意，在这种情况下头参数将不起作用。
+
+如果求值结果未标记为导出（=:exports code= 或 =:exports none=），即使设置了 =:eval yes=，Org 也不会对其求值。唯一的例外是当代码块使用 =:session= 时——此类代码块会根据其 =:eval= 头参数进行求值。
+
+在批处理时，关闭求值非常有用。例如，Wiki 的标记语言存在很高的不受信任代码风险。停止代码块求值也会停止代码块所有头参数的求值。在某些情况下这可能并不可取。因此，在导出期间，如果只允许对头参数求值而不对代码块中的任何代码求值，请设置 =:eval never-export= （参见 [[#sec-evaluating-code-blocks]]）。
+
+导出时，Org 绝不会对已注释子树中的代码块求值（参见 [[#sec-comment-lines]]）。另一方面，对于被排除在导出之外的子树中的代码块，Org 确实会对其求值（参见 [[#sec-export-settings]]）。
+
+** 提取源代码
+:PROPERTIES:
+:DESCRIPTION: 创建纯源代码文件。
+:ALT_TITLE: Extracting Source Code
+:END:
+#+cindex: tangling
+#+cindex: source code, extracting
+#+cindex: code block, extracting source code
+
+从代码块中提取源代码是文学编程中的一项基本任务。Org 提供了相关特性，使这一过程变得简单。用文学编程的术语来说，文档在创建时是将代码和文档 /编织（woven）/ 在一起，而在导出时则将代码提取（Tangling）出来供计算机执行。Org 支持编织（Weaving）和代码提取（Tangling），以用于编写、维护、共享和导出文学编程文档。Org 为提取源代码提供了丰富的自定义选项。
+
+当 Org 对代码块执行代码提取时，它会展开、合并并转换这些代码块，然后根据选项配置将它们重新组合到一个或多个独立文件中。在这一代码提取过程中，Org 会展开源代码中的变量，并解析所有 Noweb 风格的引用（参见 [[#sec-noweb-reference-syntax]]）。
+
+*** 头参数
+:PROPERTIES:
+:UNNUMBERED: notoc
+:ALT_TITLE: Header arguments
+:END:
+
+#+cindex: @samp{tangle}, header argument
+=tangle= 头参数用于指定是否将代码块导出到一个或多个源文件。
+
+- =yes= ::
+
+  将代码块导出到源文件。源文件的文件名由 Org 文件的名称派生，文件扩展名由源代码语言标识符派生。示例：=:tangle yes=。
+
+- =no= ::
+
+  默认值。不将代码提取到源代码文件中。示例：=:tangle no=。
+
+- {{{var(FILENAME)}}} ::
+
+  将代码块导出到源文件，其文件名由传递给 =tangle= 头参数的任意字符串确定。Org 会将该文件名视为相对于 Org 文件所在目录的路径。示例：=:tangle FILENAME=。
+
+#+cindex: comment trees
+此外，已注释子树（参见 [[#sec-comment-lines]]）中的代码块绝不会被导出。
+
+#+cindex: @samp{mkdirp}, header argument
+=mkdirp= 头参数用于在父目录不存在时为提取出的文件创建父目录。值 =yes= 启用目录创建，而 =no= 则禁止创建。
+
+#+cindex: @samp{comments}, header argument
+=comments= 头参数控制是否向提取出的文件中插入注释。这些注释是在代码块中原有注释之外额外添加的。
+
+- =no= ::
+
+  默认值。在代码提取过程中不插入任何额外注释。
+
+- =link= ::
+
+  用注释包裹代码块。包含指回 Org 文件中代码提取来源位置的链接。
+
+  #+findex: org-store-link
+  #+vindex: org-id-link-to-org-use-id
+  请注意，Org 会使用 ~org-store-link~ （[[#sec-handling-links]]）来存储指向代码块的链接。如果父标题的名称与之前的标题重复，或在代码提取后发生更改，此类链接可能不唯一。我们建议将 ~org-id-link-to-org-use-id~ 设置为 t，以确保链接指向正确的标题。
+
+- =yes= ::
+
+  为向后兼容而保留；与 =link= 相同。
+
+- =org= ::
+
+  将 Org 文件中最近的标题文本作为注释插入。插入的确切文本取自代码块的前导上下文。
+
+- =both= ::
+
+  同时包含 =link= 和 =org= 选项。
+
+- =noweb= ::
+
+  包含 =link= 选项，展开 Noweb 引用（参见 [[#sec-noweb-reference-syntax]]），并在代码块主体内部用链接注释将其包裹。
+
+#+cindex: @samp{padline}, header argument
+=padline= 头参数控制在提取出的文件中是否插入换行符以填充源代码。
+
+- =yes= ::
+
+  默认值。在提取出的文件中每个代码块的前后各插入一个换行符。
+
+- =no= ::
+
+  不插入换行符来填充提取出的代码块。
+
+#+cindex: @samp{shebang}, header argument
+=shebang= 头参数可以将结果变成可执行脚本文件。将其设置为一个字符串值——例如 =:shebang "#!/bin/bash"=——后，Org 会将该字符串作为第一行插入到代码块所提取到的目标文件中。随后 Org 会开启该提取文件的可执行权限。
+
+#+cindex: @samp{tangle-mode}, header argument
+=tangle-mode= 头参数指定由 ~set-file-modes~ 为提取出的文件设置何种权限。权限以八进制值给出，可以通过对 Elisp 八进制值调用 ~identity~ 函数来提供。例如，要创建只读文件，可以使用 =:tangle-mode (identity #o444)=。为了减少所需的冗长写法，定义了一种八进制简写 =oXXX= （=o= 表示八进制）。使用这种写法，我们的只读示例即为 =:tangle-mode o444=。省略 =o= 前缀会导致该参数被解释为整数，从而可能产生意料之外的结果（=444= 等同于 =o674=）。另外还支持两种简写格式：类似 =rw-r--r--= 的 ls 风格字符串，以及类似 =g+w= 的 chmod 风格权限。请注意，chmod 风格权限基于 ~org-babel-tangle-default-file-mode~，其默认值为 =#o644=。
+
+当同时指定 =:tangle-mode= 和 =:shebang= 时，所提供的 =:tangle-mode= 将覆盖 =:shebang= 设置的权限。当多个代码块提取到同一个文件且带有相互冲突的 =:tangle-mode= 头参数时，Org 的行为是未定义的。
+
+#+cindex: @samp{no-expand}, header argument
+默认情况下，Org 在代码提取期间会展开代码块。=no-expand= 头参数会关闭此类展开。请注意，由 ~org-babel-expand-src-block~ 进行展开的一个副作用还会给变量赋值（参见 [[#sec-environment-of-a-code-block]]）。展开还会将 Noweb 引用替换为它们的目标内容（参见 [[#sec-noweb-reference-syntax]]）。其中某些展开可能会导致过早赋值，因此提供了该选项。此选项仅对代码提取产生影响。在导出时它不起作用，因为用于执行的代码块无论如何都必须经过展开。
+
+*** 函数
+:PROPERTIES:
+:UNNUMBERED: notoc
+:ALT_TITLE: Functions
+:END:
+
+- ~org-babel-tangle~ ::
+
+  #+findex: org-babel-tangle
+  #+kindex: C-c C-v t
+  对当前文件执行代码提取。绑定到 {{{kbd(C-c C-v t)}}}。
+
+  使用前缀参数时，仅提取当前代码块。
+
+- ~org-babel-tangle-file~ ::
+
+  #+findex: org-babel-tangle-file
+  #+kindex: C-c C-v f
+  选择一个文件执行代码提取。绑定到 {{{kbd(C-c C-v f)}}}。
+
+*** 代码提取钩子
+:PROPERTIES:
+:UNNUMBERED: notoc
+:ALT_TITLE: Tangle hooks
+:END:
+
+- ~org-babel-pre-tangle-hook~ ::
+
+  #+vindex: org-babel-pre-tangle-hook
+  此钩子（Hook）在代码提取过程开始前运行。活动缓冲区是要进行代码提取的缓冲区。
+
+- ~org-babel-tangle-body-hook~ ::
+
+  #+vindex: org-babel-tangle-body-hook
+  此钩子在一个包含每个已提取代码块展开后代码的临时缓冲区中运行。该钩子可以根据需要修改展开后的代码。当前缓冲区的内容将用作实际的代码块展开结果。
+
+- ~org-babel-post-tangle-hook~ ::
+
+  #+vindex: org-babel-post-tangle-hook
+  此钩子在由 ~org-babel-tangle~ 提取出的代码文件内部运行，因此适用于对提取出的文件中的代码进行后处理、编译和求值。
+
+- ~org-babel-tangle-finished-hook~ ::
+  #+vindex: org-babel-tangle-finished-hook
+  此钩子在 post-tangle 钩子之后于原始缓冲区中运行。
+
+*** 在代码与 Org 之间跳转
+:PROPERTIES:
+:UNNUMBERED: notoc
+:ALT_TITLE: Jumping between code and Org
+:END:
+
+#+findex: org-babel-tangle-jump-to-org
+调试器通常会将错误和消息链接回源代码。但对于提取出的文件，我们希望链接回 Org 文件，而不是提取出的源文件。为了实现这一额外跳转，Org 使用 ~org-babel-tangle-jump-to-org~ 函数并配合另外两个代码块头参数：
+
+1. 将 =padline= 设置为真值——这是默认设置。
+2. 将 =comments= 设置为 =link=，使 Org 插入指向 Org 文件的链接。
+
+** 语言
+:PROPERTIES:
+:DESCRIPTION: 支持的代码块语言列表。
+:ALT_TITLE: Languages
+:CUSTOM_ID: sec-languages
+:END:
+#+cindex: babel, languages
+#+cindex: source code, languages
+#+cindex: code block, languages
+
+支持数十种语言的代码块。请参阅 Worg 网站上的 [[https://orgmode.org/worg/org-contrib/babel/languages/index.html][特定语言文档]]。
+
+#+vindex: org-babel-load-languages
+默认情况下，仅启用了 Emacs Lisp 求值。要启用或禁用其他语言，请通过 Emacs 自定义界面自定义 ~org-babel-load-languages~ 变量，或者如下所示向初始化文件中添加代码。
+
+在此示例中，禁用了 Emacs Lisp 求值，并启用了 R。
+
+#+begin_src emacs-lisp
+(org-babel-do-load-languages
+ 'org-babel-load-languages
+ '((emacs-lisp . nil)
+   (R . t)))
+#+end_src
+
+请注意，这并非启用语言的唯一方式。当使用 ~require~ 语句加载语言时，Org 也会启用这些语言。例如，以下代码会启用 Clojure 代码块的执行：
+
+#+begin_src emacs-lisp
+(require 'ob-clojure)
+#+end_src
+
+** 编辑源代码
+:PROPERTIES:
+:DESCRIPTION: 使用语言主模式进行编辑。
+:ALT_TITLE: Editing Source Code
+:CUSTOM_ID: sec-editing-source-code
+:END:
+#+cindex: code block, editing
+#+cindex: source code, editing
+
+#+kindex: C-c '
+使用 {{{kbd(C-c ')}}} 编辑当前代码块。它会打开一个新的主模式编辑缓冲区，其中包含代码块的主体内容，可供进行任何编辑。再次使用 {{{kbd(C-c ')}}} 可关闭该缓冲区并返回到 Org 缓冲区。
+
+#+kindex: C-x C-s
+#+vindex: org-edit-src-auto-save-idle-delay
+#+cindex: auto-save, in code block editing
+{{{kbd(C-x C-s)}}} 会保存该缓冲区并更新 Org 缓冲区的内容。设置 ~org-edit-src-auto-save-idle-delay~ 可在一定的空闲延迟时间后保存基础缓冲区。设置 ~org-edit-src-turn-on-auto-save~ 可使用自动保存模式（Auto-save mode）将该缓冲区自动保存到单独的文件中。
+
+在主模式中编辑源代码时，Org Src 次模式仍保持激活状态。它提供了如下所述的自定义变量。要查看更多变量，请查阅自定义组 ~org-edit-structure~。
+
+- ~org-src-lang-modes~ ::
+
+  #+vindex: org-src-lang-modes
+  如果存在名为 ~<LANG>-mode~ 的 Emacs 主模式（其中 {{{var(<LANG>)}}} 是代码块头行中的语言标识符），则编辑缓冲区会使用该主模式。如果该主模式不存在，或者省略了语言标识符，则编辑缓冲区会回退到基础模式（Fundamental mode）。使用此变量可以任意将语言标识符映射到主模式。
+
+- ~org-src-window-setup~ ::
+
+  #+vindex: org-src-window-setup
+  用于指定创建新编辑缓冲区时的 Emacs 窗口布局。
+
+- ~org-src-preserve-indentation~ ::
+
+  #+cindex: indentation, in code blocks
+  #+vindex: org-src-preserve-indentation
+  默认值为 ~nil~。源代码会被缩进。这种缩进在导出或代码提取期间生效，并且根据上下文可能会更改前导空格和制表符。当值为非 ~nil~ 时，源代码会与最左列对齐。在导出或代码提取期间不会修改任何行，这对于诸如 Python 之类的空白敏感语言非常有用。
+
+- ~org-src-ask-before-returning-to-edit-buffer~ ::
+
+  #+vindex: org-src-ask-before-returning-to-edit-buffer
+  当值为 ~nil~ 时，Org 会直接返回编辑缓冲区而不作进一步提示。默认情况下会提示确认。
+
+#+vindex: org-src-fontify-natively
+#+vindex: org-src-block-faces
+对代码块的语法高亮可以在显示页面上使文本和代码产生视觉区分。将 ~org-src-fontify-natively~ 设置为非 ~nil~ 值，即可在 /Org/ 缓冲区中开启原生代码高亮。高亮会遵循用于编辑该代码块的主模式（参见上文的 ~org-src-lang-modes~）。
+
+要进一步为特定语言自定义 ~org-block~ 的外观，请自定义 ~org-src-block-faces~。以下示例为常规块添加背景阴影，并仅为 Python 和 Emacs Lisp 语言的代码块着色。
+
+#+begin_src emacs-lisp
+(require 'color)
+(set-face-attribute 'org-block nil :background
+                    (color-darken-name
+                     (face-attribute 'default :background) 3))
+
+(setq org-src-block-faces '(("emacs-lisp" (:background "#EEE2FF"))
+                            ("python" (:background "#E5FFB8"))))
+#+end_src

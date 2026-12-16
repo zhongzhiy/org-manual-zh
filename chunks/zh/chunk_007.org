@@ -1,0 +1,430 @@
+* 超链接
+:PROPERTIES:
+:DESCRIPTION: 上下文中的笔记。
+:ALT_TITLE: Hyperlinks
+:CUSTOM_ID: sec-hyperlinks
+:END:
+#+cindex: hyperlinks
+
+与 HTML 类似，Org 也支持文档内部链接、指向其他文件的外部链接、Usenet 文章、电子邮件以及更多类型的链接。
+
+** 链接格式
+:PROPERTIES:
+:DESCRIPTION: Org 中链接的格式。
+:ALT_TITLE: Link Format
+:CUSTOM_ID: sec-link-format
+:END:
+#+cindex: link format
+#+cindex: format, of links
+
+#+cindex: angle bracket links
+#+cindex: plain links
+Org 能够识别纯文本 URI（可能包裹在尖括号中[fn:10]），并将其激活为可点击的链接。
+
+#+cindex: bracket links
+然而，通用的链接格式如下所示：
+
+: [[LINK][DESCRIPTION]]
+
+#+texinfo: @noindent
+或者也可以写作
+
+: [[LINK]]
+
+#+cindex: escape syntax, for links
+#+cindex: backslashes, in links
+{{{var(LINK)}}} 部分中的某些 =\=、=[= 和 =]= 字符需要被“转义”，即在它们前面加上另一个 =\= 字符。更具体地说，只有以下字符必须转义：
+
+1. 所有的 =[= 和 =]= 字符，
+2. 位于 =]= 或 =[= 前面的每一个 =\= 字符，
+3. 位于链接末尾的每一个 =\= 字符。
+
+#+findex: org-link-escape
+插入链接的函数（参见 [[#sec-handling-links]]）会自动妥善转义容易产生歧义的字符。只有在方括号内直接输入或粘贴 URI 时，才需要注意上述规则。如有疑问，可以使用 ~org-link-escape~ 函数将链接字符串转换为转义后的形式。
+
+当缓冲区中的链接完整且所有方括号齐全时，Org 会改变其显示方式：用 =DESCRIPTION= 代替 =[[LINK][DESCRIPTION]]= 显示，用 =LINK= 代替 =[[LINK]]= 显示。链接会以 ~org-link~ 样式（Face）高亮显示，默认情况下为带下划线的样式。
+
+你可以直接编辑链接的可见部分。如果没有描述，可见部分就是 {{{var(LINK)}}} 部分；否则就是 {{{var(DESCRIPTION)}}} 部分。如果还需要编辑不可见的 {{{var(LINK)}}} 部分，可将光标放在链接上并按 {{{kbd(C-c C-l)}}}（参见 [[#sec-handling-links]]）。
+
+如果将光标放在显示文本的开头或紧邻结尾之后并按 {{{kbd(BS)}}}，就会删除该位置处（不可见的）方括号[fn:: 更准确地说，具体行为取决于光标是如何移动到该位置的——参见 [[info:elisp#Invisible Text][不可见文本]]。]。这会使链接变得不完整，内部结构会重新以纯文本形式显示。重新插入缺失的方括号会再次隐藏链接的内部结构。要显示所有链接的内部结构，请使用菜单：Org \rarr Hyperlinks \rarr Literal links，自定义 ~org-link-descriptive~，或使用 =literallinks= [[#sec-in-buffer-settings][启动选项]]。
+
+** 内部链接
+:PROPERTIES:
+:DESCRIPTION: 指向当前文件其他位置的链接。
+:ALT_TITLE: Internal Links
+:CUSTOM_ID: sec-internal-links
+:END:
+#+cindex: internal links
+#+cindex: links, internal
+
+看起来不像 URL 的链接——即不以已知协议或文件名开头的链接——指向当前文档。当光标位于链接上时，可以通过 {{{kbd(C-c C-o)}}} 或鼠标点击来跳转访问（参见 [[#sec-handling-links]]）。
+
+#+cindex: @samp{CUSTOM_ID}, property
+Org 为文档内部的导航提供了多种精细机制。最值得注意的是，像 =[[#my-custom-id]]= 这样的写法专门指向 =CUSTOM_ID= 属性设置为 =my-custom-id= 的条目。此外，形如 =[[*Some section]]= 的内部链接指向名为 =Some section= 的标题[fn:11]。
+
+#+cindex: targets, for links
+当链接不属于上述任何一种情况时，Org 会查找 /专用目标/：即包裹在双尖括号中的相同字符串，例如 =<<My Target>>=。
+
+#+cindex: @samp{NAME}, keyword
+如果不存在专用目标，链接会尝试匹配缓冲区中某个元素的精确名称。毫不意外，命名是通过 =NAME= 关键字完成的，该关键字必须放在所指元素之前的那一行，如下例所示
+
+#+begin_example
+,#+NAME: My Target
+| a  | table      |
+|----+------------|
+| of | four cells |
+#+end_example
+
+#+vindex: org-link-search-must-match-exact-headline
+最后，如果以上方式均未匹配成功，Org 会根据 ~org-link-search-must-match-exact-headline~ 的值，搜索与链接文本完全一致的标题（但可能包含 TODO 关键字和标签），或者发起纯文本搜索。
+
+请注意，你必须确保自定义 ID、专用目标和名称在整个文档中都是唯一的。如果需要，Org 提供了一个检查器（linter）来协助你完成这一检查。参见 [[#sec-org-syntax]]。
+
+在导出过程中，内部链接用于标记对象并为其分配编号。随后，指向这些对象的链接会引用被标记的对象。特别是，没有描述文本的链接会显示为分配给被标记对象的编号[fn:: 当指向 =NAME= 关键字时，必须使用 =CAPTION= 关键字才能获得正确的编号（参见 [[#sec-captions]]）。]。在下面这段 Org 缓冲区节选中
+
+#+begin_example
+1. one item
+2. <<target>>another item
+Here we refer to item [[target]].
+#+end_example
+
+#+texinfo: @noindent
+导出时，最后一句将显示为 =Here we refer to item 2=。
+
+在非 Org 文件中，搜索会查找链接文本中的单词。在上面的例子中，将会搜索 =target=。
+
+访问链接时会在 Org 自身的标记环（mark ring）中压入一个位置标记。你可以使用 {{{kbd(C-c &)}}} 返回到之前的位置。连续多次使用该命令可以逐级返回更早记录的位置。
+
+** 广播目标
+:PROPERTIES:
+:DESCRIPTION: 让目标在普通文本中触发链接。
+:ALT_TITLE: Radio Targets
+:CUSTOM_ID: sec-radio-targets
+:END:
+#+cindex: radio targets
+#+cindex: targets, radio
+#+cindex: links, radio targets
+
+Org 可以自动将普通文本中出现的特定目标名称转换为链接。因此，无需显式创建链接，文本就能连接到广播其位置的目标。广播目标由三尖括号包裹。例如，目标 =<<<My Target>>>= 会使普通文本中每次出现的 =my target= 都激活为链接。Org 文件仅在首次加载到 Emacs 时才会自动扫描广播目标。要在编辑过程中更新目标列表，请将光标放在目标上或目标处，并按 {{{kbd(C-c C-c)}}}。
+
+** 外部链接
+:PROPERTIES:
+:DESCRIPTION: 指向外部世界的类 URL 链接。
+:ALT_TITLE: External Links
+:CUSTOM_ID: sec-external-links
+:END:
+#+cindex: links, external
+#+cindex: external links
+#+cindex: attachment links
+#+cindex: BBDB links
+#+cindex: Elisp links
+#+cindex: file links
+#+cindex: Gnus links
+#+cindex: Help links
+#+cindex: IRC links
+#+cindex: Info links
+#+cindex: MH-E links
+#+cindex: Rmail links
+#+cindex: shell links
+#+cindex: URL links
+#+cindex: Usenet links
+
+Org 支持指向文件、网站、Usenet 和电子邮件消息、BBDB 数据库条目以及 IRC 会话和聊天记录的链接。外部链接是类似 URL 的定位符。它们以一个简短的识别字符串开头，后跟一个冒号。冒号后面不能有空格。
+
+以下是内置链接类型的完整列表：
+
+- =file= ::
+
+  文件链接。文件名可以是远程路径、绝对路径或相对路径。
+
+  作为一种特殊情况，如果文件名是完整的（例如以 =./= 或 =/= 开头），则可以省略 "file" 前缀。
+
+- =attachment= ::
+
+  与文件链接相同，但用于附加到当前节点的文件和文件夹（参见 [[#sec-attachments]]）。附件链接旨在像文件链接一样工作，只不过其中的文件是相对于附件目录而言的。
+
+- =bbdb= ::
+
+  指向 BBDB 记录的链接，支持使用正则表达式补全。
+
+- =docview= ::
+
+  指向用 DocView 模式打开的文档的链接。你可以指定页码。
+
+- =doi= ::
+
+  通过句柄（handle）指向电子资源的链接。
+
+- =elisp= ::
+
+  激活时执行一条 Elisp 命令。
+
+- =gnus=, =rmail=, =mhe= ::
+
+  指向指定 Emacs 邮件客户端（MUA）中的邮件或文件夹的链接。
+
+- =help= ::
+
+  在 =*Help*= 缓冲区中显示符号的文档。
+
+- =http=, =https= ::
+
+  网页链接。
+
+- =id= ::
+
+  通过 ID 属性指向 Org 文件中特定标题的链接。
+
+- =info= ::
+
+  指向 Info 手册或特定节点的链接。
+
+- =irc= ::
+
+  指向 IRC 频道的链接。
+
+- =mailto= ::
+
+  指向撰写邮件界面的链接。
+
+- =news= ::
+
+  Usenet 链接。
+
+- =shell= ::
+
+  激活时执行一条 shell 命令。
+
+- =shortdoc= ::
+
+  指向 Emacs Lisp 函数组简明文档摘要的链接。[fn:: 你可以运行 =M-x shortdoc-display-group= 来列出所有已知的文档组。]
+
+  欲了解更多信息，请参见 [[info:emacs#Name Help][名称帮助]] 和 [[info:elisp#Documentation Groups][文档组]]。
+
+
+对于 =file:= 和 =id:= 链接，你还可以额外指定行号或文本搜索字符串，并用 =::= 分隔。在 Org 文件中，你还可以改为链接到标题名称、自定义 ID 或代码引用。
+
+下表展示了上述链接类型及其选项：
+
+| 链接类型   | 示例                                                                |
+|------------+---------------------------------------------------------------------|
+| http       | =http://orgmode.org/=                                               |
+| https      | =https://orgmode.org/=                                              |
+| doi        | =doi:10.1000/182=                                                   |
+| file       | =file:/home/dominik/images/jupiter.jpg=                             |
+|            | =/home/dominik/images/jupiter.jpg= （同上）                           |
+|            | =file:papers/last.pdf=                                              |
+|            | =./papers/last.pdf= （同上）                                          |
+|            | =file:/ssh:me@some.where:papers/last.pdf= （远程）                    |
+|            | =/ssh:me@some.where:papers/last.pdf= （同上）                         |
+|            | =file:sometextfile::NNN= （跳转到行号）                                |
+|            | =file:projects.org=                                                 |
+|            | =file:projects.org::some words= （文本搜索）[fn:12]                   |
+|            | =file:projects.org::*task title= （标题搜索）                         |
+|            | =file:projects.org::#custom-id= （标题搜索）                          |
+| attachment | =attachment:projects.org=                                           |
+|            | =attachment:projects.org::some words= （文本搜索）                    |
+| docview    | =docview:papers/last.pdf::NNN=                                      |
+| id         | =id:B7423F4D-2E8A-471B-8810-C40F074717E9=                           |
+|            | =id:B7423F4D-2E8A-471B-8810-C40F074717E9::*task= （标题搜索）         |
+| news       | =news:comp.emacs=                                                   |
+| mailto     | =mailto:adent@galaxy.net=                                           |
+| mhe        | =mhe:folder= （文件夹链接）                                           |
+|            | =mhe:folder#id= （邮件链接）                                          |
+| rmail      | =rmail:folder= （文件夹链接）                                         |
+|            | =rmail:folder#id= （邮件链接）                                        |
+| gnus       | =gnus:group= （新闻组链接）                                           |
+|            | =gnus:group#id= （文章链接）                                          |
+| bbdb       | =bbdb:R.*Stallman= （使用正则表达式匹配的记录）                       |
+| irc        | =irc:/irc.com/#emacs/bob=                                           |
+| help       | =help:org-store-link=                                               |
+| info       | =info:org#External links=                                           |
+| shortdoc   | =shortdoc:text-properties=                                          |
+|            | =shortdoc:text-properties::#get-pos-property=                       |
+| shell      | =shell:ls *.org= （同步），=shell:inkscape&= （异步）                  |
+| elisp      | =elisp:(find-file "Elisp.org")= （要求值的 Elisp 表达式）             |
+|            | =elisp:org-agenda= （交互式 Elisp 命令）                              |
+
+#+cindex: VM links
+#+cindex: Wanderlust links
+除了这些内置链接类型外，还可以通过 =org-contrib= 仓库获取更多链接类型（参见 [[#sec-installation]]）。例如，当你从 =org-contrib= 仓库加载相应的库时，即可使用以下指向 VM 或 Wanderlust 邮件的链接：
+
+| =vm:folder=                            | VM 文件夹链接         |
+| =vm:folder#id=                         | VM 邮件链接           |
+| =vm://myself@some.where.org/folder#id= | 远程主机上的 VM 邮件  |
+| =vm-imap:account:folder=               | VM IMAP 文件夹链接    |
+| =vm-imap:account:folder#id=            | VM IMAP 邮件链接      |
+| =wl:folder=                            | Wanderlust 文件夹链接 |
+| =wl:folder#id=                         | Wanderlust 邮件链接   |
+
+有关自定义 Org 以添加新链接类型的信息，参见 [[#sec-adding-hyperlink-types]]。
+
+链接应当包裹在双方括号中，并可以包含用于替代 URL 显示的描述文本（参见 [[#sec-link-format]]），例如：
+
+: [[https://www.gnu.org/software/emacs/][GNU Emacs]]
+
+如果描述是一个指向图像的文件名或 URL，HTML 导出（参见 [[#sec-html-export]]）会将该图像内联为一个可点击的按钮。如果完全没有描述且链接指向图像，则该图像会直接内联到导出的 HTML 文件中。
+
+#+cindex: square brackets, around links
+#+cindex: angular brackets, around links
+#+cindex: plain text external links
+Org 也能识别夹杂在普通文本中的外部链接并将其激活为链接。如果空格必须成为链接的一部分（例如在 =bbdb:R.*Stallman= 中），或者需要消除链接结束位置的歧义，请用方括号或尖括号将链接括起来。
+
+** 处理链接
+:PROPERTIES:
+:DESCRIPTION: 创建、插入和访问。
+:ALT_TITLE: Handling Links
+:CUSTOM_ID: sec-handling-links
+:END:
+#+cindex: links, handling
+
+Org 提供了多种方法来以正确的语法创建链接、将链接插入 Org 文件以及访问链接。
+
+#+findex: org-store-link
+#+cindex: storing links
+主要函数是 ~org-store-link~，可通过 {{{kbd(M-x org-store-link)}}} 调用。鉴于其重要性，我们建议将其绑定到一个常用的快捷键上（参见 [[#sec-activation]]）。它会保存一个指向当前位置的链接，以便稍后插入到 Org 缓冲区中——见下文。所创建的链接类型取决于当前的缓冲区：
+
+- /Org 模式缓冲区/ ::
+
+  对于 Org 文件，如果光标位置（Point）处存在 =<<target>>=，链接将指向该目标。如果光标位置处存在命名块（使用 =#+name:=），链接将指向该名称。否则，它将指向当前标题，同时该标题也会作为链接描述。
+
+  #+vindex: org-id-link-to-org-use-id
+  #+cindex: @samp{CUSTOM_ID}, property
+  #+cindex: @samp{ID}, property
+  如果该标题具有 =CUSTOM_ID= 属性，则保存指向此自定义 ID 的链接。此外或作为替代，根据 ~org-id-link-to-org-use-id~ 的值，还会为链接创建和/或使用一个全局唯一的 =ID= 属性[fn:: 必须先加载 ~org-id~ 库，可以通过 ~org-customize~、在 ~org-modules~ 中启用 ~id~，或者在 Emacs 初始化文件中添加 =(require 'org-id)= 来加载。]。因此，在 Org 缓冲区中使用此命令可能会创建两个链接：一个是通过自定义 ID 生成的可读链接，另一个是全局唯一的链接，即使条目在不同文件间移动也能正常工作。根据 ~org-id-method~ 的设置，=ID= 属性可以是 UUID（默认）或时间戳。稍后在插入链接时，你需要决定使用哪一个。
+
+  #+vindex: org-id-link-consider-parent-id
+  #+vindex: org-id-link-use-context
+  #+vindex: org-link-context-for-files
+  当 ~org-id-link-consider-parent-id~ 为 ~t~ 时[fn:: 此外，~org-link-context-for-files~ 和 ~org-id-link-use-context~ 也都应当处于启用状态（默认情况下它们均已启用）。]，会考虑父级 =ID= 属性。这允许在具有全局唯一 =ID= 的父标题或文件的上下文中，链接到特定的目标、命名块或标题（它们自身可能没有全局唯一 =ID=）。
+
+  例如，给定以下 org 文件：
+
+  #+begin_src org
+  ,* Parent
+  :PROPERTIES:
+  :ID: abc
+  :END:
+  ,** Child 1
+  ,** Child 2
+  #+end_src
+
+  将光标放在 "Child 1" 处保存链接会生成一个链接 =<id:abc::*Child 1>=，即使 "Child 1" 标题没有自己的 ID，该链接也能精确指向它。
+
+- /电子邮件与新闻客户端：VM、Rmail、Wanderlust、MH-E、Gnus/ ::
+
+  #+vindex: org-link-email-description-format
+  几乎所有 Emacs 邮件客户端都受支持。链接指向当前文章，或者在某些 Gnus 缓冲区中指向新闻组。链接描述根据变量 ~org-link-email-description-format~ 构造。默认情况下，它会引用收件人和主题。
+
+- /网页浏览器：W3M 和 EWW/ ::
+
+  此时的链接是当前 URL，描述则是页面标题。
+
+- /联系人：BBDB/ ::
+
+  在 BBDB 缓冲区中创建的链接指向当前条目。
+
+- /聊天：IRC/ ::
+
+  #+vindex: org-irc-links-to-logs
+  对于 IRC 链接，如果变量 ~org-irc-link-to-logs~ 为非 ~nil~ 值，则会创建一个指向当前会话日志中对应位置的 =file= 风格链接。否则，保存一个指向光标位置下用户/频道/服务器的 =irc= 风格链接。
+
+- /其他文件/ ::
+
+  对于任何其他文件，链接指向该文件，并附带指向当前行内容的搜索字符串（参见 [[#sec-search-options]]）。如果存在活动的选区（Region），选中的单词将作为搜索字符串的基础。你可以编写自定义的 Lisp 函数，为特定文件类型选择搜索字符串并执行搜索（参见 [[#sec-custom-searches]]）。
+
+  你还可以定义指向其他文件的专用链接。参见 [[#sec-adding-hyperlink-types]]。
+
+- /议程视图/ ::
+
+  当光标位于议程视图中时，创建的链接指向当前行所引用的条目。
+
+在 Org 缓冲区中，以下命令用于创建、导航或在更一般的意义上操作链接。
+
+#+attr_texinfo: :sep ,
+- {{{kbd(C-c C-l)}}} (~org-insert-link~) ::
+
+  #+kindex: C-c C-l
+  #+findex: org-insert-link
+  #+cindex: link completion
+  #+cindex: completion, of links
+  #+cindex: inserting links
+  #+vindex: org-link-keep-stored-after-insertion
+  插入链接[fn:13]。此命令会提示输入要插入到缓冲区中的链接。你可以直接键入链接，使用内部链接文本，或使用上面示例中提到的链接类型前缀。链接会连同描述文本一起插入到缓冲区中[fn:14]。如果此时选中了一些文本，它将成为默认的描述。
+
+  - /插入已保存的链接/ ::
+
+    在当前会话期间保存的所有链接都会成为此提示的历史记录，因此你可以使用 {{{kbd(UP)}}} 和 {{{kbd(DOWN)}}}（或 {{{kbd(M-p)}}}、{{{kbd(M-n)}}}）来访问它们。
+
+  - /补全支持/ ::
+
+    使用 {{{kbd(TAB)}}} 进行补全可以帮助你输入有效的链接前缀（如 =http= 或 =ftp=），包括通过链接缩写定义的前缀（参见 [[#sec-link-abbreviations]]）。如果仅输入前缀后就按 {{{kbd(RET)}}}，Org 会为某些链接类型提供专门的补全支持[fn:: 只要在 ~org-link-parameters~ 中为某链接类型的 ~:complete~ 属性定义了函数，此功能即可生效。]。例如，如果你键入 {{{kbd(f i l e RET)}}}——或者使用下文所述的替代方式 {{{kbd(C-u C-c C-l)}}}——Org 会提供文件名补全，而在键入 {{{kbd(b b d b RET)}}} 后，你可以补全联系人姓名。
+
+- {{{kbd(C-u C-c C-l)}}} ::
+
+  #+cindex: file name completion
+  #+cindex: completion, of file names
+  #+kindex: C-u C-c C-l
+  当带有 {{{kbd(C-u)}}} 前缀参数调用 {{{kbd(C-c C-l)}}} 时，插入指向文件的链接。你可以使用文件名补全来选择文件名。如果被链接的文件位于当前目录或其子目录中，或者使用 =../= 写出相对于当前目录的路径，则插入的文件路径相对于当前 Org 文件的目录。否则将使用绝对路径，并在可能时使用 =~/= 表示你的主目录。使用两个 {{{kbd(C-u)}}} 前缀可以强制使用绝对路径。
+
+- {{{kbd(C-c C-l)}}}（光标位于现有链接上） ::
+
+  #+cindex: following links
+  当光标位于现有链接上时，{{{kbd(C-c C-l)}}} 允许你编辑该链接的链接部分和描述部分。
+
+- {{{kbd(C-c C-o)}}} (~org-open-at-point~) ::
+
+  #+kindex: C-c C-o
+  #+findex: org-open-at-point
+  #+vindex: org-file-apps
+  打开光标位置处的链接。对于 URL，这会启动网页浏览器（使用 ~browse-url-at-point~）；对于对应的客户端链接，会运行 VM/MH-E/Wanderlust/Rmail/Gnus/BBDB；对于 shell 链接，则会执行其中的命令。当光标位于内部链接上时，此命令执行相应的搜索。当光标位于标题的标签部分时，它会创建相应的标签视图（参见 [[#sec-matching-tags-and-properties]]）。如果光标位于时间戳上，它会生成该日期的议程。此外，它使用 Emacs 访问 =file= 链接中的文本文件和远程文件，并为本地非文本文件选择合适的应用程序。文件分类仅基于文件扩展名。参见选项 ~org-file-apps~。如果你想覆盖默认应用程序并强制用 Emacs 访问文件，请使用 {{{kbd(C-u)}}} 前缀。如果你不想在 Emacs 中打开，请使用 {{{kbd(C-u C-u)}}} 前缀。
+
+  #+vindex: org-link-frame-setup
+  如果光标位于标题上，但不在链接上，Org 会列出该标题及条目正文中的所有链接供选择。如果你想设置跳转链接时的窗口框架（frame）配置，请自定义 ~org-link-frame-setup~。
+
+- {{{kbd(RET)}}} ::
+
+  #+vindex: org-return-follows-link
+  #+kindex: RET
+  当设置了 ~org-return-follows-link~ 时，按 {{{kbd(RET)}}} 也会打开光标位置处的链接。
+
+- {{{kbd(mouse-2)}}} 或 {{{kbd(mouse-1)}}} ::
+
+  #+kindex: mouse-2
+  #+kindex: mouse-1
+  在链接上，{{{kbd(mouse-1)}}} 和 {{{kbd(mouse-2)}}} 会像 {{{kbd(C-c C-o)}}} 一样打开链接。
+
+- {{{kbd(mouse-3)}}} ::
+
+  #+vindex: org-link-use-indirect-buffer-for-internals
+  #+kindex: mouse-3
+  与 {{{kbd(mouse-2)}}} 类似，但会强制使用 Emacs 打开文件链接，并在另一个窗口中显示内部链接[fn:: 参见变量 ~org-link-use-indirect-buffer-for-internals~。]。
+
+- {{{kbd(C-c %)}}} (~org-mark-ring-push~) ::
+
+  #+kindex: C-c %
+  #+findex: org-mark-ring-push
+  #+cindex: mark ring
+  将当前位置压入 Org 标记环，以便日后轻松返回。访问内部链接的命令会自动执行此操作。
+
+- {{{kbd(C-c &)}}} (~org-mark-ring-goto~) ::
+
+  #+kindex: C-c &
+  #+findex: org-mark-ring-goto
+  #+cindex: links, returning to
+  跳回已记录的位置。位置由访问内部链接的命令或 {{{kbd(C-c %)}}} 记录。连续多次使用该命令会在先前记录的位置环中依次回退。
+
+- {{{kbd(C-c C-x C-n)}}} (~org-next-link~), {{{kbd(C-c C-x C-p)}}} (~org-previous-link~) ::
+
+  #+kindex: C-c C-x C-p
+  #+findex: org-previous-link
+  #+kindex: C-c C-x C-n
+  #+findex: org-next-link
+  #+cindex: links, finding next/previous
+  向前/向后移动到缓冲区中的下一个/上一个链接。到达缓冲区边界时，搜索会失败一次，然后回绕。它们的按键绑定实在太长了；你可能也想把它们绑定到 {{{kbd(M-n)}}} 和 {{{kbd(M-p)}}}。
+
+  #+begin_src emacs-lisp
+  (with-eval-after-load 'org
+    (define-key org-mode-map (kbd "M-n") #'org-next-link)
+    (define-key org-mode-map (kbd "M-p") #'org-previous-link))
+  #+end_src

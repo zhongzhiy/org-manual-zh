@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>2.4 结构编辑 (Org 手册)</title>
+<meta content="Structure Editing (Org 手册)" name="description"/>
+<meta content="Structure Editing (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Document-Structure.html" rel="up" title="Document Structure"/>
+<link href="Sparse-Trees.html" rel="next" title="Sparse Trees"/>
+<link href="Motion.html" rel="prev" title="Motion"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+kbd.kbd {font-style: oblique}
+kbd.key {font-style: normal}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Structure-Editing.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="section-level-extent" id="Structure-Editing">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Sparse-Trees.html" rel="next">稀疏树</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Motion.html" rel="prev">光标移动</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Document-Structure.html" rel="up">文档结构</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h3 class="section" id="g_t_7ed3_6784_7f16_8f91"><span>2.4 结构编辑<a class="copiable-link" href="#g_t_7ed3_6784_7f16_8f91"> ¶</a></span></h3>
+<a class="index-entry-id" id="index-structure-editing"></a>
+<a class="index-entry-id" id="index-headline_002c-promotion-and-demotion"></a>
+<a class="index-entry-id" id="index-promotion_002c-of-subtrees"></a>
+<a class="index-entry-id" id="index-demotion_002c-of-subtrees"></a>
+<a class="index-entry-id" id="index-subtree_002c-cut-and-paste"></a>
+<a class="index-entry-id" id="index-pasting_002c-of-subtrees"></a>
+<a class="index-entry-id" id="index-cutting_002c-of-subtrees"></a>
+<a class="index-entry-id" id="index-copying_002c-of-subtrees"></a>
+<a class="index-entry-id" id="index-sorting_002c-of-subtrees"></a>
+<a class="index-entry-id" id="index-subtrees_002c-cut-and-paste"></a>
+<dl class="table">
+<dt><a class="index-entry-id" id="index-org_002dmeta_002dreturn"></a>
+<a class="index-entry-id" id="index-org_002dM_002dRET_002dmay_002dsplit_002dline"></a>
+<a id="index-M_002dRET"></a><span><kbd class="kbd">M-<kbd class="key">RET</kbd></kbd> (<code class="code">org-meta-return</code>)<a class="copiable-link" href="#index-M_002dRET"> ¶</a></span></dt>
+<dd><p>插入新的标题、列表项或表格行。
+</p>
+<p>如果在 <em class="emph">行首</em> 使用此命令，且光标处是一个标题或普通列表项（参见 <a class="ref" href="Plain-Lists.html">普通列表</a>），则会在当前行 <em class="emph">之前</em> 创建新标题或列表项。如果在普通文本行的行首使用，则会将该行转换为标题。
+</p>
+<p>在行中位置使用此命令时，当前行会被拆分，余下部分成为新的列表项或标题。如果不希望拆分当前行，请自定义 <code class="code">org-M-RET-may-split-line</code>。
+</p>
+<p>带 <kbd class="kbd">C-u</kbd> 前缀调用此命令时，会无条件在当前子树的末尾插入新标题，从而保留其原有内容。带双前缀 <kbd class="kbd">C-u C-u</kbd> 时，新标题则会创建在父子树的末尾。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dinsert_002dheading_002drespect_002dcontent"></a>
+<a id="index-C_002dRET"></a><span><kbd class="kbd">C-<kbd class="key">RET</kbd></kbd> (<code class="code">org-insert-heading-respect-content</code>)<a class="copiable-link" href="#index-C_002dRET"> ¶</a></span></dt>
+<dd><p>在当前子树的末尾插入新标题。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dinsert_002dtodo_002dheading"></a>
+<a class="index-entry-id" id="index-org_002dtreat_002dinsert_002dtodo_002dheading_002das_002dstate_002dchange"></a>
+<a id="index-M_002dS_002dRET"></a><span><kbd class="kbd">M-S-<kbd class="key">RET</kbd></kbd> (<code class="code">org-insert-todo-heading</code>)<a class="copiable-link" href="#index-M_002dS_002dRET"> ¶</a></span></dt>
+<dd><p>插入与当前标题同级的新 TODO 条目。另请参见变量 <code class="code">org-treat-insert-todo-heading-as-state-change</code>。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dinsert_002dtodo_002dheading_002drespect_002dcontent"></a>
+<a id="index-C_002dS_002dRET"></a><span><kbd class="kbd">C-S-<kbd class="key">RET</kbd></kbd> (<code class="code">org-insert-todo-heading-respect-content</code>)<a class="copiable-link" href="#index-C_002dS_002dRET"> ¶</a></span></dt>
+<dd><p>插入与当前标题同级的新 TODO 条目。与 <kbd class="kbd">C-<kbd class="key">RET</kbd></kbd> 类似，新标题会插入在当前子树之后。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dcycle-1"></a>
+<a id="index-TAB-1"></a><span><kbd class="kbd"><kbd class="key">TAB</kbd></kbd> (<code class="code">org-cycle</code>)<a class="copiable-link" href="#index-TAB-1"> ¶</a></span></dt>
+<dd><p>在尚未输入任何文本的新条目中，第一次按 <kbd class="kbd"><kbd class="key">TAB</kbd></kbd> 会将该条目降级，使其成为前一个条目的子级。接下来再按 <kbd class="kbd"><kbd class="key">TAB</kbd></kbd> 会使其成为父级，依此类推，一直升至顶级。再按一次 <kbd class="kbd"><kbd class="key">TAB</kbd></kbd>，则会回到初始层级。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002ddo_002dpromote"></a>
+<a class="index-entry-id" id="index-M_002dRIGHT"></a>
+<a class="index-entry-id" id="index-org_002ddo_002ddemote"></a>
+<a id="index-M_002dLEFT"></a><span><kbd class="kbd">M-<kbd class="key">LEFT</kbd></kbd> (<code class="code">org-do-promote</code>), <kbd class="kbd">M-<kbd class="key">RIGHT</kbd></kbd> (<code class="code">org-do-demote</code>)<a class="copiable-link" href="#index-M_002dLEFT"> ¶</a></span></dt>
+<dd><p>将当前标题升级或降级一个层级。
+</p>
+<a class="index-entry-id" id="index-region_002c-active"></a>
+<a class="index-entry-id" id="index-active-region"></a>
+<a class="index-entry-id" id="index-transient-mark-mode"></a>
+<p>当存在活动选区（Region）——即启用了 Transient Mark 模式——时，升级和降级操作会作用于选区内的所有标题。要选中一段标题区域，最好将标记（mark）设在第一个标题的开头，并将光标位置设在最后一个要更改的标题之后的那一行。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dpromote_002dsubtree"></a>
+<a id="index-M_002dS_002dLEFT"></a><span><kbd class="kbd">M-S-<kbd class="key">LEFT</kbd></kbd> (<code class="code">org-promote-subtree</code>)<a class="copiable-link" href="#index-M_002dS_002dLEFT"> ¶</a></span></dt>
+<dd><p>将当前子树升级一个层级。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002ddemote_002dsubtree"></a>
+<a id="index-M_002dS_002dRIGHT"></a><span><kbd class="kbd">M-S-<kbd class="key">RIGHT</kbd></kbd> (<code class="code">org-demote-subtree</code>)<a class="copiable-link" href="#index-M_002dS_002dRIGHT"> ¶</a></span></dt>
+<dd><p>将当前子树降级一个层级。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dmove_002dsubtree_002dup"></a>
+<a id="index-M_002dUP"></a><span><kbd class="kbd">M-<kbd class="key">UP</kbd></kbd> (<code class="code">org-move-subtree-up</code>)<a class="copiable-link" href="#index-M_002dUP"> ¶</a></span></dt>
+<dd><p>上移子树，即与上一个同级子树交换位置。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dmove_002dsubtree_002ddown"></a>
+<a id="index-M_002dDOWN"></a><span><kbd class="kbd">M-<kbd class="key">DOWN</kbd></kbd> (<code class="code">org-move-subtree-down</code>)<a class="copiable-link" href="#index-M_002dDOWN"> ¶</a></span></dt>
+<dd><p>下移子树，即与下一个同级子树交换位置。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dmark_002dsubtree"></a>
+<a id="index-C_002dc-_0040"></a><span><kbd class="kbd">C-c @</kbd> (<code class="code">org-mark-subtree</code>)<a class="copiable-link" href="#index-C_002dc-_0040"> ¶</a></span></dt>
+<dd><p>选中光标位置所在的子树。重复按键会连续选中与已选子树同级的后续子树。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dcut_002dsubtree"></a>
+<a id="index-C_002dc-C_002dx-C_002dw"></a><span><kbd class="kbd">C-c C-x C-w</kbd> (<code class="code">org-cut-subtree</code>)<a class="copiable-link" href="#index-C_002dc-C_002dx-C_002dw"> ¶</a></span></dt>
+<dd><p>剪切（Kill）子树，即将其从缓冲区中移除但保存到删除环中。带数字前缀参数 N 时，剪切连续的 N 个子树。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dcopy_002dsubtree"></a>
+<a id="index-C_002dc-C_002dx-M_002dw"></a><span><kbd class="kbd">C-c C-x M-w</kbd> (<code class="code">org-copy-subtree</code>)<a class="copiable-link" href="#index-C_002dc-C_002dx-M_002dw"> ¶</a></span></dt>
+<dd><p>将子树复制到删除环。带数字前缀参数 N 时，复制连续的 N 个子树。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dpaste_002dsubtree"></a>
+<a id="index-C_002dc-C_002dx-C_002dy"></a><span><kbd class="kbd">C-c C-x C-y</kbd> (<code class="code">org-paste-subtree</code>)<a class="copiable-link" href="#index-C_002dc-C_002dx-C_002dy"> ¶</a></span></dt>
+<dd><p>从删除环粘贴（Yank）子树。该操作会调整子树的层级，以确保其恰当地融入粘贴位置的结构中。粘贴层级也可以通过数字前缀参数来指定，或者通过在诸如 ‘<samp class="samp">****</samp>’ 这样的标题标记之后粘贴来指定。带 <kbd class="kbd">C-u</kbd> 前缀时，强制作为同级插入；带 <kbd class="kbd">C-u C-u</kbd> 前缀参数时，强制作为子级插入。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dyank"></a>
+<a class="index-entry-id" id="index-org_002dyank_002dadjusted_002dsubtrees"></a>
+<a class="index-entry-id" id="index-org_002dyank_002dfolded_002dsubtrees"></a>
+<a id="index-C_002dy"></a><span><kbd class="kbd">C-y</kbd> (<code class="code">org-yank</code>)<a class="copiable-link" href="#index-C_002dy"> ¶</a></span></dt>
+<dd><p>根据变量 <code class="code">org-yank-adjusted-subtrees</code> 和 <code class="code">org-yank-folded-subtrees</code> 的设置，Org 内置的 <code class="code">yank</code> 命令会以折叠且智能的方式粘贴子树，所用的底层逻辑与 <kbd class="kbd">C-c C-x C-y</kbd> 相同。在默认设置下，不会进行层级调整，但粘贴进来的子树会被折叠，除非这样做会吞掉原先可见的文本。为该命令提供任何前缀参数都会强制执行普通的 <code class="code">yank</code>，并将该前缀传递过去。强制执行普通粘贴的一个好方法是 <kbd class="kbd">C-u C-y</kbd>。如果在粘贴后使用 <code class="code">yank-pop</code>，它会直接按原样粘贴更早的剪切内容，不进行层级调整和折叠。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dclone_002dsubtree_002dwith_002dtime_002dshift"></a>
+<a id="index-C_002dc-C_002dx-c"></a><span><kbd class="kbd">C-c C-x c</kbd> (<code class="code">org-clone-subtree-with-time-shift</code>)<a class="copiable-link" href="#index-C_002dc-C_002dx-c"> ¶</a></span></dt>
+<dd><p>通过创建若干同级副本来克隆一个子树。系统会提示你输入要创建的副本数量，你还可以指定是否应平移条目中的任何时间戳。例如，这在为一系列待准备的课程创建多个相关任务时非常有用。更多详情请参阅命令 <code class="code">org-clone-subtree-with-time-shift</code> 的文档字符串。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002drefile"></a>
+<a id="index-C_002dc-C_002dw"></a><span><kbd class="kbd">C-c C-w</kbd> (<code class="code">org-refile</code>)<a class="copiable-link" href="#index-C_002dc-C_002dw"> ¶</a></span></dt>
+<dd><p>将条目或选区归类（Refile）到其他位置。参见 <a class="ref" href="Refile-and-Copy.html">归类与复制</a>。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dsort"></a>
+<a id="index-C_002dc-_005e"></a><span><kbd class="kbd">C-c ^</kbd> (<code class="code">org-sort</code>)<a class="copiable-link" href="#index-C_002dc-_005e"> ¶</a></span></dt>
+<dd><p>对同级条目进行排序。当存在活动选区时，会对选区内的所有条目进行排序；否则，会对当前标题的子条目进行排序。该命令会提示选择排序方式，可以按字母顺序、数字大小、时间（优先取第一个活动时间戳、创建时间、计划时间、截止时间）、优先级、TODO 关键字（按照配置中定义关键字的顺序）或某个属性的值进行排序。也可以进行反向排序。你还可以提供自己的函数来提取排序键。带 <kbd class="kbd">C-u</kbd> 前缀时，排序区分大小写。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dnarrow_002dto_002dsubtree"></a>
+<a id="index-C_002dx-n-s"></a><span><kbd class="kbd">C-x n s</kbd> (<code class="code">org-narrow-to-subtree</code>)<a class="copiable-link" href="#index-C_002dx-n-s"> ¶</a></span></dt>
+<dd><p>将缓冲区收窄（narrow）到当前子树。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dnarrow_002dto_002dblock"></a>
+<a id="index-C_002dx-n-b"></a><span><kbd class="kbd">C-x n b</kbd> (<code class="code">org-narrow-to-block</code>)<a class="copiable-link" href="#index-C_002dx-n-b"> ¶</a></span></dt>
+<dd><p>将缓冲区收窄到当前块。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-widen"></a>
+<a id="index-C_002dx-n-w"></a><span><kbd class="kbd">C-x n w</kbd> (<code class="code">widen</code>)<a class="copiable-link" href="#index-C_002dx-n-w"> ¶</a></span></dt>
+<dd><p>放宽（widen）缓冲区以取消收窄。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dtoggle_002dheading"></a>
+<a id="index-C_002dc-_002a"></a><span><kbd class="kbd">C-c *</kbd> (<code class="code">org-toggle-heading</code>)<a class="copiable-link" href="#index-C_002dc-_002a"> ¶</a></span></dt>
+<dd><p>将普通行或普通列表项转换为标题——使其在当前位置成为一个子标题；也可以通过移除星号将标题转换为普通行。如果存在活动选区，则将选区内的所有行转换为标题。如果选区中的第一行是列表项，则仅将列表项行转换为标题。最后，如果第一行是标题，则移除选区内所有标题的星号。
+</p></dd>
+</dl>
+<p>注意，当光标位置位于表格内部时（参见 <a class="ref" href="Tables.html">表格</a>），Meta-方向键具有不同的功能。
+</p>
+</div>
+<hr/>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a href="Sparse-Trees.html">稀疏树</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a href="Motion.html">光标移动</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a href="Document-Structure.html">文档结构</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<script defer="True" src="search.js"></script></body>
+</html>

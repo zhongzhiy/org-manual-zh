@@ -1,0 +1,6 @@
+build/
+doc/org.texi
+doc/*.info
+__pycache__/
+*.pyc
+.DS_Store

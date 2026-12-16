@@ -1,0 +1,224 @@
+** Org 加密（Org Crypt）
+:PROPERTIES:
+:DESCRIPTION: 加密 Org 文件。
+:ALT_TITLE: Org Crypt
+:END:
+
+Org Crypt 会加密条目的正文，但不会加密标题或属性。在底层，它使用
+[[info:epa][Emacs EasyPG 库]] 来加密和解密文件，而 EasyPG 需要正确配置
+[[info:gnupg][GnuPG]]。
+
+#+vindex: org-crypt-tag-matcher
+任何带有 =crypt= 标签的标题下方的正文，都会在保存文件时自动加密。如需使用其他标签，请自定义
+~org-crypt-tag-matcher~ 设置。
+
+以下是在 Emacs 初始化文件中配置 Org Crypt 的建议设置：
+
+#+begin_src emacs-lisp
+(require 'org-crypt)
+(org-crypt-use-before-save-magic)
+(setq org-tags-exclude-from-inheritance '("crypt"))
+
+(setq org-crypt-key nil)
+;; GPG key to use for encryption.
+;; nil means  use symmetric encryption unconditionally.
+;; "" means use symmetric encryption unless heading sets CRYPTKEY property.
+
+(setq auto-save-default nil)
+;; Auto-saving does not cooperate with org-crypt.el: so you need to
+;; turn it off if you plan to use org-crypt.el quite often.  Otherwise,
+;; you'll get an (annoying) message each time you start Org.
+
+;; To turn it off only locally, you can insert this:
+;;
+;; # -*- buffer-auto-save-file-name: nil; -*-
+#+end_src
+
+可以通过在属性 =CRYPTKEY= 中指定各自的密钥，为不同的标题使用不同的密钥，例如：
+
+#+begin_example
+,* Totally secret :crypt:
+  :PROPERTIES:
+  :CRYPTKEY: 0x0123456789012345678901234567890123456789
+  :END:
+#+end_example
+
+注意，=CRYPTKEY= 属性仅在 ~org-crypt-key~ 为非 ~nil~ 值时才有效。如果
+~org-crypt-key~ 为 ~nil~，Org 会无条件使用对称加密。
+
+将 =crypt= 标签排除在标签继承之外，可以防止已经加密的正文被再次加密。
+
+** 移动端同步（Org Mobile）
+:PROPERTIES:
+:DESCRIPTION: 在移动设备上查看和捕获。
+:ALT_TITLE: Org Mobile
+:END:
+#+cindex: smartphone
+
+Org Mobile 是一种用于在 Emacs 与其他应用程序（例如移动设备上的应用）之间同步
+Org 文件的协议。它为立足于“真实”计算机上的 Org 模式系统提供离线视图和捕获支持。外部应用程序还可以记录对现有条目的更改。
+
+本附录介绍 Org 对与 Org Mobile 兼容的议程视图格式的支持，同时也介绍如何在移动应用与计算机之间同步更改（例如笔记的更改）。
+
+要在移动应用中更改标签和 TODO 状态，请先自定义变量
+~org-todo-keywords~、~org-tag-alist~ 和
+~org-tag-persistent-alist~。即使 Org 文件只使用了其中一部分，这些变量也应涵盖所有重要的标签和
+TODO 关键字。虽然移动应用应当支持缓冲区内设置，但它只需对在这些变量中设置的
+TODO 状态 /集合/（参见 [[#sec-per-file-keywords]]）和 /互斥/ 标签（参见 [[#sec-setting-tags]]）提供理解支持。
+
+*** 设置暂存区
+:PROPERTIES:
+:DESCRIPTION: 面向移动设备。
+:ALT_TITLE: Setting up the staging area
+:END:
+
+#+vindex: org-mobile-directory
+移动应用需要访问服务器[fn:53]上的一个文件目录才能与 Emacs 交互。请通过
+~org-mobile-directory~ 变量指定其位置。如果可以在本地挂载该目录，只需将该变量设置为指向该目录即可：
+
+#+begin_src emacs-lisp
+(setq org-mobile-directory "~/orgmobile/")
+#+end_src
+
+或者，通过使用 TRAMP（参见 [[info:tramp][TRAMP 用户手册]]），~org-mobile-directory~
+也可以指向可通过例如 SSH、SCP 或 DAVS 访问的远程目录：
+
+#+begin_src emacs-lisp
+(setq org-mobile-directory "/davs:user@remote.host:/org/webdav/")
+#+end_src
+
+#+vindex: org-mobile-encryption
+如果使用公共服务器，请考虑对文件进行加密。Org 还要求在本地计算机上安装
+OpenSSL。要开启加密，请在移动应用和 Emacs 中设置相同的密码。在变量
+~org-mobile-use-encryption~ 中设置密码[fn:: 如果 Emacs 已配置为安全存储密码，请配置变量
+~org-mobile-encryption-password~；请参阅该变量的文档字符串。]。请注意，即使移动应用加密了文件内容，文件名在本地计算机、服务器和移动设备的文件系统上仍然可见。
+
+*** 推送到移动应用
+:PROPERTIES:
+:DESCRIPTION: 上传 Org 文件和议程。
+:ALT_TITLE: Pushing to the mobile application
+:END:
+
+#+findex: org-mobile-push
+#+vindex: org-mobile-files
+命令 ~org-mobile-push~ 会将 ~org-mobile-files~ 中列出的文件复制到暂存区。这些文件包括议程文件（即
+~org-agenda-files~ 中列出的文件）。可以自定义 ~org-mobile-files~ 以添加其他文件。文件名会以相对于
+~org-directory~ 的路径形式暂存，因此所有文件都应位于该目录中[fn:: ~org-directory~
+中的符号链接需要与其目标具有相同的名称。]。
+
+推送操作会创建一个特殊的 Org 文件 =agendas.org=，其中包含用户定义的自定义议程视图[fn:54]。
+
+最后，Org 会写入文件 =index.org=，其中包含指向其他文件的链接。移动应用首先从服务器读取此文件，以确定需要为议程下载哪些其他文件。为了加快下载速度，它理应只读取校验和[fn:: 校验和会自动存储在文件
+=checksums.dat= 中。]发生变化的文件。
+
+*** 从移动应用拉取
+:PROPERTIES:
+:DESCRIPTION: 整合已捕获和已标记的项目。
+:ALT_TITLE: Pulling from the mobile application
+:END:
+
+#+findex: org-mobile-pull
+命令 ~org-mobile-pull~ 用于与服务器同步更改。更具体地说，它首先拉取用于查看的
+Org 文件。然后，将捕获的条目以及指向已标记或已更改条目的指针追加到服务器上的
+=mobileorg.org= 文件中。Org 最终通过以下步骤将其数据整合为收件箱文件格式：
+
+1.
+   #+vindex: org-mobile-inbox-for-pull
+   Org 会移动在 =mobileorg.org= 中找到的所有条目[fn:: 此操作完成后，该文件将为空。]，并将它们追加到变量
+   ~org-mobile-inbox-for-pull~ 所指向的文件中。该文件既不应位于暂存区中，也不应位于服务器上。每个捕获的条目和每个编辑事件都是收件箱文件中的顶层条目。
+
+2.
+   #+cindex: @samp{FLAGGED}, tag
+   移动条目后，Org 会处理对共享文件的更改。其中一部分更改会直接应用，无需用户交互，例如对标签、TODO
+   状态、标题和正文的更改。需要进一步处理的条目会被打上 =FLAGGED= 标签。Org
+   会在收件箱中用错误消息标出存在问题的条目，这些条目必须手动解决。
+
+3. Org 会为已标记的条目生成一个议程视图，以便用户介入清理。对于存储在已标记条目中的笔记，当光标位置（Point）位于相应的议程项目上时，Org
+   会在回显区（echo area）中显示这些笔记。
+
+   - {{{kbd(?)}}} ::
+
+     按 {{{kbd(?)}}} 会在另一个窗口中显示完整的标记笔记，同时 Org 也会将其放入删除环（kill ring）。要将标记笔记保存为普通笔记，请使用
+     {{{kbd(? z C-y C-c C-c)}}}。连续按两次 {{{kbd(?)}}} 会执行以下操作：首先，移除
+     =FLAGGED= 标签；其次，从属性抽屉中移除标记笔记；第三，发出已完成手动编辑该标记条目的信号。
+
+#+kindex: ? @r{(Agenda dispatcher)}
+在议程调度器中，按 {{{kbd(?)}}} 会返回该视图以继续完成对已标记条目的处理。请注意，这些条目可能不是最新的，因为移动应用搜索的是上次拉取的文件。要获取包含自上次拉取以来更改的更新议程视图，请再次执行拉取操作。
+
+** 拖放与 ~yank-media~
+:PROPERTIES:
+:DESCRIPTION: 拖放和粘贴文件与图片
+:ALT_TITLE: Drag and Drop & yank-media
+:END:
+
+#+cindex: dropping files
+#+cindex: dragging files
+#+cindex: drag and drop
+#+cindex: dnd
+#+vindex: org-yank-dnd-method
+Org 模式支持文件的拖放（DnD）。默认情况下，Org 会询问用户对拖放的文件执行什么操作：作为附件添加、插入
+=file:= 链接，或打开该文件。自定义 ~org-yank-dnd-method~ 可设置默认的拖放操作。
+
+当拖放方法为“attach”时，Org 模式首先会查阅拖放元数据以决定附件添加方式。例如，当从文件管理器拖放单个或多个文件时，Org
+可能会通过复制或移动的方式添加附件。
+
+#+vindex: org-yank-dnd-default-attach-method
+如果 Org 无法从元数据中判断使用哪种附件添加方式，它会默认使用
+~org-yank-dnd-default-attach-method~ [fn::默认情况下，~org-yank-dnd-default-attach-method~
+设为 nil——即使用与 ~org-attach-method~ 相同的值（默认为 ~cp~）。]
+
+#+cindex: pasting files, images from clipboard
+从 Emacs 29 开始，Org 模式支持使用 ~yank-media~ 命令从剪贴板粘贴图片、从文件管理器粘贴文件以及粘贴从
+LibreOffice Calc 文档复制的表格。
+
+#+vindex: org-yank-image-save-method
+从剪贴板粘贴图片时，Org 会将图片保存到磁盘并在 Org 缓冲区中插入图片链接。图片可以保存为标题的附件（默认）、保存到全局定义的目录，或保存到函数调用返回的目录。保存位置由
+~org-yank-image-save-method~ 控制。
+
+#+vindex: org-yank-image-file-name-function
+粘贴的图片会以自动生成的名称保存。你可以自定义 ~org-yank-image-file-name-function~，让
+Org 询问图片名称或更改命名方案。
+
+当粘贴从文件管理器复制的文件时，Org 会遵循 ~org-yank-dnd-method~ 的值。当要执行的操作为
+=attach= 时，以这种方式粘贴的图片文件也会遵循 ~org-yank-image-save-method~ 的值。
+
+从 LibreOffice Calc 文档复制的表格会粘贴为 Org 表格。
+
+** 重复命令
+:PROPERTIES:
+:DESCRIPTION: 重复导航命令
+:ALT_TITLE: Repeating commands
+:END:
+
+#+cindex: repeat-mode, org-mode
+#+cindex: repeating navigation commands
+当开启 ~repeat-mode~ 时，只需按单个按键即可重复执行标题移动命令以及链接和块导航命令。例如，不必重复输入
+{{{kbd(C-c C-n)}}}，只需输入 {{{kbd(C-c C-n n n n p u ...)}}} 即可移动到不同的标题。当按下不在该映射中的按键时，会退出
+~repeat-mode~ 并执行该按键对应的命令（详见 [[info:emacs#Repeating][Emacs 用户手册]]）。
+
+默认情况下，以下命令在各自的键位映射中支持重复执行。
+
+~org-navigation-repeat-map~：
+
+| 命令                              | 快捷键绑定         | 重复按键     |
+|-----------------------------------+--------------------+--------------|
+| ~org-next-visible-heading~        | {{{kbd(C-c C-n)}}} | {{{kbd(n)}}} |
+| ~org-previous-visible-heading~    | {{{kbd(C-c C-p)}}} | {{{kbd(p)}}} |
+| ~org-forward-heading-same-level~  | {{{kbd(C-c C-f)}}} | {{{kbd(f)}}} |
+| ~org-backward-heading-same-level~ | {{{kbd(C-c C-b)}}} | {{{kbd(b)}}} |
+| ~org-up-heading~                  | {{{kbd(C-c C-u)}}} | {{{kbd(u)}}} |
+
+
+~org-block-navigation-repeat-map~：
+
+| 命令                 | 快捷键绑定         | 重复按键     |
+|----------------------+--------------------+--------------|
+| ~org-next-block~     | {{{kbd(C-c M-f)}}} | {{{kbd(f)}}} |
+| ~org-previous-block~ | {{{kbd(C-c M-b)}}} | {{{kbd(b)}}} |
+
+~org-link-navigation-repeat-map~：
+
+| 命令                | 快捷键绑定             | 重复按键     |
+|---------------------+------------------------+--------------|
+| ~org-next-link~     | {{{kbd(C-c C-x C-n)}}} | {{{kbd(n)}}} |
+| ~org-previous-link~ | {{{kbd(C-c C-x C-p)}}} | {{{kbd(p)}}} |

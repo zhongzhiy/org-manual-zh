@@ -1,0 +1,272 @@
+* 杂项
+:PROPERTIES:
+:DESCRIPTION: 其他无法归入别处的内容。
+:ALT_TITLE: Miscellaneous
+:END:
+
+** 补全
+:PROPERTIES:
+:DESCRIPTION: @kbd{M-@key{TAB}} 会猜测补全内容。
+:ALT_TITLE: Completion
+:CUSTOM_ID: sec-completion
+:END:
+#+cindex: completion, of @TeX{} symbols
+#+cindex: completion, of TODO keywords
+#+cindex: completion, of dictionary words
+#+cindex: completion, of option keywords
+#+cindex: completion, of tags
+#+cindex: completion, of property keys
+#+cindex: completion, of link abbreviations
+#+cindex: @TeX{} symbol completion
+#+cindex: TODO keywords completion
+#+cindex: dictionary word completion
+#+cindex: option keyword completion
+#+cindex: tag completion
+#+cindex: link abbreviations, completion of
+
+Org 支持缓冲区内补全。与适用于快速命令交互的迷你缓冲区补全不同，Org 的缓冲区内补全更适合在 Org 文档中创作内容。输入一个或多个字母并按下热键即可原地补全文本。根据上下文和按键的不同，Org 会提供不同类型的补全，整个过程不涉及迷你缓冲区。此类特定于模式的热键已成为 Emacs 不可或缺的一部分，Org 也提供了多个快捷键。
+
+- {{{kbd(M-TAB)}}} ::
+  #+kindex: M-TAB
+
+  补全光标位置（Point）处的单词。
+
+  - 在空标题的开头，补全 TODO 关键字。
+
+  - 在 =\= 之后，补全导出器支持的 TeX 符号。
+
+  - 在标题中的 =:= 之后，补全标签。Org 会根据 =TAGS= 缓冲区内选项（参见 [[#sec-setting-tags]]）、变量 ~org-tag-alist~ 或当前缓冲区中使用的所有标签来推导标签列表。
+
+  - 在非标题处的 =:= 之后，补全属性键名。键名列表会根据当前缓冲区中使用的所有键名动态构建。
+
+  - 在 =[[= 之后，补全链接缩写（参见 [[#sec-link-abbreviations]]）。
+
+  - 在 =[[*= 之后，补全当前缓冲区中的标题，以便在诸如 =[[*find this headline]]= 的搜索链接中使用。
+
+  - 在 =#+= 之后，补全诸如 =TYP_TODO= 或文件专属 =OPTIONS= 等特殊关键字。在选项关键字补全后，再次按 {{{kbd(M-TAB)}}} 会插入该关键字的示例设置。
+
+  - 在 =STARTUP= 关键字之后，补全启动选项。
+
+  - 当光标位置（Point）在其他任何位置时，使用 Ispell 补全词典单词。
+
+** 结构模板
+:PROPERTIES:
+:DESCRIPTION: 快速插入结构元素。
+:ALT_TITLE: Structure Templates
+:CUSTOM_ID: sec-structure-templates
+:END:
+#+cindex: template insertion
+#+cindex: insertion, of templates
+
+只需按几下按键，就可以插入空白的结构块（例如 =#+BEGIN_SRC= ... =#+END_SRC=），或将现有文本包裹在此类块中。
+
+- {{{kbd(C-c C-\,)}}} (~org-insert-structure-template~) ::
+
+  #+findex: org-insert-structure-template
+  #+kindex: C-c C-,
+  提示输入块结构类型，并在光标位置（Point）处插入该块。如果选区（Region）处于激活状态，则将该选区包裹在块中。首先会提示用户输入按键，用于从下面的变量中查找结构类型。如果按下的键是 {{{kbd(TAB)}}}、{{{kbd(RET)}}} 或 {{{kbd(SPC)}}}，则会提示用户输入块类型。
+
+#+vindex: org-structure-template-alist
+可用的结构类型定义在 ~org-structure-template-alist~ 中，有关添加或更改值的方法，请参阅其文档字符串（docstring）。
+
+#+cindex: Tempo
+#+cindex: template expansion
+#+cindex: insertion, of templates
+#+vindex: org-tempo-keywords-alist
+Org Tempo 会将代码片段展开为 ~org-structure-template-alist~ 和 ~org-tempo-keywords-alist~ 中定义的结构。例如，{{{kbd(< s TAB)}}} 会创建一个代码块。可通过定制 ~org-modules~ 或在你的 Emacs 初始化文件中添加 =(require 'org-tempo)= 来启用它[fn:: 有关详细信息，请参阅 =org-tempo.el= 中的注释部分。]。
+
+#+attr_texinfo: :columns 0.1 0.9
+| {{{kbd(a)}}} | =#+BEGIN_EXPORT ascii= ... =#+END_EXPORT= |
+| {{{kbd(c)}}} | =#+BEGIN_CENTER= ... =#+END_CENTER=       |
+| {{{kbd(C)}}} | =#+BEGIN_COMMENT= ... =#+END_COMMENT=     |
+| {{{kbd(e)}}} | =#+BEGIN_EXAMPLE= ... =#+END_EXAMPLE=     |
+| {{{kbd(E)}}} | =#+BEGIN_EXPORT= ... =#+END_EXPORT=       |
+| {{{kbd(h)}}} | =#+BEGIN_EXPORT html= ... =#+END_EXPORT=  |
+| {{{kbd(l)}}} | =#+BEGIN_EXPORT latex= ... =#+END_EXPORT= |
+| {{{kbd(q)}}} | =#+BEGIN_QUOTE= ... =#+END_QUOTE=         |
+| {{{kbd(s)}}} | =#+BEGIN_SRC= ... =#+END_SRC=             |
+| {{{kbd(v)}}} | =#+BEGIN_VERSE= ... =#+END_VERSE=         |
+
+** 快捷单键
+:PROPERTIES:
+:DESCRIPTION: 位于标题开头的即时命令。
+:ALT_TITLE: Speed Keys
+:END:
+#+cindex: speed keys
+
+当光标位置（Point）位于标题上时，单次按键即可在 Org 文件中执行自定义命令。无需额外按下 Meta 键或修饰键，快捷单键（Speed Keys）就能加快导航速度或执行自定义命令。除了更快的导航之外，快捷单键在没有完整键盘的小型移动设备上也非常有用。在输入 Emacs 组合键存在问题的 TTY 设备上，快捷单键也能正常工作。
+
+#+vindex: org-use-speed-commands
+默认情况下，Org 禁用了快捷单键。要激活快捷单键，请将变量 ~org-use-speed-commands~ 设置为非 ~nil~ 值。要触发快捷单键，光标位置（Point）必须位于 Org 标题的开头，且在所有星号之前。
+
+#+vindex: org-speed-commands
+#+findex: org-speed-command-help
+Org 附带了一个预定义的快捷单键列表。要添加或修改快捷单键，请定制选项 ~org-speed-commands~。有关更多详细信息，请参阅该变量的文档字符串。激活快捷单键后，当光标位置（Point）位于 Org 标题开头时，使用 {{{kbd(M-x org-speed-command-help)}}} 或按 {{{kbd(?)}}} 可显示当前处于激活状态的快捷单键，包括用户自定义的快捷单键。
+
+** 更整洁的大纲视图
+:PROPERTIES:
+:DESCRIPTION: 隐藏大纲中的前导星号。
+:ALT_TITLE: Clean View
+:CUSTOM_ID: sec-clean-view
+:END:
+#+cindex: hiding leading stars
+#+cindex: dynamic indentation
+#+cindex: odd-levels-only outlines
+#+cindex: clean outline view
+
+在较短的文档中，带有星号且缺乏缩进的 Org 大纲可能会显得杂乱。对于 /书籍类/ 的长文档，这种影响则不那么明显。Org 提供了另一种星号与缩进方案，如下表右侧所示。它只显示一个星号，并将文本缩进以与标题对齐：
+
+#+begin_example
+,* Top level headline             |    * Top level headline
+,** Second level                  |      * Second level
+,*** Third level                  |        * Third level
+some text                        |          some text
+,*** Third level                  |        * Third level
+more text                        |          more text
+,* Another top level headline     |    * Another top level headline
+#+end_example
+
+Org 可以通过两种方式实现这一效果：(1) 仅以这种方式显示缓冲区而不改变其实际内容，或者 (2) 实际使用硬空格对每一行进行所需数量的缩进，并隐藏前导星号。
+
+*** Org 缩进模式
+:PROPERTIES:
+:ALT_TITLE: Org Indent Mode
+:END:
+
+#+cindex: Indent mode
+#+findex: org-indent-mode
+要以缩进视图显示缓冲区，请使用 {{{kbd(M-x org-indent-mode)}}} 激活 Org 缩进次模式。非标题的文本行前会添加虚拟空格，以在垂直方向上与标题文本对齐[fn:51]。
+
+#+vindex: org-indent-indentation-per-level
+为了留出更多水平空间，标题会移动两个字符。可通过配置 ~org-indent-indentation-per-level~ 变量来设置不同的缩进字符数。
+
+#+vindex: org-indent-mode-turns-on-hiding-stars
+#+vindex: org-indent-mode-turns-off-org-adapt-indentation
+默认情况下，Org 缩进模式会关闭 ~org-adapt-indentation~，并通过将 ~org-hide-leading-stars~ 局部设置为 ~t~ 来隐藏前导星号：每个标题仅显示一个星号，其余星号则使用与背景相同的字体颜色进行遮罩。如果你想定制此默认行为，请参阅 ~org-indent-mode-turns-on-hiding-stars~ 和 ~org-indent-mode-turns-off-org-adapt-indentation~。
+
+#+vindex: org-startup-indented
+要为所有文件全局开启 Org 缩进模式，请定制变量 ~org-startup-indented~。要针对单个文件进行控制，请按如下方式使用 =STARTUP= 关键字：
+
+: #+STARTUP: indent
+: #+STARTUP: noindent
+
+*** 硬缩进
+:PROPERTIES:
+:ALT_TITLE: Hard indentation
+:END:
+
+如果希望纯 ASCII 文件在 Emacs 之外也具有缩进的外观，则可以改用硬空格来实现缩进[fn:52]。在 Org 的支持下，你必须缩进所有行以使其与大纲标题对齐。你可以使用以下设置[fn:: ~org-adapt-indentation~ 也可以设置为 ='headline-data=，在这种情况下，只有标题下的数据行会被缩进。]：
+
+#+begin_src emacs-lisp
+(setq org-adapt-indentation t
+      org-hide-leading-stars t
+      org-odd-levels-only t)
+#+end_src
+
+- /标题下方文本的缩进/ (~org-adapt-indentation~) ::
+
+  #+vindex: org-adapt-indentation
+  第一项设置会修改段落填充、折行和结构编辑命令，使其在适当时候保留或调整缩进。
+
+- /隐藏前导星号/ (~org-hide-leading-stars~) ::
+
+  #+vindex: org-hide-leading-stars
+  #+vindex: org-hide, face
+  第二项设置通过将样式（Face）~org-hide~ 应用于前导星号，使其不可见。对于单文件偏好设置，请使用以下文件 =STARTUP= 选项：
+
+  #+begin_example
+  ,#+STARTUP: hidestars
+  ,#+STARTUP: showstars
+  #+end_example
+
+- /奇数层级/ (~org-odd-levels-only~) ::
+
+  #+vindex: org-odd-levels-only
+  第三项设置使 Org 在大纲中仅使用奇数层级（1、3、5、……）以产生更多缩进。在单文件级别，可使用以下命令控制：
+
+  #+begin_example
+  ,#+STARTUP: odd
+  ,#+STARTUP: oddeven
+  #+end_example
+
+  要在单星号与双星号布局之间转换文件，请使用 {{{kbd(M-x org-convert-to-odd-levels)}}} 和 {{{kbd(M-x
+  org-convert-to-oddeven-levels)}}}。
+
+** 在激活的选区中执行命令
+:PROPERTIES:
+:DESCRIPTION: 在 Org 或议程视图中对多个条目执行命令。
+:ALT_TITLE: Execute commands in the active region
+:END:
+
+#+vindex: org-loop-over-headlines-in-active-region
+在 Org 缓冲区中且选区（Region）处于激活状态时，某些命令将应用于激活选区内的所有子树。例如，当激活选区内包含多个标题时，按下 {{{kbd(C-c C-s)}}} 会依次提示你输入新的计划日期和时间。要禁用此功能，请将选项 ~org-loop-over-headlines-in-active-region~ 设置为非 ~t~ 值，然后激活选区并正常运行命令。
+
+#+vindex: org-agenda-loop-over-headlines-in-active-region
+~org-agenda-loop-over-headlines-in-active-region~ 是议程缓冲区中的等效选项，在议程缓冲区中你也可以使用[[#sec-bulk-remote-editing-selected-entries][对选定条目的批量编辑]]。
+
+并非所有命令都可以在激活的选区中循环执行，且哪些子树或标题会被纳入处理也可以进一步限定：有关更多详细信息，请参阅这些选项的文档字符串。
+
+** 动态标题编号
+:PROPERTIES:
+:DESCRIPTION: 显示并更新大纲编号。
+:ALT_TITLE: Dynamic Headline Numbering
+:CUSTOM_ID: sec-dynamic-headline-numbering
+:END:
+
+#+cindex: Org Num mode
+#+cindex: number headlines
+Org Num 次模式可通过 {{{kbd(M-x org-num-mode)}}} 切换，它会在标题上方显示大纲编号，并在文档结构发生变化时自动更新编号。
+
+#+vindex: org-num-max-level
+#+vindex: org-num-skip-tags
+#+vindex: org-num-skip-commented
+#+vindex: org-num-skip-unnumbered
+默认情况下，所有标题都会被编号。你可以根据标题的层级、标签、=COMMENT= 关键字或 =UNNUMBERED= 属性，将编号限制在特定标题范围内。请相应地设置 ~org-num-max-level~、~org-num-skip-tags~、~org-num-skip-commented~、~org-num-skip-unnumbered~ 或 ~org-num-skip-footnotes~。
+
+#+vindex: org-num-skip-footnotes
+如果 ~org-num-skip-footnotes~ 为非 ~nil~ 值，脚注章节（参见 [[#sec-creating-footnotes]]）也不会被编号。
+
+#+vindex: org-num-face
+#+vindex: org-num-format-function
+你可以通过设置 ~org-num-face~ 和 ~org-num-format-function~ 来控制编号的显示方式。
+
+#+vindex: org-startup-numerated
+你也可以通过将选项 ~org-startup-numerated~ 设置为 =t=，为所有 Org 文件全局开启此模式，或者通过使用 =#+startup: num= 在单个文件上局部开启。
+
+** 极其忙碌的 {{{kbd(C-c C-c)}}} 键
+:PROPERTIES:
+:DESCRIPTION: 拿不准时，就按 @kbd{C-c C-c}。
+:ALT_TITLE: The Very Busy C-c C-c Key
+:END:
+#+kindex: C-c C-c
+#+cindex: @kbd{C-c C-c}, overview
+
+Org 中的 {{{kbd(C-c C-c)}}} 键根据上下文的不同具有多种用途。它可能是 Org 中最劳苦功高、用途最多的组合键。本手册的各个部分对其用途都做了详细说明，下面整理了一份汇总列表以便查阅。
+
+- 如果列视图（参见 [[#sec-column-view]]）处于开启状态，退出列视图。
+
+- 如果缓冲区中显示了因创建稀疏树或计时显示而产生的高亮，移除这些高亮。
+
+- 如果光标位置（Point）位于某个特殊的 =KEYWORD= 行上，扫描缓冲区中的这些行并更新信息。同时重置用于临时存储诸如 =SETUPFILE= 等关键字值所对应 URL 内容的 Org 文件缓存。
+
+- 如果光标位置（Point）位于表格内部，重新对齐表格。
+
+- 如果光标位置（Point）位于 =TBLFM= 关键字上，将公式重新应用于整个表格。
+
+- 如果当前缓冲区是一个捕获（Capture）缓冲区，关闭该笔记并将其保存归档。若带有前缀参数，则在保存笔记后还会跳转到目标位置。
+
+- 如果光标位置（Point）位于 =<<<target>>>= 上，更新此缓冲区中的广播目标及其对应的链接。
+
+- 如果光标位置（Point）位于属性行上或属性抽屉的开头或结尾处，提供属性命令。
+
+- 如果光标位置（Point）位于脚注引用处，跳转到对应的脚注定义，/反之亦然/。
+
+- 如果光标位置（Point）位于统计标志（Statistics cookie）上，更新该统计标志。
+
+- 如果光标位置（Point）位于带有复选框的普通列表项中，切换复选框的状态。
+
+- 如果光标位置（Point）位于普通列表中的编号项上，重新为有序列表编号。
+
+- 如果光标位置（Point）位于动态块的 =#+BEGIN= 行上，更新该动态块。
+
+- 如果光标位置（Point）位于时间戳上，修正时间戳中的星期名称。

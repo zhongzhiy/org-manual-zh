@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>13.8.3 Beamer 中的帧与块 (Org 手册)</title>
+<meta content="Frames and Blocks in Beamer (Org 手册)" name="description"/>
+<meta content="Frames and Blocks in Beamer (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Beamer-Export.html" rel="up" title="Beamer Export"/>
+<link href="Beamer-specific-syntax.html" rel="next" title="Beamer specific syntax"/>
+<link href="Beamer-specific-export-settings.html" rel="prev" title="Beamer specific export settings"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+ul.mark-bullet {list-style-type: disc}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Frames-and-Blocks-in-Beamer.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="subsection-level-extent" id="Frames-and-Blocks-in-Beamer">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Beamer-specific-syntax.html" rel="next">Beamer 专用语法</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Beamer-specific-export-settings.html" rel="prev">Beamer 专用导出设置</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Beamer-Export.html" rel="up">Beamer 导出</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h4 class="subsection" id="Beamer-_4e2d_7684_5e27_4e0e_5757"><span>13.8.3 Beamer 中的帧与块<a class="copiable-link" href="#Beamer-_4e2d_7684_5e27_4e0e_5757"> ¶</a></span></h4>
+<p>Org 将标题层级转换为 Beamer 的章节元素、帧（frame）和块（block）。原则上，任何嵌套层级不过深的 Org 树都应该可以导出为 Beamer 演示文稿。
+</p>
+<ul class="itemize mark-bullet">
+<li><a class="index-entry-id" id="index-org_002dbeamer_002dframe_002dlevel"></a>
+当 Org 中的标题层级等于 <code class="code">org-beamer-frame-level</code> 或 ‘<samp class="samp">OPTIONS</samp>’ 行中的 ‘<samp class="samp">H</samp>’ 值时，Org 标题会转换为 Beamer 帧（参见 <a class="ref" href="Export-Settings.html">导出设置</a>）。
+
+<a class="index-entry-id" id="index-BEAMER_005fENV_002c-property"></a>
+<p>如果 Org 文件当前树中的某个标题设置了 ‘<samp class="samp">BEAMER_ENV</samp>’ 属性且值为 ‘<samp class="samp">frame</samp>’ 或 ‘<samp class="samp">fullframe</samp>’，Org 会覆盖标题到帧的转换规则。此时 Org 会忽略该标题层级在 Org 树中原本对应的 <code class="code">org-beamer-frame-level</code> 设置。在 Beamer 术语中，完整帧（full frame）是指没有标题的帧。
+</p>
+</li><li>Org 会将 Beamer 帧中的对象导出为块环境。当设置了 ‘<samp class="samp">BEAMER_ENV</samp>’ 属性时，Org 可以强制将其包装在特殊块类型中<a class="footnote" href="#FOOT137" id="DOCF137"><sup>137</sup></a>。有关有效值，请参见 <code class="code">org-beamer-environments-default</code>。要添加更多值，请参见 <code class="code">org-beamer-environments-extra</code>。
+<a class="index-entry-id" id="index-org_002dbeamer_002denvironments_002ddefault"></a>
+<a class="index-entry-id" id="index-org_002dbeamer_002denvironments_002dextra"></a>
+</li><li><a class="index-entry-id" id="index-BEAMER_005fREF_002c-property"></a>
+如果 ‘<samp class="samp">BEAMER_ENV</samp>’ 设置为 ‘<samp class="samp">appendix</samp>’，Org 会将该条目导出为附录。如果设置为 ‘<samp class="samp">note</samp>’，Org 会根据条目的标题层级，将其导出为帧内注释或帧间注释。如果设置为 ‘<samp class="samp">noteNH</samp>’，Org 会将该条目导出为不带标题的注释。如果设置为 ‘<samp class="samp">againframe</samp>’，Org 会使用 ‘<samp class="samp">\againframe</samp>’ 命令导出该条目，此时必须设置 ‘<samp class="samp">BEAMER_REF</samp>’ 属性，因为 ‘<samp class="samp">\againframe</samp>’ 需要指定要继续的帧。
+
+<p>如果设置了 ‘<samp class="samp">ignoreheading</samp>’，Org 导出会忽略该条目的标题，但保留其内容。这在帧之间插入内容时非常有用，也适用于正确关闭 ‘<samp class="samp">column</samp>’ 环境。
+</p>
+<a class="index-entry-id" id="index-BEAMER_005fSUBTITLE_002c-property"></a>
+<p>如果设置了 ‘<samp class="samp">BEAMER_SUBTITLE</samp>’，Org 会将其值导出为该标题对应帧的副标题。对于不会导出为帧的标题，此属性无效。
+</p>
+<a class="index-entry-id" id="index-BEAMER_005fACT_002c-property"></a>
+<a class="index-entry-id" id="index-BEAMER_005fOPT_002c-property"></a>
+<p>当为标题设置了 ‘<samp class="samp">BEAMER_ACT</samp>’ 时，Org 导出会将其转换为叠加（overlay）或动作规范（action specification）。如果用方括号括起来，Org 导出会将该叠加规范设为默认值。使用 ‘<samp class="samp">BEAMER_OPT</samp>’ 可设置适用于当前 Beamer 帧或块的任何选项。Beamer 导出后端会自动用适当的尖括号或方括号将其包裹起来。对于可能需要原样文本块的代码，它还会添加 ‘<samp class="samp">fragile</samp>’ 选项。
+</p>
+<a class="index-entry-id" id="index-BEAMER_005fCOL_002c-property"></a>
+<p>要在 Beamer 幻灯片上创建分栏，可在 Org 文件中为相应标题使用 ‘<samp class="samp">BEAMER_COL</samp>’ 属性。将 ‘<samp class="samp">BEAMER_COL</samp>’ 的值设置为一个小数，表示占总文本宽度的比例。Beamer 导出会使用该值设置栏宽，并用该 Org 条目的内容填充该栏。如果该 Org 条目没有定义特定环境，Beamer 导出会忽略其标题。如果该 Org 条目定义了环境，Beamer 导出会将该标题用作标题。在后台，Beamer 导出会自动处理连续标题之间的 LaTeX 分栏分隔。如需针对任何特殊配置需求手动调整它们，请使用 ‘<samp class="samp">BEAMER_ENV</samp>’ 属性。
+</p></li></ul>
+</div>
+<div class="footnotes-segment">
+<hr/>
+<h4 class="footnotes-heading">Footnotes</h4>
+<h5 class="footnote-body-heading"><a href="#DOCF137" id="FOOT137">(137)</a></h5>
+<p>如果设置了 ‘<samp class="samp">BEAMER_ENV</samp>’，Org 导出会添加 ‘<samp class="samp">B_environment</samp>’ 标签以使其可见。该标签仅起视觉辅助作用，没有任何语义相关性。</p>
+</div>
+<hr/>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a href="Beamer-specific-syntax.html">Beamer 专用语法</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a href="Beamer-specific-export-settings.html">Beamer 专用导出设置</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a href="Beamer-Export.html">Beamer 导出</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<script defer="True" src="search.js"></script></body>
+</html>

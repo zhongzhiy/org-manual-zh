@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>9.2.1 将树移动到归档文件 (Org 手册)</title>
+<meta content="Moving subtrees (Org 手册)" name="description"/>
+<meta content="Moving subtrees (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Archiving.html" rel="up" title="Archiving"/>
+<link href="Internal-archiving.html" rel="next" title="Internal archiving"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Moving-subtrees.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="subsection-level-extent" id="Moving-subtrees">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Internal-archiving.html" rel="next">内部归档</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Archiving.html" rel="up">归档</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h4 class="subsection" id="g_t_5c06_6811_79fb_52a8_5230_5f52_6863_6587_4ef6"><span>9.2.1 将树移动到归档文件<a class="copiable-link" href="#g_t_5c06_6811_79fb_52a8_5230_5f52_6863_6587_4ef6"> ¶</a></span></h4>
+<a class="index-entry-id" id="index-external-archiving"></a>
+<p>最常见的归档操作是将项目树移动到另一个被称为归档文件的文件中。
+</p>
+<dl class="table">
+<dt><a class="index-entry-id" id="index-C_002dc-_0024"></a>
+<a class="index-entry-id" id="index-org_002darchive_002dsubtree"></a>
+<a class="index-entry-id" id="index-org_002darchive_002dlocation"></a>
+<a id="index-C_002dc-C_002dx-C_002ds"></a><span><kbd class="kbd">C-c C-x C-s</kbd> 或简写 <kbd class="kbd">C-c $</kbd> (<code class="code">org-archive-subtree</code>)<a class="copiable-link" href="#index-C_002dc-C_002dx-C_002ds"> ¶</a></span></dt>
+<dd><p>将从光标位置开始的子树归档到 <code class="code">org-archive-location</code> 指定的位置。
+</p>
+</dd>
+<dt><a id="index-C_002du-C_002dc-C_002dx-C_002ds"></a><span><kbd class="kbd">C-u C-c C-x C-s</kbd><a class="copiable-link" href="#index-C_002du-C_002dc-C_002dx-C_002ds"> ¶</a></span></dt>
+<dd><p>检查当前标题的任意直接子标题是否可以移动到归档中。为此，会检查每个子树中是否存在未关闭的 TODO 条目。如果未找到，该命令会提示将其移动到归档位置。如果调用此命令时光标位置 <em class="emph">不在</em> 标题上，则检查所有一级树。
+</p>
+</dd>
+<dt><a id="index-C_002du-C_002du-C_002dc-C_002dx-C_002ds"></a><span><kbd class="kbd">C-u C-u C-c C-x C-s</kbd><a class="copiable-link" href="#index-C_002du-C_002du-C_002dc-C_002dx-C_002ds"> ¶</a></span></dt>
+<dd><p>与上述相同，但检查的是子树中的时间戳而非 TODO 条目。如果子树 <em class="emph">确实</em> 包含时间戳且该时间戳在过去，命令会提示归档该子树。
+</p></dd>
+</dl>
+<a class="index-entry-id" id="index-archive-locations"></a>
+<p>默认的归档位置是与当前文件位于同一目录下的文件，其文件名通过在当前文件名后追加 ‘<samp class="samp">_archive</samp>’ 生成。你还可以选择将归档条目归类到哪个标题下，并且可以将其添加到文件中的日期树（datetree）里。有关如何指定文件和标题的信息与示例，请参阅变量 <code class="code">org-archive-location</code> 的文档字符串。
+</p>
+<p>还有一种用于设置该变量的缓冲区内选项，例如：
+</p>
+<a class="index-entry-id" id="index-ARCHIVE_002c-keyword"></a>
+<div class="example">
+<pre class="example-preformatted">#+ARCHIVE: %s_done::
+</pre></div>
+<a class="index-entry-id" id="index-ARCHIVE_002c-property-1"></a>
+<p>如果你希望为单个条目或（子）树设置特殊的归档位置，请为该条目赋予一个值为目标位置的 ‘<samp class="samp">ARCHIVE</samp>’ 属性（参见 <a class="ref" href="Properties-and-Columns.html">属性与列</a>）。
+</p>
+<a class="index-entry-id" id="index-org_002darchive_002dsave_002dcontext_002dinfo"></a>
+<p>移动子树时，它会获得若干特殊属性，用于记录条目来源文件、大纲路径、归档时间等上下文信息。配置变量 <code class="code">org-archive-save-context-info</code> 可调整所添加信息的数量。
+</p>
+<a class="index-entry-id" id="index-org_002darchive_002dsubtree_002dsave_002dfile_002dp"></a>
+<p>当 <code class="code">org-archive-subtree-save-file-p</code> 为非 <code class="code">nil</code> 时，保存目标归档缓冲区。
+</p>
+</div>
+<script defer="True" src="search.js"></script></body>
+</html>

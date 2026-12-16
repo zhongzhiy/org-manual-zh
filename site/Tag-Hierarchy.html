@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>6.3 标签层级 (Org 手册)</title>
+<meta content="Tag Hierarchy (Org 手册)" name="description"/>
+<meta content="Tag Hierarchy (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Tags.html" rel="up" title="Tags"/>
+<link href="Tag-Searches.html" rel="next" title="Tag Searches"/>
+<link href="Setting-Tags.html" rel="prev" title="Setting Tags"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+ul.mark-bullet {list-style-type: disc}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Tag-Hierarchy.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="section-level-extent" id="Tag-Hierarchy">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Tag-Searches.html" rel="next">标签搜索</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Setting-Tags.html" rel="prev">设置标签</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Tags.html" rel="up">标签</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h3 class="section" id="g_t_6807_7b7e_5c42_7ea7"><span>6.3 标签层级<a class="copiable-link" href="#g_t_6807_7b7e_5c42_7ea7"> ¶</a></span></h3>
+<a class="index-entry-id" id="index-group-tags"></a>
+<a class="index-entry-id" id="index-tags_002c-groups"></a>
+<a class="index-entry-id" id="index-tags-hierarchy"></a>
+<p>标签可以按层级结构进行定义。一个标签可以被定义为一组其他标签的 <em class="emph">组标签</em>（group tag）。组标签可以看作是其所包含标签集合的“上位词”。定义多个组标签并将它们嵌套起来，即可创建标签层级。
+</p>
+<p>一种常见用例是创建一个术语（标签）分类体系，用于对单个文档或一组文档中的节点进行分类。
+</p>
+<p>当你搜索某个组标签时，它会返回该组及其子组中所有成员的匹配结果。在议程视图中，按组标签过滤会显示或隐藏至少带有一个该组或其任意子组成员标签的标题。这使得标签搜索和过滤更加灵活。
+</p>
+<p>你可以使用方括号并在组标签与其相关标签之间插入冒号来设置组标签——请注意所有空白字符都是必需的，这样 Org 才能正确解析该行：
+</p>
+<div class="example">
+<pre class="example-preformatted">#+TAGS: [ GTD : Control Persp ]
+</pre></div>
+<p>在这个例子中，‘<samp class="samp">GTD</samp>’ 是组标签，它关联着另外两个标签：‘<samp class="samp">Control</samp>’、‘<samp class="samp">Persp</samp>’。将 ‘<samp class="samp">Control</samp>’ 和 ‘<samp class="samp">Persp</samp>’ 也定义为组标签，就可以创建一个标签层级：
+</p>
+<div class="example">
+<pre class="example-preformatted">#+TAGS: [ Control : Context Task ]
+#+TAGS: [ Persp : Vision Goal AOF Project ]
+</pre></div>
+<p>这在概念上可以看作是一个标签层级结构：
+</p>
+<ul class="itemize mark-bullet">
+<li>‘<samp class="samp">GTD</samp>’
+<ul class="itemize mark-bullet">
+<li>‘<samp class="samp">Persp</samp>’
+<ul class="itemize mark-bullet">
+<li>‘<samp class="samp">Vision</samp>’
+</li><li>‘<samp class="samp">Goal</samp>’
+</li><li>‘<samp class="samp">AOF</samp>’
+</li><li>‘<samp class="samp">Project</samp>’
+</li></ul>
+</li><li>‘<samp class="samp">Control</samp>’
+<ul class="itemize mark-bullet">
+<li>‘<samp class="samp">Context</samp>’
+</li><li>‘<samp class="samp">Task</samp>’
+</li></ul>
+</li></ul>
+</li></ul>
+<p>在直接设置 <code class="code">org-tag-alist</code> 时，你可以直接使用 <code class="code">:startgrouptag</code>、<code class="code">:grouptags</code> 和 <code class="code">:endgrouptag</code> 关键字：
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted">(setq org-tag-alist '((:startgrouptag)
+                      ("GTD")
+                      (:grouptags)
+                      ("Control")
+                      ("Persp")
+                      (:endgrouptag)
+                      (:startgrouptag)
+                      ("Control")
+                      (:grouptags)
+                      ("Context")
+                      ("Task")
+                      (:endgrouptag)))
+</pre></div>
+<p>如果使用与互斥标签分组相同的语法（即使用花括号），组内的标签也可以是互斥的。
+</p>
+<div class="example">
+<pre class="example-preformatted">#+TAGS: { Context : @Home @Work @Call }
+</pre></div>
+<p>在设置 <code class="code">org-tag-alist</code> 时，可以使用 <code class="code">:startgroup</code> 和 <code class="code">:endgroup</code> 来代替 <code class="code">:startgrouptag</code> 和 <code class="code">:endgrouptag</code>，以使这些标签互斥。
+</p>
+<p>此外，组标签的成员还可以是正则表达式，从而可以构建更加动态和基于规则的标签结构（参见 <a class="ref" href="Regular-Expressions.html">正则表达式</a>）。组中的正则表达式必须放在花括号内指定。下面是一个扩展示例：
+</p>
+<div class="example">
+<pre class="example-preformatted">#+TAGS: [ Vision : {V@.+} ]
+#+TAGS: [ Goal : {G@.+} ]
+#+TAGS: [ AOF : {AOF@.+} ]
+#+TAGS: [ Project : {P@.+} ]
+</pre></div>
+<p>现在搜索标签 ‘<samp class="samp">Project</samp>’ 时，也会列出所有匹配正则表达式 ‘<samp class="samp">P@.+</samp>’ 的标签；对 ‘<samp class="samp">Vision</samp>’、‘<samp class="samp">Goal</samp>’ 和 ‘<samp class="samp">AOF</samp>’ 进行标签搜索时也是如此。例如，这非常适合用于带有通用项目标识符标签的项目，如 ‘<samp class="samp">P@2014_OrgTags</samp>’。
+</p>
+<a class="index-entry-id" id="index-C_002dc-C_002dx-q"></a>
+<a class="index-entry-id" id="index-org_002dtoggle_002dtags_002dgroups"></a>
+<a class="index-entry-id" id="index-org_002dgroup_002dtags"></a>
+<p>如果你想临时忽略组标签，可以使用绑定到 <kbd class="kbd">C-c C-x q</kbd> 的 <code class="code">org-toggle-tags-groups</code> 来切换组标签支持。如果你想完全禁用标签组，请将 <code class="code">org-group-tags</code> 设为 <code class="code">nil</code>。
+</p>
+</div>
+<hr/>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a href="Tag-Searches.html">标签搜索</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a href="Setting-Tags.html">设置标签</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a href="Tags.html">标签</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<script defer="True" src="search.js"></script></body>
+</html>

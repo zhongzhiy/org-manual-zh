@@ -1,0 +1,370 @@
+* 表格
+:PROPERTIES:
+:DESCRIPTION: 快速排版的纯粹魔法。
+:ALT_TITLE: Tables
+:CUSTOM_ID: sec-tables
+:END:
+#+cindex: tables
+#+cindex: editing tables
+
+Org 附带了一个快速且直观的表格编辑器。借助 Emacs Calc 宏包，还支持类似电子表格的计算功能（参见 [[info:calc][GNU Emacs 计算器手册]]）。
+
+** 内置表格编辑器
+:PROPERTIES:
+:DESCRIPTION: 简单表格。
+:ALT_TITLE: Built-in Table Editor
+:END:
+#+cindex: table editor, built-in
+
+#+cindex: header lines, in tables
+#+cindex: horizontal rule, in tables
+#+cindex: row separator, in tables
+#+cindex: table syntax
+Org 让用纯 ASCII 排版表格变得十分轻松。任何以 =|= 作为第一个非空白字符的行都被视为表格的一部分。=|= 也是列分隔符[fn:: 要在表格字段中插入竖线，请使用 =\vert=，或在单词内部使用 =abc\vert{}def=。]。此外，以 =|-= 开头的行是水平分隔线，用于显式地分隔行。第一条水平分隔线之前的行是表头行。一个表格可能如下所示：
+
+#+begin_example
+| Name  | Phone | Age |
+|-------+-------+-----|
+| Peter |  1234 |  17 |
+| Anna  |  4321 |  25 |
+#+end_example
+
+每次在表格内部按 {{{kbd(TAB)}}}、{{{kbd(RET)}}} 或 {{{kbd(C-c C-c)}}} 时，表格都会自动重新对齐。{{{kbd(TAB)}}} 还会移动到下一个字段——{{{kbd(RET)}}} 移动到下一行——并在表格末尾或水平分隔线之前创建新行。表格的缩进由第一行决定。水平分隔线会在每次重新对齐时自动扩展以跨越整个表格宽度。因此，要创建上述表格，你只需输入
+
+#+begin_example
+|Name|Phone|Age|
+|-
+#+end_example
+
+#+texinfo: @noindent
+然后按 {{{kbd(TAB)}}} 来对齐表格并开始填写字段。更快的方法是输入 =|Name|Phone|Age= 后紧接着按 {{{kbd(C-c RET)}}}。
+
+在向字段中输入文本时，Org 会以特殊方式处理 {{{kbd(DEL)}}}、{{{kbd(Backspace)}}} 以及所有字符键，使得插入和删除操作不会导致其他字段发生偏移。此外，在用 {{{kbd(TAB)}}}、{{{kbd(S-TAB)}}} 或 {{{kbd(RET)}}} 将光标位置移动到新字段后 /立即/ 输入内容时，该字段会自动清空。如果这种行为对你来说过于不可预测，可以配置 ~org-table-auto-blank-field~ 选项。
+
+*** 创建与转换
+:PROPERTIES:
+:UNNUMBERED: notoc
+:ALT_TITLE: Creation and conversion
+:CUSTOM_ID: sec-creation-and-conversion
+:END:
+
+- {{{kbd(C-c |)}}} (~org-table-create-or-convert-from-region~) ::
+
+  #+kindex: C-c |
+  #+findex: org-table-create-or-convert-from-region
+  将活动选区转换为表格。如果每一行都包含至少一个 {{{kbd(TAB)}}} 字符，该函数会假定内容以制表符分隔。如果每一行都包含逗号，则会假定为逗号分隔值（CSV）。否则，将按空白字符将行拆分为字段。你可以使用前缀参数强制指定特定的分隔符：{{{kbd(C-u)}}} 强制使用 CSV，{{{kbd(C-u C-u)}}} 强制使用 {{{kbd(TAB)}}}，{{{kbd(C-u C-u C-u)}}} 会提示输入一个正则表达式来匹配分隔符，而数字参数 N 表示以至少 N 个连续空格或 {{{kbd(TAB)}}} 作为分隔符。
+
+  如果没有活动选区，此命令会创建一个空的 Org 表格。不过直接开始输入会更简单，例如 {{{kbd(| N a m e | P h o n e | A g e RET | - TAB)}}}。
+
+*** 重新对齐与字段移动
+:PROPERTIES:
+:UNNUMBERED: notoc
+:ALT_TITLE: Re-aligning and field motion
+:END:
+
+- {{{kbd(C-c C-c)}}} (~org-table-align~) ::
+
+  #+kindex: C-c C-c
+  #+findex: org-table-align
+  重新对齐表格而不移动光标位置。
+
+- {{{kbd(TAB)}}} (~org-table-next-field~) ::
+
+  #+kindex: TAB
+  #+findex: org-table-next-field
+  重新对齐表格，并移动到下一个字段。必要时会创建新行。
+
+- {{{kbd(M-x org-table-blank-field)}}} ::
+
+  #+findex: org-table-blank-field
+  清空当前表格字段或活动选区。
+
+- {{{kbd(S-TAB)}}} (~org-table-previous-field~) ::
+
+  #+kindex: S-TAB
+  #+findex: org-table-previous-field
+  重新对齐，并移动到上一个字段。
+
+- {{{kbd(RET)}}} (~org-table-next-row~) ::
+
+  #+kindex: RET
+  #+findex: org-table-next-row
+  重新对齐表格并向下移动到下一行。必要时会创建新行。在行首或行尾时，{{{kbd(RET)}}} 仍会插入一个新行，因此可用于拆分表格。
+
+- {{{kbd(M-a)}}} (~org-table-beginning-of-field~) ::
+
+  #+kindex: M-a
+  #+findex: org-table-beginning-of-field
+  移动到当前表格字段的开头，或移动到上一个字段。
+
+- {{{kbd(M-e)}}} (~org-table-end-of-field~) ::
+
+  #+kindex: M-e
+  #+findex: org-table-end-of-field
+  移动到当前表格字段的末尾，或移动到下一个字段。
+
+*** 列与行编辑
+:PROPERTIES:
+:UNNUMBERED: notoc
+:ALT_TITLE: Column and row editing
+:END:
+
+- {{{kbd(M-LEFT)}}} (~org-table-move-column-left~) ::
+
+  #+kindex: M-LEFT
+  #+findex: org-table-move-column-left
+  将当前列向左移动。
+
+- {{{kbd(M-RIGHT)}}} (~org-table-move-column-right~) ::
+
+  #+kindex: M-RIGHT
+  #+findex: org-table-move-column-right
+  将当前列向右移动。
+
+- {{{kbd(M-S-LEFT)}}} (~org-table-delete-column~) ::
+
+  #+kindex: M-S-LEFT
+  #+findex: org-table-delete-column
+  删除（Kill）当前列。
+
+- {{{kbd(M-S-RIGHT)}}} (~org-table-insert-column~) ::
+
+  #+kindex: M-S-RIGHT
+  #+findex: org-table-insert-column
+  在光标位置插入新列。将当前列以及该列右侧的所有单元格向右移动。
+
+- {{{kbd(M-UP)}}} (~org-table-move-row-up~) ::
+
+  #+kindex: M-UP
+  #+findex: org-table-move-row-up
+  将当前行向上移动。
+
+- {{{kbd(M-DOWN)}}} (~org-table-move-row-down~) ::
+
+  #+kindex: M-DOWN
+  #+findex: org-table-move-row-down
+  将当前行向下移动。
+
+- {{{kbd(M-S-UP)}}} (~org-table-kill-row~) ::
+
+  #+kindex: M-S-UP
+  #+findex: org-table-kill-row
+  删除（Kill）当前行或水平分隔线。
+
+- {{{kbd(S-UP)}}} (~org-table-move-cell-up~) ::
+
+  #+kindex: S-UP
+  #+findex: org-table-move-cell-up
+  通过与相邻单元格交换，将单元格向上移动。
+
+- {{{kbd(S-DOWN)}}} (~org-table-move-cell-down~) ::
+
+  #+kindex: S-DOWN
+  #+findex: org-table-move-cell-down
+  通过与相邻单元格交换，将单元格向下移动。
+
+- {{{kbd(S-LEFT)}}} (~org-table-move-cell-left~) ::
+
+  #+kindex: S-LEFT
+  #+findex: org-table-move-cell-left
+  通过与相邻单元格交换，将单元格向左移动。
+
+- {{{kbd(S-RIGHT)}}} (~org-table-move-cell-right~) ::
+
+  #+kindex: S-RIGHT
+  #+findex: org-table-move-cell-right
+  通过与相邻单元格交换，将单元格向右移动。
+
+- {{{kbd(M-S-DOWN)}}} (~org-table-insert-row~) ::
+
+  #+kindex: M-S-DOWN
+  #+findex: org-table-insert-row
+  在当前行上方插入新行。带前缀参数时，则在当前行下方创建新行。
+
+- {{{kbd(C-c -)}}} (~org-table-insert-hline~) ::
+
+  #+kindex: C-c -
+  #+findex: org-table-insert-hline
+  在当前行下方插入一条水平分隔线。带前缀参数时，则在当前行上方创建。
+
+- {{{kbd(C-c RET)}}} (~org-table-hline-and-move~) ::
+
+  #+kindex: C-c RET
+  #+findex: org-table-hline-and-move
+  在当前行下方插入一条水平分隔线，并将光标位置移动到该分隔线下方的新行中。
+
+- {{{kbd(C-c ^)}}} (~org-table-sort-lines~) ::
+
+  #+kindex: C-c ^
+  #+findex: org-table-sort-lines
+  对选区中的表格行进行排序。光标位置所在的列即为排序依据的列，而行范围则是最近的水平分隔线之间的范围，或是整个表格。如果光标位置在第一列之前，系统会提示你输入排序列。如果有活动选区，则标记（Mark）指定首行和排序列，而光标位置应位于要包含在排序中的最后一行。该命令会提示选择排序类型：按字母顺序、按数字顺序或按时间顺序。你可以按正序或逆序排序，也可以提供自己的键提取函数和比较函数。带前缀参数调用时，按字母排序区分大小写。
+
+*** 选区
+:PROPERTIES:
+:UNNUMBERED: notoc
+:ALT_TITLE: Regions
+:END:
+
+- {{{kbd(C-c C-x M-w)}}} (~org-table-copy-region~) ::
+
+  #+kindex: C-c C-x M-w
+  #+findex: org-table-copy-region
+  将表格中的矩形区域复制到专用剪贴板。光标位置（Point）与标记（Mark）决定该矩形的边界字段。如果没有活动选区，则仅复制当前字段。此过程会忽略水平分隔线。
+
+- {{{kbd(C-c C-x C-w)}}} (~org-table-cut-region~) ::
+
+  #+kindex: C-c C-x C-w
+  #+findex: org-table-cut-region
+  将表格中的矩形区域复制到专用剪贴板，并清空该矩形中的所有字段。即执行“剪切”操作。
+
+- {{{kbd(C-c C-x C-y)}}} (~org-table-paste-rectangle~) ::
+
+  #+kindex: C-c C-x C-y
+  #+findex: org-table-paste-rectangle
+  将矩形区域粘贴到表格中。矩形的左上角将落在当前字段中，所有涉及的字段都会被覆盖。如果矩形无法放入当前表格中，表格会根据需要自动扩大。此过程会忽略水平分隔线。
+
+- {{{kbd(M-RET)}}} (~org-table-wrap-region~) ::
+
+  #+kindex: M-RET
+  #+findex: org-table-wrap-region
+  在光标位置拆分当前字段，并将剩余部分移至下一行。如果存在活动选区，且光标位置和标记位于同一列中，则该列中的文本会按给定行数以最小宽度自动换行。可以使用数字前缀参数来更改所需行数。如果没有选区但指定了前缀参数，当前字段会被清空，并将其内容追加到上方的字段中。
+
+*** 计算
+:PROPERTIES:
+:UNNUMBERED: notoc
+:ALT_TITLE: Calculations
+:END:
+
+#+cindex: formula, in tables
+#+cindex: calculations, in tables
+
+- {{{kbd(C-c +)}}} (~org-table-sum~) ::
+
+  #+kindex: C-c +
+  #+findex: org-table-sum
+  对当前列中或活动选区所定义矩形内的数字求和。结果显示在回显区（echo area）中，并可使用 {{{kbd(C-y)}}} 插入。
+
+- {{{kbd(S-RET)}}} (~org-table-copy-down~) ::
+
+  #+kindex: S-RET
+  #+findex: org-table-copy-down
+  #+vindex: org-table-copy-increment
+  当当前字段为空时，从上方第一个非空字段复制内容。当它不为空时，将当前字段向下复制到下一行，并随之一同移动光标位置。
+
+  根据变量 ~org-table-copy-increment~ 的设置，整数和时间戳字段值，以及带有整数前缀或后缀的字段，在复制时可以自动递增。此外，使用 ~0~ 作为前缀参数可以临时禁用递增。
+
+  此按键也会被 Shift 选择（shift-selection）及相关模式使用（参见 [[#sec-conflicts]]）。
+
+*** 杂项
+:PROPERTIES:
+:UNNUMBERED: notoc
+:ALT_TITLE: Miscellaneous (1)
+:END:
+
+- {{{kbd(C-c `)}}} (~org-table-edit-field~) ::
+
+  #+kindex: C-c `
+  #+findex: org-table-edit-field
+  在单独的窗口中编辑当前字段。这对于未能完整显示的字段非常有用（参见 [[#sec-column-width-and-alignment]]）。当带一个 {{{kbd(C-u)}}} 前缀调用时，仅将完整字段显示出来以便就地编辑。当带两个 {{{kbd(C-u)}}} 前缀调用时，编辑器窗口会跟随光标位置在表格中移动，始终显示当前字段。当光标位置离开表格，或者再次使用 {{{kbd(C-u C-u C-c `)}}} 重复此命令时，跟随模式会自动退出。
+
+- {{{kbd(M-x org-table-import)}}} ::
+
+  #+findex: org-table-import
+  将文件作为表格导入。该表格应以制表符（TAB）或空白字符分隔。例如，可用于从电子表格或数据库导入数据，因为这些程序通常都可以导出以 TAB 分隔的文本文件。此命令的工作方式是将文件插入到缓冲区中，然后将该选区转换为表格。任何前缀参数都会传递给转换器，由其用来确定分隔符。
+
+- {{{kbd(C-c |)}}} (~org-table-create-or-convert-from-region~) ::
+
+  #+kindex: C-c |
+  #+findex: org-table-create-or-convert-from-region
+  也可以通过将表格文本粘贴到 Org 缓冲区中，用 {{{kbd(C-x C-x)}}} 选中粘贴的文本，然后使用 {{{kbd(C-c |)}}} 命令来导入表格（参见 [[#sec-creation-and-conversion][创建与转换]]）。
+
+- {{{kbd(M-x org-table-export)}}} ::
+
+  #+findex: org-table-export
+  #+vindex: org-table-export-default-format
+  导出表格，默认导出为以 TAB 分隔的文件。用于与电子表格或数据库等程序进行数据交换。导出文件所用的格式可以在变量 ~org-table-export-default-format~ 中配置。你也可以使用属性 =TABLE_EXPORT_FILE= 和 =TABLE_EXPORT_FORMAT= 在子树中指定表格导出的文件名和格式。Org 支持非常通用的导出表格格式。该导出格式与 Orgtbl 广播表格（radio tables）所使用的格式相同，详细说明参见 [[#sec-translator-functions]]。
+
+- {{{kbd(M-x org-table-header-line-mode)}}} ::
+
+  #+findex: org-table-header-line-mode
+  #+vindex: org-table-header-line-p
+  当光标所在表格的第一个数据行在缓冲区中不再可见时，在窗口标题行（header line）中开启该首行的显示。你可以通过将选项 ~org-table-header-line-p~ 设为 ~t~ 来默认激活此次模式。
+
+- {{{kbd(M-x org-table-transpose-table-at-point)}}} ::
+
+  #+findex: org-table-transpose-table-at-point
+  转置光标位置处的表格并移除水平分隔线（hline）。
+
+** 列宽与对齐
+:PROPERTIES:
+:DESCRIPTION: 覆盖自动设置。
+:ALT_TITLE: Column Width and Alignment
+:CUSTOM_ID: sec-column-width-and-alignment
+:END:
+#+cindex: narrow columns in tables
+#+cindex: alignment in tables
+
+表格编辑器会自动决定列的宽度。列的对齐方式则根据该列中类数字字段与非数字字段的比例自动确定。
+
+#+vindex: org-table-automatic-realign
+编辑字段可能会改变表格的对齐状态。移动到相邻的行或列——即使用 {{{kbd(TAB)}}} 或 {{{kbd(RET)}}}——会自动重新对齐表格。如果你想禁用此行为，请将 ~org-table-automatic-realign~ 设为 ~nil~。无论如何，你始终可以手动对齐表格：
+
+- {{{kbd(C-c C-c)}}} (~org-table-align~) ::
+
+  #+kindex: C-c C-c
+  #+findex: org-table-align
+  对齐当前表格。
+
+#+vindex: org-startup-align-all-tables
+设置选项 ~org-startup-align-all-tables~ 可以在访问文件时重新对齐其中的所有表格。你也可以按文件设置此选项：
+
+#+begin_example
+,#+STARTUP: align
+,#+STARTUP: noalign
+#+end_example
+
+有时单个字段或少数几个字段需要容纳更多文本，导致列宽变得大而不便。或许你希望将几列折叠隐藏，或者不顾内容长度而以固定宽度显示它们，如下例所示。
+
+#+begin_example
+|---+---------------------+--------|           |---+-------…+…|
+|   | <6>                 |        |           |   | <6>   …|…|
+| 1 | one                 | some   |   ----\   | 1 | one   …|…|
+| 2 | two                 | boring |   ----/   | 2 | two   …|…|
+| 3 | This is a long text | column |           | 3 | This i…|…|
+|---+---------------------+--------|           |---+-------…+…|
+#+end_example
+
+要设置列宽，可以在该列的任意一个字段中仅包含字符串 =<N>=，其中 {{{var(N)}}} 以字符数指定宽度。你可以使用以下工具控制列的显示宽度：
+
+- {{{kbd(C-c TAB)}}} (~org-table-toggle-column-width~) ::
+
+  #+kindex: C-c TAB
+  #+findex: org-table-toggle-column-width
+  收缩或展开当前列。
+
+  如果宽度标记（width cookie）为该列指定了宽度 W，则收缩时仅显示前 W 个可见字符。否则，该列将收缩为单个字符。
+
+  当在第一列之前或最后一列之后调用时，会询问要操作的列范围列表。
+
+- {{{kbd(C-u C-c TAB)}}} (~org-table-shrink~) ::
+
+  #+kindex: C-u C-c TAB
+  #+findex: org-table-shrink
+  收缩所有指定了列宽的列，并展开其余列。
+
+- {{{kbd(C-u C-u C-c TAB)}}} (~org-table-expand~) ::
+
+  #+kindex: C-u C-u C-c TAB
+  #+findex: org-table-expand
+  展开所有列。
+
+要查看被收缩字段的完整文本，只需将鼠标悬停在其上：随后会出现一个提示框（tooltip）窗口显示该字段的完整内容。或者，使用 {{{kbd(C-h .)}}} (~display-local-help~) 同样可以显示它们。为了方便起见，在列的收缩部分附近进行任何更改都会将其展开。
+
+#+vindex: org-startup-shrink-all-tables
+设置选项 ~org-startup-shrink-all-tables~ 可以在打开文件的瞬间立即收缩所有包含宽度标记的列。你也可以按文件设置此选项：
+
+: #+STARTUP: shrink
+
+如果你想覆盖“数字居多列右对齐、字符串居多列左对齐”的自动对齐规则，可以用类似的方式使用 =<r>=、=<c>= 或 =<l>=。你还可以像这样组合对齐方式和字段宽度：=<r10>=。
+
+仅包含这些格式标记（formatting cookies）的行会在导出文档时自动移除。

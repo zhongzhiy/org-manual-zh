@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>4.2 内部链接 (Org 手册)</title>
+<meta content="Internal Links (Org 手册)" name="description"/>
+<meta content="Internal Links (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Hyperlinks.html" rel="up" title="Hyperlinks"/>
+<link href="Radio-Targets.html" rel="next" title="Radio Targets"/>
+<link href="Link-Format.html" rel="prev" title="Link Format"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+kbd.key {font-style: normal}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Internal-Links.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="section-level-extent" id="Internal-Links">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Radio-Targets.html" rel="next">广播目标</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Link-Format.html" rel="prev">链接格式</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Hyperlinks.html" rel="up">超链接</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h3 class="section" id="g_t_5185_90e8_94fe_63a5"><span>4.2 内部链接<a class="copiable-link" href="#g_t_5185_90e8_94fe_63a5"> ¶</a></span></h3>
+<a class="index-entry-id" id="index-internal-links"></a>
+<a class="index-entry-id" id="index-links_002c-internal"></a>
+<p>看起来不像 URL 的链接——即不以已知协议或文件名开头的链接——指向当前文档。当光标位于链接上时，可以通过 <kbd class="kbd">C-c C-o</kbd> 或鼠标点击来跳转访问（参见 <a class="ref" href="Handling-Links.html">处理链接</a>）。
+</p>
+<a class="index-entry-id" id="index-CUSTOM_005fID_002c-property"></a>
+<p>Org 为文档内部的导航提供了多种精细机制。最值得注意的是，像 ‘<samp class="samp">[[#my-custom-id]]</samp>’ 这样的写法专门指向 ‘<samp class="samp">CUSTOM_ID</samp>’ 属性设置为 ‘<samp class="samp">my-custom-id</samp>’ 的条目。此外，形如 ‘<samp class="samp">[[*Some section]]</samp>’ 的内部链接指向名为 ‘<samp class="samp">Some section</samp>’ 的标题<a class="footnote" href="#FOOT26" id="DOCF26"><sup>26</sup></a>。
+</p>
+<a class="index-entry-id" id="index-targets_002c-for-links"></a>
+<p>当链接不属于上述任何一种情况时，Org 会查找 <em class="emph">专用目标</em>：即包裹在双尖括号中的相同字符串，例如 ‘<samp class="samp">&lt;&lt;My Target&gt;&gt;</samp>’。
+</p>
+<a class="index-entry-id" id="index-NAME_002c-keyword-1"></a>
+<p>如果不存在专用目标，链接会尝试匹配缓冲区中某个元素的精确名称。毫不意外，命名是通过 ‘<samp class="samp">NAME</samp>’ 关键字完成的，该关键字必须放在所指元素之前的那一行，如下例所示
+</p>
+<div class="example">
+<pre class="example-preformatted">#+NAME: My Target
+| a  | table      |
+|----+------------|
+| of | four cells |
+</pre></div>
+<a class="index-entry-id" id="index-org_002dlink_002dsearch_002dmust_002dmatch_002dexact_002dheadline"></a>
+<p>最后，如果以上方式均未匹配成功，Org 会根据 <code class="code">org-link-search-must-match-exact-headline</code> 的值，搜索与链接文本完全一致的标题（但可能包含 TODO 关键字和标签），或者发起纯文本搜索。
+</p>
+<p>请注意，你必须确保自定义 ID、专用目标和名称在整个文档中都是唯一的。如果需要，Org 提供了一个检查器（linter）来协助你完成这一检查。参见 <a class="ref" href="Org-Syntax.html">Org 语法</a>。
+</p>
+<p>在导出过程中，内部链接用于标记对象并为其分配编号。随后，指向这些对象的链接会引用被标记的对象。特别是，没有描述文本的链接会显示为分配给被标记对象的编号<a class="footnote" href="#FOOT27" id="DOCF27"><sup>27</sup></a>。在下面这段 Org 缓冲区节选中
+</p>
+<div class="example">
+<pre class="example-preformatted">1. one item
+2. &lt;&lt;target&gt;&gt;another item
+Here we refer to item [[target]].
+</pre></div>
+<p>导出时，最后一句将显示为 ‘<samp class="samp">Here we refer to item 2</samp>’。
+</p>
+<p>在非 Org 文件中，搜索会查找链接文本中的单词。在上面的例子中，将会搜索 ‘<samp class="samp">target</samp>’。
+</p>
+<p>访问链接时会在 Org 自身的标记环（mark ring）中压入一个位置标记。你可以使用 <kbd class="kbd">C-c &amp;</kbd> 返回到之前的位置。连续多次使用该命令可以逐级返回更早记录的位置。
+</p>
+</div>
+<div class="footnotes-segment">
+<hr/>
+<h4 class="footnotes-heading">Footnotes</h4>
+<h5 class="footnote-body-heading"><a href="#DOCF26" id="FOOT26">(26)</a></h5>
+<p>要插入指向某个标题的链接，可以使用缓冲区内补全。只需在缓冲区中输入一个星号，后面跟上几个可选字母，然后按 <kbd class="kbd">M-<kbd class="key">TAB</kbd></kbd>。当前缓冲区中的所有标题都会作为补全项提供。</p>
+<h5 class="footnote-body-heading"><a href="#DOCF27" id="FOOT27">(27)</a></h5>
+<p>当指向 ‘<samp class="samp">NAME</samp>’ 关键字时，必须使用 ‘<samp class="samp">CAPTION</samp>’ 关键字才能获得正确的编号（参见 <a class="ref" href="Captions.html">题注</a>）。</p>
+</div>
+<script defer="True" src="search.js"></script></body>
+</html>

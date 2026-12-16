@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>14.1.4 发布动作 (Org 手册)</title>
+<meta content="Publishing action (Org 手册)" name="description"/>
+<meta content="Publishing action (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Configuration.html" rel="up" title="Configuration"/>
+<link href="Publishing-options.html" rel="next" title="Publishing options"/>
+<link href="Selecting-files.html" rel="prev" title="Selecting files"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Publishing-action.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="subsection-level-extent" id="Publishing-action">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Publishing-options.html" rel="next">导出器选项</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Selecting-files.html" rel="prev">选择文件</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Configuration.html" rel="up">配置</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h4 class="subsection" id="g_t_53d1_5e03_52a8_4f5c"><span>14.1.4 发布动作<a class="copiable-link" href="#g_t_53d1_5e03_52a8_4f5c"> ¶</a></span></h4>
+<a class="index-entry-id" id="index-action_002c-for-publishing"></a>
+<p>发布意味着将文件复制到目标目录，并在过程中可能对其进行转换。默认转换是将 Org 文件导出为 HTML 文件，这由调用 HTML 导出器（参见 <a class="ref" href="HTML-Export.html">HTML 导出</a>）的函数 <code class="code">org-html-publish-to-html</code> 完成。但你也可以使用 <code class="code">org-latex-publish-to-pdf</code> 将内容发布为 PDF 文件，或使用相应的函数发布为 ASCII、Texinfo 等格式。
+</p>
+<p>如果你想将 Org 文件作为 ‘<samp class="samp">.org</samp>’ 文件发布，但移除 <em class="emph">已归档</em>、<em class="emph">已注释</em> 和 <em class="emph">按标签排除</em> 的子树，请使用 <code class="code">org-org-publish-to-org</code>。这会生成 ‘<samp class="samp">file.org</samp>’ 并将其放入发布目录。如果你想要此文件的 HTML 化版本，请将参数 <code class="code">:htmlized-source</code> 设为 <code class="code">t</code>。它会在发布目录中生成 ‘<samp class="samp">file.org.html</samp>’<a class="footnote" href="#FOOT155" id="DOCF155"><sup>155</sup></a>。
+</p>
+<p>图片等其他文件只需复制到发布目标位置即可；为此你可以使用 <code class="code">org-publish-attachment</code>。对于非 Org 文件，你始终需要指定发布函数：
+</p>
+<dl class="table">
+<dt><code class="code">:publishing-function</code></dt>
+<dd><p>执行文件发布的函数。这也可以是一个函数列表，列表中的所有函数会依次被调用。
+</p>
+</dd>
+<dt><code class="code">:htmlized-source</code></dt>
+<dd><p>非 <code class="code">nil</code> 表示发布源代码的 HTML 化版本。
+</p></dd>
+</dl>
+<p>该函数必须接受三个参数：一个至少包含 <code class="code">:publishing-directory</code> 属性的属性列表、要发布的文件名，以及输出文件的发布目录路径。它应当接收指定的文件，执行必要的转换（如果有），并将结果放入目标文件夹。
+</p>
+</div>
+<div class="footnotes-segment">
+<hr/>
+<h4 class="footnotes-heading">Footnotes</h4>
+<h5 class="footnote-body-heading"><a href="#DOCF155" id="FOOT155">(155)</a></h5>
+<p>如果发布目录与源目录相同，‘<samp class="samp">file.org</samp>’ 会被导出为 ‘<samp class="samp">file.org.org</samp>’，因此你可能不想这样做。</p>
+</div>
+<script defer="True" src="search.js"></script></body>
+</html>

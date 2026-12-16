@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>12.4 特殊符号 (Org 手册)</title>
+<meta content="Special Symbols (Org 手册)" name="description"/>
+<meta content="Special Symbols (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Markup-for-Rich-Contents.html" rel="up" title="Markup for Rich Contents"/>
+<link href="Embedded-LaTeX.html" rel="next" title="Embedded LaTeX"/>
+<link href="Subscripts-and-Superscripts.html" rel="prev" title="Subscripts and Superscripts"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+kbd.key {font-style: normal}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Special-Symbols.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="section-level-extent" id="Special-Symbols">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Embedded-LaTeX.html" rel="next">嵌入 LaTeX</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Subscripts-and-Superscripts.html" rel="prev">下标与上标</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Markup-for-Rich-Contents.html" rel="up">富文本内容标记语法</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h3 class="section" id="g_t_7279_6b8a_7b26_53f7"><span>12.4 特殊符号<a class="copiable-link" href="#g_t_7279_6b8a_7b26_53f7"> ¶</a></span></h3>
+<a class="index-entry-id" id="index-math-symbols"></a>
+<a class="index-entry-id" id="index-special-symbols"></a>
+<a class="index-entry-id" id="index-entities"></a>
+<p>你可以使用类似 LaTeX 的语法来插入特殊符号——即命名实体——例如用 ‘<samp class="samp">\alpha</samp>’ 表示希腊字母 α，或用 ‘<samp class="samp">\to</samp>’ 表示箭头。这些符号支持自动补全：只需输入 ‘<samp class="samp">\</samp>’ 以及几个字母，然后按 <kbd class="kbd">M-<kbd class="key">TAB</kbd></kbd> 即可查看可能的补全项。如果需要在单词内部使用此类符号，请用一对花括号结束该符号。例如：
+</p>
+<div class="example">
+<pre class="example-preformatted">Pro tip: Given a circle \Gamma of diameter d, the length of its
+circumference is \pi{}d.
+</pre></div>
+<a class="index-entry-id" id="index-org_002dentities_002dhelp"></a>
+<a class="index-entry-id" id="index-org_002dentities_002duser"></a>
+<p>Org 提供了大量实体，其名称源自 HTML 和 LaTeX；你可以使用命令 <code class="code">org-entities-help</code> 在专用缓冲区中方便地浏览完整列表。也可以在变量 <code class="code">org-entities-user</code> 中提供你自己的特殊符号。
+</p>
+<p>在导出期间，这些符号会被转换为导出后端的原生格式。像 ‘<samp class="samp">\alpha</samp>’ 这样的字符串在 HTML 输出中会导出为 ‘<samp class="samp">&amp;alpha;</samp>’ ，在 LaTeX 输出中则导出为 ‘<samp class="samp">\(\alpha\)</samp>’ 。类似地， ‘<samp class="samp">\nbsp</samp>’ 在 HTML 中会变为 ‘<samp class="samp">&amp;nbsp;</samp>’ ，在 LaTeX 中会变为 ‘<samp class="samp">~</samp>’ 。
+</p>
+<a class="index-entry-id" id="index-special-symbols_002c-in_002dbuffer-display"></a>
+<p>如果你希望看到实体以 UTF-8 字符的形式显示，请使用以下命令<a class="footnote" href="#FOOT111" id="DOCF111"><sup>111</sup></a>：
+</p>
+<dl class="table">
+<dt><a class="index-entry-id" id="index-org_002dtoggle_002dpretty_002dentities-1"></a>
+<a id="index-C_002dc-C_002dx-_005c-1"></a><span><kbd class="kbd">C-c C-x \</kbd> (<code class="code">org-toggle-pretty-entities</code>)<a class="copiable-link" href="#index-C_002dc-C_002dx-_005c-1"> ¶</a></span></dt>
+<dd>
+<p>切换是否将实体显示为 UTF-8 字符。这不会改变保持纯 ASCII 的缓冲区内容，而仅出于显示目的在上面覆盖一层 UTF-8 字符。
+</p></dd>
+</dl>
+<a class="index-entry-id" id="index-shy-hyphen_002c-special-symbol"></a>
+<a class="index-entry-id" id="index-dash_002c-special-symbol"></a>
+<a class="index-entry-id" id="index-ellipsis_002c-special-symbol"></a>
+<p>除了上述定义的常规实体之外，Org 还会以特殊方式导出<a class="footnote" href="#FOOT112" id="DOCF112"><sup>112</sup></a>以下常用字符组合： ‘<samp class="samp">\-</samp>’ 会被视为软连字符（shy hyphen）， ‘<samp class="samp">--</samp>’ 和 ‘<samp class="samp">---</samp>’ 会被转换为破折号，而 ‘<samp class="samp">...</samp>’ 会变为紧凑的省略号。
+</p>
+</div>
+<div class="footnotes-segment">
+<hr/>
+<h4 class="footnotes-heading">Footnotes</h4>
+<h5 class="footnote-body-heading"><a href="#DOCF111" id="FOOT111">(111)</a></h5>
+<p>你可以通过设置变量 <code class="code">org-pretty-entities</code> 来默认开启此功能，或在单个文件中使用 ‘<samp class="samp">STARTUP</samp>’ 选项 ‘<samp class="samp">entitiespretty</samp>’ 来开启。</p>
+<h5 class="footnote-body-heading"><a href="#DOCF112" id="FOOT112">(112)</a></h5>
+<p>可以通过 ‘<samp class="samp">-</samp>’ 导出设置禁用此行为（参见 <a class="ref" href="Export-Settings.html">导出设置</a>）。</p>
+</div>
+<hr/>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a href="Embedded-LaTeX.html">嵌入 LaTeX</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a href="Subscripts-and-Superscripts.html">下标与上标</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a href="Markup-for-Rich-Contents.html">富文本内容标记语法</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<script defer="True" src="search.js"></script></body>
+</html>

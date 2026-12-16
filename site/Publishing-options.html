@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>14.1.5 导出器选项 (Org 手册)</title>
+<meta content="Publishing options (Org 手册)" name="description"/>
+<meta content="Publishing options (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Configuration.html" rel="up" title="Configuration"/>
+<link href="Publishing-links.html" rel="next" title="Publishing links"/>
+<link href="Publishing-action.html" rel="prev" title="Publishing action"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Publishing-options.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="subsection-level-extent" id="Publishing-options">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Publishing-links.html" rel="next">发布链接</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Publishing-action.html" rel="prev">发布动作</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Configuration.html" rel="up">配置</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h4 class="subsection" id="g_t_5bfc_51fa_5668_9009_9879"><span>14.1.5 导出器选项<a class="copiable-link" href="#g_t_5bfc_51fa_5668_9009_9879"> ¶</a></span></h4>
+<a class="index-entry-id" id="index-options_002c-for-publishing"></a>
+<a class="index-entry-id" id="index-publishing-options"></a>
+<p>该属性列表可用于为 HTML 和 LaTeX 导出器设置许多导出选项。在大多数情况下，这些属性对应于 Org 中的用户变量。下表列出了这些属性及其所属的变量。有关详细信息，请参阅相应变量的文档字符串。
+</p>
+<a class="index-entry-id" id="index-org_002dpublish_002dproject_002dalist-1"></a>
+<p>当在 <code class="code">org-publish-project-alist</code> 中为某个属性赋值时，其设置在发布期间会覆盖对应用户变量的值（如果有）。然而，在文件内设置的选项（参见 <a class="ref" href="Export-Settings.html">导出设置</a>）会覆盖一切。
+</p>
+<a class="anchor" id="Generic-properties"></a><h4 class="subsubheading" id="g_t_901a_7528_5c5e_6027"><span>通用属性<a class="copiable-link" href="#g_t_901a_7528_5c5e_6027"> ¶</a></span></h4>
+<table class="multitable">
+<tbody><tr><td><code class="code">:author</code></td><td><code class="code">user-full-name</code></td></tr>
+<tr><td><code class="code">:email</code></td><td><code class="code">user-mail-address</code></td></tr>
+<tr><td><code class="code">:language</code></td><td><code class="code">org-export-default-language</code></td></tr>
+<tr><td><code class="code">:select-tags</code></td><td><code class="code">org-export-select-tags</code></td></tr>
+<tr><td><code class="code">:exclude-tags</code></td><td><code class="code">org-export-exclude-tags</code></td></tr>
+<tr><td><code class="code">:creator</code></td><td><code class="code">org-export-creator-string</code></td></tr>
+<tr><td><code class="code">:headline-levels</code></td><td><code class="code">org-export-headline-levels</code></td></tr>
+<tr><td><code class="code">:preserve-breaks</code></td><td><code class="code">org-export-preserve-breaks</code></td></tr>
+<tr><td><code class="code">:section-numbers</code></td><td><code class="code">org-export-with-section-numbers</code></td></tr>
+<tr><td><code class="code">:time-stamp-file</code></td><td><code class="code">org-export-timestamp-file</code></td></tr>
+<tr><td><code class="code">:with-archived-trees</code></td><td><code class="code">org-export-with-archived-trees</code></td></tr>
+<tr><td><code class="code">:with-author</code></td><td><code class="code">org-export-with-author</code></td></tr>
+<tr><td><code class="code">:expand-links</code></td><td><code class="code">org-export-expand-links</code></td></tr>
+<tr><td><code class="code">:with-broken-links</code></td><td><code class="code">org-export-with-broken-links</code></td></tr>
+<tr><td><code class="code">:with-clocks</code></td><td><code class="code">org-export-with-clocks</code></td></tr>
+<tr><td><code class="code">:with-creator</code></td><td><code class="code">org-export-with-creator</code></td></tr>
+<tr><td><code class="code">:with-date</code></td><td><code class="code">org-export-with-date</code></td></tr>
+<tr><td><code class="code">:with-drawers</code></td><td><code class="code">org-export-with-drawers</code></td></tr>
+<tr><td><code class="code">:with-email</code></td><td><code class="code">org-export-with-email</code></td></tr>
+<tr><td><code class="code">:with-emphasize</code></td><td><code class="code">org-export-with-emphasize</code></td></tr>
+<tr><td><code class="code">:with-entities</code></td><td><code class="code">org-export-with-entities</code></td></tr>
+<tr><td><code class="code">:with-fixed-width</code></td><td><code class="code">org-export-with-fixed-width</code></td></tr>
+<tr><td><code class="code">:with-footnotes</code></td><td><code class="code">org-export-with-footnotes</code></td></tr>
+<tr><td><code class="code">:with-inlinetasks</code></td><td><code class="code">org-export-with-inlinetasks</code></td></tr>
+<tr><td><code class="code">:with-latex</code></td><td><code class="code">org-export-with-latex</code></td></tr>
+<tr><td><code class="code">:with-planning</code></td><td><code class="code">org-export-with-planning</code></td></tr>
+<tr><td><code class="code">:with-priority</code></td><td><code class="code">org-export-with-priority</code></td></tr>
+<tr><td><code class="code">:with-properties</code></td><td><code class="code">org-export-with-properties</code></td></tr>
+<tr><td><code class="code">:with-smart-quotes</code></td><td><code class="code">org-export-with-smart-quotes</code></td></tr>
+<tr><td><code class="code">:with-special-strings</code></td><td><code class="code">org-export-with-special-strings</code></td></tr>
+<tr><td><code class="code">:with-statistics-cookies</code></td><td><code class="code">org-export-with-statistics-cookies</code></td></tr>
+<tr><td><code class="code">:with-sub-superscript</code></td><td><code class="code">org-export-with-sub-superscripts</code></td></tr>
+<tr><td><code class="code">:with-toc</code></td><td><code class="code">org-export-with-toc</code></td></tr>
+<tr><td><code class="code">:with-tables</code></td><td><code class="code">org-export-with-tables</code></td></tr>
+<tr><td><code class="code">:with-tags</code></td><td><code class="code">org-export-with-tags</code></td></tr>
+<tr><td><code class="code">:with-tasks</code></td><td><code class="code">org-export-with-tasks</code></td></tr>
+<tr><td><code class="code">:with-timestamps</code></td><td><code class="code">org-export-with-timestamps</code></td></tr>
+<tr><td><code class="code">:with-title</code></td><td><code class="code">org-export-with-title</code></td></tr>
+<tr><td><code class="code">:with-todo-keywords</code></td><td><code class="code">org-export-with-todo-keywords</code></td></tr>
+<tr><td><code class="code">:with-cite-processors</code></td><td><code class="code">org-export-process-citations</code></td></tr>
+<tr><td><code class="code">:cite-export</code></td><td><code class="code">org-cite-export-processors</code></td></tr>
+</tbody>
+</table>
+<a class="anchor" id="ASCII-specific-properties"></a><h4 class="subsubheading" id="ASCII-_4e13_7528_5c5e_6027-1"><span>ASCII 专用属性<a class="copiable-link" href="#ASCII-_4e13_7528_5c5e_6027-1"> ¶</a></span></h4>
+<table class="multitable">
+<tbody><tr><td><code class="code">:ascii-bullets</code></td><td><code class="code">org-ascii-bullets</code></td></tr>
+<tr><td><code class="code">:ascii-caption-above</code></td><td><code class="code">org-ascii-caption-above</code></td></tr>
+<tr><td><code class="code">:ascii-charset</code></td><td><code class="code">org-ascii-charset</code></td></tr>
+<tr><td><code class="code">:ascii-global-margin</code></td><td><code class="code">org-ascii-global-margin</code></td></tr>
+<tr><td><code class="code">:ascii-format-drawer-function</code></td><td><code class="code">org-ascii-format-drawer-function</code></td></tr>
+<tr><td><code class="code">:ascii-format-inlinetask-function</code></td><td><code class="code">org-ascii-format-inlinetask-function</code></td></tr>
+<tr><td><code class="code">:ascii-headline-spacing</code></td><td><code class="code">org-ascii-headline-spacing</code></td></tr>
+<tr><td><code class="code">:ascii-indented-line-width</code></td><td><code class="code">org-ascii-indented-line-width</code></td></tr>
+<tr><td><code class="code">:ascii-inlinetask-width</code></td><td><code class="code">org-ascii-inlinetask-width</code></td></tr>
+<tr><td><code class="code">:ascii-inner-margin</code></td><td><code class="code">org-ascii-inner-margin</code></td></tr>
+<tr><td><code class="code">:ascii-links-to-notes</code></td><td><code class="code">org-ascii-links-to-notes</code></td></tr>
+<tr><td><code class="code">:ascii-list-margin</code></td><td><code class="code">org-ascii-list-margin</code></td></tr>
+<tr><td><code class="code">:ascii-paragraph-spacing</code></td><td><code class="code">org-ascii-paragraph-spacing</code></td></tr>
+<tr><td><code class="code">:ascii-quote-margin</code></td><td><code class="code">org-ascii-quote-margin</code></td></tr>
+<tr><td><code class="code">:ascii-table-keep-all-vertical-lines</code></td><td><code class="code">org-ascii-table-keep-all-vertical-lines</code></td></tr>
+<tr><td><code class="code">:ascii-table-use-ascii-art</code></td><td><code class="code">org-ascii-table-use-ascii-art</code></td></tr>
+<tr><td><code class="code">:ascii-table-widen-columns</code></td><td><code class="code">org-ascii-table-widen-columns</code></td></tr>
+<tr><td><code class="code">:ascii-text-width</code></td><td><code class="code">org-ascii-text-width</code></td></tr>
+<tr><td><code class="code">:ascii-underline</code></td><td><code class="code">org-ascii-underline</code></td></tr>
+<tr><td><code class="code">:ascii-verbatim-format</code></td><td><code class="code">org-ascii-verbatim-format</code></td></tr>
+</tbody>
+</table>
+<a class="anchor" id="Beamer-specific-properties"></a><h4 class="subsubheading" id="Beamer-_4e13_7528_5c5e_6027"><span>Beamer 专用属性<a class="copiable-link" href="#Beamer-_4e13_7528_5c5e_6027"> ¶</a></span></h4>
+<table class="multitable">
+<tbody><tr><td><code class="code">:headline-levels</code></td><td><code class="code">org-beamer-frame-level</code></td></tr>
+<tr><td><code class="code">:beamer-subtitle-format</code></td><td><code class="code">org-beamer-subtitle-format</code></td></tr>
+<tr><td><code class="code">:beamer-column-view-format</code></td><td><code class="code">org-beamer-column-view-format</code></td></tr>
+<tr><td><code class="code">:beamer-theme</code></td><td><code class="code">org-beamer-theme</code></td></tr>
+<tr><td><code class="code">:beamer-environments-extra</code></td><td><code class="code">org-beamer-environments-extra</code></td></tr>
+<tr><td><code class="code">:beamer-frame-default-options</code></td><td><code class="code">org-beamer-frame-default-options</code></td></tr>
+<tr><td><code class="code">:beamer-outline-frame-options</code></td><td><code class="code">org-beamer-outline-frame-options</code></td></tr>
+<tr><td><code class="code">:beamer-outline-frame-title</code></td><td><code class="code">org-beamer-outline-frame-title</code></td></tr>
+</tbody>
+</table>
+<a class="anchor" id="HTML-specific-properties"></a><h4 class="subsubheading" id="HTML-_4e13_7528_5c5e_6027"><span>HTML 专用属性<a class="copiable-link" href="#HTML-_4e13_7528_5c5e_6027"> ¶</a></span></h4>
+<table class="multitable">
+<tbody><tr><td><code class="code">:html-doctype</code></td><td><code class="code">org-html-doctype</code></td></tr>
+<tr><td><code class="code">:html-container</code></td><td><code class="code">org-html-container-element</code></td></tr>
+<tr><td><code class="code">:html-content-class</code></td><td><code class="code">org-html-content-class</code></td></tr>
+<tr><td><code class="code">:html-html5-fancy</code></td><td><code class="code">org-html-html5-fancy</code></td></tr>
+<tr><td><code class="code">:html-link-use-abs-url</code></td><td><code class="code">org-html-link-use-abs-url</code></td></tr>
+<tr><td><code class="code">:html-link-home</code></td><td><code class="code">org-html-link-home</code></td></tr>
+<tr><td><code class="code">:html-link-up</code></td><td><code class="code">org-html-link-up</code></td></tr>
+<tr><td><code class="code">:html-equation-reference-format</code></td><td><code class="code">org-html-equation-reference-format</code></td></tr>
+<tr><td><code class="code">:html-postamble</code></td><td><code class="code">org-html-postamble</code></td></tr>
+<tr><td><code class="code">:html-preamble</code></td><td><code class="code">org-html-preamble</code></td></tr>
+<tr><td><code class="code">:html-head</code></td><td><code class="code">org-html-head</code></td></tr>
+<tr><td><code class="code">:html-head-extra</code></td><td><code class="code">org-html-head-extra</code></td></tr>
+<tr><td><code class="code">:html-head-include-default-style</code></td><td><code class="code">org-html-head-include-default-style</code></td></tr>
+<tr><td><code class="code">:html-head-include-scripts</code></td><td><code class="code">org-html-head-include-scripts</code></td></tr>
+<tr><td><code class="code">:html-allow-name-attribute-in-anchors</code></td><td><code class="code">org-html-allow-name-attribute-in-anchors</code></td></tr>
+<tr><td><code class="code">:html-divs</code></td><td><code class="code">org-html-divs</code></td></tr>
+<tr><td><code class="code">:html-checkbox-type</code></td><td><code class="code">org-html-checkbox-type</code></td></tr>
+<tr><td><code class="code">:html-extension</code></td><td><code class="code">org-html-extension</code></td></tr>
+<tr><td><code class="code">:html-footnote-format</code></td><td><code class="code">org-html-footnote-format</code></td></tr>
+<tr><td><code class="code">:html-footnote-separator</code></td><td><code class="code">org-html-footnote-separator</code></td></tr>
+<tr><td><code class="code">:html-footnotes-section</code></td><td><code class="code">org-html-footnotes-section</code></td></tr>
+<tr><td><code class="code">:html-format-drawer-function</code></td><td><code class="code">org-html-format-drawer-function</code></td></tr>
+<tr><td><code class="code">:html-format-headline-function</code></td><td><code class="code">org-html-format-headline-function</code></td></tr>
+<tr><td><code class="code">:html-format-inlinetask-function</code></td><td><code class="code">org-html-format-inlinetask-function</code></td></tr>
+<tr><td><code class="code">:html-home/up-format</code></td><td><code class="code">org-html-home/up-format</code></td></tr>
+<tr><td><code class="code">:html-indent</code></td><td><code class="code">org-html-indent</code></td></tr>
+<tr><td><code class="code">:html-infojs-options</code></td><td><code class="code">org-html-infojs-options</code></td></tr>
+<tr><td><code class="code">:html-infojs-template</code></td><td><code class="code">org-html-infojs-template</code></td></tr>
+<tr><td><code class="code">:html-inline-image-rules</code></td><td><code class="code">org-html-inline-image-rules</code></td></tr>
+<tr><td><code class="code">:html-link-org-files-as-html</code></td><td><code class="code">org-html-link-org-files-as-html</code></td></tr>
+<tr><td><code class="code">:html-mathjax-options</code></td><td><code class="code">org-html-mathjax-options</code></td></tr>
+<tr><td><code class="code">:html-mathjax-template</code></td><td><code class="code">org-html-mathjax-template</code></td></tr>
+<tr><td><code class="code">:html-metadata-timestamp-format</code></td><td><code class="code">org-html-metadata-timestamp-format</code></td></tr>
+<tr><td><code class="code">:html-postamble-format</code></td><td><code class="code">org-html-postamble-format</code></td></tr>
+<tr><td><code class="code">:html-preamble-format</code></td><td><code class="code">org-html-preamble-format</code></td></tr>
+<tr><td><code class="code">:html-prefer-user-labels</code></td><td><code class="code">org-html-prefer-user-labels</code></td></tr>
+<tr><td><code class="code">:html-self-link-headlines</code></td><td><code class="code">org-html-self-link-headlines</code></td></tr>
+<tr><td><code class="code">:html-table-align-individual-fields</code></td><td><code class="code">org-html-table-align-individual-fields</code></td></tr>
+<tr><td><code class="code">:html-table-caption-above</code></td><td><code class="code">org-html-table-caption-above</code></td></tr>
+<tr><td><code class="code">:html-table-data-tags</code></td><td><code class="code">org-html-table-data-tags</code></td></tr>
+<tr><td><code class="code">:html-table-header-tags</code></td><td><code class="code">org-html-table-header-tags</code></td></tr>
+<tr><td><code class="code">:html-table-use-header-tags-for-first-column</code></td><td><code class="code">org-html-table-use-header-tags-for-first-column</code></td></tr>
+<tr><td><code class="code">:html-tag-class-prefix</code></td><td><code class="code">org-html-tag-class-prefix</code></td></tr>
+<tr><td><code class="code">:html-text-markup-alist</code></td><td><code class="code">org-html-text-markup-alist</code></td></tr>
+<tr><td><code class="code">:html-todo-kwd-class-prefix</code></td><td><code class="code">org-html-todo-kwd-class-prefix</code></td></tr>
+<tr><td><code class="code">:html-toplevel-hlevel</code></td><td><code class="code">org-html-toplevel-hlevel</code></td></tr>
+<tr><td><code class="code">:html-use-infojs</code></td><td><code class="code">org-html-use-infojs</code></td></tr>
+<tr><td><code class="code">:html-validation-link</code></td><td><code class="code">org-html-validation-link</code></td></tr>
+<tr><td><code class="code">:html-viewport</code></td><td><code class="code">org-html-viewport</code></td></tr>
+<tr><td><code class="code">:html-inline-images</code></td><td><code class="code">org-html-inline-images</code></td></tr>
+<tr><td><code class="code">:html-table-attributes</code></td><td><code class="code">org-html-table-default-attributes</code></td></tr>
+<tr><td><code class="code">:html-table-row-open-tag</code></td><td><code class="code">org-html-table-row-open-tag</code></td></tr>
+<tr><td><code class="code">:html-table-row-close-tag</code></td><td><code class="code">org-html-table-row-close-tag</code></td></tr>
+<tr><td><code class="code">:html-xml-declaration</code></td><td><code class="code">org-html-xml-declaration</code></td></tr>
+<tr><td><code class="code">:html-wrap-src-lines</code></td><td><code class="code">org-html-wrap-src-lines</code></td></tr>
+<tr><td><code class="code">:html-klipsify-src</code></td><td><code class="code">org-html-klipsify-src</code></td></tr>
+<tr><td><code class="code">:html-klipse-css</code></td><td><code class="code">org-html-klipse-css</code></td></tr>
+<tr><td><code class="code">:html-klipse-js</code></td><td><code class="code">org-html-klipse-js</code></td></tr>
+<tr><td><code class="code">:html-klipse-selection-script</code></td><td><code class="code">org-html-klipse-selection-script</code></td></tr>
+<tr><td><code class="code">:creator</code></td><td><code class="code">org-html-creator-string</code></td></tr>
+<tr><td><code class="code">:with-latex</code></td><td><code class="code">org-html-with-latex</code></td></tr>
+</tbody>
+</table>
+<a class="anchor" id="LaTeX-specific-properties"></a><h4 class="subsubheading" id="LaTeX-_4e13_7528_5c5e_6027"><span>LaTeX 专用属性<a class="copiable-link" href="#LaTeX-_4e13_7528_5c5e_6027"> ¶</a></span></h4>
+<table class="multitable">
+<tbody><tr><td><code class="code">:latex-class</code></td><td><code class="code">org-latex-default-class</code></td></tr>
+<tr><td><code class="code">:latex-active-timestamp-format</code></td><td><code class="code">org-latex-active-timestamp-format</code></td></tr>
+<tr><td><code class="code">:latex-caption-above</code></td><td><code class="code">org-latex-caption-above</code></td></tr>
+<tr><td><code class="code">:latex-classes</code></td><td><code class="code">org-latex-classes</code></td></tr>
+<tr><td><code class="code">:latex-default-figure-position</code></td><td><code class="code">org-latex-default-figure-position</code></td></tr>
+<tr><td><code class="code">:latex-default-table-environment</code></td><td><code class="code">org-latex-default-table-environment</code></td></tr>
+<tr><td><code class="code">:latex-default-quote-environment</code></td><td><code class="code">org-latex-default-quote-environment</code></td></tr>
+<tr><td><code class="code">:latex-default-table-mode</code></td><td><code class="code">org-latex-default-table-mode</code></td></tr>
+<tr><td><code class="code">:latex-default-footnote-command</code></td><td><code class="code">org-latex-default-footnote-command</code></td></tr>
+<tr><td><code class="code">:latex-diary-timestamp-format</code></td><td><code class="code">org-latex-diary-timestamp-format</code></td></tr>
+<tr><td><code class="code">:latex-engraved-options</code></td><td><code class="code">org-latex-engraved-options</code></td></tr>
+<tr><td><code class="code">:latex-engraved-preamble</code></td><td><code class="code">org-latex-engraved-preamble</code></td></tr>
+<tr><td><code class="code">:latex-engraved-theme</code></td><td><code class="code">org-latex-engraved-theme</code></td></tr>
+<tr><td><code class="code">:latex-footnote-defined-format</code></td><td><code class="code">org-latex-footnote-defined-format</code></td></tr>
+<tr><td><code class="code">:latex-footnote-separator</code></td><td><code class="code">org-latex-footnote-separator</code></td></tr>
+<tr><td><code class="code">:latex-format-drawer-function</code></td><td><code class="code">org-latex-format-drawer-function</code></td></tr>
+<tr><td><code class="code">:latex-format-headline-function</code></td><td><code class="code">org-latex-format-headline-function</code></td></tr>
+<tr><td><code class="code">:latex-format-inlinetask-function</code></td><td><code class="code">org-latex-format-inlinetask-function</code></td></tr>
+<tr><td><code class="code">:latex-hyperref-template</code></td><td><code class="code">org-latex-hyperref-template</code></td></tr>
+<tr><td><code class="code">:latex-image-default-scale</code></td><td><code class="code">org-latex-image-default-scale</code></td></tr>
+<tr><td><code class="code">:latex-image-default-height</code></td><td><code class="code">org-latex-image-default-height</code></td></tr>
+<tr><td><code class="code">:latex-image-default-option</code></td><td><code class="code">org-latex-image-default-option</code></td></tr>
+<tr><td><code class="code">:latex-image-default-width</code></td><td><code class="code">org-latex-image-default-width</code></td></tr>
+<tr><td><code class="code">:latex-images-centered</code></td><td><code class="code">org-latex-images-centered</code></td></tr>
+<tr><td><code class="code">:latex-inactive-timestamp-format</code></td><td><code class="code">org-latex-inactive-timestamp-format</code></td></tr>
+<tr><td><code class="code">:latex-inline-image-rules</code></td><td><code class="code">org-latex-inline-image-rules</code></td></tr>
+<tr><td><code class="code">:latex-link-with-unknown-path-format</code></td><td><code class="code">org-latex-link-with-unknown-path-format</code></td></tr>
+<tr><td><code class="code">:latex-src-block-backend</code></td><td><code class="code">org-latex-src-block-backend</code></td></tr>
+<tr><td><code class="code">:latex-listings-langs</code></td><td><code class="code">org-latex-listings-langs</code></td></tr>
+<tr><td><code class="code">:latex-listings-options</code></td><td><code class="code">org-latex-listings-options</code></td></tr>
+<tr><td><code class="code">:latex-listings-src-omit-language</code></td><td><code class="code">org-latex-listings-src-omit-language</code></td></tr>
+<tr><td><code class="code">:latex-minted-langs</code></td><td><code class="code">org-latex-minted-langs</code></td></tr>
+<tr><td><code class="code">:latex-minted-options</code></td><td><code class="code">org-latex-minted-options</code></td></tr>
+<tr><td><code class="code">:latex-prefer-user-labels</code></td><td><code class="code">org-latex-prefer-user-labels</code></td></tr>
+<tr><td><code class="code">:latex-subtitle-format</code></td><td><code class="code">org-latex-subtitle-format</code></td></tr>
+<tr><td><code class="code">:latex-subtitle-separate</code></td><td><code class="code">org-latex-subtitle-separate</code></td></tr>
+<tr><td><code class="code">:latex-table-scientific-notation</code></td><td><code class="code">org-latex-table-scientific-notation</code></td></tr>
+<tr><td><code class="code">:latex-tables-booktabs</code></td><td><code class="code">org-latex-tables-booktabs</code></td></tr>
+<tr><td><code class="code">:latex-tables-centered</code></td><td><code class="code">org-latex-tables-centered</code></td></tr>
+<tr><td><code class="code">:latex-text-markup-alist</code></td><td><code class="code">org-latex-text-markup-alist</code></td></tr>
+<tr><td><code class="code">:latex-title-command</code></td><td><code class="code">org-latex-title-command</code></td></tr>
+<tr><td><code class="code">:latex-toc-command</code></td><td><code class="code">org-latex-toc-command</code></td></tr>
+<tr><td><code class="code">:latex-compiler</code></td><td><code class="code">org-latex-compiler</code></td></tr>
+<tr><td><code class="code">:latex-use-sans</code></td><td><code class="code">org-latex-use-sans</code></td></tr>
+</tbody>
+</table>
+<a class="anchor" id="Markdown-specific-properties"></a><h4 class="subsubheading" id="Markdown-_4e13_7528_5c5e_6027"><span>Markdown 专用属性<a class="copiable-link" href="#Markdown-_4e13_7528_5c5e_6027"> ¶</a></span></h4>
+<table class="multitable">
+<tbody><tr><td><code class="code">:md-footnote-format</code></td><td><code class="code">org-md-footnote-format</code></td></tr>
+<tr><td><code class="code">:md-footnotes-section</code></td><td><code class="code">org-md-footnotes-section</code></td></tr>
+<tr><td><code class="code">:md-headline-style</code></td><td><code class="code">org-md-headline-style</code></td></tr>
+<tr><td><code class="code">:md-toplevel-hlevel</code></td><td><code class="code">org-md-toplevel-hlevel</code></td></tr>
+<tr><td><code class="code">:md-link-org-files-as-md</code></td><td><code class="code">org-md-link-org-files-as-md</code></td></tr>
+</tbody>
+</table>
+<a class="anchor" id="ODT-specific-properties"></a><h4 class="subsubheading" id="ODT-_4e13_7528_5c5e_6027"><span>ODT 专用属性<a class="copiable-link" href="#ODT-_4e13_7528_5c5e_6027"> ¶</a></span></h4>
+<table class="multitable">
+<tbody><tr><td><code class="code">:odt-styles-file</code></td><td><code class="code">org-odt-styles-file</code></td></tr>
+<tr><td><code class="code">:odt-with-forbidden-chars</code></td><td><code class="code">org-odt-with-forbidden-chars</code></td></tr>
+<tr><td><code class="code">:odt-content-template-file</code></td><td><code class="code">org-odt-content-template-file</code></td></tr>
+<tr><td><code class="code">:odt-display-outline-level</code></td><td><code class="code">org-odt-display-outline-level</code></td></tr>
+<tr><td><code class="code">:odt-fontify-srcblocks</code></td><td><code class="code">org-odt-fontify-srcblocks</code></td></tr>
+<tr><td><code class="code">:odt-format-drawer-function</code></td><td><code class="code">org-odt-format-drawer-function</code></td></tr>
+<tr><td><code class="code">:odt-format-headline-function</code></td><td><code class="code">org-odt-format-headline-function</code></td></tr>
+<tr><td><code class="code">:odt-format-inlinetask-function</code></td><td><code class="code">org-odt-format-inlinetask-function</code></td></tr>
+<tr><td><code class="code">:odt-inline-formula-rules</code></td><td><code class="code">org-odt-inline-formula-rules</code></td></tr>
+<tr><td><code class="code">:odt-inline-image-rules</code></td><td><code class="code">org-odt-inline-image-rules</code></td></tr>
+<tr><td><code class="code">:odt-pixels-per-inch</code></td><td><code class="code">org-odt-pixels-per-inch</code></td></tr>
+<tr><td><code class="code">:odt-table-styles</code></td><td><code class="code">org-odt-table-styles</code></td></tr>
+<tr><td><code class="code">:odt-use-date-fields</code></td><td><code class="code">org-odt-use-date-fields</code></td></tr>
+<tr><td><code class="code">:with-latex</code></td><td><code class="code">org-odt-with-latex</code></td></tr>
+</tbody>
+</table>
+<a class="anchor" id="Texinfo-specific-properties"></a><h4 class="subsubheading" id="Texinfo-_4e13_7528_5c5e_6027"><span>Texinfo 专用属性<a class="copiable-link" href="#Texinfo-_4e13_7528_5c5e_6027"> ¶</a></span></h4>
+<table class="multitable">
+<tbody><tr><td><code class="code">:texinfo-class</code></td><td><code class="code">org-texinfo-default-class</code></td></tr>
+<tr><td><code class="code">:texinfo-classes</code></td><td><code class="code">org-texinfo-classes</code></td></tr>
+<tr><td><code class="code">:texinfo-format-headline-function</code></td><td><code class="code">org-texinfo-format-headline-function</code></td></tr>
+<tr><td><code class="code">:texinfo-node-description-column</code></td><td><code class="code">org-texinfo-node-description-column</code></td></tr>
+<tr><td><code class="code">:texinfo-active-timestamp-format</code></td><td><code class="code">org-texinfo-active-timestamp-format</code></td></tr>
+<tr><td><code class="code">:texinfo-inactive-timestamp-format</code></td><td><code class="code">org-texinfo-inactive-timestamp-format</code></td></tr>
+<tr><td><code class="code">:texinfo-diary-timestamp-format</code></td><td><code class="code">org-texinfo-diary-timestamp-format</code></td></tr>
+<tr><td><code class="code">:texinfo-link-with-unknown-path-format</code></td><td><code class="code">org-texinfo-link-with-unknown-path-format</code></td></tr>
+<tr><td><code class="code">:texinfo-tables-verbatim</code></td><td><code class="code">org-texinfo-tables-verbatim</code></td></tr>
+<tr><td><code class="code">:texinfo-table-scientific-notation</code></td><td><code class="code">org-texinfo-table-scientific-notation</code></td></tr>
+<tr><td><code class="code">:texinfo-table-default-markup</code></td><td><code class="code">org-texinfo-table-default-markup</code></td></tr>
+<tr><td><code class="code">:texinfo-text-markup-alist</code></td><td><code class="code">org-texinfo-text-markup-alist</code></td></tr>
+<tr><td><code class="code">:texinfo-format-drawer-function</code></td><td><code class="code">org-texinfo-format-drawer-function</code></td></tr>
+<tr><td><code class="code">:texinfo-format-inlinetask-function</code></td><td><code class="code">org-texinfo-format-inlinetask-function</code></td></tr>
+<tr><td><code class="code">:texinfo-compact-itemx</code></td><td><code class="code">org-texinfo-compact-itemx</code></td></tr>
+<tr><td><code class="code">:with-latex</code></td><td><code class="code">org-texinfo-with-latex</code></td></tr>
+</tbody>
+</table>
+</div>
+<hr/>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a href="Publishing-links.html">发布链接</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a href="Publishing-action.html">发布动作</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a href="Configuration.html">配置</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<script defer="True" src="search.js"></script></body>
+</html>

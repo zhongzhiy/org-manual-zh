@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>12.10 创建脚注 (Org 手册)</title>
+<meta content="Creating Footnotes (Org 手册)" name="description"/>
+<meta content="Creating Footnotes (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Markup-for-Rich-Contents.html" rel="up" title="Markup for Rich Contents"/>
+<link href="Horizontal-Rules.html" rel="prev" title="Horizontal Rules"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Creating-Footnotes.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="section-level-extent" id="Creating-Footnotes">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Horizontal-Rules.html" rel="prev">水平分隔线</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Markup-for-Rich-Contents.html" rel="up">富文本内容标记语法</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h3 class="section" id="g_t_521b_5efa_811a_6ce8"><span>12.10 创建脚注<a class="copiable-link" href="#g_t_521b_5efa_811a_6ce8"> ¶</a></span></h3>
+<a class="index-entry-id" id="index-footnotes"></a>
+<p>脚注由位于第 0 列、方括号内的脚注标记开始，不允许有缩进。它在下一个脚注定义、标题或连续两个空行之后结束。脚注引用就是正文内部放在方括号中的标记。标记始终以 ‘<samp class="samp">fn:</samp>’ 开头。例如：
+</p>
+<div class="example">
+<pre class="example-preformatted">The Org website[fn:1] now looks a lot better than it used to.
+...
+[fn:50] The link is: https://orgmode.org
+</pre></div>
+<p>Org 模式将基于数字的语法扩展为 <em class="emph">命名</em> 脚注和可选的内联定义。以下是有效的引用形式：
+</p>
+<dl class="table">
+<dt>‘<samp class="samp">[fn:NAME]</samp>’</dt>
+<dd><p>命名脚注引用，其中 <var class="var">NAME</var> 是一个唯一的标签词，或者为便于自动创建而使用的数字。
+</p>
+</dd>
+<dt>‘<samp class="samp">[fn:: This is the inline definition of this footnote]</samp>’</dt>
+<dd><p>匿名脚注，其定义直接写在引用位置处。
+</p>
+</dd>
+<dt>‘<samp class="samp">[fn:NAME: a definition]</samp>’</dt>
+<dd><p>脚注的内联定义，同时也为该脚注指定了名称。由于 Org 允许对同一个脚注进行多次引用，之后你可以使用 ‘<samp class="samp">[fn:NAME]</samp>’ 来创建更多引用。
+</p></dd>
+</dl>
+<a class="index-entry-id" id="index-org_002dfootnote_002dauto_002dlabel"></a>
+<p>脚注标签可以自动创建，也可以由你自己创建名称。这由变量 <code class="code">org-footnote-auto-label</code> 及其对应的 ‘<samp class="samp">STARTUP</samp>’ 关键字控制。详情请参见该变量的文档字符串。
+</p>
+<p>以下命令用于处理脚注：
+</p>
+<dl class="table">
+<dt><kbd class="kbd">C-c C-x f</kbd></dt>
+<dd><p>脚注操作命令。
+</p>
+<a class="index-entry-id" id="index-C_002dc-C_002dx-f"></a>
+<p>当光标位置位于脚注引用上时，跳转到其定义。当它位于定义处时，跳转到——第一个——引用。
+</p>
+<a class="index-entry-id" id="index-org_002dfootnote_002ddefine_002dinline"></a>
+<a class="index-entry-id" id="index-org_002dfootnote_002dsection-1"></a>
+<p>否则，创建一个新脚注。根据变量 <code class="code">org-footnote-define-inline</code><a class="footnote" href="#FOOT126" id="DOCF126"><sup>126</sup></a>，定义会作为引用的一部分直接放入正文中，或者单独放入由变量 <code class="code">org-footnote-section</code> 决定的位置。
+</p>
+<p>当带前缀参数调用此命令时，会提供包含额外选项的菜单：
+</p>
+<table class="multitable">
+<tbody><tr><td width="10%"><kbd class="kbd">s</kbd></td><td width="90%">按引用顺序对脚注定义进行排序。</td></tr>
+<tr><td width="10%"><kbd class="kbd">r</kbd></td><td width="90%">对简单的 ‘<samp class="samp">fn:N</samp>’ 脚注重新编号。</td></tr>
+<tr><td width="10%"><kbd class="kbd">S</kbd></td><td width="90%">先执行 <kbd class="kbd">r</kbd>、再执行 <kbd class="kbd">s</kbd> 操作的简写。</td></tr>
+<tr><td width="10%"><kbd class="kbd">n</kbd></td><td width="90%">将所有脚注重命名为 ‘<samp class="samp">fn:1</samp>’ … ‘<samp class="samp">fn:n</samp>’ 序列。</td></tr>
+<tr><td width="10%"><kbd class="kbd">d</kbd></td><td width="90%">删除光标位置处的脚注，包括其定义和引用。</td></tr>
+</tbody>
+</table>
+<a class="index-entry-id" id="index-org_002dfootnote_002dauto_002dadjust"></a>
+<p>根据变量 <code class="code">org-footnote-auto-adjust</code><a class="footnote" href="#FOOT127" id="DOCF127"><sup>127</sup></a>，在每次插入或删除后可以自动对脚注重新编号和排序。
+</p>
+</dd>
+<dt><a id="index-C_002dc-C_002dc-16"></a><span><kbd class="kbd">C-c C-c</kbd><a class="copiable-link" href="#index-C_002dc-C_002dc-16"> ¶</a></span></dt>
+<dd><p>如果光标位置位于脚注引用上，则跳转到定义。如果位于定义处，则跳回引用。在脚注位置带前缀参数调用时，提供与 <kbd class="kbd">C-c C-x f</kbd> 相同的菜单。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-mouse_002d1-2"></a>
+<a class="index-entry-id" id="index-mouse_002d2-2"></a>
+<a id="index-C_002dc-C_002do-3"></a><span><kbd class="kbd">C-c C-o</kbd> 或 <kbd class="kbd">mouse-1/2</kbd><a class="copiable-link" href="#index-C_002dc-C_002do-3"> ¶</a></span></dt>
+<dd><p>脚注标签也是指向相应定义或引用的链接，你可以使用常规命令来打开这些链接。
+</p></dd>
+</dl>
+</div>
+<div class="footnotes-segment">
+<hr/>
+<h4 class="footnotes-heading">Footnotes</h4>
+<h5 class="footnote-body-heading"><a href="#DOCF126" id="FOOT126">(126)</a></h5>
+<p>对应的缓冲区内设置是：‘<samp class="samp">#+STARTUP: fninline</samp>’ 或 ‘<samp class="samp">#+STARTUP: nofninline</samp>’。</p>
+<h5 class="footnote-body-heading"><a href="#DOCF127" id="FOOT127">(127)</a></h5>
+<p>对应的缓冲区内选项是 ‘<samp class="samp">#+STARTUP: fnadjust</samp>’ 和 ‘<samp class="samp">#+STARTUP: nofnadjust</samp>’。</p>
+</div>
+<hr/>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a href="Horizontal-Rules.html">水平分隔线</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a href="Markup-for-Rich-Contents.html">富文本内容标记语法</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<script defer="True" src="search.js"></script></body>
+</html>

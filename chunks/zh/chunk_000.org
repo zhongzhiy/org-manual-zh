@@ -1,0 +1,8 @@
+#+title: Org 手册
+#+subtitle:  第 {{{version}}} 版
+#+author:    Org Mode 开发团队
+#+language:  zh
+#+startup: literallinks
+
+
+#+texinfo: @insertcopying

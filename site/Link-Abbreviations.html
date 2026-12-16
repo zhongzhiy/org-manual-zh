@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>4.7 链接缩写 (Org 手册)</title>
+<meta content="Link Abbreviations (Org 手册)" name="description"/>
+<meta content="Link Abbreviations (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Hyperlinks.html" rel="up" title="Hyperlinks"/>
+<link href="Search-Options.html" rel="next" title="Search Options"/>
+<link href="Using-Links-Outside-Org.html" rel="prev" title="Using Links Outside Org"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Link-Abbreviations.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="section-level-extent" id="Link-Abbreviations">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Search-Options.html" rel="next">文件链接中的搜索选项</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Using-Links-Outside-Org.html" rel="prev">在 Org 之外使用链接</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Hyperlinks.html" rel="up">超链接</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h3 class="section" id="g_t_94fe_63a5_7f29_5199"><span>4.7 链接缩写<a class="copiable-link" href="#g_t_94fe_63a5_7f29_5199"> ¶</a></span></h3>
+<a class="index-entry-id" id="index-link-abbreviations"></a>
+<a class="index-entry-id" id="index-abbreviation_002c-links"></a>
+<p>冗长的 URL 输入起来可能很繁琐，而且文档中往往需要许多相似的链接。为此，你可以使用链接缩写。缩写链接的格式如下所示
+</p>
+<div class="example">
+<pre class="example-preformatted">[[linkword:tag][description]]
+</pre></div>
+<a class="index-entry-id" id="index-org_002dlink_002dabbrev_002dalist"></a>
+<p>其中 tag 是可选的。<em class="emph">linkword</em> 必须是一个单词，以字母开头，后跟字母、数字、‘<samp class="samp">-</samp>’ 和 ‘<samp class="samp">_</samp>’。缩写会根据变量 <code class="code">org-link-abbrev-alist</code> 中的信息进行解析，该变量将链接词关联到替换文本。下面是一个示例：
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted">(setq org-link-abbrev-alist
+      '(("bugzilla"        . "https://10.1.2.9/bugzilla/show_bug.cgi?id=")
+        ("Nu Html Checker" . "https://validator.w3.org/nu/?doc=%h")
+        ("duckduckgo"      . "https://duckduckgo.com/?q=%s")
+        ("omap"            . "https://nominatim.openstreetmap.org/search?q=%s&amp;polygon=1")
+        ("ads"             . "https://ui.adsabs.harvard.edu/search/q=%20author%3A\"%s\"")))
+</pre></div>
+<p>如果替换文本包含字符串 ‘<samp class="samp">%s</samp>’，它会被替换为 tag。使用 ‘<samp class="samp">%h</samp>’ 代替 ‘<samp class="samp">%s</samp>’ 会对 tag 进行百分号编码（参见上面的示例，其中我们需要对 URL 参数进行编码）。使用 ‘<samp class="samp">%(my-function)</samp>’ 会将 tag 传递给自定义的 Lisp 函数，并用返回的字符串替换它。
+</p>
+<p>如果替换文本不包含任何说明符，它会被直接附加到字符串末尾以创建链接。
+</p>
+<p>除了字符串之外，你还可以指定一个 Lisp 函数来创建链接。调用该函数时，tag 将作为其唯一参数。
+</p>
+<p>借助上述设置，你可以用 ‘<samp class="samp">[[bugzilla:129]]</samp>’ 链接到特定的 bug，用 ‘<samp class="samp">[[duckduckgo:OrgMode]]</samp>’ 在网上搜索 ‘<samp class="samp">OrgMode</samp>’，用 ‘<samp class="samp">[[omap:31 Milk Street, Boston]]</samp>’ 显示自由软件基金会的地图位置，或用 ‘<samp class="samp">[[omap:Science Park 904, Amsterdam, The Netherlands]]</samp>’ 显示 Carsten 办公室的地图位置，还可以用 ‘<samp class="samp">[[ads:Dominik,C]]</samp>’ 查找 Org 作者在编写 Emacs 代码之外还在做些什么。
+</p>
+<p>如果你只需要为单个 Org 缓冲区使用特殊的缩写，可以在文件中用如下方式定义：
+</p>
+<a class="index-entry-id" id="index-LINK_002c-keyword"></a>
+<div class="example">
+<pre class="example-preformatted">#+LINK: bugzilla  https://10.1.2.9/bugzilla/show_bug.cgi?id=
+#+LINK: duckduckgo https://duckduckgo.com/?q=%s
+#+LINK: "Nu Html Checker" https://validator.w3.org/nu/?doc=%h
+</pre></div>
+<p>包含空格的缩写必须用引号括起来。
+</p>
+<p>在输入 ‘<samp class="samp">[</samp>’ 之后，可以使用缓冲区内补全（参见 <a class="ref" href="Completion.html">补全</a>）来补全链接缩写。你还可以定义一个 Lisp 函数，为使用 <kbd class="kbd">C-c C-l</kbd> 插入此类链接提供特殊支持（例如补全支持）。该函数不应接受任何参数，并应返回带前缀的完整链接。你可以像这样设置链接补全函数：
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted">(org-link-set-parameter "type" :complete #'some-completion-function)
+</pre></div>
+</div>
+<hr/>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a href="Search-Options.html">文件链接中的搜索选项</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a href="Using-Links-Outside-Org.html">在 Org 之外使用链接</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a href="Hyperlinks.html">超链接</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<script defer="True" src="search.js"></script></body>
+</html>

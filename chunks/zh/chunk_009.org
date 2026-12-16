@@ -1,0 +1,285 @@
+* 待办事项
+:PROPERTIES:
+:DESCRIPTION: 树的每个分支都可以是一个待办事项。
+:ALT_TITLE: TODO Items
+:CUSTOM_ID: sec-todo-items
+:END:
+#+cindex: TODO items
+
+Org 模式不会将待办事项列表维护为独立的文档[fn:: 当然，你也可以创建一个只包含长待办事项列表的文档，但这并非必需。]。相反，待办事项是笔记文件不可分割的一部分，因为待办事项通常是在做笔记时产生的！在 Org 模式中，只需将树中的任意条目标记为待办事项即可。这样一来，信息不会重复，并且产生该待办事项的完整上下文也始终存在。
+
+当然，这种管理待办事项的方法会使它们分散在你的笔记文件各处。作为弥补，Org 模式提供了多种方法来为你呈现所有待办事项的概览。
+
+** 基本 TODO 功能
+:PROPERTIES:
+:DESCRIPTION: 标记和显示待办事项条目。
+:ALT_TITLE: TODO Basics
+:CUSTOM_ID: sec-todo-basics
+:END:
+
+任何标题只要以 =TODO= 一词开头，就会成为一个待办事项，例如：
+
+: *** TODO Write letter to Sam Fortune
+
+处理待办事项条目最重要的命令包括：
+
+- {{{kbd(C-c C-t)}}} (~org-todo~) ::
+
+  #+kindex: C-c C-t
+  #+cindex: cycling, of TODO states
+  按以下顺序轮换当前条目的 TODO 状态：
+
+  #+begin_example
+  ,-> (unmarked) -> TODO -> DONE --.
+  '--------------------------------'
+  #+end_example
+
+  如果 TODO 关键字设有快速访问键（参见 [[#sec-fast-access-to-todo-states]]），则会通过快速选择界面提示选择 TODO 关键字；当 ~org-use-fast-todo-selection~ 为非 ~nil~ 值时，这是默认行为。
+
+  同样的状态更改也可以在议程缓冲区中通过 {{{kbd(t)}}} 命令键“远程”完成（参见 [[#sec-agenda-commands]]）。
+
+- {{{kbd(S-RIGHT)}}} {{{kbd(S-LEFT)}}} ::
+
+  #+kindex: S-RIGHT
+  #+kindex: S-LEFT
+  #+vindex: org-treat-S-cursor-todo-selection-as-state-change
+  选择下一个/上一个 TODO 状态，类似于状态轮换。主要在存在两个以上 TODO 状态时很有用（参见 [[#sec-todo-extensions]]）。关于与 Shift 选择（shift-selection）交互的讨论，另请参见 [[#sec-conflicts]]。另请参见变量 ~org-treat-S-cursor-todo-selection-as-state-change~。
+
+- {{{kbd(C-c / t)}}} (~org-show-todo-tree~) ::
+
+  #+kindex: C-c / t
+  #+cindex: sparse tree, for TODO
+  #+vindex: org-todo-keywords
+  #+findex: org-show-todo-tree
+  在 /稀疏树/（sparse tree）中查看待办事项（参见 [[#sec-sparse-trees]]）。该命令会折叠整个缓冲区，但显示所有处于非 DONE 状态的待办事项及其上方的标题层级结构。带前缀参数或使用 {{{kbd(C-c / T)}}} 时，可搜索特定的 TODO 关键字。系统会提示你输入关键字，你也可以提供类似 =KWD1|KWD2|...= 的关键字列表，以列出匹配其中任意关键字的条目。带数字前缀参数 N 时，显示变量 ~org-todo-keywords~ 中第 N 个关键字对应的稀疏树。带两个前缀参数时，查找所有 TODO 状态，包括未完成和已完成的条目。
+
+- {{{kbd(M-x org-agenda t)}}} (~org-todo-list~) ::
+
+  #+kindex: t @r{(Agenda dispatcher)}
+  显示全局待办事项列表。从所有议程文件（参见 [[#sec-agenda-views]]）中收集处于非 DONE 状态的待办事项到一个单独的缓冲区中。新缓冲区处于 Org 议程模式（Org Agenda mode），其中提供了检查和操作这些待办事项条目的命令（参见 [[#sec-agenda-commands]]）。更多信息请参见 [[#sec-global-todo-list]]。
+
+- {{{kbd(S-M-RET)}}} (~org-insert-todo-heading~) ::
+
+  #+kindex: S-M-RET
+  #+findex: org-insert-todo-heading
+  在当前条目下方插入一个新的待办事项条目。
+
+#+vindex: org-todo-state-tags-triggers
+更改 TODO 状态还可以触发标签更改。详情请参见选项 ~org-todo-state-tags-triggers~ 的文档字符串。
+
+** TODO 关键字的扩展用法
+:PROPERTIES:
+:DESCRIPTION: 工作流与任务分配。
+:ALT_TITLE: TODO Extensions
+:CUSTOM_ID: sec-todo-extensions
+:END:
+#+cindex: extended TODO keywords
+
+#+vindex: org-todo-keywords
+默认情况下，已标记的待办事项条目只有两种状态之一：TODO 和 DONE。Org 模式允许你使用 /TODO 关键字/（存储在 ~org-todo-keywords~ 中）以更复杂的方式对待办事项进行分类。通过特殊设置，不同文件中的 TODO 关键字系统可以有不同的工作方式。
+
+请注意，/标签/ 是另一种对一般标题——尤其是待办事项——进行分类的方式（参见 [[#sec-tags]]）。
+
+*** 将 TODO 关键字用作工作流状态
+:PROPERTIES:
+:DESCRIPTION: 分步从 TODO 推进到 DONE。
+:ALT_TITLE: Workflow states
+:END:
+#+cindex: TODO workflow
+#+cindex: workflow states as TODO keywords
+
+你可以使用 TODO 关键字来表示处理某个事项过程中不同的、可能是 /顺序的/ 状态，例如[fn:: 更改变量 ~org-todo-keywords~ 只有在缓冲区中重启 Org 模式后才会生效。]：
+
+#+begin_src emacs-lisp
+(setq org-todo-keywords
+      '((sequence "TODO" "FEEDBACK" "VERIFY" "|" "DONE" "DELEGATED")))
+#+end_src
+
+竖线将 TODO 关键字（/需要采取行动/ 的状态）与 DONE 状态（/无需进一步行动/ 的状态）分隔开。如果你不提供分隔竖线，则最后一个状态将作为 DONE 状态。
+
+#+cindex: completion, of TODO keywords
+在此设置下，命令 {{{kbd(C-c C-t)}}} 会将条目从 =TODO= 轮换到 =FEEDBACK=，再到 =VERIFY=，最后到 =DONE= 和 =DELEGATED=。你也可以使用数字前缀参数来快速选择特定状态。例如 {{{kbd(C-3 C-c C-t)}}} 会立即将状态更改为 =VERIFY=。或者你也可以使用 {{{kbd(S-RIGHT)}}} 和 {{{kbd(S-LEFT)}}} 在各状态间向前和向后切换。如果你定义了许多关键字，可以使用缓冲区内补全（参见 [[#sec-completion]]）或专门的单键选择方案（参见 [[#sec-fast-access-to-todo-states]]）将这些关键字插入缓冲区。更改 TODO 状态可以用时间戳记录；更多信息请参见 [[#sec-tracking-todo-state-changes]]。
+
+*** 将 TODO 关键字用作类型
+:PROPERTIES:
+:DESCRIPTION: 我做这部分，Fred 做其余部分。
+:ALT_TITLE: TODO types
+:END:
+#+cindex: TODO types
+#+cindex: names as TODO keywords
+#+cindex: types as TODO keywords
+
+第二种用法是用 TODO 关键字来表示行动事项的不同 /类型/。例如，你可能想标明某个事项属于“工作”还是“家庭”。或者，当你与几个人合作同一个项目时，你可能想直接将行动事项分配给个人，使用他们的名字作为 TODO 关键字。实际上，这类功能使用标签（参见 [[#sec-tags]]）来实现要好得多，因此这种 TODO 实现方式仅出于向后兼容的目的而保留。
+
+如果使用 TODO 类型，应按如下方式设置：
+
+#+begin_src emacs-lisp
+(setq org-todo-keywords '((type "Fred" "Sara" "Lucy" "|" "DONE")))
+#+end_src
+
+在这种情况下，不同的关键字并不表示状态，而是表示不同的类型。因此正常的工作流是将任务分配给某个人，之后再将其标记为 DONE。Org 模式通过调整命令 {{{kbd(C-c C-t)}}} 的工作方式来支持这种风格[fn:: 议程缓冲区中的 {{{kbd(t)}}} 命令也是如此。]。连续多次使用该命令时，它仍然会轮换所有名字，以便首先为任务选择正确的类型。但当你在一段时间后回到该条目并再次执行 {{{kbd(C-c C-t)}}} 时，它会从任意名字直接切换到 =DONE=。可以使用前缀参数或补全来快速选择特定名字。你还可以配合数字前缀参数使用 {{{kbd(C-c / t)}}}，在稀疏树中查看特定 TODO 类型的条目。例如，要查看 Lucy 需要做的所有事情，可以使用 {{{kbd(C-3 C-c / t)}}}。要在生成全局待办事项列表时将所有议程文件中 Lucy 的事项收集到一个缓冲区中，同样可以使用数字前缀参数：{{{kbd(C-3 M-x org-agenda t)}}}。
+
+*** 在一个文件中使用多组关键字
+:PROPERTIES:
+:DESCRIPTION: 混用多组状态，依然井然有序。
+:ALT_TITLE: Multiple sets in one file
+:END:
+#+cindex: TODO keyword sets
+
+有时你可能希望并行使用多组不同的 TODO 关键字。例如，你可能既想要基本的 TODO/DONE，又想要一个修复缺陷（bug）的工作流，以及一个表示某事项已取消的独立状态——也就是说它既不是 DONE，也不再需要采取行动。你的设置看起来会像这样：
+
+#+begin_src emacs-lisp
+(setq org-todo-keywords
+      '((sequence "TODO" "|" "DONE")
+        (sequence "REPORT" "BUG" "KNOWNCAUSE" "|" "FIXED")
+        (sequence "|" "CANCELED")))
+#+end_src
+
+这些关键字应该各不相同，这有助于 Org 模式跟踪给定条目应使用哪个子序列。在此设置下，{{{kbd(C-c C-t)}}} 仅在一个子序列内部操作，因此它会从 =DONE= 切换到（无关键字），再到 =TODO=，以及从 =FIXED= 切换到（无关键字），再到 =REPORT=。因此，你需要一种机制来初始选择正确的序列。除了直接键入关键字或使用补全（参见 [[#sec-completion]]）外，你还可以使用以下命令：
+
+#+attr_texinfo: :sep ,
+- {{{kbd(C-u C-u C-c C-t)}}}, {{{kbd(C-S-RIGHT)}}}, {{{kbd(C-S-LEFT)}}} ::
+
+  #+kindex: C-S-RIGHT
+  #+kindex: C-S-LEFT
+  #+kindex: C-u C-u C-c C-t
+  这些按键会从一个 TODO 子序列跳转到下一个子序列。在上面的例子中，{{{kbd(C-u C-u C-c C-t)}}} 或 {{{kbd(C-S-RIGHT)}}} 会从 =TODO= 或 =DONE= 跳转到 =REPORT=，而第二行中的任意关键字都会跳转到 =CANCELED=。请注意，{{{kbd(C-S-)}}} 按键绑定与 Shift 选择存在冲突（参见 [[#sec-conflicts]]）。
+
+- {{{kbd(S-RIGHT)}}}, {{{kbd(S-LEFT)}}} ::
+
+  #+kindex: S-RIGHT
+  #+kindex: S-LEFT
+  {{{kbd(S-LEFT)}}} 和 {{{kbd(S-RIGHT)}}} 会遍历所有子序列中的 /全部/ 关键字，例如在上面的例子中，{{{kbd(S-RIGHT)}}} 会从 =DONE= 切换到 =REPORT=。关于与 Shift 选择交互的讨论，请参见 [[#sec-conflicts]]。
+
+*** 快速访问 TODO 状态
+:PROPERTIES:
+:DESCRIPTION: 单字母选择状态。
+:ALT_TITLE: Fast access to TODO states
+:CUSTOM_ID: sec-fast-access-to-todo-states
+:END:
+
+如果你想将条目快速更改为任意 TODO 状态，而不是逐个轮换状态，可以为各状态设置单字母快速访问键。具体做法是在每个关键字后面用括号加上选择字符[fn:: 除 =@=、=^= 和 =!= 之外的所有字符均可使用，这三个字符在此处具有特殊含义。]。例如：
+
+#+begin_src emacs-lisp
+(setq org-todo-keywords
+      '((sequence "TODO(t)" "|" "DONE(d)")
+        (sequence "REPORT(r)" "BUG(b)" "KNOWNCAUSE(k)" "|" "FIXED(f)")
+        (sequence "|" "CANCELED(c)")))
+#+end_src
+
+之后如果你按下 {{{kbd(C-c C-t)}}} 再按对应的选择键，条目就会切换到该状态。{{{kbd(SPC)}}} 可用于从条目中移除任何 TODO 关键字。
+
+*** 为单个文件设置关键字
+:PROPERTIES:
+:DESCRIPTION: 不同文件，不同需求。
+:ALT_TITLE: Per-file keywords
+:CUSTOM_ID: sec-per-file-keywords
+:END:
+#+cindex: keyword options
+#+cindex: per-file keywords
+#+cindex: @samp{TODO}, keyword
+#+cindex: @samp{TYP_TODO}, keyword
+#+cindex: @samp{SEQ_TODO}, keyword
+
+在不同文件中使用 TODO 机制的不同方面会非常有用。对于文件局部设置，你需要在文件中添加特殊行，以仅为该文件设置关键字及其解释方式。例如，要配置上面讨论的两个示例之一，你需要在文件任意位置的第零列开头添加以下行之一：
+
+: #+TODO: TODO FEEDBACK VERIFY | DONE CANCELED
+
+你也可以写成 =#+SEQ_TODO= 来明确指定解释方式，不过它与 =#+TODO= 含义相同；或者
+
+: #+TYP_TODO: Fred Sara Lucy Mike | DONE
+
+并行使用多组关键字的设置如下：
+
+#+begin_example
+,#+TODO: TODO(t) | DONE(d)
+,#+TODO: REPORT(r) BUG(b) KNOWNCAUSE(k) | FIXED(f)
+,#+TODO: | CANCELED(c)
+#+end_example
+
+#+cindex: completion, of option keywords
+#+kindex: M-TAB
+为确保使用正确的关键字，可在缓冲区中键入 =#+=，然后使用 {{{kbd(M-TAB)}}} 进行补全（参见 [[#sec-completion]]）。
+
+#+cindex: DONE, final TODO keyword
+请记住，竖线之后的关键字——如果没有竖线，则是最后一个关键字——必须始终表示该事项已完成（DONE），尽管你可以使用不同的词语。更改其中任一行后，将光标（Point）保持在该行内并按 {{{kbd(C-c C-c)}}}，使 Org 模式识别这些更改[fn:: Org 模式仅在访问文件并激活 Org 模式时才会解析这些行。当光标位于以 =#+= 开头的行中时按 {{{kbd(C-c C-c)}}}，本质上就是为当前缓冲区重启 Org 模式。]。
+
+*** TODO 关键字的样式
+:PROPERTIES:
+:DESCRIPTION: 高亮显示状态。
+:ALT_TITLE: Faces for TODO keywords
+:CUSTOM_ID: sec-faces-for-todo-keywords
+:END:
+#+cindex: faces, for TODO keywords
+
+#+vindex: org-todo, face
+#+vindex: org-done, face
+#+vindex: org-todo-keyword-faces
+Org 模式会使用特殊样式（Face）高亮显示 TODO 关键字：~org-todo~ 用于表示仍需处理的事项的关键字，~org-done~ 用于表示已完成的事项的关键字。如果你使用了两个以上不同的状态，可能希望为其中部分状态使用特殊样式。这可以通过变量 ~org-todo-keyword-faces~ 来实现。例如：
+
+#+begin_src emacs-lisp
+(setq org-todo-keyword-faces
+      '(("TODO" . org-warning) ("STARTED" . "yellow")
+        ("CANCELED" . (:foreground "blue" :weight bold))))
+#+end_src
+
+#+vindex: org-faces-easy-properties
+虽然像 =CANCELED= 那样使用带有样式属性的列表 /理应/ 有效，但实际情况并非总是如此。如有必要，请定义一个专门的样式并使用它。字符串会被解释为颜色。变量 ~org-faces-easy-properties~ 决定该颜色是被解释为前景色还是背景色。
+
+*** TODO 依赖关系
+:PROPERTIES:
+:DESCRIPTION: 当一个任务需要等待其他任务完成时。
+:ALT_TITLE: TODO dependencies
+:END:
+#+cindex: TODO dependencies
+#+cindex: dependencies, of TODO states
+
+#+vindex: org-enforce-todo-dependencies
+#+cindex: @samp{ORDERED}, property
+Org 文件的结构（层级和列表）使得定义 TODO 依赖关系变得非常容易。通常，在所有 TODO 子任务（即子条目任务）被标记为完成之前，父级 TODO 任务不应被标记为完成。有时（子）任务之间存在逻辑顺序，因此在一个子任务上方的所有同级任务被标记为完成之前，无法处理该子任务。如果你自定义了变量 ~org-enforce-todo-dependencies~，当条目仍有未处于 DONE 状态的 TODO 子条目时，Org 会阻止该条目将状态更改为 DONE。此外，如果某个条目具有 =ORDERED= 属性，则它的每个 TODO 子条目都会被阻塞，直到其前面所有的同级条目都被标记为完成。下面是一个例子：
+
+#+begin_example
+,* TODO Blocked until (two) is done
+,** DONE one
+,** TODO two
+
+,* Parent
+:PROPERTIES:
+:ORDERED:  t
+:END:
+,** TODO a
+,** TODO b, needs to wait for (a)
+,** TODO c, needs to wait for (a) and (b)
+#+end_example
+
+#+cindex: TODO dependencies, @samp{NOBLOCKING}
+#+cindex: @samp{NOBLOCKING}, property
+你可以使用 =NOBLOCKING= 属性来确保某个条目永远不会被阻塞（参见 [[#sec-properties-and-columns]]）：
+
+#+begin_example
+,* This entry is never blocked
+:PROPERTIES:
+:NOBLOCKING: t
+:END:
+#+end_example
+
+- {{{kbd(C-c C-x o)}}} (~org-toggle-ordered-property~) ::
+
+  #+kindex: C-c C-x o
+  #+findex: org-toggle-ordered-property
+  #+vindex: org-track-ordered-property-with-tag
+  切换当前条目的 =ORDERED= 属性。之所以用属性来实现这种行为，是因为它应当只作用于当前条目，而不像标签那样从上方条目继承（参见 [[#sec-tags]]）。不过，如果你想通过标签来 /追踪/ 此属性的值以获得更好的可见性，可以自定义变量 ~org-track-ordered-property-with-tag~。
+
+- {{{kbd(C-u C-u C-u C-c C-t)}}} ::
+
+  #+kindex: C-u C-u C-u C-u C-c C-t
+  更改 TODO 状态，无视任何状态阻塞。
+
+#+vindex: org-agenda-dim-blocked-tasks
+如果你设置了变量 ~org-agenda-dim-blocked-tasks~，那些因存在未完成子条目而无法标记为完成的 TODO 条目在议程视图中会以暗淡字体显示，甚至完全隐藏（参见 [[#sec-agenda-views]]）。
+
+#+cindex: checkboxes and TODO dependencies
+#+vindex: org-enforce-todo-dependencies
+你也可以通过使用复选框来阻塞 TODO 状态的更改（参见 [[#sec-checkboxes]]）。如果你设置了变量 ~org-enforce-todo-checkbox-dependencies~，包含未勾选复选框的条目将被阻止切换到 DONE。
+
+如果你需要更复杂的依赖结构，例如不同树或不同文件中条目之间的依赖关系，请查看 =org-contrib= 仓库中的 =org-depend.el= 模块。

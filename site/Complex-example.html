@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>14.3.2 示例：复杂的发布配置 (Org 手册)</title>
+<meta content="Complex example (Org 手册)" name="description"/>
+<meta content="Complex example (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Sample-Configuration.html" rel="up" title="Sample Configuration"/>
+<link href="Simple-example.html" rel="prev" title="Simple example"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Complex-example.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="subsection-level-extent" id="Complex-example">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Simple-example.html" rel="prev">示例：简单的发布配置</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Sample-Configuration.html" rel="up">配置示例</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h4 class="subsection" id="g_t_793a_4f8b_ff1a_590d_6742_7684_53d1_5e03_914d_7f6e"><span>14.3.2 示例：复杂的发布配置<a class="copiable-link" href="#g_t_793a_4f8b_ff1a_590d_6742_7684_53d1_5e03_914d_7f6e"> ¶</a></span></h4>
+<p>这个更复杂的示例将发布整个网站，包括转换为 HTML 的 Org 文件、图片文件、Emacs Lisp 源代码以及样式表。发布目录位于远程，并排除了私有文件。
+</p>
+<p>为了确保链接得以保留，应注意在 Web 服务器上复制你的目录结构，并使用相对文件路径。例如，如果你的 Org 文件保存在 ‘<samp class="samp">~/org/</samp>’ 中，可发布的图片保存在 ‘<samp class="samp">~/images/</samp>’ 中，你可以这样链接图片：
+</p>
+<div class="example">
+<pre class="example-preformatted">file:../images/myimage.png
+</pre></div>
+<p>在 Web 服务器上，图片的相对路径应该相同。你可以在 Web 服务器上的正确位置设置一个 ‘<samp class="samp">images/</samp>’ 文件夹，并将图片发布到其中来实现这一点。
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted">(setq org-publish-project-alist
+      `(("orgfiles"
+         :base-directory "~/org/"
+         :base-extension "org"
+         :publishing-directory "/ssh:user@host:~/html/notebook/"
+         :publishing-function org-html-publish-to-html
+         :exclude ,(rx (or "PrivateFile.org" (seq line-start "private/"))) ;; regexp
+         :headline-levels 3
+         :section-numbers nil
+         :with-toc nil
+         :html-head "&lt;link rel=\"stylesheet\"
+                  href=\"../other/mystyle.css\" type=\"text/css\"/&gt;"
+         :html-preamble t)
+
+        ("images"
+         :base-directory "~/images/"
+         :base-extension "jpg\\|gif\\|png"
+         :publishing-directory "/ssh:user@host:~/html/images/"
+         :publishing-function org-publish-attachment)
+
+        ("other"
+         :base-directory "~/other/"
+         :base-extension "css\\|el"
+         :publishing-directory "/ssh:user@host:~/html/other/"
+         :publishing-function org-publish-attachment)
+        ("website" :components ("orgfiles" "images" "other"))))
+</pre></div>
+</div>
+<script defer="True" src="search.js"></script></body>
+</html>

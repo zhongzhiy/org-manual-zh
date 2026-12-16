@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>8.5 工作量预估 (Org 手册)</title>
+<meta content="Effort Estimates (Org 手册)" name="description"/>
+<meta content="Effort Estimates (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Dates-and-Times.html" rel="up" title="Dates and Times"/>
+<link href="Timers.html" rel="next" title="Timers"/>
+<link href="Clocking-Work-Time.html" rel="prev" title="Clocking Work Time"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+kbd.key {font-style: normal}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Effort-Estimates.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="section-level-extent" id="Effort-Estimates">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Timers.html" rel="next">使用相对计时器做笔记</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Clocking-Work-Time.html" rel="prev">为工作时间计时</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Dates-and-Times.html" rel="up">日期与时间</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h3 class="section" id="g_t_5de5_4f5c_91cf_9884_4f30"><span>8.5 工作量预估<a class="copiable-link" href="#g_t_5de5_4f5c_91cf_9884_4f30"> ¶</a></span></h3>
+<a class="index-entry-id" id="index-effort-estimates"></a>
+<a class="index-entry-id" id="index-EFFORT_002c-property"></a>
+<a class="index-entry-id" id="index-org_002deffort_002dproperty"></a>
+<p>如果你想非常细致地规划工作，或者需要提供包含预估工作量报价的方案，你可能需要为条目分配工作量预估。如果你同时还对工作进行计时，之后就可以将计划的工作量与实际工作时间进行对比，这是改进规划预估的绝佳方式。
+</p>
+<p>工作量预估存储在特殊属性 ‘<samp class="samp">EFFORT</samp>’ 中。支持多种格式，例如 ‘<samp class="samp">3:12</samp>’、‘<samp class="samp">1:23:45</samp>’ 或 ‘<samp class="samp">1d3h5min</samp>’；有关格式的详细信息，请参阅文件 ‘<samp class="samp">org-duration.el</samp>’。
+</p>
+<p>你可以使用以下命令为条目设置工作量：
+</p>
+<dl class="table">
+<dt><a class="index-entry-id" id="index-org_002dset_002deffort"></a>
+<a id="index-C_002dc-C_002dx-e"></a><span><kbd class="kbd">C-c C-x e</kbd>  (<code class="code">org-set-effort</code>)<a class="copiable-link" href="#index-C_002dc-C_002dx-e"> ¶</a></span></dt>
+<dd><p>为当前条目设置工作量预估。如果带有前缀参数，则将其设置为下一个允许的值——见下文。该命令也可以在议程中按 <kbd class="kbd">e</kbd> 键调用。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dclock_002dmodify_002deffort_002destimate-1"></a>
+<a id="index-C_002dc-C_002dx-C_002de-1"></a><span><kbd class="kbd">C-c C-x C-e</kbd> (<code class="code">org-clock-modify-effort-estimate</code>)<a class="copiable-link" href="#index-C_002dc-C_002dx-C_002de-1"> ¶</a></span></dt>
+<dd><p>修改当前正在计时的条目的工作量预估。
+</p></dd>
+</dl>
+<p>显然，处理工作量预估的最佳方式是通过列视图（参见 <a class="ref" href="Column-View.html">列视图</a>）。你应该首先为工作量预估设置一组离散值，并配置一个 ‘<samp class="samp">COLUMNS</samp>’ 格式，将这些值与计时总和（如果你需要对时间进行计时）一起显示。对于特定的缓冲区，你可以使用：
+</p>
+<div class="example">
+<pre class="example-preformatted">#+PROPERTY: Effort_ALL 0 0:10 0:30 1:00 2:00 3:00 4:00 5:00 6:00 7:00
+#+COLUMNS: %40ITEM(Task) %17Effort(Estimated Effort){:} %CLOCKSUM
+</pre></div>
+<a class="index-entry-id" id="index-org_002dglobal_002dproperties-1"></a>
+<a class="index-entry-id" id="index-org_002dcolumns_002ddefault_002dformat-1"></a>
+<p>或者，更好的做法是通过自定义变量 <code class="code">org-global-properties</code> 和 <code class="code">org-columns-default-format</code> 来全局设置这些值。特别是如果你也想在议程中使用此设置，建议采用全局设置。
+</p>
+<p>之后，为各个项目分配预估值的方法是切换到列模式，并使用 <kbd class="kbd">S-<kbd class="key">RIGHT</kbd></kbd> 和 <kbd class="kbd">S-<kbd class="key">LEFT</kbd></kbd> 来更改值。你输入的值会立即在层级结构中汇总求和。在相邻的列中，会显示已计时的时间。
+</p>
+<a class="index-entry-id" id="index-org_002dagenda_002dcolumns_002dadd_002dappointments_002dto_002deffort_002dsum"></a>
+<p>如果你在每日/每周议程中切换到列视图，工作量列会汇总每一天的预估工作量<a class="footnote" href="#FOOT83" id="DOCF83"><sup>83</sup></a>，你可以利用它来在日程中寻找可用空档。为了了解当天已安排的全部时段概览，你可以设置选项 <code class="code">org-agenda-columns-add-appointments-to-effort-sum</code>。这样一来，当天在指定时间间隔内发生的约会也会被计入当天的负荷预估中。
+</p>
+<p>工作量预估还可用于通过议程中的 <kbd class="kbd">/</kbd> 键触发的二次议程过滤（参见 <a class="ref" href="Agenda-Commands.html">议程缓冲区中的命令</a>）。如果你统一定义了这些工作量预估，只需按两三下键即可将列表缩小到适合某个可用时间段的事项。
+</p>
+</div>
+<div class="footnotes-segment">
+<hr/>
+<h4 class="footnotes-heading">Footnotes</h4>
+<h5 class="footnote-body-heading"><a href="#DOCF83" id="FOOT83">(83)</a></h5>
+<p>请注意在扁平列表中汇总层级数据的陷阱（参见 <a class="ref" href="Agenda-Column-View.html">在议程中使用列视图</a>）。</p>
+</div>
+<script defer="True" src="search.js"></script></body>
+</html>

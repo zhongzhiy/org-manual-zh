@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>17.13 代码求值与安全问题 (Org 手册)</title>
+<meta content="Code Evaluation Security (Org 手册)" name="description"/>
+<meta content="Code Evaluation Security (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Miscellaneous.html" rel="up" title="Miscellaneous"/>
+<link href="Interaction.html" rel="next" title="Interaction"/>
+<link href="Escape-Character.html" rel="prev" title="Escape Character"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+dt.def-line {font-size: 1rem}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+strong.def-name {font-family: monospace; font-weight: bold}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Code-Evaluation-Security.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="section-level-extent" id="Code-Evaluation-Security">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Interaction.html" rel="next">与其他包的交互</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Escape-Character.html" rel="prev">转义字符</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Miscellaneous.html" rel="up">杂项</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h3 class="section" id="g_t_4ee3_7801_6c42_503c_4e0e_5b89_5168_95ee_9898"><span>17.13 代码求值与安全问题<a class="copiable-link" href="#g_t_4ee3_7801_6c42_503c_4e0e_5b89_5168_95ee_9898"> ¶</a></span></h3>
+<p>与纯文本不同，运行代码带有风险。就风险而言，每个代码块都相当于一个可执行文件。因此，Org 默认设置了若干确认提示，旨在提醒普通用户避免意外运行不受信任的代码。
+</p>
+<p>对于不经常运行代码块或编写代码的用户，Org 的默认设置应该已经足够。不过，有些用户可能希望调整这些提示以减少干扰。为了权衡自动执行代码块的风险，下面提供了一些有关代码求值的详细信息。
+</p>
+<p>Org 会在以下情况下对代码求值：
+</p>
+<dl class="table">
+<dt><em class="emph">代码块</em></dt>
+<dd><p>Org 在导出过程中会对 Org 文件中的代码块求值。Org 也会通过 <kbd class="kbd">C-c C-c</kbd> 组合键对代码块求值。导出或运行代码块的用户必须仅从受信任的来源加载文件。请谨慎自定义那些会移除或更改默认安全措施的变量。
+</p>
+<dl class="first-defvr first-defopt-alias-first-defvr def-block">
+<dt class="defvr defopt-alias-defvr def-line" id="index-org_002dconfirm_002dbabel_002devaluate"><span class="category-def">User Option: </span><span><strong class="def-name">org-confirm-babel-evaluate</strong><a class="copiable-link" href="#index-org_002dconfirm_002dbabel_002devaluate"> ¶</a></span></dt>
+<dd><p>为 <code class="code">t</code> 时，Org 在执行每个代码块前都会提示用户确认。为 <code class="code">nil</code> 时，Org 会在不提示用户确认的情况下直接执行代码块。当此选项设置为自定义函数时，Org 会使用两个参数调用该函数：源代码语言和代码块正文。该自定义函数必须返回 <code class="code">t</code> 或 <code class="code">nil</code>，以决定是否提示用户。可以通过此函数参数对每种源代码语言分别进行处理。
+</p></dd></dl>
+<p>例如，下面展示如何在不提示确认的情况下执行 ditaa 代码块：
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted">(defun my-org-confirm-babel-evaluate (lang body)
+  (not (string= lang "ditaa")))  ;don't ask for ditaa
+(setq org-confirm-babel-evaluate #'my-org-confirm-babel-evaluate)
+</pre></div>
+</dd>
+<dt><em class="emph">打开 ‘<samp class="samp">shell</samp>’ 和 ‘<samp class="samp">elisp</samp>’ 链接</em></dt>
+<dd><p>Org 有两种可以直接执行代码的链接类型（参见 <a class="ref" href="External-Links.html">外部链接</a>）。由于此类代码不可见，这些链接存在潜在风险。因此，Org 在遇到此类链接时会提示用户。对应的自定义变量为：
+</p>
+<dl class="first-defvr first-defopt-alias-first-defvr def-block">
+<dt class="defvr defopt-alias-defvr def-line" id="index-org_002dlink_002dshell_002dconfirm_002dfunction"><span class="category-def">User Option: </span><span><strong class="def-name">org-link-shell-confirm-function</strong><a class="copiable-link" href="#index-org_002dlink_002dshell_002dconfirm_002dfunction"> ¶</a></span></dt>
+<dd><p>在执行 shell 链接前提示用户的函数。
+</p></dd></dl>
+<dl class="first-defvr first-defopt-alias-first-defvr def-block">
+<dt class="defvr defopt-alias-defvr def-line" id="index-org_002dlink_002delisp_002dconfirm_002dfunction"><span class="category-def">User Option: </span><span><strong class="def-name">org-link-elisp-confirm-function</strong><a class="copiable-link" href="#index-org_002dlink_002delisp_002dconfirm_002dfunction"> ¶</a></span></dt>
+<dd><p>在执行 Emacs Lisp 链接前提示用户的函数。
+</p></dd></dl>
+</dd>
+<dt><em class="emph">表格中的公式</em></dt>
+<dd><p>表格中的公式（参见 <a class="ref" href="The-Spreadsheet.html">电子表格</a>）是代码，它们会由 Calc 解释器或 Emacs Lisp 解释器进行求值。
+</p></dd>
+</dl>
+</div>
+<hr/>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a href="Interaction.html">与其他包的交互</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a href="Escape-Character.html">转义字符</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a href="Miscellaneous.html">杂项</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<script defer="True" src="search.js"></script></body>
+</html>

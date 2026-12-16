@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>2.2.1 全局与局部循环 (Org 手册)</title>
+<meta content="Global and local cycling (Org 手册)" name="description"/>
+<meta content="Global and local cycling (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Visibility-Cycling.html" rel="up" title="Visibility Cycling"/>
+<link href="Initial-visibility.html" rel="next" title="Initial visibility"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+kbd.key {font-style: normal}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Global-and-local-cycling.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="subsection-level-extent" id="Global-and-local-cycling">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Initial-visibility.html" rel="next">初始可见性</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Visibility-Cycling.html" rel="up">可见性循环</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h4 class="subsection" id="g_t_5168_5c40_4e0e_5c40_90e8_5faa_73af"><span>2.2.1 全局与局部循环<a class="copiable-link" href="#g_t_5168_5c40_4e0e_5c40_90e8_5faa_73af"> ¶</a></span></h4>
+<a class="index-entry-id" id="index-subtree-visibility-states"></a>
+<a class="index-entry-id" id="index-subtree-cycling"></a>
+<a class="index-entry-id" id="index-folded_002c-subtree-visibility-state"></a>
+<a class="index-entry-id" id="index-children_002c-subtree-visibility-state"></a>
+<a class="index-entry-id" id="index-subtree_002c-subtree-visibility-state"></a>
+<p>大纲使得隐藏缓冲区中的部分文本成为可能。Org 仅使用分别绑定到 <kbd class="kbd"><kbd class="key">TAB</kbd></kbd> 和 <kbd class="kbd">S-<kbd class="key">TAB</kbd></kbd> 的两个命令，即可改变缓冲区中的可见性。
+</p>
+<dl class="table">
+<dt><a class="index-entry-id" id="index-org_002dcycle"></a>
+<a id="index-TAB"></a><span><kbd class="kbd"><kbd class="key">TAB</kbd></kbd> (<code class="code">org-cycle</code>)<a class="copiable-link" href="#index-TAB"> ¶</a></span></dt>
+<dd><p><em class="emph">子树循环</em>：在以下状态之间轮换当前子树
+</p>
+<div class="example">
+<pre class="example-preformatted">,-&gt; FOLDED -&gt; CHILDREN -&gt; SUBTREE --.
+'-----------------------------------'
+</pre></div>
+<a class="index-entry-id" id="index-org_002dcycle_002demulate_002dtab"></a>
+<p>光标位置（Point）必须位于标题上，此命令才会生效<a class="footnote" href="#FOOT4" id="DOCF4"><sup>4</sup></a>。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-global-cycling"></a>
+<a class="index-entry-id" id="index-overview_002c-global-visibility-state"></a>
+<a class="index-entry-id" id="index-contents_002c-global-visibility-state"></a>
+<a class="index-entry-id" id="index-show-all_002c-global-visibility-state"></a>
+<a class="index-entry-id" id="index-C_002du-TAB"></a>
+<a class="index-entry-id" id="index-S_002dTAB"></a>
+<a class="index-entry-id" id="index-org_002dglobal_002dcycle"></a>
+<a id="index-global-visibility-states"></a><span><kbd class="kbd">S-<kbd class="key">TAB</kbd></kbd> (<code class="code">org-global-cycle</code>), <kbd class="kbd">C-u <kbd class="key">TAB</kbd></kbd><a class="copiable-link" href="#index-global-visibility-states"> ¶</a></span></dt>
+<dd><p><em class="emph">全局循环</em>：在以下状态之间轮换整个缓冲区
+</p>
+<div class="example">
+<pre class="example-preformatted">,-&gt; OVERVIEW -&gt; CONTENTS -&gt; SHOW ALL --.
+'--------------------------------------'
+</pre></div>
+<p>当带数字前缀参数 <var class="var">N</var> 调用 <kbd class="kbd">S-<kbd class="key">TAB</kbd></kbd> 时，仅查看至第 <var class="var">N</var> 级标题为止的内容。
+</p>
+<p>注意，在表格内部（参见 <a class="ref" href="Tables.html">表格</a>），<kbd class="kbd">S-<kbd class="key">TAB</kbd></kbd> 会改为跳转到上一个单元格。
+</p>
+<a class="index-entry-id" id="index-org_002dcycle_002dglobal_002dat_002dbob"></a>
+<p>只有当光标位置处于缓冲区的最开头且不在标题上，同时 <code class="code">org-cycle-global-at-bob</code> 被设为非 <code class="code">nil</code> 值时，才可以使用 <kbd class="kbd"><kbd class="key">TAB</kbd></kbd> 运行全局循环。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-C_002du-C_002du-TAB"></a>
+<a class="index-entry-id" id="index-org_002dcycle_002dset_002dstartup_002dvisibility"></a>
+<a id="index-startup-visibility"></a><span><kbd class="kbd">C-u C-u <kbd class="key">TAB</kbd></kbd> (<code class="code">org-cycle-set-startup-visibility</code>)<a class="copiable-link" href="#index-startup-visibility"> ¶</a></span></dt>
+<dd><p>切换回缓冲区的初始可见性状态（参见 <a class="ref" href="Initial-visibility.html">初始可见性</a>）。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-C_002du-C_002du-C_002du-TAB"></a>
+<a class="index-entry-id" id="index-org_002dshow_002dall"></a>
+<a class="index-entry-id" id="index-org_002dfold_002dshow_002dall"></a>
+<a id="index-show-all_002c-command"></a><span><kbd class="kbd">C-u C-u C-u <kbd class="key">TAB</kbd></kbd> (<code class="code">org-fold-show-all</code>)<a class="copiable-link" href="#index-show-all_002c-command"> ¶</a></span></dt>
+<dd><p>显示全部内容，包括抽屉。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-C_002dc-C_002dr"></a>
+<a class="index-entry-id" id="index-org_002dreveal"></a>
+<a id="index-revealing-context"></a><span><kbd class="kbd">C-c C-r</kbd> (<code class="code">org-reveal</code>)<a class="copiable-link" href="#index-revealing-context"> ¶</a></span></dt>
+<dd><p>显示光标位置周围的上下文，展示当前条目、紧随其后的标题以及上层层级结构。这在稀疏树命令（参见 <a class="ref" href="Sparse-Trees.html">稀疏树</a>）或议程命令（参见 <a class="ref" href="Agenda-Commands.html">议程缓冲区中的命令</a>）展开的某处位置附近工作时非常有用。带一个前缀参数时，会显示每一层的所有同级标题；带两个前缀参数时，还会显示父标题的整个子树。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-C_002dc-C_002dk"></a>
+<a class="index-entry-id" id="index-org_002dshow_002dbranches"></a>
+<a id="index-show-branches_002c-command"></a><span><kbd class="kbd">C-c C-k</kbd> (<code class="code">org-show-branches</code>)<a class="copiable-link" href="#index-show-branches_002c-command"> ¶</a></span></dt>
+<dd><p>展开该子树的所有标题，但不展开其正文内容。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-C_002dc-TAB"></a>
+<a class="index-entry-id" id="index-org_002dshow_002dchildren"></a>
+<a class="index-entry-id" id="index-org_002dfold_002dshow_002dchildren"></a>
+<a id="index-show-children_002c-command"></a><span><kbd class="kbd">C-c <kbd class="key">TAB</kbd></kbd> (<code class="code">org-fold-show-children</code>)<a class="copiable-link" href="#index-show-children_002c-command"> ¶</a></span></dt>
+<dd><p>展开该子树的所有直接子标题。带数字前缀参数 <var class="var">N</var> 时，展开向下至第 <var class="var">N</var> 级的所有子标题。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dtree_002dto_002dindirect_002dbuffer"></a>
+<a id="index-C_002dc-C_002dx-b"></a><span><kbd class="kbd">C-c C-x b</kbd> (<code class="code">org-tree-to-indirect-buffer</code>)<a class="copiable-link" href="#index-C_002dc-C_002dx-b"> ¶</a></span></dt>
+<dd><p>在间接缓冲区（indirect buffer）<a class="footnote" href="#FOOT5" id="DOCF5"><sup>5</sup></a>中显示当前子树。带数字前缀参数 <var class="var">N</var> 时，向上回到第 <var class="var">N</var> 级并取该子树；如果 <var class="var">N</var> 为负数，则向上回退相应级数。带 <kbd class="kbd">C-u</kbd> 前缀时，不移除此前使用过的间接缓冲区。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dcopy_002dvisible"></a>
+<a id="index-C_002dc-C_002dx-v"></a><span><kbd class="kbd">C-c C-x v</kbd> (<code class="code">org-copy-visible</code>)<a class="copiable-link" href="#index-C_002dc-C_002dx-v"> ¶</a></span></dt>
+<dd><p>将选区中 <em class="emph">可见的</em> 文本复制到删除环（kill ring）中。
+</p></dd>
+</dl>
+</div>
+<div class="footnotes-segment">
+<hr/>
+<h4 class="footnotes-heading">Footnotes</h4>
+<h5 class="footnote-body-heading"><a href="#DOCF4" id="FOOT4">(4)</a></h5>
+<p>不过，另请参见选项 <code class="code">org-cycle-emulate-tab</code>。</p>
+<h5 class="footnote-body-heading"><a href="#DOCF5" id="FOOT5">(5)</a></h5>
+<p>间接缓冲区包含整个缓冲区的内容，但被收窄（narrow）到了当前树。编辑间接缓冲区同样会修改原始缓冲区，但不会影响原始缓冲区中的可见性。有关间接缓冲区的更多信息，请参阅 <a data-manual="emacs" href="https://www.gnu.org/software/emacs/manual/html_node/emacs/Indirect-Buffers.html#Indirect-Buffers">GNU Emacs 手册</a>。</p>
+</div>
+<hr/>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a href="Initial-visibility.html">初始可见性</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a href="Visibility-Cycling.html">可见性循环</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<script defer="True" src="search.js"></script></body>
+</html>

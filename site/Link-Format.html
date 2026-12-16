@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>4.1 链接格式 (Org 手册)</title>
+<meta content="Link Format (Org 手册)" name="description"/>
+<meta content="Link Format (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Hyperlinks.html" rel="up" title="Hyperlinks"/>
+<link href="Internal-Links.html" rel="next" title="Internal Links"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+kbd.key {font-style: normal}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Link-Format.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="section-level-extent" id="Link-Format">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Internal-Links.html" rel="next">内部链接</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Hyperlinks.html" rel="up">超链接</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h3 class="section" id="g_t_94fe_63a5_683c_5f0f"><span>4.1 链接格式<a class="copiable-link" href="#g_t_94fe_63a5_683c_5f0f"> ¶</a></span></h3>
+<a class="index-entry-id" id="index-link-format"></a>
+<a class="index-entry-id" id="index-format_002c-of-links"></a>
+<a class="index-entry-id" id="index-angle-bracket-links"></a>
+<a class="index-entry-id" id="index-plain-links"></a>
+<p>Org 能够识别纯文本 URI（可能包裹在尖括号中<a class="footnote" href="#FOOT24" id="DOCF24"><sup>24</sup></a>），并将其激活为可点击的链接。
+</p>
+<a class="index-entry-id" id="index-bracket-links"></a>
+<p>然而，通用的链接格式如下所示：
+</p>
+<div class="example">
+<pre class="example-preformatted">[[LINK][DESCRIPTION]]
+</pre></div>
+<p>或者也可以写作
+</p>
+<div class="example">
+<pre class="example-preformatted">[[LINK]]
+</pre></div>
+<a class="index-entry-id" id="index-escape-syntax_002c-for-links"></a>
+<a class="index-entry-id" id="index-backslashes_002c-in-links"></a>
+<p><var class="var">LINK</var> 部分中的某些 ‘<samp class="samp">\</samp>’、‘<samp class="samp">[</samp>’ 和 ‘<samp class="samp">]</samp>’ 字符需要被“转义”，即在它们前面加上另一个 ‘<samp class="samp">\</samp>’ 字符。更具体地说，只有以下字符必须转义：
+</p>
+<ol class="enumerate">
+<li> 所有的 ‘<samp class="samp">[</samp>’ 和 ‘<samp class="samp">]</samp>’ 字符，
+</li><li> 位于 ‘<samp class="samp">]</samp>’ 或 ‘<samp class="samp">[</samp>’ 前面的每一个 ‘<samp class="samp">\</samp>’ 字符，
+</li><li> 位于链接末尾的每一个 ‘<samp class="samp">\</samp>’ 字符。
+</li></ol>
+<a class="index-entry-id" id="index-org_002dlink_002descape"></a>
+<p>插入链接的函数（参见 <a class="ref" href="Handling-Links.html">处理链接</a>）会自动妥善转义容易产生歧义的字符。只有在方括号内直接输入或粘贴 URI 时，才需要注意上述规则。如有疑问，可以使用 <code class="code">org-link-escape</code> 函数将链接字符串转换为转义后的形式。
+</p>
+<p>当缓冲区中的链接完整且所有方括号齐全时，Org 会改变其显示方式：用 ‘<samp class="samp">DESCRIPTION</samp>’ 代替 ‘<samp class="samp">[[LINK][DESCRIPTION]]</samp>’ 显示，用 ‘<samp class="samp">LINK</samp>’ 代替 ‘<samp class="samp">[[LINK]]</samp>’ 显示。链接会以 <code class="code">org-link</code> 样式（Face）高亮显示，默认情况下为带下划线的样式。
+</p>
+<p>你可以直接编辑链接的可见部分。如果没有描述，可见部分就是 <var class="var">LINK</var> 部分；否则就是 <var class="var">DESCRIPTION</var> 部分。如果还需要编辑不可见的 <var class="var">LINK</var> 部分，可将光标放在链接上并按 <kbd class="kbd">C-c C-l</kbd>（参见 <a class="ref" href="Handling-Links.html">处理链接</a>）。
+</p>
+<p>如果将光标放在显示文本的开头或紧邻结尾之后并按 <kbd class="kbd"><kbd class="key">BS</kbd></kbd>，就会删除该位置处（不可见的）方括号<a class="footnote" href="#FOOT25" id="DOCF25"><sup>25</sup></a>。这会使链接变得不完整，内部结构会重新以纯文本形式显示。重新插入缺失的方括号会再次隐藏链接的内部结构。要显示所有链接的内部结构，请使用菜单：Org → Hyperlinks → Literal links，自定义 <code class="code">org-link-descriptive</code>，或使用 ‘<samp class="samp">literallinks</samp>’ <a class="ref" href="In_002dbuffer-Settings.html">启动选项</a>。
+</p>
+</div>
+<div class="footnotes-segment">
+<hr/>
+<h4 class="footnotes-heading">Footnotes</h4>
+<h5 class="footnote-body-heading"><a href="#DOCF24" id="FOOT24">(24)</a></h5>
+<p>仅对一组明确定义的方案（scheme）才会识别纯 URI。参见 <a class="ref" href="External-Links.html">外部链接</a>。与 URI 语法不同，它们也不能包含括号或空白字符。尖括号内的 URI 则没有此类限制。</p>
+<h5 class="footnote-body-heading"><a href="#DOCF25" id="FOOT25">(25)</a></h5>
+<p>更准确地说，具体行为取决于光标是如何移动到该位置的——参见 <a data-manual="elisp" href="https://www.gnu.org/software/emacs/manual/html_node/elisp/Invisible-Text.html#Invisible-Text">不可见文本</a>。</p>
+</div>
+<script defer="True" src="search.js"></script></body>
+</html>

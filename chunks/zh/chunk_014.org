@@ -1,0 +1,305 @@
+* 日期与时间
+:PROPERTIES:
+:DESCRIPTION: 让条目更便于规划。
+:ALT_TITLE: Dates and Times
+:END:
+#+cindex: dates
+#+cindex: times
+#+cindex: timestamp
+#+cindex: date stamp
+
+为了辅助项目规划，可以为待办事项标记日期和/或时间。在 Org 模式中，这种携带日期与时间信息的特殊格式字符串称为 /时间戳/（timestamp）。这可能会让人有些困惑，因为“timestamp”通常用来表示某事物何时创建或最后修改。然而，在 Org 模式中，这个术语的含义要广泛得多。
+
+时间戳可用于安排预约、规划任务、设定截止时间（DEADLINE）、追踪时间等。以下各节将介绍 Org 模式在处理时间和时间间隔的常见用例时所提供的时间戳格式及工具。
+
+** 时间戳
+:PROPERTIES:
+:DESCRIPTION: 为树状条目指定时间。
+:ALT_TITLE: Timestamps
+:CUSTOM_ID: sec-timestamps
+:END:
+#+cindex: timestamps
+#+cindex: ranges, time
+#+cindex: date stamps
+#+cindex: deadlines
+#+cindex: scheduling
+
+时间戳是采用特定格式对日期（可能带有时间或时间范围）的指定，例如 =<2003-09-16 Tue>=、=<2003-09-16 Tue 09:39>= 或 =<2003-09-16 Tue 12:00-12:30>=[fn:19]。时间戳可以出现在 Org 树状条目的标题或正文中的任意位置。它的存在会使条目在议程（agenda）中的特定日期显示出来（参见 [[#sec-weekly-daily-agenda]]）。我们区分以下几种类型：
+
+- 普通时间戳；事件；预约 ::
+
+  #+cindex: timestamp
+  #+cindex: appointment
+  简单的时间戳只是为条目指定一个日期/时间。这就像在纸质日程本上写下一个预约或事件一样。在议程显示中，与普通时间戳关联的条目标题会准确地显示在该日期上。一个条目中可以有多个时间戳。
+
+  #+begin_example
+  ,* Meet Peter at the movies
+    <2006-11-01 Wed 19:15>
+  ,* Discussion on climate change
+    <2006-11-02 Thu 10:00-12:00>
+  ,* My days off
+    <2006-11-03 Fri>
+    <2006-11-06 Mon>
+  #+end_example
+
+- 带重复间隔的时间戳 ::
+
+  #+cindex: timestamp, with repeater interval
+  时间戳可以包含一个 /重复间隔/，表示它不仅适用于给定日期，还会在经过 N 小时（h）、天（d）、周（w）、月（m）或年（y）的特定间隔后一次又一次地生效。以下条目会每周三出现在议程中：
+
+  #+begin_example
+  ,* Pick up Sam at school
+    <2007-05-16 Wed 12:30 +1w>
+  #+end_example
+
+- 日记风格表达式条目 ::
+
+  #+cindex: diary style timestamps
+  #+cindex: sexp timestamps
+  # Mentioned inside the footnote.
+  #+findex: org-date
+  #+findex: org-anniversary
+  #+findex: org-cyclic
+  #+findex: org-block
+
+  对于更复杂的日期指定，Org 模式支持使用 [[info:emacs#Special Diary Entries][Emacs 日历宏包]][fn:20] 中实现的特殊表达式日记条目。例如，带有可选时间的写法：
+
+  #+begin_example
+  ,* 22:00-23:00 The nerd meeting on every 2nd Thursday of the month
+    <%%(diary-float t 4 2) 22:00-23:00>
+  #+end_example
+
+- 时间范围 ::
+  #+cindex: time range
+
+  时间范围是指由 =-= 连接两个时间单位的时间戳
+
+  #+begin_example
+,* Discussion on climate change
+   <2006-11-02 Thu 10:00-12:00>
+  #+end_example
+
+- 时间/日期范围 ::
+
+  #+cindex: time range
+  #+cindex: timerange
+  #+cindex: date range
+  由 =--= 连接的两个时间戳表示一个范围。在议程中，标题会显示在范围的第一天和最后一天，以及任何正在显示且落在该范围内的日期上。第一个示例仅指定了范围的日期，而第二个示例则为每一天指定了一个时间范围。
+
+  #+begin_example
+  ,** Meeting in Amsterdam
+     <2004-08-23 Mon>--<2004-08-26 Thu>
+  ,** This weeks committee meetings
+     <2004-08-23 Mon 10:00-11:00>--<2004-08-26 Thu 10:00-11:00>
+  #+end_example
+
+- 非活动时间戳 ::
+
+  #+cindex: timestamp, inactive
+  #+cindex: inactive timestamp
+  与普通时间戳完全相同，只是使用方括号而不是尖括号。这些时间戳之所以是“非活动”的，是因为它们 /不会/ 触发条目在议程中显示。
+
+  #+begin_example
+  ,* Gillian comes late for the fifth time
+    [2006-11-01 Wed]
+  #+end_example
+
+** 创建时间戳
+:PROPERTIES:
+:DESCRIPTION: 插入时间戳的命令。
+:ALT_TITLE: Creating Timestamps
+:CUSTOM_ID: sec-creating-timestamps
+:END:
+
+为了让 Org 模式能够识别时间戳，它们必须符合特定的格式。下面列出的所有命令都会生成格式正确的时间戳。
+
+#+attr_texinfo: :sep ,
+- {{{kbd(C-c .)}}} (~org-timestamp~) ::
+
+  #+kindex: C-c .
+  #+findex: org-time-stamp
+  #+findex: org-timestamp
+  提示输入日期并插入相应的时间戳。当光标位置（Point）位于缓冲区中已有的时间戳上时，该命令用于修改此时间戳，而不是插入新的时间戳。连续两次使用此命令时，会插入一个时间范围。
+
+  #+kindex: C-u C-c .
+  #+vindex: org-time-stamp-rounding-minutes
+  当带有前缀参数调用时，使用包含日期和时间的替代格式。默认时间可以舍入为 5 分钟的倍数。参见选项 ~org-time-stamp-rounding-minutes~。
+
+  #+kindex: C-u C-u C-c .
+  使用两个前缀参数时，直接插入包含当前时间的活动时间戳，不再进行提示。
+
+- {{{kbd(C-c !)}}} (~org-timestamp-inactive~) ::
+
+  #+kindex: C-c !
+  #+kindex: C-u C-c !
+  #+kindex: C-u C-u C-c !
+  #+findex: org-time-stamp-inactive
+  #+findex: org-timestamp-inactive
+  与 {{{kbd(C-c .)}}} 类似，但插入的是不会产生议程条目的非活动时间戳。
+
+- {{{kbd(C-c C-c)}}} ::
+
+  #+kindex: C-c C-c
+  规范化时间戳，在缺少或错误时插入或修正星期名称。
+
+- {{{kbd(C-c <)}}} (~org-date-from-calendar~) ::
+
+  #+kindex: C-c <
+  #+findex: org-date-from-calendar
+  插入与日历中光标位置（Point）所在日期对应的时间戳。
+
+- {{{kbd(C-c >)}}} (~org-goto-calendar~) ::
+
+  #+kindex: C-c >
+  #+findex: org-goto-calendar
+  打开对应当前日期的 Emacs 日历。如果当前行中有时间戳，则跳转到其对应的日期。
+
+- {{{kbd(C-c C-o)}}} (~org-open-at-point~) ::
+
+  #+kindex: C-c C-o
+  #+findex: org-open-at-point
+  打开光标位置（Point）处的时间戳或时间范围所给定日期的议程（参见 [[#sec-weekly-daily-agenda]]）。
+
+- {{{kbd(S-LEFT)}}} (~org-timestamp-down-day~), {{{kbd(S-RIGHT)}}} (~org-timestamp-up-day~) ::
+
+  #+kindex: S-LEFT
+  #+kindex: S-RIGHT
+  #+findex: org-timestamp-down-day
+  #+findex: org-timestamp-up-day
+  将光标位置（Point）处的日期增减一天。这些按键绑定会与 shift-selection 及相关模式冲突（参见 [[#sec-conflicts]]）。
+
+- {{{kbd(S-UP)}}} (~org-timestamp-up~), {{{kbd(S-DOWN)}}} (~org-timestamp-down~) ::
+
+  #+kindex: S-UP
+  #+kindex: S-DOWN
+  在时间戳的开头或外围括号处，更改其类型。在时间戳内部，更改光标位置（Point）下的项目。光标位置（Point）可以位于年、月、日、时或分上。当时间戳包含像 =15:30-16:30= 这样的时间范围时，修改第一个时间也会同时平移第二个时间，从而在保持时长不变的情况下移动整个时间块。若要更改时长，请修改第二个时间。请注意，如果光标位置（Point）在标题中且不在时间戳上，这些相同的按键会修改条目的优先级（参见 [[#sec-priorities]]）。这些按键绑定也会与 shift-selection 及相关模式冲突（参见 [[#sec-conflicts]]）。
+
+- {{{kbd(C-c C-y)}}} (~org-evaluate-time-range~) ::
+
+  #+kindex: C-c C-y
+  #+findex: org-evaluate-time-range
+  #+cindex: evaluate time range
+  通过计算开始时间与结束时间的差值来求值时间范围。带有前缀参数时，将结果插入到时间范围之后（在表格中：插入到下一列）。
+
+*** 日期/时间提示
+:PROPERTIES:
+:DESCRIPTION: Org 模式如何帮助你输入日期和时间。
+:ALT_TITLE: The date/time prompt
+:END:
+#+cindex: date, reading in minibuffer
+#+cindex: time, reading in minibuffer
+
+#+vindex: org-read-date-prefer-future
+当 Org 模式提示输入日期/时间时，默认值会以默认的日期/时间格式显示，因此该提示看起来像是在要求特定格式。但实际上它接受多种格式的日期/时间信息。通常，信息应从字符串的开头写起。Org 模式会在其中查找任何可用信息，并从 /默认日期与时间/ 中推导出你未指定的任何部分。默认值通常是当前日期和时间，但在修改现有时间戳或输入时间范围的第二个时间戳时，默认值取自缓冲区中的时间戳。在补全信息时，Org 模式假设大多数情况下你想输入的是未来的日期：如果你省略了月/年，且给定的日/月 /早于/ 今天，它会假设你指的是未来的日期[fn:21]。如果日期已被自动推移到未来，时间提示会用 =(=>F)= 来表示。
+
+例如，假设今天是 *2006 年 6 月 13 日*。以下是对各种输入方式的解释，由 Org 模式补全的部分以 *粗体* 显示。
+
+| =3-2-5=        | \rArr{} 2003-02-05                    |
+| =2/5/3=        | \rArr{} 2003-02-05                    |
+| =14=           | \rArr{} *2006*-*06*-14                |
+| =12=           | \rArr{} *2006*-*07*-12                |
+| =2/5=          | \rArr{} *2007*-02-05                  |
+| =Fri=          | \rArr{} 最近的星期五（默认日期或之后） |
+| =sep 15=       | \rArr{} *2006*-09-15                  |
+| =feb 15=       | \rArr{} *2007*-02-15                  |
+| =sep 12 9=     | \rArr{} 2009-09-12                    |
+| =12:45=        | \rArr{} *2006*-*06*-*13* 12:45        |
+| =22 sept 0:34= | \rArr{} *2006*-09-22 0:34             |
+| =w4=           | \rArr{} 当前 *2006* 年的 ISO 第 4 周  |
+| =2012 w4 fri=  | \rArr{} 2012 年 ISO 第 4 周的星期五   |
+| =2012-w04-5=   | \rArr{} 同上                          |
+
+此外，你还可以通过在输入的最开头给出以下内容来指定相对日期：一个加/减号、一个数字和一个字母—— =h=、=d=、=w=、=m= 或 =y=——分别表示小时、天、周、月或年的变化。使用 =h= 时日期相对于当前时间，使用其他字母且只有一个加号或减号时，日期相对于今天的 00:00。如果使用双加号或双减号，则相对于默认日期。如果使用星期几名称的缩写代替单个字母，则日期为第 N 个这样的星期几，例如：
+
+| =+0=    | \rArr{} 今天               |
+| =.=     | \rArr{} 今天               |
+| =+2h=   | \rArr{} 从现在起两小时后   |
+| =+4d=   | \rArr{} 从今天起四天后     |
+| =+4=    | \rArr{} 与 +4d 相同        |
+| =+2w=   | \rArr{} 从今天起两周后     |
+| =++5=   | \rArr{} 从默认日期起五天后 |
+| =+2tue= | \rArr{} 从现在起的第二个星期二 |
+
+#+vindex: parse-time-months
+#+vindex: parse-time-weekdays
+该函数能够识别英文月份和星期缩写。如果你想使用未缩写的名称和/或其他语言，请配置变量 ~parse-time-months~ 和 ~parse-time-weekdays~。
+
+#+vindex: org-read-date-force-compatible-dates
+并非所有日期都能在给定的 Emacs 实现中表示。默认情况下，Org 模式会将日期强制限制在适用于所有 Emacs 实现的兼容范围 1970--2037 内。如果你想使用此范围之外的日期，请阅读变量 ~org-read-date-force-compatible-dates~ 的文档字符串。
+
+你可以通过给出开始和结束时间，或者给出开始时间和持续时间（以 HH:MM 格式）来指定时间范围。在前一种情况下使用一个或两个连字符作为分隔符，在后一种情况下使用 =+= 作为分隔符，例如：
+
+| =11am-1:15pm=  | \rArr{} 11:00-13:15 |
+| =11h-13h15=    | \rArr{} 同上        |
+| =11am--1:15pm= | \rArr{} 同上        |
+| =11am+2:15=    | \rArr{} 同上        |
+
+#+cindex: calendar, for selecting date
+#+vindex: org-popup-calendar-for-date-prompt
+在迷你缓冲区（Minibuffer）提示的同时，还会弹出一个日历[fn:: 如果你不需要/不想要这个日历，请配置变量 ~org-popup-calendar-for-date-prompt~。]。当你退出日期提示时——无论是通过点击日历中的日期，还是按 {{{kbd(RET)}}}——日历中所选的日期都会与提示中输入的信息结合起来。你可以完全在迷你缓冲区中控制该日历：
+
+#+kindex: <
+#+kindex: >
+#+kindex: M-v
+#+kindex: C-v
+#+kindex: mouse-1
+#+kindex: S-RIGHT
+#+kindex: S-LEFT
+#+kindex: S-DOWN
+#+kindex: S-UP
+#+kindex: M-S-RIGHT
+#+kindex: M-S-LEFT
+#+kindex: RET
+#+kindex: .
+#+kindex: C-.
+#+attr_texinfo: :columns 0.25 0.55
+| {{{kbd(RET)}}}       | 选择日历中光标位置（Point）处的日期。 |
+| {{{kbd(mouse-1)}}}   | 通过点击日期来选择它。                |
+| {{{kbd(S-RIGHT)}}}   | 向前一天。                            |
+| {{{kbd(S-LEFT)}}}    | 向后一天。                            |
+| {{{kbd(S-DOWN)}}}    | 向前一周。                            |
+| {{{kbd(S-UP)}}}      | 向后一周。                            |
+| {{{kbd(M-S-RIGHT)}}} | 向前一个月。                          |
+| {{{kbd(M-S-LEFT)}}}  | 向后一个月。                          |
+| {{{kbd(>)}}}         | 将日历向前滚动一个月。                |
+| {{{kbd(<)}}}         | 将日历向后滚动一个月。                |
+| {{{kbd(M-v)}}}       | 将日历向前滚动 3 个月。               |
+| {{{kbd(C-v)}}}       | 将日历向后滚动 3 个月。               |
+| {{{kbd(C-.)}}}       | 选择今天的日期[fn:22]                 |
+
+#+vindex: org-read-date-display-live
+日期/时间提示的操作看起来可能有些复杂，但我向你保证你会渐渐喜欢上它们，并且会开始对其他几乎所有输入日期/时间的方式感到厌烦。为了帮助你了解发生了什么，迷你缓冲区会实时显示对你当前输入的解释[fn:: 如果你觉得这会分散注意力，可以通过 ~org-read-date-display-live~ 关闭该显示。]。
+
+*** 自定义时间格式
+:PROPERTIES:
+:DESCRIPTION: 让日期呈现出不同的外观。
+:ALT_TITLE: Custom time format
+:CUSTOM_ID: sec-custom-time-format
+:END:
+#+cindex: custom date/time format
+#+cindex: time format, custom
+#+cindex: date format, custom
+
+#+vindex: org-display-custom-times
+#+vindex: org-time-stamp-custom-formats
+#+vindex: org-timestamp-custom-formats
+Org 模式使用 ISO 8601 中定义的标准 ISO 表示法来表示日期和时间。如果你不习惯这种格式，需要另一种日期和时间的显示形式来让你称心如意，可以通过自定义变量 ~org-display-custom-times~ 和 ~org-timestamp-custom-formats~ 来实现。
+
+- {{{kbd(C-c C-x C-t)}}} (~org-toggle-timestamp-overlays~) ::
+
+  #+kindex: C-c C-x C-t
+  #+findex: org-toggle-time-stamp-overlays
+  #+findex: org-toggle-timestamp-overlays
+  切换日期和时间的自定义格式显示。
+
+Org 模式需要默认格式来进行扫描，因此自定义日期/时间格式并不会 /替换/ 默认格式。相反，它是使用文本属性 /覆盖/ 在默认格式之上的。这会带来以下影响：
+
+- 你无法再将光标位置（Point）放到时间戳内部，只能放在它的前面或后面。
+
+- {{{kbd(S-UP)}}} 和 {{{kbd(S-DOWN)}}} 键不能再用于调整时间戳的各个组成部分。如果光标位置（Point）在时间戳开头，{{{kbd(S-UP)}}} 和 {{{kbd(S-DOWN)}}} 会将时间戳增减一天，就像 {{{kbd(S-LEFT)}}} 和 {{{kbd(S-RIGHT)}}} 一样。如果在时间戳末尾，则将时间增减一分钟。
+
+- 如果时间戳包含时钟时间范围或重复间隔，这些部分不会被覆盖，而是按原样保留在缓冲区中。
+
+- 当你逐字符删除时间戳时，只有在属于 ISO 时间戳的 /所有/（不可见）字符都被移除后，它才会从缓冲区中消失。
+
+- 如果自定义时间戳格式比默认格式长，且你在表格中使用日期，表格对齐将会被破坏。如果自定义格式更短，则一切都会按预期工作。

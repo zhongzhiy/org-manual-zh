@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>5.2.5 为单个文件设置关键字 (Org 手册)</title>
+<meta content="Per-file keywords (Org 手册)" name="description"/>
+<meta content="Per-file keywords (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="TODO-Extensions.html" rel="up" title="TODO Extensions"/>
+<link href="Faces-for-TODO-keywords.html" rel="next" title="Faces for TODO keywords"/>
+<link href="Fast-access-to-TODO-states.html" rel="prev" title="Fast access to TODO states"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+kbd.key {font-style: normal}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Per_002dfile-keywords.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="subsection-level-extent" id="Per_002dfile-keywords">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Faces-for-TODO-keywords.html" rel="next">TODO 关键字的样式</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Fast-access-to-TODO-states.html" rel="prev">快速访问 TODO 状态</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="TODO-Extensions.html" rel="up">TODO 关键字的扩展用法</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h4 class="subsection" id="g_t_4e3a_5355_4e2a_6587_4ef6_8bbe_7f6e_5173_952e_5b57"><span>5.2.5 为单个文件设置关键字<a class="copiable-link" href="#g_t_4e3a_5355_4e2a_6587_4ef6_8bbe_7f6e_5173_952e_5b57"> ¶</a></span></h4>
+<a class="index-entry-id" id="index-keyword-options"></a>
+<a class="index-entry-id" id="index-per_002dfile-keywords"></a>
+<a class="index-entry-id" id="index-TODO_002c-keyword"></a>
+<a class="index-entry-id" id="index-TYP_005fTODO_002c-keyword"></a>
+<a class="index-entry-id" id="index-SEQ_005fTODO_002c-keyword"></a>
+<p>在不同文件中使用 TODO 机制的不同方面会非常有用。对于文件局部设置，你需要在文件中添加特殊行，以仅为该文件设置关键字及其解释方式。例如，要配置上面讨论的两个示例之一，你需要在文件任意位置的第零列开头添加以下行之一：
+</p>
+<div class="example">
+<pre class="example-preformatted">#+TODO: TODO FEEDBACK VERIFY | DONE CANCELED
+</pre></div>
+<p>你也可以写成 ‘<samp class="samp">#+SEQ_TODO</samp>’ 来明确指定解释方式，不过它与 ‘<samp class="samp">#+TODO</samp>’ 含义相同；或者
+</p>
+<div class="example">
+<pre class="example-preformatted">#+TYP_TODO: Fred Sara Lucy Mike | DONE
+</pre></div>
+<p>并行使用多组关键字的设置如下：
+</p>
+<div class="example">
+<pre class="example-preformatted">#+TODO: TODO(t) | DONE(d)
+#+TODO: REPORT(r) BUG(b) KNOWNCAUSE(k) | FIXED(f)
+#+TODO: | CANCELED(c)
+</pre></div>
+<a class="index-entry-id" id="index-completion_002c-of-option-keywords"></a>
+<a class="index-entry-id" id="index-M_002dTAB-1"></a>
+<p>为确保使用正确的关键字，可在缓冲区中键入 ‘<samp class="samp">#+</samp>’，然后使用 <kbd class="kbd">M-<kbd class="key">TAB</kbd></kbd> 进行补全（参见 <a class="ref" href="Completion.html">补全</a>）。
+</p>
+<a class="index-entry-id" id="index-DONE_002c-final-TODO-keyword"></a>
+<p>请记住，竖线之后的关键字——如果没有竖线，则是最后一个关键字——必须始终表示该事项已完成（DONE），尽管你可以使用不同的词语。更改其中任一行后，将光标（Point）保持在该行内并按 <kbd class="kbd">C-c C-c</kbd>，使 Org 模式识别这些更改<a class="footnote" href="#FOOT41" id="DOCF41"><sup>41</sup></a>。
+</p>
+</div>
+<div class="footnotes-segment">
+<hr/>
+<h4 class="footnotes-heading">Footnotes</h4>
+<h5 class="footnote-body-heading"><a href="#DOCF41" id="FOOT41">(41)</a></h5>
+<p>Org 模式仅在访问文件并激活 Org 模式时才会解析这些行。当光标位于以 ‘<samp class="samp">#+</samp>’ 开头的行中时按 <kbd class="kbd">C-c C-c</kbd>，本质上就是为当前缓冲区重启 Org 模式。</p>
+</div>
+<script defer="True" src="search.js"></script></body>
+</html>

@@ -1,0 +1,310 @@
+** 自定义议程视图
+:PROPERTIES:
+:DESCRIPTION: 定义专用搜索和视图。
+:ALT_TITLE: Custom Agenda Views
+:CUSTOM_ID: sec-custom-agenda-views
+:END:
+#+cindex: custom agenda views
+#+cindex: agenda views, custom
+
+自定义议程命令有两个用途：保存并快速访问常用的 TODO 与标签搜索，以及创建特殊的组合议程缓冲区。自定义议程命令与默认命令一样，可以通过调度器（参见 [[#sec-agenda-dispatcher]]）来访问。
+
+*** 保存搜索
+:PROPERTIES:
+:DESCRIPTION: 一次定义，反复使用。
+:ALT_TITLE: Storing searches
+:END:
+
+自定义搜索的第一个应用，是为常用搜索定义键盘快捷键，用以创建一个议程缓冲区或稀疏树（当然，后者仅覆盖当前缓冲区）。
+
+#+kindex: C @r{(Agenda dispatcher)}
+#+vindex: org-agenda-custom-commands
+#+cindex: agenda views, main example
+#+cindex: agenda, as an agenda views
+#+cindex: agenda*, as an agenda views
+#+cindex: tags, as an agenda view
+#+cindex: todo, as an agenda view
+#+cindex: tags-todo
+#+cindex: todo-tree
+#+cindex: occur-tree
+#+cindex: tags-tree
+自定义命令在变量 ~org-agenda-custom-commands~ 中配置。你可以通过诸如在议程调度器（参见 [[#sec-agenda-dispatcher]]）中按 {{{kbd(C)}}} 键的方式来定制该变量，也可以直接在 Emacs 初始化文件中用 Emacs Lisp 进行设置。下面的示例包含了所有有效的议程视图：
+
+#+begin_src emacs-lisp
+(setq org-agenda-custom-commands
+      '(("x" agenda)
+        ("y" agenda*)
+        ("w" todo "WAITING")
+        ("W" todo-tree "WAITING")
+        ("u" tags "+boss-urgent")
+        ("v" tags-todo "+boss-urgent")
+        ("U" tags-tree "+boss-urgent")
+        ("f" occur-tree "\\<FIXME\\>")
+        ("h" . "HOME+Name tags searches") ;description for "h" prefix
+        ("hl" tags "+home+Lisa")
+        ("hp" tags "+home+Peter")
+        ("hk" tags "+home+Kim")))
+#+end_src
+
+每个条目开头的字符串定义了你在按下调度器命令之后需要按下的按键，以便访问该命令。通常这只是一个单个字符；但如果你有很多类似的命令，也可以定义双字母组合，使多个组合的第一个字符相同并作为前缀键[fn:: 你可以通过插入一个包含前缀和描述的 cons 单元（cons cell）来为前缀键提供说明。]。第二个参数是搜索类型，后面跟着用于匹配的字符串或正则表达式。因此，上面的示例将定义：
+
+- {{{kbd(x)}}} ::
+
+  作为全局搜索，查找本周/今日已安排[fn:35]的议程条目。
+
+- {{{kbd(y)}}} ::
+
+  同样的搜索，但仅限带有小时时间说明（如 =[h]h:mm=）的条目——可以把它们看作日程预约。
+
+- {{{kbd(w)}}} ::
+
+  作为全局搜索，查找以 =WAITING= 作为 TODO 关键字的 TODO 条目。
+
+- {{{kbd(W)}}} ::
+
+  同样的搜索，但仅在当前缓冲区中进行，并将结果显示为稀疏树。
+
+- {{{kbd(u)}}} ::
+
+  作为全局标签搜索，查找带有 =boss= 标签但不带 =urgent= 标签的标题。
+
+- {{{kbd(v)}}} ::
+
+  同样的搜索，但将其限制为同时也是 TODO 事项的标题。
+
+- {{{kbd(U)}}} ::
+
+  同样的搜索，但仅在当前缓冲区中进行，并将结果显示为稀疏树。
+
+- {{{kbd(f)}}} ::
+
+  创建一个稀疏树（同样仅限当前缓冲区），包含所有含有 =FIXME= 一词的条目。
+
+- {{{kbd(h)}}} ::
+
+  作为 =HOME= 标签搜索的前缀命令，你必须再按一个额外的按键（{{{kbd(l)}}}、{{{kbd(p)}}} 或 {{{kbd(k)}}}）来选择一个名字（Lisa、Peter 或 Kim）作为要匹配的附加标签。
+
+请注意，~*-tree~ 议程视图必须从 Org 缓冲区中调用，因为它们仅在当前缓冲区上操作。
+
+*** 块议程
+:PROPERTIES:
+:DESCRIPTION: 将所需的一切内容集中到同一个缓冲区中。
+:ALT_TITLE: Block agenda
+:CUSTOM_ID: sec-block-agenda
+:END:
+#+cindex: block agenda
+#+cindex: agenda, with block views
+
+另一种可能是构建由 /多个/ 命令的结果组成的议程视图，其中每个命令都会在议程缓冲区中创建一个块（block）。可用的命令包括用于每日或每周议程的 ~agenda~（如同使用 {{{kbd(a)}}} 创建的那样）、用于全局 TODO 列表的 ~alltodo~（如同使用 {{{kbd(t)}}} 构建的那样）、用于卡住项目列表的 ~stuck~（如同使用 {{{kbd(#)}}} 获取的那样），以及上文讨论过的匹配命令：~todo~、~tags~ 和 ~tags-todo~。
+
+下面是两个示例：
+
+#+begin_src emacs-lisp
+(setq org-agenda-custom-commands
+      '(("h" "Agenda and Home-related tasks"
+         ((agenda "")
+          (tags-todo "home")
+          (tags "garden")))
+        ("o" "Agenda and Office-related tasks"
+         ((agenda "")
+          (tags-todo "work")
+          (tags "office")))))
+#+end_src
+
+#+texinfo: @noindent
+这定义了 {{{kbd(h)}}} 来创建一个多块视图，用于显示你在家需要处理的事务。生成的议程缓冲区将包含你本周的议程、所有带有 =home= 标签的 TODO 事项，以及所有带有 =garden= 标签的行。最后，命令 {{{kbd(o)}}} 为办公室任务提供了类似的视图。
+
+*** 为自定义命令设置选项
+:PROPERTIES:
+:DESCRIPTION: 更改规则。
+:ALT_TITLE: Setting options
+:END:
+#+cindex: options, for custom agenda views
+
+#+vindex: org-agenda-custom-commands
+Org 模式包含多个用于控制议程构建与显示的变量。全局变量定义了所有议程命令（包括自定义命令）的行为。不过，如果你只想为单个自定义视图更改某些设置，也可以做到。设置选项需要在 ~org-agenda-custom-commands~ 中的恰当位置插入一个由变量名和值组成的列表。例如：
+
+#+begin_src emacs-lisp
+(setq org-agenda-custom-commands
+      '(("w" todo "WAITING"
+         ((org-agenda-sorting-strategy '(priority-down))
+          (org-agenda-prefix-format "  Mixed: ")))
+        ("U" tags-tree "+boss-urgent"
+         ((org-fold-show-context-detail 'minimal)))
+        ("N" search ""
+         ((org-agenda-files '("~org/notes.org"))
+          (org-agenda-text-search-extra-files nil)))))
+#+end_src
+
+#+texinfo: @noindent
+现在，{{{kbd(w)}}} 命令仅按优先级对收集到的条目排序，并且前缀格式被修改为只显示 =Mixed:=，而不再给出条目的类别。{{{kbd(U)}}} 的稀疏标签树现在变得极其紧凑，因为匹配项上方的标题层级以及匹配项之后的标题都不会显示。命令 {{{kbd(N)}}} 则执行仅限于单个文件的文本搜索。
+
+对于创建块议程的命令集，~org-agenda-custom-commands~ 有两个不同的位置用于设置选项。你可以添加仅对集合中单个命令有效的选项，也可以添加对集合中所有命令都有效的选项。前者只需添加到命令条目内部；后者则必须放在命令条目列表之后。回到块议程示例（参见 [[#sec-block-agenda]]），让我们将 {{{kbd(h)}}} 命令的排序策略更改为 ~priority-down~，但将 =garden= 标签查询的结果按相反顺序 ~priority-up~ 排序。结果如下所示：
+
+#+begin_src emacs-lisp
+(setq org-agenda-custom-commands
+      '(("h" "Agenda and Home-related tasks"
+         ((agenda)
+          (tags-todo "home")
+          (tags "garden"
+                ((org-agenda-sorting-strategy '(priority-up)))))
+         ((org-agenda-sorting-strategy '(priority-down))))
+        ("o" "Agenda and Office-related tasks"
+         ((agenda)
+          (tags-todo "work")
+          (tags "office")))))
+#+end_src
+
+如你所见，值和括号的设置有些复杂。如有疑问，请使用定制（customize）界面来设置该变量——它完全支持其结构。只需注意一点：在此界面中设置选项时，其中的 /值/ 只是 Lisp 表达式。因此，如果值是字符串，你需要自己在该值两侧加上双引号。
+
+#+vindex: org-agenda-custom-commands-contexts
+要控制某个议程命令是否应从特定上下文中访问，你可以定制 ~org-agenda-custom-commands-contexts~。例如，假设你有一个议程命令 {{{kbd(o)}}}，它显示一个你仅在阅读电子邮件时才需要的视图。那么你可以像这样配置该选项：
+
+#+begin_src emacs-lisp
+(setq org-agenda-custom-commands-contexts
+      '(("o" (in-mode . "message-mode"))))
+#+end_src
+
+你也可以指定命令键 {{{kbd(o)}}} 应指向另一个命令键 {{{kbd(r)}}}。在这种情况下，请像这样添加该命令键：
+
+#+begin_src emacs-lisp
+(setq org-agenda-custom-commands-contexts
+      '(("o" "r" (in-mode . "message-mode"))))
+#+end_src
+
+更多信息请参阅该变量的文档字符串（docstring）。
+
+** 导出议程视图
+:PROPERTIES:
+:DESCRIPTION: 将视图写入文件。
+:ALT_TITLE: Exporting Agenda Views
+:END:
+#+cindex: agenda views, exporting
+
+当你不在电脑旁时，随身携带一份某些议程视图的打印版本会非常有用。Org 模式可以将自定义议程视图导出为纯文本、HTML[fn:: 对于 HTML 导出，你需要从 [[https://elpa.nongnu.org/][NonGNU ELPA]] 或 [[https://github.com/hniksic/emacs-htmlize][Hrvoje Nikšić 的代码仓库]] 安装 Hrvoje Nikšić 的 =htmlize.el= 作为 Emacs 软件包。]、Postscript、PDF[fn:36] 和 iCalendar 文件。如果你只是偶尔需要这样做，可以使用以下命令：
+
+- {{{kbd(C-x C-w)}}} (~org-agenda-write~) ::
+  #+kindex: C-x C-w
+  #+findex: org-agenda-write
+  #+cindex: exporting agenda views
+  #+cindex: agenda views, exporting
+
+  #+vindex: org-agenda-exporter-settings
+  将议程视图写入文件。
+
+如果你需要频繁导出某些议程视图，可以将任意自定义议程命令与一个输出文件名列表关联起来[fn:: 如果你还想保存每周议程或全局 TODO 列表之类的标准视图，则需要为它们定义自定义命令，以便能够指定文件名。]。下面是一个示例：它首先为议程和全局 TODO 列表定义了自定义命令，以及要导出到的多个文件；然后我们再定义两个块议程命令，同样为它们指定文件名。文件名可以是相对于当前工作目录的相对路径，也可以是绝对路径。
+
+#+begin_src emacs-lisp
+(setq org-agenda-custom-commands
+      '(("X" agenda "" nil ("agenda.html" "agenda.ps"))
+        ("Y" alltodo "" nil ("todo.html" "todo.txt" "todo.ps"))
+        ("h" "Agenda and Home-related tasks"
+         ((agenda "")
+          (tags-todo "home")
+          (tags "garden"))
+         nil
+         ("~/views/home.html"))
+        ("o" "Agenda and Office-related tasks"
+         ((agenda)
+          (tags-todo "work")
+          (tags "office"))
+         nil
+         ("~/views/office.ps" "~/calendars/office.ics"))))
+#+end_src
+
+文件名的扩展名决定了导出的类型。如果是 =.html=，Org 模式会使用 htmlize 软件包将缓冲区转换为 HTML 并保存到该文件名中。如果扩展名是 =.ps=，则会使用 ~ps-print-buffer-with-faces~ 来生成 Postscript 输出。如果扩展名是 =.ics=，则会针对构建该议程所使用的所有文件运行 iCalendar 导出，并将导出限制为议程中列出的条目。任何其他扩展名都会生成纯 ASCII 文件。
+
+当你交互式地使用这些命令之一时，导出文件并 /不会/ 被创建，因为这可能会产生过大的开销。相反，有一个专门的命令可以一步生成 /所有/ 指定的文件：
+
+- {{{kbd(e)}}} (~org-store-agenda-views~) ::
+
+  #+kindex: e @r{(Agenda dispatcher)}
+  #+findex: org-store-agenda-views
+  导出所有关联了导出文件名的议程视图。
+
+你也可以使用自定义议程命令中的选项部分来为导出命令设置选项。例如：
+
+#+begin_src emacs-lisp
+(setq org-agenda-custom-commands
+      '(("X" agenda ""
+         ((ps-number-of-columns 2)
+          (ps-landscape-mode t)
+          (org-agenda-prefix-format " [ ] ")
+          (org-agenda-with-colors nil)
+          (org-agenda-remove-tags t))
+         ("theagenda.ps"))))
+#+end_src
+
+#+texinfo: @noindent
+#+vindex: org-agenda-exporter-settings
+该命令为 Postscript 导出器设置了两个选项，使其以横向格式按两栏打印——得到的页面可以裁成两半，然后用于纸质议程。其余设置修改了议程前缀，省略了类别和计划信息，改为包含一个用于勾选项目的复选框。我们还移除了标签以使行更紧凑，并且由于使用黑白打印机，我们不希望使用颜色。在 ~org-agenda-exporter-settings~ 中指定的设置同样适用，例如：
+
+#+begin_src emacs-lisp
+(setq org-agenda-exporter-settings
+      '((ps-number-of-columns 2)
+        (ps-landscape-mode t)
+        (org-agenda-add-entry-text-maxlines 5)
+        (htmlize-output-type 'css)))
+#+end_src
+
+#+texinfo: @noindent
+但 ~org-agenda-custom-commands~ 中的设置具有更高优先级。
+
+在命令行中你也可以使用：
+
+#+begin_src shell
+emacs -eval (org-batch-store-agenda-views) -kill
+#+end_src
+
+#+texinfo: @noindent
+或者，如果你需要修改某些参数[fn:: 引号转义方式取决于你所使用的系统，示例请查阅 FAQ。]
+
+#+begin_src shell
+emacs -eval '(org-batch-store-agenda-views                      \
+              org-agenda-span (quote month)                     \
+              org-agenda-start-day "2007-11-01"                 \
+              org-agenda-include-diary nil                      \
+              org-agenda-files (quote ("~/org/project.org")))'  \
+      -kill
+#+end_src
+
+#+texinfo: @noindent
+它会创建一个仅限于文件 =~/org/project.org=、不含日记条目且时间跨度为 30 天的议程视图。
+
+你还可以以允许其他程序进一步处理的方式提取议程信息。更多信息参见 [[#sec-extracting-agenda-information]]。
+
+** 在议程中使用列视图
+:PROPERTIES:
+:DESCRIPTION: 对收集到的条目使用列视图。
+:ALT_TITLE: Agenda Column View
+:CUSTOM_ID: sec-agenda-column-view
+:END:
+#+cindex: column view, in agenda
+#+cindex: agenda, column view
+
+列视图（参见 [[#sec-column-view]]）通常用于查看和编辑嵌入在 Org 文件层级结构中的属性。在按特定条件收集条目的议程中使用列视图也会非常有用。
+
+- {{{kbd(C-c C-x C-c)}}} (~org-agenda-columns~) ::
+  #+kindex: C-c C-x C-c
+  #+findex: org-agenda-columns
+
+  在议程中开启列视图。
+
+为了理解如何正确使用此功能，务必认识到议程中的条目已不再处于它们原本的大纲环境中。这会导致以下问题：
+
+1.
+   #+vindex: org-columns-default-format-for-agenda
+   #+vindex: org-columns-default-format
+   Org 需要决定使用哪种列格式。由于议程中的条目是从不同文件中收集的，而不同文件可能具有不同的列格式，因此这是一个颇为复杂的问题。Org 首先检查 ~org-overriding-columns-format~ 当前是否已设置，如果已设置，则从中获取格式。你只应在自定义议程命令的 /本地设置部分/（参见 [[#sec-custom-agenda-views]]）中设置此变量，使其仅对该特定议程视图有效。如果不存在这样的绑定，Org 会依次检查 ~org-columns-default-format-for-agenda~、与议程中第一个条目关联的格式（通过属性或该缓冲区中的 =#+COLUMNS= 设置），以及最后的 ~org-columns-default-format~。
+
+2.
+   #+cindex: @samp{CLOCKSUM}, special property
+   如果任何一列定义了汇总类型（参见 [[#sec-column-attributes]]），在议程中开启列视图会访问所有相关的议程文件，并确保该属性的计算结果是最新的。对于特殊属性 =CLOCKSUM= 也是如此。随后 Org 会对议程中显示的值求和。在每日/每周议程中，总和覆盖单日；在所有其他视图中，则覆盖整个块。
+
+   务必认识到，议程可能会显示 /两次/ 同一个条目——例如同时作为计划时间（scheduled）和截止时间（deadline）——并且还可能显示来自同一层级结构的两个条目（例如一个 /父级/ 及其 /子级/）。在这些情况下，议程中的求和会导致不正确的结果，因为某些值会被重复计算。
+
+3. 当议程中的列视图显示 =CLOCKSUM= 属性时，它始终表示该项目的全部已计时时间。因此，即使在每日/每周议程中，列视图里列出的计时总和（clocksum）也可能源自当前视图之外的时间。这样做的好处在于，你可以将这些值与列出任务计划总工作量的列进行比较——这是议程中列视图的主要应用之一。如果你想了解所显示时间段内的计时信息，请使用计时表模式（在议程中按 {{{kbd(R)}}}）。
+
+4.
+   #+cindex: @samp{CLOCKSUM_T}, special property
+   当议程中的列视图显示 =CLOCKSUM_T= 属性时，它始终表示该项目今日的已计时时间。因此，即使在每周议程中，列视图里列出的计时总和也仅源自今日。这使你可以将今天在某项任务上花费的时间，与已经花费的总时间（通过 =CLOCKSUM=）以及该任务的计划总工作量进行比较。

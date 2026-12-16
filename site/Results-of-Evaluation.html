@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>16.6 求值结果 (Org 手册)</title>
+<meta content="Results of Evaluation (Org 手册)" name="description"/>
+<meta content="Results of Evaluation (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Working-with-Source-Code.html" rel="up" title="Working with Source Code"/>
+<link href="Exporting-Code-Blocks.html" rel="next" title="Exporting Code Blocks"/>
+<link href="Evaluating-Code-Blocks.html" rel="prev" title="Evaluating Code Blocks"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+kbd.key {font-style: normal}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Results-of-Evaluation.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="section-level-extent" id="Results-of-Evaluation">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Exporting-Code-Blocks.html" rel="next">导出代码块</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Evaluating-Code-Blocks.html" rel="prev">对代码块求值</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Working-with-Source-Code.html" rel="up">处理源代码</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h3 class="section" id="g_t_6c42_503c_7ed3_679c"><span>16.6 求值结果<a class="copiable-link" href="#g_t_6c42_503c_7ed3_679c"> ¶</a></span></h3>
+<a class="index-entry-id" id="index-code-block_002c-results-of-evaluation"></a>
+<a class="index-entry-id" id="index-source-code_002c-results-of-evaluation"></a>
+<a class="index-entry-id" id="index-results_002c-header-argument"></a>
+<p>Org 如何处理代码块执行的结果，取决于多个头参数的协同工作。不过，主要决定因素是 ‘<samp class="samp">results</samp>’ 头参数。它接受四类选项。每个代码块在每一类中只能采用一个选项：
+</p>
+<dl class="table">
+<dt>收集方式</dt>
+<dd><p>用于指定如何从代码块收集结果；
+</p>
+</dd>
+<dt>类型</dt>
+<dd><p>用于指定代码块将返回哪种类型的结果；影响 Org 如何处理结果以及将其插入 Org 缓冲区；
+</p>
+</dd>
+<dt>格式</dt>
+<dd><p>用于指定结果的格式；影响 Org 如何处理结果；
+</p>
+</dd>
+<dt>处理方式</dt>
+<dd><p>用于在结果格式正确后将其插入缓冲区。
+</p></dd>
+</dl>
+<a class="anchor" id="Collection"></a><h4 class="subheading" id="g_t_6536_96c6_65b9_5f0f"><span>收集方式<a class="copiable-link" href="#g_t_6536_96c6_65b9_5f0f"> ¶</a></span></h4>
+<p>收集方式选项用于指定如何获取结果。请选择其中一项；它们彼此互斥。
+</p>
+<dl class="table">
+<dt>‘<samp class="samp">value</samp>’</dt>
+<dd><p>大多数 Babel 库的默认值<a class="footnote" href="#FOOT158" id="DOCF158"><sup>158</sup></a>。函数模式。Org 通过将代码包裹在源块语言的函数定义中来获取返回值。因此，当使用 ‘<samp class="samp">:results value</samp>’ 时，代码应当像函数一样执行并返回一个值。对于 Python 等语言，使用 ‘<samp class="samp">:results value</samp>’ 时必须显式包含 <code class="code">return</code> 语句。结果即为代码块中最后一条语句返回的值。
+</p>
+<p>在会话中对代码块求值时（请参阅 <a class="ref" href="Environment-of-a-Code-Block.html">代码块的环境</a>），Org 会将代码传递给作为交互式 Emacs 子进程运行的解释器。Org 从源代码解释器的最后一条语句输出中获取值。Org 必须使用特定于语言的方法来获取该值。例如，在 Ruby 中来自变量 <code class="code">_</code>，在 R 中来自 <code class="code">.Last.value</code> 的值。
+</p>
+</dd>
+<dt>‘<samp class="samp">output</samp>’</dt>
+<dd><p>脚本模式。Org 将代码传递给运行解释器的外部进程。Org 将标准输出流的内容作为文本结果返回。
+</p>
+<p>在使用会话时，Org 将代码传递给作为交互式 Emacs 子进程运行的解释器。Org 将解释器输出的任意文本拼接起来，并将收集的内容作为结果返回。
+</p></dd>
+</dl>
+<a class="anchor" id="Type"></a><h4 class="subheading" id="g_t_7c7b_578b"><span>类型<a class="copiable-link" href="#g_t_7c7b_578b"> ¶</a></span></h4>
+<p>类型选项告知 Org 期望代码块执行返回何种结果类型。请选择其中一项；它们彼此互斥。
+</p>
+<p>默认行为是自动确定结果类型。结果类型检测取决于代码块语言，具体如各语言的文档所述。请参阅 <a class="ref" href="Languages.html">语言</a>。
+</p>
+<dl class="table">
+<dt>‘<samp class="samp">table</samp>’, ‘<samp class="samp">vector</samp>’</dt>
+<dd><p>将结果解释为 Org 表格。如果结果是单个值，则创建一个一行一列的表格。用法示例：‘<samp class="samp">:results value table</samp>’。
+</p>
+<a class="index-entry-id" id="index-hlines_002c-header-argument"></a>
+<p>在各表格行之间或表头下方，结果有时会有水平线，也称为“hline”。‘<samp class="samp">hlines</samp>’ 参数的默认值 ‘<samp class="samp">no</samp>’ 会从输入表格中剥离此类水平线。对于大多数代码来说这是理想的行为，否则这些 ‘<samp class="samp">hline</samp>’ 符号会引发未绑定变量错误。值为 ‘<samp class="samp">yes</samp>’ 时则保留此类水平线，如下例所示。
+</p>
+<div class="example">
+<pre class="example-preformatted">#+NAME: many-cols
+| a | b | c |
+|---+---+---|
+| d | e | f |
+|---+---+---|
+| g | h | i |
+
+#+NAME: no-hline
+#+BEGIN_SRC python :var tab=many-cols :hlines no
+return tab
+#+END_SRC
+
+#+RESULTS: no-hline
+| a | b | c |
+| d | e | f |
+| g | h | i |
+
+#+NAME: hlines
+#+BEGIN_SRC python :var tab=many-cols :hlines yes
+return tab
+#+END_SRC
+
+#+RESULTS: hlines
+| a | b | c |
+|---+---+---|
+| d | e | f |
+|---+---+---|
+| g | h | i |
+</pre></div>
+</dd>
+<dt>‘<samp class="samp">list</samp>’</dt>
+<dd><p>将结果解释为 Org 列表。如果结果是单个值，则创建一个包含单个元素的列表。
+</p>
+</dd>
+<dt>‘<samp class="samp">scalar</samp>’, ‘<samp class="samp">verbatim</samp>’</dt>
+<dd><p>按字面解释并作为引用文本插入。不创建表格。用法示例：‘<samp class="samp">:results value verbatim</samp>’。
+</p>
+</dd>
+<dt>‘<samp class="samp">file</samp>’</dt>
+<dd><p>解释为文件名。将代码块执行的结果保存到该文件中，然后插入指向该文件的链接。你可以同时控制文件名和与该链接关联的描述。
+</p>
+<a class="index-entry-id" id="index-file_002c-header-argument"></a>
+<a class="index-entry-id" id="index-output_002ddir_002c-header-argument"></a>
+<p>Org 首先尝试根据 ‘<samp class="samp">file</samp>’ 头参数的值和 ‘<samp class="samp">output-dir</samp>’ 头参数指定的目录来生成文件名。如果未指定 ‘<samp class="samp">output-dir</samp>’，Org 默认为当前目录。
+</p>
+<div class="example">
+<pre class="example-preformatted">#+BEGIN_SRC asymptote :results value file :file circle.pdf :output-dir img/
+  size(2cm);
+  draw(unitcircle);
+#+END_SRC
+</pre></div>
+<a class="index-entry-id" id="index-file_002dext_002c-header-argument"></a>
+<p>如果缺少 ‘<samp class="samp">file</samp>’ 头参数，Org 会根据代码块的名称生成输出文件的基本名，并根据 ‘<samp class="samp">file-ext</samp>’ 头参数生成其扩展名。在这种情况下，名称和扩展名都是必需的。
+</p>
+<p>结果也可以解释为文件路径。请参阅 ‘<samp class="samp">:results link</samp>’。
+</p>
+<div class="example">
+<pre class="example-preformatted">#+name: circle
+#+BEGIN_SRC asymptote :results value file :file-ext pdf
+  size(2cm);
+  draw(unitcircle);
+#+END_SRC
+</pre></div>
+<a class="index-entry-id" id="index-file_002ddesc_002c-header-argument"></a>
+<p>‘<samp class="samp">file-desc</samp>’ 头参数定义链接的描述（请参阅 <a class="ref" href="Link-Format.html">链接格式</a>）。如果存在 ‘<samp class="samp">file-desc</samp>’ 但没有值，则使用 ‘<samp class="samp">file</samp>’ 的值作为链接描述。当不存在此参数时，将省略描述。如果你想提供 ‘<samp class="samp">file-desc</samp>’ 参数但省略描述，可以为其提供一个空向量（即 :file-desc []）。
+</p>
+<a class="index-entry-id" id="index-sep_002c-header-argument"></a>
+<p>默认情况下，Org 假定写入文件的表格采用制表符（TAB）分隔的输出。你可以使用 ‘<samp class="samp">sep</samp>’ 头参数选择其他分隔符。
+</p>
+<a class="index-entry-id" id="index-file_002dmode_002c-header-argument"></a>
+<p>‘<samp class="samp">file-mode</samp>’ 头参数定义文件权限。要使其可执行，请使用 ‘<samp class="samp">:file-mode (identity #o755)</samp>’。
+</p>
+<div class="example">
+<pre class="example-preformatted">#+BEGIN_SRC shell :results file :file script.sh :file-mode (identity #o755)
+  echo "#!/bin/bash"
+  echo "echo Hello World"
+#+END_SRC
+</pre></div>
+</dd>
+</dl>
+<a class="anchor" id="Format"></a><h4 class="subheading" id="g_t_683c_5f0f"><span>格式<a class="copiable-link" href="#g_t_683c_5f0f"> ¶</a></span></h4>
+<p>格式与代码块返回的结果类型相关。请选择其中一项；它们彼此互斥。默认值由上述指定的类型决定。
+</p>
+<dl class="table">
+<dt>‘<samp class="samp">raw</samp>’</dt>
+<dd><p>解释为原始 Org 模式内容。直接插入到缓冲区中。如果是表格，则会进行对齐。用法示例：‘<samp class="samp">:results value raw</samp>’。
+</p>
+</dd>
+<dt>‘<samp class="samp">code</samp>’</dt>
+<dd><p>将结果包裹在代码块中。便于解析。用法示例：‘<samp class="samp">:results value code</samp>’。
+</p>
+</dd>
+<dt>‘<samp class="samp">drawer</samp>’</dt>
+<dd><p>像 ‘<samp class="samp">raw</samp>’ 一样将结果直接添加到 Org 文件中，但会包裹在 ‘<samp class="samp">RESULTS</samp>’ 抽屉或结果宏（用于行内代码块）中，以便后续编写脚本和自动化处理。用法示例：‘<samp class="samp">:results value drawer</samp>’。
+</p>
+</dd>
+<dt>‘<samp class="samp">html</samp>’</dt>
+<dd><p>将结果包裹在 ‘<samp class="samp">BEGIN_EXPORT html</samp>’ 块中。用法示例：‘<samp class="samp">:results value html</samp>’。
+</p>
+</dd>
+<dt>‘<samp class="samp">latex</samp>’</dt>
+<dd><p>将结果包裹在 ‘<samp class="samp">BEGIN_EXPORT latex</samp>’ 块中。用法示例：‘<samp class="samp">:results value latex</samp>’。
+</p>
+</dd>
+<dt>‘<samp class="samp">link</samp>’, ‘<samp class="samp">graphics</samp>’</dt>
+<dd><p>与 ‘<samp class="samp">file</samp>’ 类型一起使用时，结果是指向 ‘<samp class="samp">:file</samp>’ 头参数中指定文件的链接。不过，与普通的 ‘<samp class="samp">file</samp>’ 类型不同，代码块的输出不会写入磁盘。预期代码块仅通过其副作用生成该文件，如下例所示：
+</p>
+<div class="example">
+<pre class="example-preformatted">#+begin_src shell :results file link :file "org-mode-unicorn.svg"
+  wget -c "https://orgmode.org/resources/img/org-mode-unicorn.svg"
+#+end_src
+
+#+RESULTS:
+[[file:org-mode-unicorn.svg]]
+</pre></div>
+<p>如果省略了 ‘<samp class="samp">:file</samp>’ 头参数，则将源代码块的结果解释为文件路径。
+</p>
+</dd>
+<dt>‘<samp class="samp">org</samp>’</dt>
+<dd><p>将结果包裹在 ‘<samp class="samp">BEGIN_SRC org</samp>’ 块中。要进行逗号转义，可以在块内按 <kbd class="kbd"><kbd class="key">TAB</kbd></kbd>，或者导出该文件。用法示例：‘<samp class="samp">:results value org</samp>’。
+</p>
+</dd>
+<dt>‘<samp class="samp">pp</samp>’</dt>
+<dd><p>将结果转换为美化打印（pretty-print）的源代码。包裹在代码块中。支持的语言：Emacs Lisp、Python 和 Ruby。用法示例：‘<samp class="samp">:results value pp</samp>’。
+</p></dd>
+</dl>
+<a class="index-entry-id" id="index-wrap_002c-header-argument"></a>
+<p>‘<samp class="samp">wrap</samp>’ 头参数会无条件地通过在 ‘<samp class="samp">#+BEGIN_</samp>’ 和 ‘<samp class="samp">#+END_</samp>’ 后追加字符串来标记结果块，除非其值为 ‘<samp class="samp">nil</samp>’ 或 ‘<samp class="samp">no</samp>’。如果未指定字符串，Org 会将结果包裹在 ‘<samp class="samp">#+BEGIN_results</samp>’ … ‘<samp class="samp">#+END_results</samp>’ 块中。它的优先级高于上文列出的 ‘<samp class="samp">results</samp>’ 值。例如：
+</p>
+<div class="example">
+<pre class="example-preformatted">#+BEGIN_SRC emacs-lisp :results html :wrap EXPORT markdown
+"&lt;blink&gt;Welcome back to the 90's&lt;/blink&gt;"
+#+END_SRC
+
+#+RESULTS:
+#+BEGIN_EXPORT markdown
+&lt;blink&gt;Welcome back to the 90's&lt;/blink&gt;
+#+END_EXPORT
+</pre></div>
+<a class="anchor" id="Handling"></a><h4 class="subheading" id="g_t_5904_7406_65b9_5f0f"><span>处理方式<a class="copiable-link" href="#g_t_5904_7406_65b9_5f0f"> ¶</a></span></h4>
+<p>收集结果后的处理选项。请选择其中一项；它们彼此互斥。
+</p>
+<dl class="table">
+<dt>‘<samp class="samp">replace</samp>’</dt>
+<dd><p>默认值。将结果插入 Org 缓冲区。移除先前的结果。用法示例：‘<samp class="samp">:results output replace</samp>’。
+</p>
+</dd>
+<dt>‘<samp class="samp">silent</samp>’</dt>
+<dd><p>不将结果插入 Org 模式缓冲区，而是在迷你缓冲区中回显。用法示例：‘<samp class="samp">:results output silent</samp>’。
+</p>
+</dd>
+<dt>‘<samp class="samp">none</samp>’</dt>
+<dd><p>计算结果，但不对其做任何处理。既不插入 Org 模式缓冲区，也不在迷你缓冲区中回显。当从另一个代码块引用时，仍可使用这些结果。用法示例：‘<samp class="samp">:results none</samp>’。
+</p>
+</dd>
+<dt>‘<samp class="samp">discard</samp>’</dt>
+<dd><p>完全忽略结果。此选项类似于 ‘<samp class="samp">none</samp>’，但不会对返回值执行任何处理。以编程方式调用代码块（请参阅 <a class="ref" href="Evaluating-Code-Blocks.html#How-to-evaluate-source-code">如何求值源代码</a>）或通过引用调用（请参阅 <a class="ref" href="Environment-of-a-Code-Block.html#Passing-arguments">传递参数</a> 和 <a class="ref" href="Noweb-Reference-Syntax.html">Noweb 引用语法</a>）时将始终产生 <code class="code">nil</code>。
+</p>
+</dd>
+<dt>‘<samp class="samp">append</samp>’</dt>
+<dd><p>将结果追加到 Org 缓冲区。最新结果位于底部。不移除先前的结果。用法示例：‘<samp class="samp">:results output append</samp>’。
+</p>
+</dd>
+<dt>‘<samp class="samp">prepend</samp>’</dt>
+<dd><p>将结果前置插入到 Org 缓冲区。最新结果位于顶部。不移除先前的结果。用法示例：‘<samp class="samp">:results output prepend</samp>’。
+</p></dd>
+</dl>
+<a class="anchor" id="Post_002dprocessing"></a><h4 class="subheading" id="g_t_540e_5904_7406"><span>后处理<a class="copiable-link" href="#g_t_540e_5904_7406"> ¶</a></span></h4>
+<a class="index-entry-id" id="index-post_002c-header-argument"></a>
+<a class="index-entry-id" id="index-_002athis_002a_002c-in-post-header-argument"></a>
+<p>‘<samp class="samp">post</samp>’ 头参数用于对代码块求值的结果进行后处理。当 ‘<samp class="samp">post</samp>’ 具有任意值时，Org 会将结果绑定到 <code class="code">*this*</code> 变量，以便轻松地传递给 ‘<samp class="samp">var</samp>’ 头参数说明（请参阅 <a class="ref" href="Environment-of-a-Code-Block.html">代码块的环境</a>）。这使得结果可供其他代码块使用，甚至用于直接执行 Emacs Lisp 代码。
+</p>
+<p>以下两个示例说明了 ‘<samp class="samp">post</samp>’ 头参数的实际用法。第一个示例展示了如何使用 ‘<samp class="samp">post</samp>’ 附加 ‘<samp class="samp">ATTR_LATEX</samp>’ 关键字。
+</p>
+<div class="example">
+<pre class="example-preformatted">#+NAME: attr_wrap
+#+BEGIN_SRC sh :var data="" :var width="\\textwidth" :results output
+  echo "#+ATTR_LATEX: :width $width"
+  echo "$data"
+#+END_SRC
+
+#+HEADER: :file /tmp/it.png
+#+BEGIN_SRC dot :post attr_wrap(width="5cm", data=*this*) :results drawer
+  digraph{
+          a -&gt; b;
+          b -&gt; c;
+          c -&gt; a;
+  }
+#+end_src
+
+#+RESULTS:
+:RESULTS:
+#+ATTR_LATEX :width 5cm
+[[file:/tmp/it.png]]
+:END:
+</pre></div>
+<p>第二个示例展示了在 ‘<samp class="samp">post</samp>’ 中使用 ‘<samp class="samp">colnames</samp>’ 头参数在代码块之间传递数据。
+</p>
+<div class="example">
+<pre class="example-preformatted">#+NAME: round-tbl
+#+BEGIN_SRC emacs-lisp :var tbl="" fmt="%.3f"
+  (mapcar (lambda (row)
+            (mapcar (lambda (cell)
+                      (if (numberp cell)
+                          (format fmt cell)
+                        cell))
+                    row))
+          tbl)
+#+end_src
+
+#+BEGIN_SRC R :colnames yes :post round-tbl[:colnames yes](*this*)
+  set.seed(42)
+  data.frame(foo=rnorm(1))
+#+END_SRC
+
+#+RESULTS:
+|   foo |
+|-------|
+| 1.371 |
+</pre></div>
+</div>
+<div class="footnotes-segment">
+<hr/>
+<h4 class="footnotes-heading">Footnotes</h4>
+<h5 class="footnote-body-heading"><a href="#DOCF158" id="FOOT158">(158)</a></h5>
+<p>实际上，‘<samp class="samp">call_&lt;name&gt;()</samp>’ 和 ‘<samp class="samp">src_&lt;lang&gt;{}</samp>’ 结构在出现在关键字中时不会被求值（参见 <a class="ref" href="In_002dbuffer-Settings.html">缓冲区内设置摘要</a>）。</p>
+</div>
+<hr/>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a href="Exporting-Code-Blocks.html">导出代码块</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a href="Evaluating-Code-Blocks.html">对代码块求值</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a href="Working-with-Source-Code.html">处理源代码</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<script defer="True" src="search.js"></script></body>
+</html>

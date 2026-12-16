@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>13.10.8 LaTeX 导出中的代码块 (Org 手册)</title>
+<meta content="Source blocks in LaTeX export (Org 手册)" name="description"/>
+<meta content="Source blocks in LaTeX export (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="LaTeX-Export.html" rel="up" title="LaTeX Export"/>
+<link href="Example-blocks-in-LaTeX-export.html" rel="next" title="Example blocks in LaTeX export"/>
+<link href="Plain-lists-in-LaTeX-export.html" rel="prev" title="Plain lists in LaTeX export"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Source-blocks-in-LaTeX-export.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="subsection-level-extent" id="Source-blocks-in-LaTeX-export">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Example-blocks-in-LaTeX-export.html" rel="next">LaTeX 导出中的示例块</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Plain-lists-in-LaTeX-export.html" rel="prev">LaTeX 导出中的普通列表</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="LaTeX-Export.html" rel="up">LaTeX 导出</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h4 class="subsection" id="LaTeX-_5bfc_51fa_4e2d_7684_4ee3_7801_5757"><span>13.10.8 LaTeX 导出中的代码块<a class="copiable-link" href="#LaTeX-_5bfc_51fa_4e2d_7684_4ee3_7801_5757"> ¶</a></span></h4>
+<a class="index-entry-id" id="index-source-blocks_002c-in-LaTeX-export"></a>
+<a class="index-entry-id" id="index-ATTR_005fLATEX_002c-keyword-2"></a>
+<a class="index-entry-id" id="index-org_002dlatex_002dsrc_002dblock_002dbackend-1"></a>
+<p>LaTeX 导出后端根据 <code class="code">org-latex-src-block-backend</code> 的值提供多种在 LaTeX 中渲染代码块的方式。默认值 ‘<samp class="samp">verbatim</samp>’ 会按原样渲染源代码，不带任何额外样式。其他值允许更丰富多彩的样式，但需要额外的 LaTeX 宏包（‘<samp class="samp">listings</samp>’、‘<samp class="samp">minted</samp>’）、系统软件（‘<samp class="samp">minted</samp>’）或 Emacs 宏包（‘<samp class="samp">engraved</samp>’）。更多详情请参阅 <code class="code">org-latex-src-block-backend</code> 的文档字符串。
+</p>
+<p>LaTeX 导出后端可以通过 ‘<samp class="samp">:float</samp>’ 和 ‘<samp class="samp">:options</samp>’ 属性将代码块设为浮动对象。对于 ‘<samp class="samp">:float</samp>’：
+</p>
+<dl class="table">
+<dt>‘<samp class="samp">t</samp>’</dt>
+<dd><p>使代码块浮动；默认情况下，任何带题注的代码块都会浮动。
+</p>
+</dd>
+<dt>‘<samp class="samp">multicolumn</samp>’</dt>
+<dd><p>使代码块跨越多栏页面。
+</p>
+</dd>
+<dt>‘<samp class="samp">nil</samp>’</dt>
+<dd><p>即使使用题注也避免使用 ‘<samp class="samp">:float</samp>’；适用于一页可能放不下的代码块。
+</p></dd>
+</dl>
+<div class="example">
+<pre class="example-preformatted">#+ATTR_LATEX: :float nil
+#+BEGIN_SRC emacs-lisp
+  Lisp code that may not fit in a single page.
+#+END_SRC
+</pre></div>
+<a class="index-entry-id" id="index-org_002dlatex_002dlistings_002doptions"></a>
+<a class="index-entry-id" id="index-org_002dlatex_002dminted_002doptions"></a>
+<a class="index-entry-id" id="index-org_002dlatex_002dengraved_002doptions"></a>
+<p>LaTeX 导出后端会将 ‘<samp class="samp">:options</samp>’ 中的字符串值传递给 LaTeX 宏包，以自定义该特定代码块。在下面的示例中，‘<samp class="samp">:options</samp>’ 是为 Engraved 或 Minted 设置的。Minted 是一个具有许多可配置选项的代码高亮 LaTeX 宏包<a class="footnote" href="#FOOT144" id="DOCF144"><sup>144</sup></a>。Minted 和 Engraved 都构建在 <a class="uref" href="https://www.ctan.org/pkg/fvextra">fvextra</a> 之上，因此支持许多相同的选项。
+</p>
+<div class="example">
+<pre class="example-preformatted">#+ATTR_LATEX: :options mathescape
+#+BEGIN_SRC emacs-lisp
+  (defun Fib (n) ; $n_i = n_{i-2} + n_{i-1}$
+    (if (&lt; n 2) n (+ (Fib (- n 1)) (Fib (- n 2)))))
+#+END_SRC
+</pre></div>
+<p>若要对文件中的所有代码块应用类似的配置选项，请使用 <code class="code">org-latex-listings-options</code>、<code class="code">org-latex-engraved-options</code> 和 <code class="code">org-latex-minted-options</code> 变量。
+</p>
+</div>
+<div class="footnotes-segment">
+<hr/>
+<h4 class="footnotes-heading">Footnotes</h4>
+<h5 class="footnote-body-heading"><a href="#DOCF144" id="FOOT144">(144)</a></h5>
+<p>Minted 使用外部 Python 包进行代码高亮，这需要在 <code class="code">org-latex-pdf-process</code> 中添加 ‘<samp class="samp">-shell-escape</samp>’ 标志。</p>
+</div>
+<hr/>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a href="Example-blocks-in-LaTeX-export.html">LaTeX 导出中的示例块</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a href="Plain-lists-in-LaTeX-export.html">LaTeX 导出中的普通列表</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a href="LaTeX-Export.html">LaTeX 导出</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<script defer="True" src="search.js"></script></body>
+</html>

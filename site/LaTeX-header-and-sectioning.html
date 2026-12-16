@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>13.10.3 LaTeX 头文件与章节结构 (Org 手册)</title>
+<meta content="LaTeX header and sectioning (Org 手册)" name="description"/>
+<meta content="LaTeX header and sectioning (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="LaTeX-Export.html" rel="up" title="LaTeX Export"/>
+<link href="Quoting-LaTeX-code.html" rel="next" title="Quoting LaTeX code"/>
+<link href="LaTeX-specific-export-settings.html" rel="prev" title="LaTeX specific export settings"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/LaTeX-header-and-sectioning.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="subsection-level-extent" id="LaTeX-header-and-sectioning">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Quoting-LaTeX-code.html" rel="next">引用原生 LaTeX 代码</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="LaTeX-specific-export-settings.html" rel="prev">LaTeX 专用导出设置</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="LaTeX-Export.html" rel="up">LaTeX 导出</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h4 class="subsection" id="LaTeX-_5934_6587_4ef6_4e0e_7ae0_8282_7ed3_6784"><span>13.10.3 LaTeX 头文件与章节结构<a class="copiable-link" href="#LaTeX-_5934_6587_4ef6_4e0e_7ae0_8282_7ed3_6784"> ¶</a></span></h4>
+<a class="index-entry-id" id="index-LaTeX-class"></a>
+<a class="index-entry-id" id="index-LaTeX-sectioning-structure"></a>
+<a class="index-entry-id" id="index-LaTeX-header"></a>
+<a class="index-entry-id" id="index-header_002c-for-LaTeX-files"></a>
+<a class="index-entry-id" id="index-sectioning-structure_002c-for-LaTeX-export"></a>
+<p>LaTeX 导出后端会将 Org 的前三级大纲层级转换为 LaTeX 标题，其余的 Org 层级则导出为列表。若要全局更改大纲层级与列表之间的分界点，请参阅 <a class="ref" href="Export-Settings.html">导出设置</a>。
+</p>
+<p>默认情况下，LaTeX 导出后端使用 <em class="emph">article</em> 类。
+</p>
+<a class="index-entry-id" id="index-org_002dlatex_002ddefault_002dclass-1"></a>
+<a class="index-entry-id" id="index-org_002dlatex_002dclasses-2"></a>
+<a class="index-entry-id" id="index-org_002dlatex_002ddefault_002dpackages_002dalist-1"></a>
+<a class="index-entry-id" id="index-org_002dlatex_002dpackages_002dalist-1"></a>
+<p>要全局更改默认类，请编辑 <code class="code">org-latex-default-class</code>。要在单个 Org 文件中局部更改默认类，请添加选项行 ‘<samp class="samp">#+LATEX_CLASS: myclass</samp>’。若仅对 Org 文件中的某一部分更改默认类，请设置子树属性 ‘<samp class="samp">EXPORT_LATEX_CLASS</samp>’。此处输入的类名必须是 <code class="code">org-latex-classes</code> 中的有效成员。该变量为每个文档类定义了一个头文件模板，导出器会将 <code class="code">org-latex-default-packages-alist</code> 和 <code class="code">org-latex-packages-alist</code> 的值拼接到其中。你可以使用同样的三个变量来定义自定义章节结构或自定义文档类。
+</p>
+<a class="index-entry-id" id="index-LATEX_005fCLASS_002c-keyword-1"></a>
+<a class="index-entry-id" id="index-LATEX_005fCLASS_005fOPTIONS_002c-keyword-1"></a>
+<a class="index-entry-id" id="index-EXPORT_005fLATEX_005fCLASS_002c-property"></a>
+<a class="index-entry-id" id="index-EXPORT_005fLATEX_005fCLASS_005fOPTIONS_002c-property"></a>
+<p>LaTeX 导出后端会将 ‘<samp class="samp">LATEX_CLASS_OPTIONS</samp>’ 关键字和 ‘<samp class="samp">EXPORT_LATEX_CLASS_OPTIONS</samp>’ 属性作为选项传递给 LaTeX 的 <code class="code">\documentclass</code> 宏。这些选项及其指定语法（包括用方括号括起）均遵循 LaTeX 惯例。
+</p>
+<div class="example">
+<pre class="example-preformatted">#+LATEX_CLASS_OPTIONS: [a4paper,11pt,twoside,twocolumn]
+</pre></div>
+<a class="index-entry-id" id="index-LATEX_005fHEADER_002c-keyword-2"></a>
+<a class="index-entry-id" id="index-LATEX_005fHEADER_005fEXTRA_002c-keyword-1"></a>
+<p>LaTeX 导出后端会将 ‘<samp class="samp">LATEX_HEADER</samp>’ 和 ‘<samp class="samp">LATEX_HEADER_EXTRA</samp>’ 关键字的值追加到 LaTeX 头文件末尾。<code class="code">org-latex-classes</code> 的文档字符串对此有更详细的说明。另请注意，在预览 LaTeX 片段时，LaTeX 导出后端不会将 ‘<samp class="samp">LATEX_HEADER_EXTRA</samp>’ 追加到头文件中（参见 <a class="ref" href="Previewing-LaTeX-fragments.html">预览 LaTeX 片段</a>）。
+</p>
+<p>包含上述头设置的 Org 文件示例：
+</p>
+<div class="example">
+<pre class="example-preformatted">#+LATEX_CLASS: article
+#+LATEX_CLASS_OPTIONS: [a4paper]
+#+LATEX_HEADER: \usepackage{xyz}
+
+* Headline 1
+  some text
+* Headline 2
+  some more text
+</pre></div>
+<a class="index-entry-id" id="index-LATEX_005fCLASS_005fPRE_002c-keyword-1"></a>
+<p>LaTeX 导出后端会将 ‘<samp class="samp">LATEX_CLASS_PRE</samp>’ 关键字的值添加到 LaTeX 导言区之前。当你希望设置传递给文档类所包含宏包的值时，可使用此选项。例如，要为 <code class="code">xcolor</code> 宏包使用扩展颜色名称，可使用
+</p>
+<div class="example">
+<pre class="example-preformatted">#+LATEX_CLASS_PRE: \PassOptionsToPackage{dvipsnames}{xcolor}
+</pre></div>
+<a class="index-entry-id" id="index-LANGUAGE_002c-keyword-2"></a>
+<a class="index-entry-id" id="index-org_002dexport_002ddefault_002dlanguage-2"></a>
+<p>也可以在文档中加载 LaTeX 宏包 ‘<samp class="samp">babel</samp>’ 或 ‘<samp class="samp">polyglossia</samp>’。在这两种情况下，字符串 "AUTO" 都会被替换为文档中 ‘<samp class="samp">LANGUAGE</samp>’ 关键字对应的恰当值（如果存在），否则替换为 <code class="code">org-export-default-language</code> 的值。下面分别看一些示例。
+</p>
+<p>‘<samp class="samp">Babel</samp>’ 既支持经典语法，也支持使用 ‘<samp class="samp">\babelprovide</samp>’ 命令的新语法来通过新的 ‘<samp class="samp">INI</samp>’ 文件流程加载语言。请记住，有许多语言在 babel 中仅通过 ‘<samp class="samp">INI</samp>’ 文件提供，因此无法使用经典语法声明，只能使用 ‘<samp class="samp">\babelprovide</samp>’ 命令（参见 <a class="uref" href="https://mirrors.ctan.org/macros/latex/required/babel/base/babel.pdf%ef%bc%89%e3%80%82%e6%9c%89%e6%95%88%e7%9a%84%e7%94%a8%e6%b3%95%e7%a4%ba%e4%be%8b%e5%a6%82%e4%b8%8b%ef%bc%9a">https://mirrors.ctan.org/macros/latex/required/babel/base/babel.pdf）。有效的用法示例如下：</a>
+</p>
+<div class="example">
+<pre class="example-preformatted">#+LATEX_HEADER: \usepackage[french,italian,AUTO]{babel}
+</pre></div>
+<p>其中 "AUTO" 是主语言。但也可以使用 ‘<samp class="samp">\babelprovide</samp>’ 命令来加载：
+</p>
+<div class="example">
+<pre class="example-preformatted">#+LATEX_HEADER: \usepackage[french,italian]{babel}
+#+LATEX_HEADER: \babelprovide[import, main]{AUTO}
+</pre></div>
+<p>要使这一流程对 ‘<samp class="samp">Polyglossia</samp>’ 生效，必须使用与 ‘<samp class="samp">babel</samp>’ 相同的经典语法来加载它（但请注意，<em class="emph">这并不是</em> 实际的 polyglossia 语法）。例如，假设某篇文档声明多调希腊语（Polytonic Greek）为主语言，法语为次要语言。此时应写作：
+</p>
+<div class="example">
+<pre class="example-preformatted">#+LANGUAGE: el-polyton
+#+LATEX_HEADER: \usepackage[french,AUTO]{polyglossia}
+</pre></div>
+<p>这会在 LaTeX 中生成（采用实际的 ‘<samp class="samp">polyglossia</samp>’ 语法）：
+</p>
+<div class="example">
+<pre class="example-preformatted">\usepackage{polyglossia}
+\setmainlanguage[variant=polytonic]{greek}
+\setotherlanguage{french}
+</pre></div>
+<a class="index-entry-id" id="index-org_002dlatex_002duse_002dsans"></a>
+<p>LaTeX 后端通常使用文档类中或用户在 ‘<samp class="samp">LATEX_HEADER</samp>’ 中指定的 Roman（衬线）字体族进行导出。将选项 <code class="code">org-latex-use-sans</code> 设为 ‘<samp class="samp">t</samp>’ 会强制 LaTeX 编译器默认使用 Sans（无衬线）字体。你也可以通过以下方式将其包含在文档选项中：
+</p>
+<div class="example">
+<pre class="example-preformatted">#+OPTIONS: latex-use-sans:t
+</pre></div>
+</div>
+<hr/>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a href="Quoting-LaTeX-code.html">引用原生 LaTeX 代码</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a href="LaTeX-specific-export-settings.html">LaTeX 专用导出设置</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a href="LaTeX-Export.html">LaTeX 导出</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<script defer="True" src="search.js"></script></body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>17.3 快捷单键 (Org 手册)</title>
+<meta content="Speed Keys (Org 手册)" name="description"/>
+<meta content="Speed Keys (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Miscellaneous.html" rel="up" title="Miscellaneous"/>
+<link href="Clean-View.html" rel="next" title="Clean View"/>
+<link href="Structure-Templates.html" rel="prev" title="Structure Templates"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Speed-Keys.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="section-level-extent" id="Speed-Keys">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Clean-View.html" rel="next">更整洁的大纲视图</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Structure-Templates.html" rel="prev">结构模板</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Miscellaneous.html" rel="up">杂项</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h3 class="section" id="g_t_5feb_6377_5355_952e"><span>17.3 快捷单键<a class="copiable-link" href="#g_t_5feb_6377_5355_952e"> ¶</a></span></h3>
+<a class="index-entry-id" id="index-speed-keys"></a>
+<p>当光标位置（Point）位于标题上时，单次按键即可在 Org 文件中执行自定义命令。无需额外按下 Meta 键或修饰键，快捷单键（Speed Keys）就能加快导航速度或执行自定义命令。除了更快的导航之外，快捷单键在没有完整键盘的小型移动设备上也非常有用。在输入 Emacs 组合键存在问题的 TTY 设备上，快捷单键也能正常工作。
+</p>
+<a class="index-entry-id" id="index-org_002duse_002dspeed_002dcommands"></a>
+<p>默认情况下，Org 禁用了快捷单键。要激活快捷单键，请将变量 <code class="code">org-use-speed-commands</code> 设置为非 <code class="code">nil</code> 值。要触发快捷单键，光标位置（Point）必须位于 Org 标题的开头，且在所有星号之前。
+</p>
+<a class="index-entry-id" id="index-org_002dspeed_002dcommands"></a>
+<a class="index-entry-id" id="index-org_002dspeed_002dcommand_002dhelp"></a>
+<p>Org 附带了一个预定义的快捷单键列表。要添加或修改快捷单键，请定制选项 <code class="code">org-speed-commands</code>。有关更多详细信息，请参阅该变量的文档字符串。激活快捷单键后，当光标位置（Point）位于 Org 标题开头时，使用 <kbd class="kbd">M-x org-speed-command-help</kbd> 或按 <kbd class="kbd">?</kbd> 可显示当前处于激活状态的快捷单键，包括用户自定义的快捷单键。
+</p>
+</div>
+<script defer="True" src="search.js"></script></body>
+</html>

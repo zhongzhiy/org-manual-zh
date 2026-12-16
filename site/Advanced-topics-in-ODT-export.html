@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>13.12.12 ODT 导出中的高级主题 (Org 手册)</title>
+<meta content="Advanced topics in ODT export (Org 手册)" name="description"/>
+<meta content="Advanced topics in ODT export (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="OpenDocument-Text-Export.html" rel="up" title="OpenDocument Text Export"/>
+<link href="Literal-examples-in-ODT-export.html" rel="prev" title="Literal examples in ODT export"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+ul.mark-bullet {list-style-type: disc}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Advanced-topics-in-ODT-export.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="subsection-level-extent" id="Advanced-topics-in-ODT-export">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Literal-examples-in-ODT-export.html" rel="prev">ODT 导出中的原样示例</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="OpenDocument-Text-Export.html" rel="up">OpenDocument Text 导出</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h4 class="subsection" id="ODT-_5bfc_51fa_4e2d_7684_9ad8_7ea7_4e3b_9898"><span>13.12.12 ODT 导出中的高级主题<a class="copiable-link" href="#ODT-_5bfc_51fa_4e2d_7684_9ad8_7ea7_4e3b_9898"> ¶</a></span></h4>
+<p>ODT 导出后端具有丰富的功能，对高级用户和频繁使用 ODT 格式的用户十分有用。
+</p>
+<a class="anchor" id="Configuring-a-document-converter"></a><h4 class="subsubheading" id="g_t_914d_7f6e_6587_6863_8f6c_6362_5668"><span>配置文档转换器<a class="copiable-link" href="#g_t_914d_7f6e_6587_6863_8f6c_6362_5668"> ¶</a></span></h4>
+<a class="index-entry-id" id="index-convert"></a>
+<a class="index-entry-id" id="index-doc_002c-docx_002c-rtf"></a>
+<a class="index-entry-id" id="index-converter"></a>
+<p>ODT 导出后端几乎无需额外配置即可与常用转换器配合使用。参见 <a class="ref" href="Extending-ODT-export.html">扩展 ODT 导出</a>。以下内容适用于不受支持的转换器或微调现有默认设置。
+</p>
+<dl class="table">
+<dt><a id="index-org_002dexport_002dodt_002dconvert_002dprocesses"></a><span>注册转换器<a class="copiable-link" href="#index-org_002dexport_002dodt_002dconvert_002dprocesses"> ¶</a></span></dt>
+<dd><p>将转换器的名称添加到 <code class="code">org-odt-convert-processes</code> 变量中。注意，它还要求指定在命令行中调用该转换器的方式。详情请参见该变量的文档字符串。
+</p>
+</dd>
+<dt><a id="index-org_002dexport_002dodt_002dconvert_002dcapabilities"></a><span>配置其能力<a class="copiable-link" href="#index-org_002dexport_002dodt_002dconvert_002dcapabilities"> ¶</a></span></dt>
+<dd><p>通过自定义变量 <code class="code">org-odt-convert-capabilities</code> 来指定转换器能够处理哪些格式。配置新转换器时，可参考该变量默认值的条目。详情同样参见其文档字符串。
+</p>
+</dd>
+<dt><a id="index-org_002dexport_002dodt_002dconvert_002dprocess"></a><span>选择转换器<a class="copiable-link" href="#index-org_002dexport_002dodt_002dconvert_002dprocess"> ¶</a></span></dt>
+<dd><p>通过自定义 <code class="code">org-odt-convert-process</code> 选项，将新添加的转换器选为首选转换器。
+</p></dd>
+</dl>
+<a class="anchor" id="Working-with-OpenDocument-style-files"></a><h4 class="subsubheading" id="g_t_4f7f_7528-OpenDocument-_6837_5f0f_6587_4ef6"><span>使用 OpenDocument 样式文件<a class="copiable-link" href="#g_t_4f7f_7528-OpenDocument-_6837_5f0f_6587_4ef6"> ¶</a></span></h4>
+<a class="index-entry-id" id="index-styles_002c-custom-1"></a>
+<a class="index-entry-id" id="index-template_002c-custom-1"></a>
+<p>本节探讨 ODT 导出器的内部机制，包括它生成带样式文档的方式，以及自动样式和自定义 OpenDocument 样式的使用。
+</p>
+<p>ODT 导出器依赖两个文件来生成输出。这两个文件随发行版捆绑在变量 <code class="code">org-odt-styles-dir</code> 所指向的目录中。这两个文件是：
+</p>
+<dl class="table">
+<dt>‘<samp class="samp">OrgOdtStyles.xml</samp>’ <a class="anchor" id="x_002dorgodtstyles_002dxml"></a></dt>
+<dd><p>该文件用于生成最终 ODT 文档的 ‘<samp class="samp">styles.xml</samp>’ 文件。它会因以下目的而被修改：
+</p>
+<ol class="enumerate">
+<li> 根据用户设置控制大纲编号；
+
+</li><li> 添加由 ‘<samp class="samp">htmlfontify.el</samp>’ 生成的样式，用于代码块的语法着色。
+</li></ol>
+</dd>
+<dt>‘<samp class="samp">OrgOdtContentTemplate.xml</samp>’ <a class="anchor" id="x_002dorgodtcontenttemplate_002dxml"></a></dt>
+<dd><p>该文件用于生成最终 ODT 文档的 ‘<samp class="samp">content.xml</samp>’ 文件。Org 大纲的内容会被插入到该文件的 ‘<samp class="samp">&lt;office:text&gt;</samp>’ … ‘<samp class="samp">&lt;/office:text&gt;</samp>’ 元素之间。
+</p>
+<p>除了作为最终 ‘<samp class="samp">content.xml</samp>’ 的模板文件外，该文件还用于以下目的：
+</p>
+<ol class="enumerate">
+<li> 它包含导出器所引用的表格格式化自动样式；
+
+</li><li> 它包含 ‘<samp class="samp">&lt;text:sequence-decl&gt;</samp>’ … ‘<samp class="samp">&lt;/text:sequence-decl&gt;</samp>’ 元素，用于控制表格、图片、公式及类似对象的编号。
+</li></ol>
+</dd>
+</dl>
+<a class="anchor" id="x_002doverriding_002dfactory_002dstyles"></a><p>以下两个变量控制 ODT 导出器从何处获取自定义样式和内容模板文件。自定义这些变量可以覆盖导出器使用的出厂样式。
+</p>
+<dl class="table">
+<dt><code class="code">org-odt-styles-file</code></dt>
+<dd><p>ODT 导出后端会将此变量指向的文件（如 ‘<samp class="samp">styles.xml</samp>’ ）用于最终输出。它可以取以下值之一：
+</p>
+<dl class="table">
+<dt>‘<samp class="samp">FILE.xml</samp>’</dt>
+<dd><p>使用此文件替代默认的 ‘<samp class="samp">styles.xml</samp>’
+</p>
+</dd>
+<dt>‘<samp class="samp">FILE.odt</samp>’ 或 ‘<samp class="samp">FILE.ott</samp>’</dt>
+<dd><p>使用指定的 OpenDocument Text 或 Template 文件中包含的 ‘<samp class="samp">styles.xml</samp>’
+</p>
+</dd>
+<dt>‘<samp class="samp">FILE.odt</samp>’ 或 ‘<samp class="samp">FILE.ott</samp>’ 及部分包含文件</dt>
+<dd><p>使用指定的 OpenDocument Text 或 Template 文件中包含的 ‘<samp class="samp">styles.xml</samp>’ 。此外，提取指定的成员文件并将其嵌入到最终的 ODT 文档中。
+</p>
+<p>如果 ‘<samp class="samp">styles.xml</samp>’ 文件引用了页眉和页脚图片等附加文件，请使用此选项。
+</p>
+</dd>
+<dt><code class="code">nil</code></dt>
+<dd><p>使用默认的 ‘<samp class="samp">styles.xml</samp>’ 。
+</p></dd>
+</dl>
+</dd>
+<dt><code class="code">org-odt-content-template-file</code></dt>
+<dd><p>使用此变量指定最终输出中使用的空白 ‘<samp class="samp">content.xml</samp>’ 。
+</p></dd>
+</dl>
+<a class="anchor" id="Creating-one_002doff-styles"></a><h4 class="subsubheading" id="g_t_521b_5efa_4e00_6b21_6027_6837_5f0f"><span>创建一次性样式<a class="copiable-link" href="#g_t_521b_5efa_4e00_6b21_6027_6837_5f0f"> ¶</a></span></h4>
+<p>ODT 导出后端可以读取嵌入在 Org 文件中的原始 OpenDocument XML。这种直接格式化在一次性场景中非常有用。
+</p>
+<dl class="table">
+<dt>将 ODT 标签作为常规文本的一部分嵌入</dt>
+<dd><p>对于行内标记，将 OpenDocument 语法包裹在 ‘<samp class="samp">@@odt:...@@</samp>’ 中。例如，要高亮显示一段文本，请按如下方式操作：
+</p>
+<div class="example">
+<pre class="example-preformatted">@@odt:&lt;text:span text:style-name="Highlight"&gt;This is highlighted
+text&lt;/text:span&gt;@@.  But this is regular text.
+</pre></div>
+<p><strong class="strong">提示</strong>：要使上述示例生效，请编辑 ‘<samp class="samp">styles.xml</samp>’ （参见 <a class="ref" href="#x_002dorgodtstyles_002dxml">出厂样式</a>）并如下所示添加自定义的 <em class="emph">Highlight</em> 样式：
+</p>
+<div class="example">
+<pre class="example-preformatted">&lt;style:style style:name="Highlight" style:family="text"&gt;
+  &lt;style:text-properties fo:background-color="#ff0000"/&gt;
+&lt;/style:style&gt;
+</pre></div>
+</dd>
+<dt><a id="index-ODT_002c-keyword"></a><span>嵌入单行 OpenDocument XML<a class="copiable-link" href="#index-ODT_002c-keyword"> ¶</a></span></dt>
+<dd><p>ODT 导出后端可以在 Org 文件中使用 ‘<samp class="samp">#+ODT:</samp>’ 读取单行选项。例如，强制分页：
+</p>
+<div class="example">
+<pre class="example-preformatted">#+ODT: &lt;text:p text:style-name="PageBreak"/&gt;
+</pre></div>
+<p><strong class="strong">提示</strong>：要使上述示例生效，请编辑你的 ‘<samp class="samp">styles.xml</samp>’ （参见 <a class="ref" href="#x_002dorgodtstyles_002dxml">出厂样式</a>）并如下所示添加自定义的 ‘<samp class="samp">PageBreak</samp>’ 样式。
+</p>
+<div class="example">
+<pre class="example-preformatted">&lt;style:style style:name="PageBreak" style:family="paragraph"
+             style:parent-style-name="Text_20_body"&gt;
+  &lt;style:paragraph-properties fo:break-before="page"/&gt;
+&lt;/style:style&gt;
+</pre></div>
+</dd>
+<dt>嵌入 OpenDocument XML 块</dt>
+<dd><p>ODT 导出后端还可以读取用于 OpenDocument XML 的 ODT 导出块。此类块使用 ‘<samp class="samp">#+BEGIN_EXPORT odt</samp>’ … ‘<samp class="samp">#+END_EXPORT</samp>’ 结构。
+</p>
+<p>例如，要创建一个使用粗体文本的一次性段落，请按如下方式操作：
+</p>
+<div class="example">
+<pre class="example-preformatted">#+BEGIN_EXPORT odt
+  &lt;text:p text:style-name="Text_20_body_20_bold"&gt;
+  This paragraph is specially formatted and uses bold text.
+  &lt;/text:p&gt;
+#+END_EXPORT
+</pre></div>
+</dd>
+</dl>
+<a class="anchor" id="Customizing-tables-in-ODT-export"></a><h4 class="subsubheading" id="g_t_5728-ODT-_5bfc_51fa_4e2d_81ea_5b9a_4e49_8868_683c"><span>在 ODT 导出中自定义表格<a class="copiable-link" href="#g_t_5728-ODT-_5bfc_51fa_4e2d_81ea_5b9a_4e49_8868_683c"> ¶</a></span></h4>
+<a class="index-entry-id" id="index-tables_002c-in-ODT-export-1"></a>
+<a class="index-entry-id" id="index-ATTR_005fODT_002c-keyword-3"></a>
+<p>通过 ‘<samp class="samp">#+ATTR_ODT</samp>’ 行指定自定义表格样式，可以覆盖默认的表格格式。有关表格默认格式的讨论，参见 <a class="ref" href="Tables-in-ODT-export.html">ODT 导出中的表格</a>。
+</p>
+<p>此功能紧密模仿了 OpenDocument-v1.2 规范<a class="footnote" href="#FOOT148" id="DOCF148"><sup>148</sup></a>中定义表格模板的方式。
+</p>
+<a class="index-entry-id" id="index-org_002dodt_002dtable_002dstyles"></a>
+<p>要快速预览此功能，请应用以下设置并导出随后的表格：
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted">(setq org-export-odt-table-styles
+      (append org-export-odt-table-styles
+              '(("TableWithHeaderRowAndColumn" "Custom"
+                 ((use-first-row-styles . t)
+                  (use-first-column-styles . t)))
+                ("TableWithFirstRowandLastRow" "Custom"
+                 ((use-first-row-styles . t)
+                  (use-last-row-styles . t))))))
+</pre></div>
+<div class="example">
+<pre class="example-preformatted">#+ATTR_ODT: :style TableWithHeaderRowAndColumn
+| Name  | Phone | Age |
+| Peter |  1234 |  17 |
+| Anna  |  4321 |  25 |
+</pre></div>
+<p>上面的示例使用了 ‘<samp class="samp">Custom</samp>’ 模板，并安装了两个表格样式 ‘<samp class="samp">TableWithHeaderRowAndColumn</samp>’ 和 ‘<samp class="samp">TableWithFirstRowandLastRow</samp>’ 。<strong class="strong">重要</strong>：生成上述模板所需的 OpenDocument 样式已预先定义，它们位于 ‘<samp class="samp">OrgOdtContentTemplate.xml</samp>’ 中标记为 ‘<samp class="samp">Custom Table Template</samp>’ 的部分（参见 <a class="ref" href="#x_002dorgodtcontenttemplate_002dxml">出厂样式</a>）。要添加新模板，请在那里定义新样式。
+</p>
+<p>要使用此功能，请按以下步骤操作：
+</p>
+<ol class="enumerate">
+<li> 创建一个表格模板<a class="footnote" href="#FOOT149" id="DOCF149"><sup>149</sup></a>。
+
+<p>表格模板是一组针对以下各类表格单元格的 ‘<samp class="samp">table-cell</samp>’ 和 ‘<samp class="samp">paragraph</samp>’ 样式：
+</p>
+<ul class="itemize mark-bullet">
+<li>正文（Body）
+</li><li>首列（First column）
+</li><li>末列（Last column）
+</li><li>首行（First row）
+</li><li>末行（Last row）
+</li><li>偶数行（Even row）
+</li><li>奇数行（Odd row）
+</li><li>偶数列（Even column）
+</li><li>奇数列（Odd Column）
+</li></ul>
+<p>上述样式的名称必须按照明确定义的约定，根据表格模板的名称来选取。
+</p>
+<p>通过示例可以更好地说明该命名约定。对于名为 ‘<samp class="samp">Custom</samp>’ 的表格模板，所需的样式名称列于下表中。
+</p>
+<table class="multitable">
+<thead><tr><th>单元格类型</th><th>单元格样式</th><th>段落样式</th></tr></thead>
+<tbody><tr><td>正文</td><td>‘<samp class="samp">CustomTableCell</samp>’</td><td>‘<samp class="samp">CustomTableParagraph</samp>’</td></tr>
+<tr><td>首列</td><td>‘<samp class="samp">CustomFirstColumnTableCell</samp>’</td><td>‘<samp class="samp">CustomFirstColumnTableParagraph</samp>’</td></tr>
+<tr><td>末列</td><td>‘<samp class="samp">CustomLastColumnTableCell</samp>’</td><td>‘<samp class="samp">CustomLastColumnTableParagraph</samp>’</td></tr>
+<tr><td>首行</td><td>‘<samp class="samp">CustomFirstRowTableCell</samp>’</td><td>‘<samp class="samp">CustomFirstRowTableParagraph</samp>’</td></tr>
+<tr><td>末行</td><td>‘<samp class="samp">CustomLastRowTableCell</samp>’</td><td>‘<samp class="samp">CustomLastRowTableParagraph</samp>’</td></tr>
+<tr><td>偶数行</td><td>‘<samp class="samp">CustomEvenRowTableCell</samp>’</td><td>‘<samp class="samp">CustomEvenRowTableParagraph</samp>’</td></tr>
+<tr><td>奇数行</td><td>‘<samp class="samp">CustomOddRowTableCell</samp>’</td><td>‘<samp class="samp">CustomOddRowTableParagraph</samp>’</td></tr>
+<tr><td>偶数列</td><td>‘<samp class="samp">CustomEvenColumnTableCell</samp>’</td><td>‘<samp class="samp">CustomEvenColumnTableParagraph</samp>’</td></tr>
+<tr><td>奇数列</td><td>‘<samp class="samp">CustomOddColumnTableCell</samp>’</td><td>‘<samp class="samp">CustomOddColumnTableParagraph</samp>’</td></tr>
+</tbody>
+</table>
+<p>要创建名为 ‘<samp class="samp">Custom</samp>’ 的表格模板，请在内容模板文件的 ‘<samp class="samp">&lt;office:automatic-styles&gt;</samp>’ … ‘<samp class="samp">&lt;/office:automatic-styles&gt;</samp>’ 元素中定义上述样式（参见 <a class="ref" href="#x_002dorgodtcontenttemplate_002dxml">出厂样式</a>）。
+</p>
+</li><li> 定义一个表格样式<a class="footnote" href="#FOOT150" id="DOCF150"><sup>150</sup></a>。
+
+<a class="index-entry-id" id="index-org_002dodt_002dtable_002dstyles-1"></a>
+<p>要定义表格样式，请在变量 <code class="code">org-odt-table-styles</code> 中为该样式创建一个条目，并指定以下内容：
+</p>
+<ul class="itemize mark-bullet">
+<li>在第（1）步中创建的表格模板名称，
+</li><li>该模板中需要启用的单元格样式集合。
+</li></ul>
+<p>例如，下面的条目基于同一个模板 ‘<samp class="samp">Custom</samp>’ 定义了两种不同的表格样式 ‘<samp class="samp">TableWithHeaderRowAndColumn</samp>’ 和 ‘<samp class="samp">TableWithFirstRowandLastRow</samp>’ 。这些样式通过有选择地启用该模板中的各个单元格样式来实现其预期效果。
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted">(setq org-export-odt-table-styles
+      (append org-export-odt-table-styles
+              '(("TableWithHeaderRowAndColumn" "Custom"
+                 ((use-first-row-styles . t)
+                  (use-first-column-styles . t)))
+                ("TableWithFirstRowandLastRow" "Custom"
+                 ((use-first-row-styles . t)
+                  (use-last-row-styles . t))))))
+</pre></div>
+</li><li> 将表格与表格样式关联。
+
+<p>为此，请按如下所示在 ‘<samp class="samp">ATTR_ODT</samp>’ 行中指定在第（2）步中创建的表格样式。
+</p>
+<div class="example">
+<pre class="example-preformatted">#+ATTR_ODT: :style TableWithHeaderRowAndColumn
+| Name  | Phone | Age |
+| Peter |  1234 |  17 |
+| Anna  |  4321 |  25 |
+</pre></div>
+</li></ol>
+<a class="anchor" id="Validating-OpenDocument-XML"></a><h4 class="subsubheading" id="g_t_9a8c_8bc1-OpenDocument-XML"><span>验证 OpenDocument XML<a class="copiable-link" href="#g_t_9a8c_8bc1-OpenDocument-XML"> ¶</a></span></h4>
+<p>有时由于 ‘<samp class="samp">.odt</samp>’ 文件损坏，ODT 格式文件可能无法打开。要验证此类文件是否损坏，请对照 OpenDocument Relax NG Compact（RNC）语法模式对其进行验证。但首先必须使用 ‘<samp class="samp">zip</samp>’ 解压 ‘<samp class="samp">.odt</samp>’ 文件。注意 ‘<samp class="samp">.odt</samp>’ 文件是 ZIP 归档文件：<a data-manual="emacs" href="https://www.gnu.org/software/emacs/manual/html_node/emacs/File-Archives.html#File-Archives">(emacs)File Archives</a>。ODT 文件的内容采用 XML 格式。有关 XML 文件验证以及模式敏感编辑的一般帮助，请参见：<a data-manual="nxml-mode" href="https://www.gnu.org/software/emacs/manual/html_node/nxml-mode/Introduction.html#Introduction">(nxml-mode)Introduction</a>。
+</p>
+<a class="index-entry-id" id="index-org_002dexport_002dodt_002dschema_002ddir"></a>
+<p>自定义 <code class="code">org-odt-schema-dir</code> 以指向包含 OpenDocument RNC 文件和所需模式定位规则的目录。ODT 导出后端会自动更新 <code class="code">rng-schema-locating-files</code> 。
+</p>
+</div>
+<div class="footnotes-segment">
+<hr/>
+<h4 class="footnotes-heading">Footnotes</h4>
+<h5 class="footnote-body-heading"><a href="#DOCF148" id="FOOT148">(148)</a></h5>
+<p><a class="uref" href="https://docs.oasis-open.org/office/v1.2/OpenDocument-v1.2.html">OpenDocument-v1.2 规范</a>。</p>
+<h5 class="footnote-body-heading"><a href="#DOCF149" id="FOOT149">(149)</a></h5>
+<p>参见 OpenDocument-v1.2 规范的 ‘<samp class="samp">&lt;table:table-template&gt;</samp>’ 元素。</p>
+<h5 class="footnote-body-heading"><a href="#DOCF150" id="FOOT150">(150)</a></h5>
+<p>参见 OpenDocument-v1.2 规范中 ‘<samp class="samp">&lt;table:table&gt;</samp>’ 元素的 ‘<samp class="samp">table:template-name</samp>’ 、 ‘<samp class="samp">table:use-first-row-styles</samp>’ 、 ‘<samp class="samp">table:use-last-row-styles</samp>’ 、 ‘<samp class="samp">table:use-first-column-styles</samp>’ 、 ‘<samp class="samp">table:use-last-column-styles</samp>’ 、 ‘<samp class="samp">table:use-banding-rows-styles</samp>’ 以及 ‘<samp class="samp">table:use-banding-column-styles</samp>’ 属性。</p>
+</div>
+<hr/>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a href="Literal-examples-in-ODT-export.html">ODT 导出中的原样示例</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a href="OpenDocument-Text-Export.html">OpenDocument Text 导出</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<script defer="True" src="search.js"></script></body>
+</html>

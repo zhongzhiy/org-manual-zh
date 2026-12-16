@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>12.6 原样示例 (Org 手册)</title>
+<meta content="Literal Examples (Org 手册)" name="description"/>
+<meta content="Literal Examples (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Markup-for-Rich-Contents.html" rel="up" title="Markup for Rich Contents"/>
+<link href="Images-and-link-previews.html" rel="next" title="Images and link previews"/>
+<link href="Embedded-LaTeX.html" rel="prev" title="Embedded LaTeX"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Literal-Examples.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="section-level-extent" id="Literal-Examples">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Images-and-link-previews.html" rel="next">图片与链接预览</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Embedded-LaTeX.html" rel="prev">嵌入 LaTeX</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Markup-for-Rich-Contents.html" rel="up">富文本内容标记语法</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h3 class="section" id="g_t_539f_6837_793a_4f8b"><span>12.6 原样示例<a class="copiable-link" href="#g_t_539f_6837_793a_4f8b"> ¶</a></span></h3>
+<a class="index-entry-id" id="index-literal-examples_002c-markup-rules"></a>
+<a class="index-entry-id" id="index-code-line-references_002c-markup-rules"></a>
+<p>你可以包含不应受标记语法处理的原样示例。这类示例会以等宽字体排版，因此非常适合源代码及类似的示例。
+</p>
+<a class="index-entry-id" id="index-BEGIN_005fEXAMPLE"></a>
+<a class="index-entry-id" id="index-example-block"></a>
+<div class="example">
+<pre class="example-preformatted">#+BEGIN_EXAMPLE
+  Some example from a text file.
+#+END_EXAMPLE
+</pre></div>
+<a class="index-entry-id" id="index-comma-escape_002c-in-literal-examples"></a>
+<p>不过这里有一条限制：对于以 ‘<samp class="samp">*</samp>’ 、 ‘<samp class="samp">,*</samp>’ 、 ‘<samp class="samp">#+</samp>’ 或 ‘<samp class="samp">,#+</samp>’ 开头的行，你必须在其最前面插入一个逗号，因为它们可能会被解释为大纲节点或其他特殊语法。每当 Org 访问该块的内容时，都会透明地剥离这些额外的逗号。
+</p>
+<div class="example">
+<pre class="example-preformatted">#+BEGIN_EXAMPLE
+,* I am no real headline
+#+END_EXAMPLE
+</pre></div>
+<p>为了在编写简短示例时更加简便，你也可以让示例行以冒号后接一个空格开头。冒号前还可以有额外的空白字符：
+</p>
+<div class="example">
+<pre class="example-preformatted">Here is an example
+   : Some example from a text file.
+</pre></div>
+<a class="index-entry-id" id="index-formatting-source-code_002c-markup-rules"></a>
+<a class="index-entry-id" id="index-org_002dlatex_002dsrc_002dblock_002dbackend"></a>
+<p>如果示例是某种编程语言的源代码，或是其他任何能被 Emacs 的 Font Lock 进行语法着色的文本，你可以要求让示例看起来就像经过字体高亮的 Emacs 缓冲区<a class="footnote" href="#FOOT117" id="DOCF117"><sup>117</sup></a>。这通过代码块来实现，同时你还需要指定用于高亮该示例的主模式名称<a class="footnote" href="#FOOT118" id="DOCF118"><sup>118</sup></a>；关于轻松插入代码块的快捷方式，请参见 <a class="ref" href="Structure-Templates.html">结构模板</a>。
+</p>
+<a class="index-entry-id" id="index-BEGIN_005fSRC"></a>
+<a class="index-entry-id" id="index-source-block"></a>
+<div class="example">
+<pre class="example-preformatted">#+BEGIN_SRC emacs-lisp
+  (defun org-xor (a b)
+    "Exclusive or."
+    (if a (not b) b))
+#+END_SRC
+</pre></div>
+<p>无论是在 ‘<samp class="samp">example</samp>’ 还是 ‘<samp class="samp">src</samp>’ 片段中，你都可以在 ‘<samp class="samp">#+BEGIN</samp>’ 行添加一个 ‘<samp class="samp">-n</samp>’ 开关<a class="footnote" href="#FOOT119" id="DOCF119"><sup>119</sup></a>，以使示例的各行带有行号。 ‘<samp class="samp">-n</samp>’ 接受一个可选的数字参数，用于指定该块的起始行号。如果使用 ‘<samp class="samp">+n</samp>’ 开关，当前块的行号会接续上一个带行号片段的编号继续递增。 ‘<samp class="samp">+n</samp>’ 开关同样可以带一个数字参数，这会将该参数的值加到前一个块的最后一行行号上，以确定起始行号。
+</p>
+<div class="example">
+<pre class="example-preformatted">#+BEGIN_SRC emacs-lisp -n 20
+  ;; This exports with line number 20.
+  (message "This is line 21")
+#+END_SRC
+
+#+BEGIN_SRC emacs-lisp +n 10
+  ;; This is listed as line 31.
+  (message "This is line 32")
+#+END_SRC
+</pre></div>
+<p>在原样示例中，Org 会将诸如 ‘<samp class="samp">(ref:name)</samp>’ 之类的字符串解释为标签，并将其用作特殊超链接的目标，例如 ‘<samp class="samp">[[(name)]]</samp>’ ——即用单圆括号括起的引用名称。在 HTML 中，将鼠标悬停在此类链接上会远程高亮显示对应的代码行<a class="footnote" href="#FOOT120" id="DOCF120"><sup>120</sup></a>，这相当酷。
+</p>
+<p>你还可以添加 ‘<samp class="samp">-r</samp>’ 开关，从而从源代码中 <em class="emph">移除</em> 这些标签<a class="footnote" href="#FOOT121" id="DOCF121"><sup>121</sup></a>。配合 ‘<samp class="samp">-n</samp>’ 开关时，指向这些引用的链接会以代码清单中的行号作为显示文本；否则，链接将使用不带括号的标签名。下面是一个示例：
+</p>
+<div class="example">
+<pre class="example-preformatted">#+BEGIN_SRC emacs-lisp -n -r
+  (save-excursion                 (ref:sc)
+     (goto-char (point-min))      (ref:jump)
+#+END_SRC
+In line [[(sc)]] we remember the current position. [[(jump)][Line (jump)]]
+jumps to point-min.
+</pre></div>
+<a class="index-entry-id" id="index-indentation_002c-in-source-blocks"></a>
+<p>源代码和示例可以进行 <em class="emph">缩进</em> ，以便与周围文本对齐，尤其是与普通列表结构对齐（参见 <a class="ref" href="Plain-Lists.html">普通列表</a>）。默认情况下，例如在导出块的内容时，Org 仅保留各行之间的相对缩进。不过，如果全局缩进确实很重要，你也可以使用 ‘<samp class="samp">-i</samp>’ 开关来同时保留全局缩进。参见 <a class="ref" href="Editing-Source-Code.html">编辑源代码</a>。
+</p>
+<a class="index-entry-id" id="index-org_002dcoderef_002dlabel_002dformat"></a>
+<p>如果标签格式的语法与语言语法发生冲突，请使用 ‘<samp class="samp">-l</samp>’ 开关来更改格式，例如：
+</p>
+<div class="example">
+<pre class="example-preformatted">#+BEGIN_SRC pascal -n -r -l "((%s))"
+</pre></div>
+<p>另请参见变量 <code class="code">org-coderef-label-format</code> 。
+</p>
+<p>HTML 导出还允许将示例发布为文本区域（参见 <a class="ref" href="Text-areas-in-HTML-export.html">HTML 导出中的文本域</a>）。
+</p>
+<p>由于 ‘<samp class="samp">#+BEGIN</samp>’ … ‘<samp class="samp">#+END</samp>’ 结构需要频繁输入，系统为此提供了快捷方式（参见 <a class="ref" href="Structure-Templates.html">结构模板</a>）。
+</p>
+<dl class="table">
+<dt><a class="index-entry-id" id="index-org_002dedit_002dspecial"></a>
+<a id="index-C_002dc-_0027-1"></a><span><kbd class="kbd">C-c '</kbd> (<code class="code">org-edit-special</code>)<a class="copiable-link" href="#index-C_002dc-_0027-1"> ¶</a></span></dt>
+<dd><p>在其原生模式中编辑光标位置处的源代码示例。其工作方式是切换到一个包含源代码的临时缓冲区。你需要再次按 <kbd class="kbd">C-c '</kbd> 来退出。随后编辑后的版本会替换 Org 缓冲区中的旧版本。固定宽度区域——即每行都以冒号后接一个空格开头的区域——会使用 Artist 模式进行编辑<a class="footnote" href="#FOOT122" id="DOCF122"><sup>122</sup></a>，从而方便绘制 ASCII 图形。在空行上使用此命令会创建一个新的固定宽度区域。
+</p></dd>
+</dl>
+<a class="index-entry-id" id="index-storing-link_002c-in-a-source-code-buffer"></a>
+<p>在使用 <kbd class="kbd">C-c '</kbd> 创建的临时缓冲区中编辑源代码示例时，调用 <code class="code">org-store-link</code> （参见 <a class="ref" href="Handling-Links.html">处理链接</a>）会提示输入一个标签。请确保该标签在当前缓冲区中是唯一的，系统会在当前行尾以恰当的格式（如 ‘<samp class="samp">(ref:label)</samp>’ ）插入它。随后该标签会被存储为链接 ‘<samp class="samp">(label)</samp>’ ，可通过 <kbd class="kbd">C-c C-l</kbd> 检索使用。
+</p>
+</div>
+<div class="footnotes-segment">
+<hr/>
+<h4 class="footnotes-heading">Footnotes</h4>
+<h5 class="footnote-body-heading"><a href="#DOCF117" id="FOOT117">(117)</a></h5>
+<p>这对于 HTML 后端会自动生效（需要 1.34 版本的 ‘<samp class="samp">htmlize.el</samp>’ 宏包，你需要自行安装）。LaTeX 中高亮着色的代码块可以通过 <a class="uref" href="https://www.ctan.org/pkg/listings">listings</a> LaTeX 宏包、<a class="uref" href="https://www.ctan.org/pkg/minted">minted</a> LaTeX 宏包，或使用 <a class="uref" href="https://elpa.gnu.org/packages/engrave-faces.html">engrave-faces</a> 来实现。详情请参阅 <code class="code">org-latex-src-block-backend</code>。</p>
+<h5 class="footnote-body-heading"><a href="#DOCF118" id="FOOT118">(118)</a></h5>
+<p>代码块中的源代码也可以交互式地或在导出时进行求值。有关代码块求值的更多信息，请参阅 <a class="ref" href="Working-with-Source-Code.html">处理源代码</a>。</p>
+<h5 class="footnote-body-heading"><a href="#DOCF119" id="FOOT119">(119)</a></h5>
+<p>在 ‘<samp class="samp">src</samp>’ 片段中，开关必须紧跟在语言名称之后、 <a class="ref" href="Structure-of-Code-Blocks.html">头参数</a> 之前</p>
+<h5 class="footnote-body-heading"><a href="#DOCF120" id="FOOT120">(120)</a></h5>
+<p>这需要一些 <em class="emph">不会</em> 自动包含在 HTML 输出中的 JavaScript 代码：你必须将变量 ‘<samp class="samp">org-html-head-include-scripts</samp>’ 自定义为 <code class="code">t</code> 才会将其包含（默认为 <code class="code">nil</code> ）。</p>
+<h5 class="footnote-body-heading"><a href="#DOCF121" id="FOOT121">(121)</a></h5>
+<p>在 ‘<samp class="samp">-n -r</samp>’ 的基础上加上 ‘<samp class="samp">-k</samp>’ 会在使用行号作为链接文本的同时 <em class="emph">保留</em> 源代码中的标签，这在 Org 模式示例代码中解释这些标签时可能很有用。</p>
+<h5 class="footnote-body-heading"><a href="#DOCF122" id="FOOT122">(122)</a></h5>
+<p>你可以通过变量 <code class="code">org-edit-fixed-width-region-mode</code> 选择不同的模式。</p>
+</div>
+<hr/>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a href="Images-and-link-previews.html">图片与链接预览</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a href="Embedded-LaTeX.html">嵌入 LaTeX</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a href="Markup-for-Rich-Contents.html">富文本内容标记语法</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<script defer="True" src="search.js"></script></body>
+</html>

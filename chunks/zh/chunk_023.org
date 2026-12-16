@@ -1,0 +1,647 @@
+** 议程缓冲区中的命令
+:PROPERTIES:
+:DESCRIPTION: 远程编辑 Org 树。
+:ALT_TITLE: Agenda Commands
+:CUSTOM_ID: sec-agenda-commands
+:END:
+#+cindex: commands, in agenda buffer
+
+议程缓冲区中的条目会链接回其来源的 Org 文件或日记文件。你不能直接编辑议程缓冲区本身，但 Org 提供了用于显示并跳转到原始条目位置，以及从议程缓冲区“远程”编辑 Org 文件的命令。通过这种方式，所有信息都只存储在一处，从而消除了议程与笔记文件产生分歧的风险。
+
+某些命令可以通过在议程行上点击鼠标来执行。对于其他命令，光标位置（Point）需要位于目标行上。
+
+*** 移动
+:PROPERTIES:
+:UNNUMBERED: notoc
+:ALT_TITLE: Motion (1)
+:END:
+#+cindex: motion commands in agenda
+
+- {{{kbd(n)}}} (~org-agenda-next-line~) ::
+
+  #+kindex: n
+  #+findex: org-agenda-next-line
+  下一行（与 {{{kbd(DOWN)}}} 和 {{{kbd(C-n)}}} 相同）。
+
+- {{{kbd(p)}}} (~org-agenda-previous-line~) ::
+
+  #+kindex: p
+  #+findex: org-agenda-previous-line
+  上一行（与 {{{kbd(UP)}}} 和 {{{kbd(C-p)}}} 相同）。
+
+*** 查看/跳转到 Org 文件
+:PROPERTIES:
+:UNNUMBERED: notoc
+:ALT_TITLE: View/Go to Org file
+:END:
+#+cindex: view file commands in agenda
+
+- {{{kbd(SPC)}}} 或 {{{kbd(mouse-3)}}} (~org-agenda-show-and-scroll-up~) ::
+
+  #+kindex: SPC
+  #+kindex: mouse-3
+  #+findex: org-agenda-show-and-scroll-up
+  在另一个窗口中显示该项目的原始位置。带有前缀参数时，确保抽屉保持折叠状态。
+
+- {{{kbd(L)}}} (~org-agenda-recenter~) ::
+
+  #+findex: org-agenda-recenter
+  显示原始位置并将该窗口重新居中。
+
+- {{{kbd(TAB)}}} 或 {{{kbd(mouse-2)}}} (~org-agenda-goto~) ::
+
+  #+kindex: TAB
+  #+kindex: mouse-2
+  #+findex: org-agenda-goto
+  在另一个窗口中跳转到该项目的原始位置。
+
+- {{{kbd(RET)}}} (~org-agenda-switch-to~) ::
+
+  #+kindex: RET
+  #+findex: org-agenda-switch-to
+  跳转到该项目的原始位置并删除其他窗口。
+
+- {{{kbd(F)}}} (~org-agenda-follow-mode~) ::
+
+  #+kindex: F
+  #+findex: org-agenda-follow-mode
+  #+vindex: org-agenda-start-with-follow-mode
+  切换跟随模式（Follow mode）。在跟随模式下，当你在议程缓冲区中移动光标位置（Point）时，另一个窗口总是显示 Org 文件中的对应位置。新议程缓冲区中此模式的初始设置可以通过变量 ~org-agenda-start-with-follow-mode~ 进行设置。
+
+- {{{kbd(C-c C-x b)}}} (~org-agenda-tree-to-indirect-buffer~) ::
+
+  #+kindex: C-c C-x b
+  #+findex: org-agenda-tree-to-indirect-buffer
+  在一个间接缓冲区中显示当前项目的完整子树。带有数字前缀参数 N 时，向上跳转到第 N 级，然后提取该子树。如果 N 为负数，则向上跳转相应的层级数。带有 {{{kbd(C-u)}}} 前缀时，不移除之前使用的间接缓冲区。
+
+- {{{kbd(C-c C-o)}}} (~org-agenda-open-link~) ::
+
+  #+kindex: C-c C-o
+  #+findex: org-agenda-open-link
+  跟随条目中的链接。这会提供所引用 Org 节点所属文本中所有链接的选项列表。如果只有一个链接，则不经选择提示直接打开它。
+
+*** 更改显示
+:PROPERTIES:
+:UNNUMBERED: notoc
+:ALT_TITLE: Change display
+:END:
+#+cindex: change agenda display
+#+cindex: display changing, in agenda
+
+#+attr_texinfo: :sep ,
+- {{{kbd(A)}}} ::
+
+  #+kindex: A
+  交互式选择另一个议程视图并将其追加到当前视图。
+
+- {{{kbd(o)}}} ::
+
+  #+kindex: o
+  删除其他窗口。
+
+- {{{kbd(v d)}}} 或简写为 {{{kbd(d)}}} (~org-agenda-day-view~) ::
+
+  #+kindex: v d
+  #+kindex: d
+  #+findex: org-agenda-day-view
+  切换到日视图。切换到日视图后，此设置将成为后续议程刷新的默认视图。可以使用数字前缀参数直接跳转到一年中的特定某一天。例如，{{{kbd(32 d)}}} 会跳转到 2 月 1 日。设置日视图时，也可以在前缀参数中编码年份。例如，{{{kbd(200712 d)}}} 会跳转到 2007 年 1 月 12 日。如果此类年份指定只有一位或两位数字，它会被扩展为未来 30 年或过去 69 年中的某一年。
+
+- {{{kbd(v w)}}} 或简写为 {{{kbd(w)}}} (~org-agenda-week-view~) ::
+
+  #+kindex: v w
+  #+kindex: w
+  #+findex: org-agenda-week-view
+  切换到周视图。切换周视图后，此设置将成为后续议程刷新的默认视图。可以使用数字前缀参数直接跳转到 ISO 周的特定某一周。例如 {{{kbd(9 w)}}} 跳转到 ISO 第 9 周。设置周视图时，也可以在前缀参数中编码年份。例如，{{{kbd(200712 w)}}} 会跳转到 2007 年第 12 周。如果此类年份指定只有一位或两位数字，它会被扩展为未来 30 年或过去 69 年中的某一年。
+
+- {{{kbd(v m)}}} (~org-agenda-month-view~) ::
+
+  #+kindex: v m
+  #+findex: org-agenda-month-view
+  切换到月视图。由于生成月视图较慢，它们不会成为后续议程刷新的默认视图。可以使用数字前缀参数直接跳转到某个月的特定日期。设置月视图时，也可以在前缀参数中编码年份。例如，{{{kbd(200712 m)}}} 会跳转到 2007 年 12 月。如果此类年份指定只有一位或两位数字，它会被扩展为未来 30 年或过去 69 年中的某一年。
+
+- {{{kbd(v y)}}} (~org-agenda-year-view~) ::
+
+  #+kindex: v y
+  #+findex: org-agenda-year-view
+  切换到年视图。由于生成年视图较慢，它们不会成为后续议程刷新的默认视图。可以使用数字前缀参数直接跳转到一年中的特定某一天。
+
+- {{{kbd(v SPC)}}} (~org-agenda-reset-view~) ::
+
+  #+kindex: v SPC
+  #+findex: org-agenda-reset-view
+  #+vindex: org-agenda-span
+  将当前视图重置为 ~org-agenda-span~。
+
+- {{{kbd(f)}}} (~org-agenda-later~) ::
+
+  #+kindex: f
+  #+findex: org-agenda-later
+  在时间上向前移动，以显示紧接当前时间跨度的下一段跨度。例如，如果当前显示涵盖一周，则切换到下一周。带有前缀参数时，重复相应次数。
+
+- {{{kbd(b)}}} (~org-agenda-earlier~) ::
+
+  #+kindex: b
+  #+findex: org-agenda-earlier
+  在时间上向后移动，以显示更早的日期。
+
+- {{{kbd(.)}}} (~org-agenda-goto-today~) ::
+
+  #+kindex: .
+  #+findex: org-agenda-goto-today
+  跳转到今天。
+
+- {{{kbd(j)}}} (~org-agenda-goto-date~) ::
+
+  #+kindex: j
+  #+findex: org-agenda-goto-date
+  提示输入一个日期并跳转到该日期。
+
+- {{{kbd(J)}}} (~org-agenda-clock-goto~) ::
+
+  #+kindex: J
+  #+findex: org-agenda-clock-goto
+  跳转到 /议程缓冲区中/ 当前正在计时的任务。
+
+- {{{kbd(D)}}} (~org-agenda-toggle-diary~) ::
+
+  #+kindex: D
+  #+findex: org-agenda-toggle-diary
+  切换是否包含日记条目。参见 [[#sec-weekly-daily-agenda]]。
+
+- {{{kbd(v l)}}} 或 {{{kbd(v L)}}} 或简写为 {{{kbd(l)}}} (~org-agenda-log-mode~) ::
+
+  #+kindex: v l
+  #+kindex: l
+  #+kindex: v L
+  #+findex: org-agenda-log-mode
+  #+vindex: org-log-done
+  #+vindex: org-agenda-log-mode-items
+  切换日志簿模式（Logbook mode）。在日志簿模式下，开启记录时标记为完成的条目（参见变量 ~org-log-done~）会显示在议程中，当天曾进行过计时的条目也会一并显示。你可以使用变量 ~org-agenda-log-mode-items~ 配置日志模式下应包含的条目类型。使用 {{{kbd(C-u)}}} 前缀参数调用时，显示所有可能的日志簿条目，包括状态变更。使用两个前缀参数 {{{kbd(C-u C-u)}}} 调用时，仅显示记录信息，不显示其他内容。{{{kbd(v L)}}} 等价于 {{{kbd(C-u v l)}}}。
+
+- {{{kbd(v [)}}} 或简写为 {{{kbd([)}}} (~org-agenda-manipulate-query-add~) ::
+
+  #+kindex: v [
+  #+kindex: [
+  #+findex: org-agenda-manipulate-query-add
+  将非活动时间戳包含到当前视图中。仅适用于周/日议程。
+
+- {{{kbd(v a)}}} (~org-agenda-archives-mode~) ::
+
+  #+kindex: v a
+  #+findex: org-agenda-archives-mode
+  #+vindex: org-agenda-start-with-archives-mode
+  切换归档模式。在归档模式下，生成议程时也会扫描已归档的树（参见 [[#sec-internal-archiving]]）。要退出归档模式，再次按 {{{kbd(v a)}}}。新议程缓冲区中此模式的初始设置可以通过变量 ~org-agenda-start-with-archives-mode~ 进行设置，该变量可设置与 ~org-agenda-archives-mode~ 相同的值。
+
+- {{{kbd(v A)}}} ::
+
+  #+kindex: v A
+  切换归档模式。同时包含所有归档文件。
+
+- {{{kbd(v R)}}} 或简写为 {{{kbd(R)}}} (~org-agenda-clockreport-mode~) ::
+
+  #+kindex: v R
+  #+kindex: R
+  #+findex: org-agenda-clockreport-mode
+  #+vindex: org-agenda-start-with-clockreport-mode
+  #+vindex: org-clock-report-include-clocking-task
+  切换计时报告模式（Clockreport mode）。在计时报告模式下，日/周议程总是显示一张表格，列出当前议程视图所涵盖时间跨度和文件范围内的已计时时间。新议程缓冲区中此模式的初始设置可以通过变量 ~org-agenda-start-with-clockreport-mode~ 进行设置。在切换此模式时使用前缀参数（即 {{{kbd(C-u R)}}}），计时表将不显示被议程过滤隐藏的条目的贡献[fn:: 此处仅遵循标签过滤，工作量过滤会被忽略。]。另见变量 ~org-clock-report-include-clocking-task~ 和 ~org-agenda-clock-report-header~。
+
+- {{{kbd(v c)}}} ::
+
+  #+kindex: v c
+  #+vindex: org-agenda-clock-consistency-checks
+  显示当前议程范围内重叠的计时条目、计时空隙以及其他计时问题。随后你可以访问相应的计时行并手动修复。关于如何自定义计时问题的判定标准，参见变量 ~org-agenda-clock-consistency-checks~。要返回正常的议程显示，按 {{{kbd(l)}}} 退出日志簿模式。
+
+- {{{kbd(v E)}}} 或简写为 {{{kbd(E)}}} (~org-agenda-entry-text-mode~) ::
+
+  #+kindex: v E
+  #+kindex: E
+  #+findex: org-agenda-entry-text-mode
+  #+vindex: org-agenda-start-with-entry-text-mode
+  #+vindex: org-agenda-entry-text-maxlines
+  切换条目正文模式。在条目正文模式下，议程行下方会显示该议程行所引用 Org 标题下的若干行正文。最大行数由变量 ~org-agenda-entry-text-maxlines~ 指定。使用数字前缀参数调用此命令会临时将该行数修改为前缀值。
+
+- {{{kbd(G)}}} (~org-agenda-toggle-time-grid~) ::
+
+  #+kindex: G
+  #+vindex: org-agenda-use-time-grid
+  #+vindex: org-agenda-time-grid
+  打开或关闭时间网格。另见变量 ~org-agenda-use-time-grid~ 和 ~org-agenda-time-grid~。
+
+- {{{kbd(r)}}} (~org-agenda-redo~), {{{kbd(g)}}} ::
+
+  #+kindex: r
+  #+kindex: g
+  #+findex: org-agenda-redo
+  重新生成议程缓冲区，例如用于反映使用 {{{kbd(S-LEFT)}}} 和 {{{kbd(S-RIGHT)}}} 修改项目时间戳后的变化。当缓冲区为全局 TODO 列表时，前缀参数会被解释为针对特定 TODO 关键字创建选择性列表。
+
+- {{{kbd(C-x C-s)}}} 或简写为 {{{kbd(s)}}} (~org-save-all-org-buffers~) ::
+
+  #+kindex: C-x C-s
+  #+findex: org-save-all-org-buffers
+  #+kindex: s
+  保存当前 Emacs 会话中的所有 Org 缓冲区，以及各 ID 的位置。
+
+- {{{kbd(C-c C-x C-c)}}} (~org-agenda-columns~) ::
+
+  #+kindex: C-c C-x C-c
+  #+findex: org-agenda-columns
+  #+vindex: org-columns-default-format
+  在议程缓冲区中调用列视图（参见 [[#sec-column-view]]）。列视图格式取自光标位置（Point）处的条目；如果光标位置（Point）处没有条目，则取自议程视图中的第一个条目。因此，该条目在原始缓冲区中所使用的格式（来自属性、=COLUMNS= 关键字或默认变量 ~org-columns-default-format~）都会在议程中被采用。
+
+- {{{kbd(C-c C-x >)}}} (~org-agenda-remove-restriction-lock~) ::
+
+  #+kindex: C-c C-x >
+  #+findex: org-agenda-remove-restriction-lock
+  如果议程当前被限制在某个文件或子树上，移除该议程限制锁（参见 [[#sec-agenda-files]]）。
+
+- {{{kbd(M-UP)}}} (~org-agenda-drag-line-backward~) ::
+
+  #+kindex: M-UP
+  #+findex: org-agenda-drag-line-backward
+  将光标位置（Point）所在行向后（向上）拖动一行。带有数字前缀参数时，向后拖动相应的行数。
+
+  移动议程行在议程刷新后不会保留，也不会修改相关的 Org 文件。
+
+- {{{kbd(M-DOWN)}}} (~org-agenda-drag-line-forward~) ::
+
+  #+kindex: M-DOWN
+  #+findex: org-agenda-drag-line-forward
+  将光标位置（Point）所在行向前（向下）拖动一行。带有数字前缀参数时，向前拖动相应的行数。
+
+*** 远程编辑
+:PROPERTIES:
+:UNNUMBERED: notoc
+:ALT_TITLE: Remote editing
+:END:
+#+cindex: remote editing, from agenda
+
+- {{{kbd(0--9)}}} ::
+
+  数字参数。
+
+- {{{kbd(C-_)}}} (~org-agenda-undo~) ::
+
+  #+kindex: C-_
+  #+findex: org-agenda-undo
+  #+cindex: undoing remote-editing events
+  #+cindex: remote editing, undo
+  撤销由远程编辑命令引起的变更。该变更会同时在议程缓冲区和远程缓冲区中被撤销。
+
+- {{{kbd(t)}}} (~org-agenda-todo~) ::
+
+  #+kindex: t
+  #+findex: org-agenda-todo
+  同时在议程和原始 Org 文件中更改项目的 TODO 状态。前缀参数会传递给 ~org-todo~ 命令，因此例如 {{{kbd(C-u)}}} 前缀参数会触发记录一条备注以说明状态变更。
+
+- {{{kbd(C-S-RIGHT)}}} (~org-agenda-todo-nextset~) ::
+
+  #+kindex: C-S-RIGHT
+  #+findex: org-agenda-todo-nextset
+  切换到下一组 TODO 关键字。
+
+- {{{kbd(C-S-LEFT)}}}, ~org-agenda-todo-previousset~ ::
+
+  #+kindex: C-S-LEFT
+  切换到上一组 TODO 关键字。
+
+- {{{kbd(C-k)}}} (~org-agenda-kill~) ::
+
+  #+kindex: C-k
+  #+findex: org-agenda-kill
+  #+vindex: org-agenda-confirm-kill
+  在原始 Org 文件中删除当前议程项目及其所属的整个子树。如果要远程删除的文本超过一行，该删除操作需要用户确认。参见变量 ~org-agenda-confirm-kill~。
+
+- {{{kbd(C-c C-w)}}} (~org-agenda-refile~) ::
+
+  #+kindex: C-c C-w
+  #+findex: org-agenda-refile
+  归类（Refile）光标位置（Point）处的条目。
+
+- {{{kbd(C-c C-x C-a)}}} 或简写为 {{{kbd(a)}}} (~org-agenda-archive-default-with-confirmation~) ::
+
+  #+kindex: C-c C-x C-a
+  #+kindex: a
+  #+findex: org-agenda-archive-default-with-confirmation
+  #+vindex: org-archive-default-command
+  使用 ~org-archive-default-command~ 中设置的默认归档命令归档光标位置（Point）处条目对应的子树。使用 {{{kbd(a)}}} 键时需要确认。
+
+- {{{kbd(C-c C-x a)}}} (~org-agenda-toggle-archive-tag~) ::
+
+  #+kindex: C-c C-x a
+  #+findex: org-agenda-toggle-archive-tag
+  切换当前标题的归档标签（参见 [[#sec-internal-archiving]]）。
+
+- {{{kbd(C-c C-x A)}}} (~org-agenda-archive-to-archive-sibling~) ::
+
+  #+kindex: C-c C-x A
+  #+findex: org-agenda-archive-to-archive-sibling
+  将当前条目对应的子树移动到其 /归档兄弟节点/。
+
+- {{{kbd(C-c C-x C-s)}}} 或简写为 {{{kbd($)}}} (~org-agenda-archive~) ::
+
+  #+kindex: C-c C-x C-s
+  #+kindex: $
+  #+findex: org-agenda-archive
+  归档当前标题对应的子树。这意味着该条目将被移动到所配置的归档位置，通常会是另一个文件。
+
+- {{{kbd(T)}}} (~org-agenda-show-tags~) ::
+
+  #+kindex: T
+  #+findex: org-agenda-show-tags
+  #+vindex: org-agenda-show-inherited-tags
+  显示与当前项目关联的所有标签。如果你关闭了 ~org-agenda-show-inherited-tags~，但偶尔仍想查看某个标题的所有标签，这会很有用。
+
+- {{{kbd(:)}}} (~org-agenda-set-tags~) ::
+
+  #+kindex: :
+  #+findex: org-agenda-set-tags
+  为当前标题设置标签。如果议程中有激活的选区（Region），则更改选区内所有标题的标签。
+
+- {{{kbd(\,)}}} (~org-agenda-priority~) ::
+
+  #+kindex: ,
+  #+findex: org-agenda-priority
+  设置当前项目的优先级。Org 模式会提示输入优先级字符。如果你回复 {{{kbd(SPC)}}}，则会从条目中移除优先级标记。
+
+- {{{kbd(+)}}} 或 {{{kbd(S-UP)}}} (~org-agenda-priority-up~) ::
+
+  #+kindex: +
+  #+kindex: S-UP
+  #+findex: org-agenda-priority-up
+  提高当前项目的优先级。优先级会在原始缓冲区中更改，但议程不会重新排序。为此请使用 {{{kbd(r)}}} 键。
+
+- {{{kbd(-)}}} 或 {{{kbd(S-DOWN)}}} (~org-agenda-priority-down~) ::
+
+  #+kindex: -
+  #+kindex: S-DOWN
+  #+findex: org-agenda-priority-down
+  降低当前项目的优先级。
+
+- {{{kbd(C-c C-x e)}}} 或简写为 {{{kbd(e)}}} (~org-agenda-set-effort~) ::
+
+  #+kindex: e
+  #+kindex: C-c C-x e
+  #+findex: org-agenda-set-effort
+  设置当前项目的 =Effort= 属性（工作量预估）。
+
+- {{{kbd(C-c C-z)}}} 或简写为 {{{kbd(z)}}} (~org-agenda-add-note~) ::
+
+  #+kindex: z
+  #+kindex: C-c C-z
+  #+findex: org-agenda-add-note
+  #+vindex: org-log-into-drawer
+  为条目添加一条备注。该备注会被记录下来，并归档到存放状态变更备注的同一位置。根据 ~org-log-into-drawer~ 的设置，它可能会放在抽屉内。
+
+- {{{kbd(C-c C-a)}}} (~org-attach~) ::
+
+  #+kindex: C-c C-a
+  #+findex: org-attach
+  所有与附件相关命令的调度器。
+
+- {{{kbd(C-c C-s)}}} (~org-agenda-schedule~) ::
+
+  #+kindex: C-c C-s
+  #+findex: org-agenda-schedule
+  为该项目安排计划时间（SCHEDULED）。带有前缀参数时，移除计划时间戳。
+
+- {{{kbd(C-c C-d)}}} (~org-agenda-deadline~) ::
+
+  #+kindex: C-c C-d
+  #+findex: org-agenda-deadline
+  为该项目设置截止时间（DEADLINE）。带有前缀参数时，移除截止时间。
+
+- {{{kbd(S-RIGHT)}}} (~org-agenda-do-date-later~) ::
+
+  #+kindex: S-RIGHT
+  #+findex: org-agenda-do-date-later
+  将与当前行关联的时间戳向未来推迟一天。如果日期在过去，首次调用此命令会将其移动到今天。带有数字前缀参数时，推迟相应的天数。例如，{{{kbd(3 6 5 S-RIGHT)}}} 会将其推迟一年。带有 {{{kbd(C-u)}}} 前缀时，将时间推迟一小时。如果你紧接着重复该命令，即使不带前缀参数也会继续按小时修改。带有双重 {{{kbd(C-u C-u)}}} 前缀时，按同样方式修改分钟。时间戳会在原始 Org 文件中被修改，但更改不会直接反映在议程缓冲区中。使用 {{{kbd(r)}}} 或 {{{kbd(g)}}} 来更新缓冲区。
+
+- {{{kbd(S-LEFT)}}} (~org-agenda-do-date-earlier~) ::
+
+  #+kindex: S-LEFT
+  #+findex: org-agenda-do-date-earlier
+  将与当前行关联的时间戳向过去提前一天。
+
+- {{{kbd(>)}}} (~org-agenda-date-prompt~) ::
+
+  #+kindex: >
+  #+findex: org-agenda-date-prompt
+  更改与当前行关联的时间戳。之所以选择 {{{kbd(>)}}} 键，是因为它在我的键盘上与 {{{kbd(S-.)}}} 相同。
+
+- {{{kbd(I)}}} (~org-agenda-clock-in~) ::
+
+  #+kindex: I
+  #+findex: org-agenda-clock-in
+  对当前项目开始计时。如果已有计时正在运行，会先停止该计时。
+
+- {{{kbd(O)}}} (~org-agenda-clock-out~) ::
+
+  #+kindex: O
+  #+findex: org-agenda-clock-out
+  停止之前开始的计时。
+
+- {{{kbd(X)}}} (~org-agenda-clock-cancel~) ::
+
+  #+kindex: X
+  #+findex: org-agenda-clock-cancel
+  取消当前正在运行的计时。
+
+- {{{kbd(J)}}} (~org-agenda-clock-goto~) ::
+
+  #+kindex: J
+  #+findex: org-agenda-clock-goto
+  在另一个窗口中跳转到正在运行的计时。
+
+- {{{kbd(k)}}} (~org-agenda-capture~) ::
+
+  #+kindex: k
+  #+findex: org-agenda-capture
+  #+cindex: capturing, from agenda
+  #+vindex: org-capture-use-agenda-date
+  与 ~org-capture~ 类似，但使用光标位置（Point）处的日期作为捕获模板的默认日期。要使这成为 ~org-capture~ 的默认行为，参见 ~org-capture-use-agenda-date~。
+
+*** 批量远程编辑选定条目
+:PROPERTIES:
+:UNNUMBERED: notoc
+:ALT_TITLE: Bulk remote editing selected entries
+:CUSTOM_ID: sec-bulk-remote-editing-selected-entries
+:END:
+#+cindex: remote editing, bulk, from agenda
+#+vindex: org-agenda-bulk-custom-functions
+
+- {{{kbd(m)}}} (~org-agenda-bulk-mark~) ::
+  #+kindex: m
+  #+findex: org-agenda-bulk-mark
+
+  标记光标位置（Point）处的条目以进行批量操作。如果议程中有激活的选区（Region），则标记该选区内的条目。带有数字前缀参数时，连续标记相应数量的条目。
+
+- {{{kbd(*)}}} (~org-agenda-bulk-mark-all~) ::
+  #+kindex: *
+  #+findex: org-agenda-bulk-mark-all
+
+  标记所有可见的议程条目以进行批量操作。
+
+- {{{kbd(u)}}} (~org-agenda-bulk-unmark~) ::
+  #+kindex: u
+  #+findex: org-agenda-bulk-unmark
+
+  取消条目的批量操作标记。
+
+- {{{kbd(U)}}} (~org-agenda-bulk-unmark-all~) ::
+  #+kindex: U
+  #+findex: org-agenda-bulk-unmark-all
+
+  取消所有已标记条目的批量操作标记。
+
+- {{{kbd(M-m)}}} (~org-agenda-bulk-toggle~) ::
+  #+kindex: M-m
+  #+findex: org-agenda-bulk-toggle
+
+  切换光标位置（Point）处条目的批量操作标记。
+
+- {{{kbd(M-*)}}} (~org-agenda-bulk-toggle-all~) ::
+  #+kindex: M-*
+  #+findex: org-agenda-bulk-toggle-all
+
+  切换每个条目的批量操作标记。
+
+- {{{kbd(%)}}} (~org-agenda-bulk-mark-regexp~) ::
+  #+kindex: %
+  #+findex: org-agenda-bulk-mark-regexp
+
+  标记匹配正则表达式的条目以进行批量操作。
+
+- {{{kbd(B)}}} (~org-agenda-bulk-action~) ::
+  #+kindex: B
+  #+findex: org-agenda-bulk-action
+  #+vindex: org-agenda-bulk-persistent-marks
+
+  批量操作：对议程中所有已标记的条目执行操作。这会提示再按一个键来选择要应用的操作。传递给 {{{kbd(B)}}} 的前缀参数会继续传递给 {{{kbd(s)}}} 和 {{{kbd(d)}}} 命令，用于批量移除这些特殊时间戳。默认情况下，标记会在批量操作后被移除。如果你希望保留它们，请将 ~org-agenda-bulk-persistent-marks~ 设置为 ~t~ 或在提示符处按 {{{kbd(p)}}}。
+
+  - {{{kbd(p)}}} ::
+
+    切换持久化标记。
+
+  - {{{kbd($)}}} ::
+
+    归档所有选定条目。
+
+  - {{{kbd(A)}}} ::
+
+    通过将条目移动到各自的归档兄弟节点来归档它们。
+
+  - {{{kbd(t)}}} ::
+
+    更改 TODO 状态。这会提示输入单个 TODO 关键字，并更改所有选定条目的状态，绕过阻塞并抑制记录备注——但不会抑制时间戳。
+
+  - {{{kbd(+)}}} ::
+
+    为所有选定条目添加一个标签。
+
+  - {{{kbd(-)}}} ::
+
+    从所有选定条目中移除一个标签。
+
+  - {{{kbd(s)}}} ::
+
+    将所有项目安排到新的计划时间（SCHEDULED）日期。要将现有的计划日期平移固定天数，请在提示符处使用以双加号开头的内容，例如 =++8d= 或 =++2w=。
+
+  - {{{kbd(d)}}} ::
+
+    将截止时间（DEADLINE）设置为特定日期。
+
+  - {{{kbd(r)}}} ::
+
+    提示输入单个归类（Refile）目标并移动所有条目。这些条目将不再出现在议程中；刷新（{{{kbd(g)}}}）即可将其重新显示。
+
+  - {{{kbd(S)}}} ::
+
+    随机重新安排到未来 N 天内。会提示输入 N。带有前缀参数（{{{kbd(C-u B S)}}}）时，仅分散到工作日。
+
+  - {{{kbd(f)}}} ::
+
+    #+vindex: org-agenda-bulk-custom-functions
+    对已标记的条目应用一个函数[fn:: 你也可以通过 ~org-agenda-bulk-custom-functions~ 创建持久化的自定义函数。]。例如，下面的函数将条目的 =CATEGORY= 属性设置为 =web=。
+
+    #+begin_src emacs-lisp
+    (defun set-category ()
+      (interactive "P")
+      (let ((marker (or (org-get-at-bol 'org-hd-marker)
+                        (org-agenda-error))))
+        (org-with-point-at marker
+          (org-back-to-heading t)
+          (org-set-property "CATEGORY" "web"))))
+    #+end_src
+
+*** 日历命令
+:PROPERTIES:
+:UNNUMBERED: notoc
+:ALT_TITLE: Calendar commands
+:END:
+#+cindex: calendar commands, from agenda
+
+- {{{kbd(c)}}} (~org-agenda-goto-calendar~) ::
+
+  #+kindex: c
+  #+findex: org-agenda-goto-calendar
+  打开 Emacs 日历并跳转到议程中光标位置（Point）所在的日期。
+
+- {{{kbd(c)}}} (~org-calendar-goto-agenda~) ::
+
+  #+kindex: c
+  #+findex: org-calendar-goto-agenda
+  在日历中时，计算并显示光标位置（Point）所在日期的 Org 议程。
+
+- {{{kbd(i)}}} (~org-agenda-diary-entry~) ::
+  #+kindex: i
+  #+findex: org-agenda-diary-entry
+
+  #+cindex: diary entries, creating from agenda
+  使用光标位置（Point）处的日期以及（对于块级条目）标记（Mark）处的日期向日记中插入一个新条目。这会添加到 Emacs 日记文件[fn:: 当设置了 ~org-agenda-include-diary~ 时，该文件会被解析用于生成议程。]中，方式类似于日历中的 {{{kbd(i)}}} 命令。日记文件会在另一个窗口中弹出，你可以在其中添加该条目。
+
+  #+vindex: org-agenda-diary-file
+  如果你将 ~org-agenda-diary-file~ 配置为指向一个 Org 文件，Org 就会改在该文件中创建条目。大多数条目会存储在一棵基于日期的大纲树中，这样以后就能轻松归档前几个月/前几年的预约。该树构建在带有 =DATE_TREE= 属性的条目之下，否则则以年份作为顶级条目。Emacs 会提示你输入条目文本——如果指定了文本，条目就会直接创建在 ~org-agenda-diary-file~ 中而无需进一步交互。如果在提示符下未输入文本而直接按 {{{kbd(RET)}}}，目标文件会在另一个窗口中显示，供你在其中完成条目编辑。另见 {{{kbd(k r)}}} 命令。
+
+- {{{kbd(M)}}} (~org-agenda-phases-of-moon~) ::
+
+  #+kindex: M
+  #+findex: org-agenda-phases-of-moon
+  显示当前日期前后三个月的月相。
+
+- {{{kbd(S)}}} (~org-agenda-sunrise-sunset~) ::
+
+  #+kindex: S
+  #+findex: org-agenda-sunrise-sunset
+  显示日出和日落时间。必须通过日历变量设置地理位置，参见 Emacs 日历的文档。
+
+- {{{kbd(C)}}} (~org-agenda-convert-date~) ::
+
+  #+kindex: C
+  #+findex: org-agenda-convert-date
+  将光标位置（Point）处的日期转换为许多其他文化及历史历法。
+
+- {{{kbd(H)}}} (~org-agenda-holidays~) ::
+
+  #+kindex: H
+  #+findex: org-agenda-holidays
+  显示光标位置（Point）日期前后三个月的节假日。
+
+*** 退出与离开
+:PROPERTIES:
+:UNNUMBERED: notoc
+:ALT_TITLE: Quit and exit
+:END:
+
+- {{{kbd(q)}}} (~org-agenda-quit~) ::
+  #+kindex: q
+  #+findex: org-agenda-quit
+
+  退出议程，移除议程缓冲区。
+
+- {{{kbd(x)}}} (~org-agenda-exit~) ::
+  #+kindex: x
+  #+findex: org-agenda-exit
+
+  #+cindex: agenda files, removing buffers
+  离开议程，移除议程缓冲区以及 Emacs 为编译议程而加载的所有缓冲区。用户为访问 Org 文件而创建的缓冲区不会被移除。

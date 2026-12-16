@@ -1,0 +1,570 @@
+** HTML 导出
+:PROPERTIES:
+:DESCRIPTION: 导出为 HTML。
+:ALT_TITLE: HTML Export
+:CUSTOM_ID: sec-html-export
+:END:
+#+cindex: HTML export
+
+Org 模式内置了一个 HTML 导出器，提供丰富的 HTML 格式化功能，并兼容 XHTML 1.0 Strict 标准。
+
+*** HTML 导出命令
+:PROPERTIES:
+:DESCRIPTION: 调用 HTML 导出。
+:ALT_TITLE: HTML export commands
+:END:
+
+- {{{kbd(C-c C-e h h)}}} (~org-html-export-to-html~) ::
+  #+kindex: C-c C-e h h
+  #+kindex: C-c C-e h o
+  #+findex: org-html-export-to-html
+
+  导出为扩展名为 =.html= 的 HTML 文件。对于 =myfile.org=，Org 会导出为 =myfile.html=，且直接覆盖而不发出警告。{{{kbd(C-c C-e h o)}}} 会导出为 HTML 并在网页浏览器中打开它。
+
+- {{{kbd(C-c C-e h H)}}} (~org-html-export-as-html~) ::
+  #+kindex: C-c C-e h H
+  #+findex: org-html-export-as-html
+
+  导出到临时缓冲区。不会创建文件。
+
+*** HTML 特定导出设置
+:PROPERTIES:
+:DESCRIPTION: HTML 导出设置。
+:ALT_TITLE: HTML specific export settings
+:END:
+
+HTML 导出包含许多关键字，类似于 [[#sec-export-settings]] 中描述的通用选项设置。
+
+- =DESCRIPTION= ::
+
+  #+cindex: @samp{DESCRIPTION}, keyword
+  这是文档的描述信息，HTML 导出器会将其作为 HTML meta 标签插入 HTML 文件中。对于较长的描述，可以使用多个 =DESCRIPTION= 行。导出器会妥善处理这些行的换行。
+
+  导出器还会包含其他一些 meta 标签，可通过修改 ~org-html-meta-tags~ 来定制。
+
+- =HTML_DOCTYPE= ::
+
+  #+cindex: @samp{HTML_DOCTYPE}, keyword
+  #+vindex: org-html-doctype
+  指定文档类型，例如：HTML5（~org-html-doctype~）。
+
+- =HTML_CONTAINER= ::
+
+  #+cindex: @samp{HTML_CONTAINER}, keyword
+  #+vindex: org-html-container-element
+  指定用于包裹章节和元素的 HTML 容器，例如 =div= （~org-html-container-element~）。
+
+- =HTML_LINK_HOME= ::
+
+  #+cindex: @samp{HTML_LINK_HOME}, keyword
+  #+vindex: org-html-link-home
+  主页（home）链接的 URL（~org-html-link-home~）。
+
+- =HTML_LINK_UP= ::
+
+  #+cindex: @samp{HTML_LINK_UP}, keyword
+  #+vindex: org-html-link-up
+  导出的 HTML 页面中上级（up）链接的 URL（~org-html-link-up~）。
+
+- =HTML_MATHJAX= ::
+
+  #+cindex: @samp{HTML_MATHJAX}, keyword
+  #+vindex: org-html-mathjax-options
+  MathJax 的选项（~org-html-mathjax-options~）。MathJax 用于在 HTML 文档中排版 LaTeX 数学公式。示例参见 [[#sec-math-formatting-in-html-export]]。
+
+- =HTML_HEAD= ::
+
+  #+cindex: @samp{HTML_HEAD}, keyword
+  #+vindex: org-html-head
+  要追加到 HTML 文档 head 部分的任意内容行（~org-html-head~）。
+
+- =HTML_HEAD_EXTRA= ::
+
+  #+cindex: @samp{HTML_HEAD_EXTRA}, keyword
+  #+vindex: org-html-head-extra
+  要追加到 HTML 文档 head 部分的更多任意内容行（~org-html-head-extra~）。
+
+- =KEYWORDS= ::
+
+  #+cindex: @samp{KEYWORDS}, keyword
+  用于描述文档内容的关键字。HTML 导出器会将这些关键字作为 HTML meta 标签插入。对于较长的关键字列表，可以使用多个 =KEYWORDS= 行。
+
+- =LATEX_HEADER= ::
+
+  #+cindex: @samp{LATEX_HEADER}, keyword
+  要追加到 LaTeX 导言区的任意内容行；当 HTML 导出器将 LaTeX 片段转码为图片时会追加这些内容（参见 [[#sec-math-formatting-in-html-export]]）。
+
+- =SUBTITLE= ::
+
+  #+cindex: @samp{SUBTITLE}, keyword
+  文档的副标题。当文档类型为 =HTML5= 且 CSS 中包含 =subtitle= 类时，HTML 导出器会格式化副标题。
+
+其中部分关键字将在本手册的后续章节中作更详细的说明。
+
+*** HTML 文档类型
+:PROPERTIES:
+:DESCRIPTION: 导出各种 (X)HTML 变体。
+:ALT_TITLE: HTML doctypes
+:CUSTOM_ID: sec-html-doctypes
+:END:
+
+Org 可以导出为多种 (X)HTML 变体。
+
+#+vindex: org-html-doctype
+#+vindex: org-html-doctype-alist
+设置 ~org-html-doctype~ 变量以选择不同的 (X)HTML 变体。HTML 导出器会根据所选变体相应地调整 HTML 转换的语法。Org 内置了以下现成的变体：
+
+- ~"html4-strict"~
+- ~"html4-transitional"~
+- ~"html4-frameset"~
+- ~"xhtml-strict"~
+- ~"xhtml-transitional"~
+- ~"xhtml-frameset"~
+- ~"xhtml-11"~
+- ~"html5"~
+- ~"xhtml5"~
+
+#+texinfo: @noindent
+详情请参阅变量 ~org-html-doctype-alist~。默认值为 ~"xhtml-strict"~。
+
+#+vindex: org-html-html5-fancy
+#+cindex: @samp{HTML5}, export new elements
+Org 的 HTML 导出器默认不启用 HTML5 标准引入的新块级元素。要启用它们，请将 ~org-html-html5-fancy~ 设置为非 ~nil~ 值。或者在文件中使用 =OPTIONS= 行设置 =html5-fancy=。
+
+HTML5 文档可以包含任意 =#+BEGIN= ... =#+END= 块。例如：
+
+#+begin_example
+,#+BEGIN_aside
+  Lorem ipsum
+,#+END_aside
+#+end_example
+
+#+texinfo: @noindent
+导出为：
+
+#+begin_src html
+<aside>
+  <p>Lorem ipsum</p>
+</aside>
+#+end_src
+
+#+texinfo: @noindent
+而这段内容：
+
+#+begin_example
+,#+ATTR_HTML: :controls controls :width 350
+,#+BEGIN_video
+,#+HTML: <source src="movie.mp4" type="video/mp4">
+,#+HTML: <source src="movie.ogg" type="video/ogg">
+Your browser does not support the video tag.
+,#+END_video
+#+end_example
+
+#+texinfo: @noindent
+导出为：
+
+#+begin_src html
+<video controls="controls" width="350">
+  <source src="movie.mp4" type="video/mp4">
+  <source src="movie.ogg" type="video/ogg">
+  <p>Your browser does not support the video tag.</p>
+</video>
+#+end_src
+
+#+vindex: org-html-html5-elements
+当特殊块没有对应的 HTML5 元素时，HTML 导出器会回退到标准转换方式（参见 ~org-html-html5-elements~）。例如，=#+BEGIN_lederhosen= 会导出为 ~<div class="lederhosen">~。
+
+特殊块中不能包含标题。若要让 HTML 导出器将标题及其内容包裹在 ~<section>~ 或 ~<article>~ 标签中，请为该标题设置 =HTML_CONTAINER= 属性。
+
+*** HTML 前导部分与后导部分
+:PROPERTIES:
+:DESCRIPTION: 插入前导与后导内容。
+:ALT_TITLE: HTML preamble and postamble
+:END:
+#+vindex: org-html-preamble
+#+vindex: org-html-postamble
+#+vindex: org-html-preamble-format
+#+vindex: org-html-postamble-format
+#+vindex: org-html-validation-link
+#+vindex: org-export-creator-string
+#+vindex: org-export-time-stamp-file
+
+HTML 导出器提供了前导部分（preamble）和后导部分（postamble）的划分区域。~org-html-preamble~ 的默认值为 ~t~，这会使 HTML 导出器插入前导部分。格式字符串请参阅变量 ~org-html-preamble-format~。
+
+将 ~org-html-preamble~ 设置为字符串可以覆盖默认的格式字符串。如果将其设置为函数，HTML 导出器会期望该函数在执行时返回一个字符串，并将该字符串插入前导部分。如果将 ~org-html-preamble~ 设置为 ~nil~，HTML 导出器则不会插入前导部分。
+
+上述规则同样适用于 ~org-html-postamble~ 和 ~org-html-postamble-format~。此外，~org-html-postamble~ 还可以设置为 ~auto~ （这也是它的默认值），此时 HTML 导出器会通过查找作者姓名、电子邮件地址、创建者名称和日期来生成后导部分。
+
+
+*** 导出为最简 HTML
+:PROPERTIES:
+:DESCRIPTION: 导出不含 CSS、JavaScript 等的最简 HTML。
+:ALT_TITLE: Bare HTML
+:END:
+
+如果你想输出一个不含 CSS、不含 JavaScript、也不含前导或后导部分的最简 HTML 文件，需要设置以下变量：
+
+#+vindex: org-html-head
+#+vindex: org-html-head-extra
+#+vindex: org-html-head-include-default-style
+#+vindex: org-html-head-include-scripts
+#+vindex: org-html-preamble
+#+vindex: org-html-postamble
+#+vindex: org-html-use-infojs
+#+begin_src emacs-lisp
+(setq org-html-head ""
+      org-html-head-extra ""
+      org-html-head-include-default-style nil
+      org-html-head-include-scripts nil
+      org-html-preamble nil
+      org-html-postamble nil
+      org-html-use-infojs nil)
+#+end_src
+
+*** 引用 HTML 标签
+:PROPERTIES:
+:DESCRIPTION: 在 Org 文件中直接使用 HTML。
+:ALT_TITLE: Quoting HTML tags
+:END:
+
+HTML 导出后端会将 =<= 和 =>= 转换为 =&lt;= 和 =&gt;=。要在 Org 文件中嵌入原始 HTML 代码，使 HTML 导出后端能够将该 HTML 代码直接插入输出中，请使用行内语法 =@@html:...@@=。例如：
+
+: @@html:<b>@@bold text@@html:</b>@@
+
+#+cindex: @samp{HTML}, keyword
+#+cindex: @samp{BEGIN_EXPORT html}
+对于较长的原始 HTML 代码块，请使用以下 HTML 导出代码块：
+
+#+begin_example
+,#+HTML: Literal HTML code for export
+
+,#+BEGIN_EXPORT html
+  All lines between these markers are exported literally
+,#+END_EXPORT
+#+end_example
+
+*** HTML 导出中的标题
+:PROPERTIES:
+:DESCRIPTION: 格式化标题。
+:ALT_TITLE: Headlines in HTML export
+:END:
+#+cindex: headlines, in HTML export
+
+标题会被导出为 =<h1>=、=<h2>= 等标签。每个标题都会从 =CUSTOM_ID= 属性获取 =id= 属性，或获得一个生成的唯一值，参见 [[#sec-internal-links]]。
+
+#+vindex: org-html-self-link-headlines
+标题可以包含指向自身的链接。要启用此功能，你可以：
+
+- 将变量 ~org-html-self-link-headlines~ 设置为非 ~nil~ 值
+- 在 Org 文件中使用 ~html-self-link-headlines~ 选项
+  : #+OPTIONS: html-self-link-headlines:t
+
+
+#+texinfo: @noindent
+启用后，标题的文本会被包裹在 =<a>= 标签中。这些标签带有 =href= 属性，使标题链接到其自身。
+
+*** HTML 导出中的链接
+:PROPERTIES:
+:DESCRIPTION: 插入与格式化链接。
+:ALT_TITLE: Links in HTML export
+:END:
+#+cindex: links, in HTML export
+#+cindex: internal links, in HTML export
+#+cindex: external links, in HTML export
+
+HTML 导出后端会将 Org 的内部链接（参见 [[#sec-internal-links]]）转换为输出中的等效 HTML 链接。后端也会以类似方式处理 Org 中由广播目标自动创建的链接（参见 [[#sec-radio-targets]]）。对于指向外部文件的 Org 链接，后端会将链接转换为 /相对/ 路径。
+
+#+vindex: org-html-link-org-files-as-html
+对于指向其他 =.org= 文件的 Org 链接，后端会自动将文件扩展名更改为 =.html= 并使文件路径变为相对路径。如果这些 =.org= 文件在相同位置有对应的 =.html= 版本，那么转换后的链接无需进一步人工干预即可正常使用。不过，若要禁用此自动路径转换，请将 ~org-html-link-org-files-as-html~ 设置为 ~nil~。禁用后，HTML 导出后端会在 HTML 输出中替换为基于 ID 的链接。有关发布到目录时链接文件的更多信息，参见 [[#sec-publishing-links]]。
+
+Org 文件还可以包含针对 HTML 导出后端的特殊指令。例如，使用 =#+ATTR_HTML= 行为 ~<a>~ 或 ~<img>~ 标签指定新的格式属性。以下示例展示了如何更改链接的标题和样式：
+
+#+cindex: @samp{ATTR_HTML}, keyword
+#+begin_example
+,#+ATTR_HTML: :title The Org mode website :style color:red;
+[[https://orgmode.org]]
+#+end_example
+
+*** HTML 导出中的表格
+:PROPERTIES:
+:DESCRIPTION: 如何修改表格的格式。
+:ALT_TITLE: Tables in HTML export
+:END:
+#+cindex: tables, in HTML
+#+vindex: org-export-html-table-tag
+
+HTML 导出后端在将 Org 表格导出为 HTML 时会使用 ~org-html-table-default-attributes~。默认情况下，导出器不会绘制外框和单元格边框。若要为某个表格更改此设置，请在 Org 文件中的表格上方使用以下指令行：
+
+#+cindex: @samp{CAPTION}, keyword
+#+cindex: @samp{ATTR_HTML}, keyword
+#+begin_example
+,#+CAPTION: This is a table with lines around and between cells
+,#+ATTR_HTML: :border 2 :rules all :frame border
+#+end_example
+
+请注意，在 HTML5 中表格属性已被弃用，取而代之的是 CSS。当文档类型设置为 HTML5 时（参见 [[#sec-html-doctypes]]），Org 会忽略 ~org-html-table-default-attributes~。=#+ATTR_HTML:= 仍然有效，但不建议使用。
+
+HTML 导出后端在导出为 HTML 时会保留 Org 表格中的列组设置（参见 [[#sec-column-groups]]）。
+
+用于定制 HTML 导出表格的其他选项如下：
+
+- ~org-html-table-align-individual-fields~ ::
+
+  #+vindex: org-html-table-align-individual-fields
+  设为非 ~nil~ 时，会为每个表格字段附加用于对齐的样式属性。
+
+- ~org-html-table-caption-above~ ::
+
+  #+vindex: org-html-table-caption-above
+  设为非 ~nil~ 时，将表格标题字符串置于表格开头。
+
+- ~org-html-table-data-tags~ ::
+
+  #+vindex: org-html-table-data-tags
+  表格数据字段的起始和结束标签。
+
+- ~org-html-table-default-attributes~ ::
+
+  #+vindex: org-html-table-default-attributes
+  表格标签的默认属性及其值。
+
+- ~org-html-table-header-tags~ ::
+
+  #+vindex: org-html-table-header-tags
+  表格表头字段的起始和结束标签。
+
+- ~org-html-table-row-tags~ ::
+
+  #+vindex: org-html-table-row-tags
+  表格行的起始和结束标签。
+
+- ~org-html-table-use-header-tags-for-first-column~ ::
+
+  #+vindex: org-html-table-use-header-tags-for-first-column
+  设为非 ~nil~ 时，使用表头标签来格式化表格的第一列。
+
+*** HTML 导出中的图片
+:PROPERTIES:
+:DESCRIPTION: 如何在 HTML 输出中插入图片。
+:ALT_TITLE: Images in HTML export
+:END:
+#+cindex: images, inline in HTML
+#+cindex: inlining images in HTML
+
+HTML 导出后端能够将 Org 图片链接转换为 HTML 内联图片或可点击的 HTML 图片链接。
+
+#+vindex: org-html-inline-images
+当 Org 文件中的链接没有描述部分时，HTML 导出后端默认会内联显示该图片。例如：=[[file:myimg.jpg]]= 会被内联显示，而 =[[file:myimg.jpg][the image]]= 则会生成指向该图片的文本链接 =the image=。更多详情请参阅变量 ~org-html-inline-images~。
+
+#+vindex: org-html-inline-image-rules
+另一方面，如果 Org 链接的描述部分本身是另一个链接，例如指向图片的 =file:= 或 =https:= URL（具体规则定义在 ~org-html-inline-image-rules~ 中），HTML 导出后端会内联显示描述中的图片，并使其链接到主图片。这种 Org 语法使后端能够将低分辨率缩略图链接到高分辨率版本的大图，如下例所示：
+
+: [[file:highres.jpg][file:thumb.jpg]]
+
+要更改内联图片的属性，请在 Org 文件中使用 =#+ATTR_HTML= 行。下面这个例子展示了如何将图片右对齐，并添加 ~alt~ 和 ~title~ 属性以支持文本浏览工具和现代网页无障碍标准。
+
+#+cindex: @samp{CAPTION}, keyword
+#+cindex: @samp{ATTR_HTML}, keyword
+#+begin_example
+,#+CAPTION: A black cat stalking a spider
+,#+ATTR_HTML: :alt cat/spider image :title Action! :align right
+[[./img/a.jpg]]
+#+end_example
+
+HTML 导出后端会原样复制 Org 文件中的 =http= 链接。
+
+*** HTML 导出中的数学公式排版
+:PROPERTIES:
+:DESCRIPTION: 在网页上也能呈现优美的数学公式。
+:ALT_TITLE: Math formatting in HTML export
+:CUSTOM_ID: sec-math-formatting-in-html-export
+:END:
+#+cindex: MathJax
+#+cindex: dvipng
+#+cindex: dvisvgm
+#+cindex: ImageMagick
+
+#+vindex: org-html-mathjax-options
+LaTeX 数学片段（参见 [[#sec-latex-fragments]]）可以通过两种不同方式在 HTML 页面上显示。默认方式是使用 [[https://www.mathjax.org][MathJax]]，它在 Org 中应当可以开箱即用[fn:: 默认情况下，Org 会从 [[https://www.jsdelivr.com/][jsDelivr]] 加载 MathJax，这也是 [[https://docs.mathjax.org/en/latest/web/start.html][Getting Started with MathJax Components]] 中推荐的做法。][fn:47]。部分 MathJax 选项可以通过 ~org-html-mathjax-options~ 或在缓冲区中进行配置。例如，使用以下设置时，
+
+#+begin_example
+,#+HTML_MATHJAX: align: left indent: 5em tagside: left
+#+end_example
+
+#+texinfo: @noindent
+公式编号标签会显示在左边距处，而公式距离左边距 5 个 em。
+
+要使用本地的 MathJax 副本，请使用 =path= 选项：
+
+#+begin_example
+,#+HTML_MATHJAX: path:the/path/to/mathjax.js
+#+end_example
+
+#+vindex: org-html-mathjax-template
+所有受支持的变量请参阅 ~org-html-mathjax-options~ 的文档字符串。MathJax 模板可通过 ~org-html-mathjax-template~ 进行配置。
+
+如果你更喜欢，也可以要求将 LaTeX 片段处理成小图片插入到浏览器页面中。在 MathJax 出现之前，这是 Org 文件的默认处理方式。该方法要求你的系统上安装了 dvipng 程序、dvisvgm 或 ImageMagick 套件。你仍可通过以下设置来启用这种处理方式：
+
+: #+OPTIONS: tex:dvipng
+
+: #+OPTIONS: tex:dvisvgm
+
+#+texinfo: @noindent
+或者
+
+: #+OPTIONS: tex:imagemagick
+
+*** HTML 导出中的文本域
+:PROPERTIES:
+:DESCRIPTION: 展示示例的另一种方式。
+:ALT_TITLE: Text areas in HTML export
+:CUSTOM_ID: sec-text-areas-in-html-export
+:END:
+
+#+cindex: text areas, in HTML
+在 Org 模式的 Babel 出现之前，在 HTML 中发布代码的一种常见方式是使用 =:textarea=。这种方法的优点是可以通过简单的 JavaScript 命令调用浏览器内置的复制和粘贴功能，甚至在粘贴前进行编辑也很方便。
+
+HTML 导出后端可以创建此类文本域。这需要如下例所示带有 =:textarea= 选项的 =#+ATTR_HTML= 行，且其后必须紧跟一个示例块或代码块。其他类型的 Org 块不会响应 =:textarea= 选项。
+
+默认情况下，HTML 导出后端会创建一个宽 80 个字符、高度刚好容纳内容的文本域。你可以通过 =#+ATTR_HTML= 行中的 =:width= 和 =:height= 选项来覆盖这些默认值。
+
+#+begin_example
+,#+ATTR_HTML: :textarea t :width 40
+,#+BEGIN_EXAMPLE
+  (defun org-xor (a b)
+     "Exclusive or."
+     (if a (not b) b))
+,#+END_EXAMPLE
+#+end_example
+
+*** CSS 支持
+:PROPERTIES:
+:DESCRIPTION: 更改输出的外观。
+:ALT_TITLE: CSS support
+:END:
+#+cindex: CSS, for HTML export
+#+cindex: HTML export, CSS
+
+#+vindex: org-export-html-todo-kwd-class-prefix
+#+vindex: org-export-html-tag-class-prefix
+你可以修改导出文件的 CSS 样式定义。HTML 导出器会为文档的相应部分分配以下特殊 CSS 类[fn:: 如果 TODO 关键字和标签上的类名导致冲突，请使用变量 ~org-html-todo-kwd-class-prefix~ 和 ~org-html-tag-class-prefix~ 使它们保持唯一。]——除了用于标题、表格等的标准类之外，你的样式表还可以修改这些类：
+
+| ~p.author~           | 作者信息，包括电子邮件                              |
+| ~p.date~             | 发布日期                                            |
+| ~p.creator~          | 创建者信息，关于 Org 模式版本                       |
+| ~.title~             | 文档标题                                            |
+| ~.subtitle~          | 文档副标题                                          |
+| ~.todo~              | TODO 关键字，所有未完成状态                         |
+| ~.done~              | DONE 关键字，所有计为已完成的状态                   |
+| ~.WAITING~           | 每个 TODO 关键字还会使用以其自身命名的类            |
+| ~.timestamp~         | 时间戳                                              |
+| ~.timestamp-kwd~     | 与时间戳关联的关键字，如 =SCHEDULED=                |
+| ~.timestamp-wrapper~ | 包裹关键字和时间戳的 span 元素                      |
+| ~.tag~               | 标题中的标签                                        |
+| ~._HOME~             | 每个标签都以其自身作为类名，“@”替换为“_”            |
+| ~.target~            | 链接目标                                            |
+| ~.linenr~            | 代码示例中的行号                                    |
+| ~.code-highlighted~  | 用于高亮显示被引用的代码行                          |
+| ~div.outline-N~      | 第 N 级大纲的 div（包含标题和正文）                 |
+| ~div.outline-text-N~ | 第 N 级大纲正文的额外 div                           |
+| ~.section-number-N~  | 标题中的章节编号，每一级各不相同                    |
+| ~.figure-number~     | 类似“Figure 1:”的标签                               |
+| ~.table-number~      | 类似“Table 1:”的标签                                |
+| ~.listing-number~    | 类似“Listing 1:”的标签                              |
+| ~div.figure~         | 用于格式化内联图片                                  |
+| ~pre.src~            | 格式化后的源代码                                    |
+| ~pre.example~        | 普通示例                                            |
+| ~p.verse~            | 诗歌段落                                            |
+| ~div.footnotes~      | 脚注章节标题                                        |
+| ~p.footnote~         | 脚注定义段落，包含一条脚注                          |
+| ~.footref~           | 脚注引用编号（始终为 <sup>）                        |
+| ~.footnum~           | 脚注定义中的脚注编号（始终为 <sup>）                |
+| ~.org-svg~           | 链接的 =.svg= 图片的默认类                          |
+
+#+vindex: org-html-style-default
+#+vindex: org-html-head
+#+vindex: org-html-head-extra
+#+cindex: @samp{HTML_INCLUDE_STYLE}, keyword
+HTML 导出后端会在每个导出的 HTML 文件中包含一套紧凑的默认样式。要用其他样式覆盖默认样式，请在 Org 文件中使用以下关键字。它们会替换 HTML 导出器使用的全局默认样式。
+
+#+cindex: @samp{HTML_HEAD}, keyword
+#+cindex: @samp{HTML_HEAD_EXTRA}, keyword
+#+begin_example
+,#+HTML_HEAD: <link rel="stylesheet" type="text/css" href="style1.css" />
+,#+HTML_HEAD_EXTRA: <link rel="alternate stylesheet" type="text/css" href="style2.css" />
+#+end_example
+
+#+vindex: org-html-head-include-default-style
+若只想关闭默认样式，请定制变量 ~org-html-head-include-default-style~，或在 Org 文件中使用如下选项行。
+
+#+cindex: @samp{html-style}, @samp{OPTIONS} item
+: #+OPTIONS: html-style:nil
+
+对于较长的样式定义，可以使用多个 =HTML_HEAD= 和 =HTML_HEAD_EXTRA= 关键字，或者用 ~<style> ... </style>~ 块将其包裹起来。这两种方法都可以避免引用外部文件。
+
+#+cindex: @samp{HTML_CONTAINER_CLASS}, property
+#+cindex: @samp{HTML_HEADLINE_CLASS}, property
+要为某个子树添加样式，请使用 =HTML_CONTAINER_CLASS= 属性为该树分配一个类。要为特定标题指定 CSS 样式，可以使用在 =CUSTOM_ID= 属性中指定的 ID。你也可以通过 =HTML_HEADLINE_CLASS= 属性为标题分配一个特定的类。
+
+切勿修改 ~org-html-style-default~ 常量。相反，请使用上面介绍的其他更简单的定制方式。
+
+*** JavaScript 支持的网页显示
+:PROPERTIES:
+:DESCRIPTION: 在网页浏览器中实现 Info 模式与折叠视图。
+:ALT_TITLE: JavaScript support
+:END:
+
+Sebastian Rose 专门编写了一个 JavaScript 程序，用于以两种不同的方式浏览由 Org 创建的 HTML 文件。一种是类似 /Info/ 的模式，每个章节单独显示，并可以使用 {{{kbd(n)}}} 和 {{{kbd(p)}}} 键以及其他一些按键进行导航（按 {{{kbd(?)}}} 可查看可用按键概览）。另一种则提供 /折叠/ 视图，非常类似于 Org 在 Emacs 内部提供的视图。该脚本可从 https://orgmode.org/org-info.js 获取，文档位于 https://orgmode.org/worg/code/org-info-js/。脚本托管在 https://orgmode.org 上，但出于可靠性考虑，建议将其安装到你自己的网页服务器上。
+
+要使用该程序，只需在 Org 文件中添加这一行：
+
+#+cindex: @samp{INFOJS_OPT}, keyword
+: #+INFOJS_OPT: view:info toc:nil
+
+#+texinfo: @noindent
+此时 HTML 头部就包含了自动调用该脚本所需的代码。要设置选项，请按上面这一行的语法配置下面描述的各个选项：
+
+- =path:= ::
+
+  脚本的路径。默认从 [[https://orgmode.org/org-info.js]] 获取脚本，但你也可以保留一份本地副本，并使用诸如 =../scripts/org-info.js= 的路径。
+
+- =view:= ::
+
+  网站首次显示时的初始视图。可用值包括：
+
+  | =info=     | 类似 Info 的界面，每页显示一个章节             |
+  | =overview= | 折叠界面，初始仅显示顶层标题                   |
+  | =content=  | 折叠界面，初始显示所有标题                     |
+  | =showall=  | 折叠界面，显示所有标题和正文                   |
+
+- =sdepth:= ::
+
+  在 info 和折叠模式下仍被视为独立章节的最大标题级别。默认值取自 ~org-export-headline-levels~，即 =OPTIONS= 中的 =H= 开关。如果该值小于 ~org-export-headline-levels~，每个 info/折叠章节中仍可包含子标题。
+
+- =toc:= ::
+
+  目录（table of contents）在 /初始/ 时是否应该可见？即使设为 =nil=，你也可以随时按 {{{kbd(i)}}} 打开目录。
+
+- =tdepth:= ::
+
+  目录的深度。默认值取自变量 ~org-export-headline-levels~ 和 ~org-export-with-toc~。
+
+- =ftoc:= ::
+
+  页面的 CSS 是否为目录指定了固定位置？如果是，目录将作为一个章节显示。
+
+- =ltoc:= ::
+
+  每个章节中是否应该包含简短目录（子章节列表）？如果希望该目录显示在初始正文之前，请将其设为 =above=。
+
+- =mouse:= ::
+
+  鼠标悬停在标题上时进行高亮显示。应设为 =underline= （默认值）或诸如 =#cccccc= 之类的背景颜色。
+
+- =buttons:= ::
+
+  是否应在所有位置显示视图切换按钮？当设为 =nil= （默认值）时，只显示一个这样的按钮。
+
+#+vindex: org-infojs-options
+#+vindex: org-export-html-use-infojs
+你可以通过定制变量 ~org-infojs-options~ 来选择这些选项的默认值。如果你希望始终将此脚本应用到你的页面中，请配置变量 ~org-export-html-use-infojs~。

@@ -1,0 +1,363 @@
+** 使用映射 API
+:PROPERTIES:
+:DESCRIPTION: 遍历全部或选定条目。
+:ALT_TITLE: Using the Mapping API
+:END:
+#+cindex: API, for mapping
+#+cindex: mapping entries, API
+
+Org 拥有强大的映射功能，可用于查找满足特定条件的所有条目。在内部，该功能用于生成议程视图，但同时也提供了一个 API，可用于对每个或选定的条目执行任意函数。该 API 的主要入口点是：
+
+#+attr_texinfo: :options org-map-entries func &optional match scope &rest skip
+#+begin_defun
+对 {{{var(SCOPE)}}} 中由 {{{var(MATCH)}}} 选出的每个标题调用 {{{var(FUNC)}}}。
+
+{{{var(FUNC)}}} 是一个函数或一个 Lisp 表达式。在光标位置位于标题开头时，不带参数调用该函数。Org 会返回由各次函数调用的返回值组成的列表。
+
+为避免保留光标位置，Org 将对 {{{var(FUNC)}}} 的调用包裹在 ~save-excursion~ 形式中。求值完成后，Org 会将光标位置移动到刚刚处理完的那一行的行尾，并从该位置继续向前搜索。在某些情况下，这可能不会按预期工作，例如当前子树已被先前的归档操作移除。在这种罕见情况下，Org 会在本不应跳过时完全跳过下一个条目。要阻止 Org 发生此类跳过，可让 {{{var(FUNC)}}} 将变量 ~org-map-continue-from~ 设置为特定的缓冲区位置。
+
+{{{var(MATCH)}}} 是一个标签/属性/TODO 匹配条件。Org 仅遍历匹配的标题。当 {{{var(MATCH)}}} 为 ~nil~ 或 ~t~ 时，Org 遍历所有标题。
+
+{{{var(SCOPE)}}} 决定此命令的作用范围。它可以是以下任意值之一：
+
+- ~nil~ ::
+
+  当前缓冲区（若存在窄化限制，则遵守该限制）。
+
+- ~tree~ ::
+
+  以当前光标所在条目开头的子树。
+
+- ~region~ ::
+
+  活动选区内的条目（如果存在活动选区）。
+
+- ~file~ ::
+
+  当前缓冲区，忽略任何窄化限制。
+
+- ~file-with-archives~ ::
+
+  当前缓冲区及其关联的任何归档文件。
+
+- ~agenda~ ::
+
+  所有议程文件。
+
+- ~agenda-with-archives~ ::
+
+  所有议程文件及其关联的任何归档文件。
+
+- 文件名列表 ::
+
+  如果这是一个列表，则会扫描列表中的所有文件。
+
+#+texinfo: @noindent
+其余参数将作为扫描器跳过功能的设置。有效参数包括：
+
+- ~archive~ ::
+
+  跳过带有 =ARCHIVE= 标签的树。
+
+- ~comment~ ::
+
+  跳过带有 COMMENT 关键字的树。
+
+- 函数或 Lisp 表达式 ::
+
+  #+vindex: org-agenda-skip-function
+  用作 ~org-agenda-skip-function~ 的值，因此每当该函数返回 ~t~ 时，就会对该条目调用 {{{var(FUNC)}}}，并从该函数退出时所处的位置继续搜索。
+#+end_defun
+
+映射例程可以调用任何任意函数，甚至是可以修改元数据或查询属性 API 的函数（参见 [[#sec-using-the-property-api]]）。以下是一些实用函数：
+
+#+attr_texinfo: :options org-todo &optional arg
+#+begin_defun
+更改条目的 TODO 状态。有关参数 {{{var(ARG)}}} 的多种可能取值，请参阅该函数的文档字符串。
+#+end_defun
+
+#+attr_texinfo: :options org-priority &optional action
+#+begin_defun
+更改条目的优先级。有关 {{{var(ACTION)}}} 的可能取值，请参阅此函数的文档字符串。
+#+end_defun
+
+#+attr_texinfo: :options org-toggle-tag tag &optional onoff
+#+begin_defun
+切换当前条目中的标签 {{{var(TAG)}}}。将 {{{var(ONOFF)}}} 设为 ~on~ 或 ~off~ 不会切换标签，而是确保其处于开启或关闭状态。
+#+end_defun
+
+#+attr_texinfo: :options org-promote
+#+begin_defun
+提升当前条目的层级。
+#+end_defun
+
+#+attr_texinfo: :options org-demote
+#+begin_defun
+降低当前条目的层级。
+#+end_defun
+
+以下示例将所有带有 =TOMORROW= 标签的条目转换为带有 =UPCOMING= 关键字的 TODO 条目。Org 会忽略注释树和归档树中的条目。
+
+#+begin_src emacs-lisp
+(org-map-entries '(org-todo "UPCOMING")
+                 "+TOMORROW" 'file 'archive 'comment)
+#+end_src
+
+以下示例统计所有议程文件中带有 TODO 关键字 =WAITING= 的条目数量。
+
+#+begin_src emacs-lisp
+(length (org-map-entries t "/+WAITING" 'agenda))
+#+end_src
+
+* 历史与致谢
+:PROPERTIES:
+:DESCRIPTION: Org 是如何诞生的。
+:APPENDIX: t
+:ALT_TITLE: History and Acknowledgments
+:END:
+
+** 来自 Carsten
+:PROPERTIES:
+:UNNUMBERED: notoc
+:ALT_TITLE: From Carsten
+:END:
+
+Org 诞生于 2003 年，源于对 Emacs 大纲模式用户界面的沮丧。当时我正试图整理自己的笔记和项目，使用 Emacs 似乎是顺理成章的选择。然而，仅仅为了隐藏和显示大纲树的不同部分，就必须记住十一个不同的命令，而且每个命令都要按两三个键，这在我看来完全无法接受。此外，在使用大纲记笔记时，我经常想重构大纲树，使其与我的思路和计划保持同步。/可见性循环/ 和 /结构编辑/ 最初是在软件包 =outline-magic.el= 中实现的，但很快就转移到了更加通用的 =org.el= 中。随着这个环境变得适合用于项目规划，下一步便是添加 /TODO 条目/、基本 /时间戳/ 和 /表格支持/。这些方面凸显了 Org 至今仍然秉持的两大主要目标：成为一个基于大纲、具有创新且直观编辑功能的全新纯文本模式，以及将项目规划功能直接融入笔记文件中。
+
+自首次发布以来，发送给我或 [[mailto:emacs-orgmode@gnu.org][邮件列表]] 的数以千计的邮件源源不断地带来了错误报告、反馈意见、新想法，有时还有补丁和附加代码。非常感谢所有帮助改进这个软件包的人。我试图在此保留一份对塑造 Org 的一个或多个方面产生重要影响的人员名单。这份名单可能并不完整，如果我遗漏了某人，请接受我的歉意并告知我。
+
+在列出完整名单之前，有几位需要特别提及：
+
+- Bastien Guerry ::
+
+  Bastien 为 Org 编写了大量扩展（如今大多数已集成到核心中），包括 LaTeX 导出器和普通列表解析器。他在早期阶段的支持对本项目的成功至关重要。Bastien 还创立了 Worg，帮助建立了 Org 的网络影响力，并赞助了 orgmode.org 网站的托管费用。在 2011 年至 2013 年我急需休息的那段时间里，Bastien 接任了 Org 的维护者。
+
+- Eric Schulte 和 Dan Davison ::
+
+  Eric 和 Dan 共同开发了 Org Babel 系统，它将 Org 转变为一个用于执行代码、进行文学编程和可重复研究的多语言环境。这已成为定义当今 Org 面貌的杀手级特性之一。
+
+- John Wiegley ::
+
+  John 直接向 Org 贡献了许多绝妙的想法和补丁，包括附件系统（=org-attach.el=）、与 Apple Mail 的集成（=org-mac-message.el=）、TODO 事项的层级依赖、习惯追踪（=org-habits.el=）以及加密（=org-crypt.el=）。此外，捕获系统实际上也是他那出色的 =remember.el= 的扩展副本。
+
+- Sebastian Rose ::
+
+  如果没有 Sebastian，Org 的 HTML/XHTML 发布功能恐怕只会像一个无知业余者的寒酸作品。Sebastian 将 Org 的这一部分提升到了更高的水准。他还编写了 =org-info.js=，这是一个用于在网页中展示由 Org 导出的页面的 JavaScript 程序，提供类似 Info 的界面或支持单键导航的折叠界面。
+
+完整的贡献列表见下文！再次声明，如果我有所遗漏，请务必告诉我！
+
+** 来自 Bastien
+:PROPERTIES:
+:UNNUMBERED: notoc
+:ALT_TITLE: From Bastien
+:END:
+
+我于 2011 年 1 月开始维护 Org，并于 2024 年 12 月正式卸任，当时 Ihor Radchenko 同意成为新的 Org 维护者。在最初几年里我非常活跃，随后由于新一批核心贡献者的帮助，我的参与度逐渐减少，在此我要向他们表示感谢。
+
+- Eric Schulte ::
+
+  Eric 一直在维护 Org 的 Babel 部分。他在这方面的快速响应让我不必担心该部分可能出现的错误，从而能够专注于其他方面。
+
+- Nicolas Goaziou ::
+
+  Nicolas 负责维护 Org 最底层部分的一致性。他在 =org-element.el= 和 =ox.el= 上的工作非常杰出，为许多新想法和新功能打开了大门。他重写了旧的导出器，并协助编写了关于这一变化的文档。更重要的是（如果可以这么说的话），在为 Org 8.0 所做的全部工作中，他表现得极其可靠。
+
+- Achim Gratz ::
+
+  Achim 重写了 Org 的构建流程，将一些 /ad hoc/ 脚本变成了稳定的构建过程。他耐心地应对了这种改变可能给用户带来的诸多小问题。
+
+- Nick Dokos ::
+
+  如果没有 Nick，Org 模式邮件列表就不会是这样一个友善的地方，他多次耐心地帮助用户。如此巨大的帮助无论怎么评价都不为过，没有他，邮件列表也不会如此活跃。
+
+- Kyle Meyer ::
+
+  Kyle 负责维护 [[https://list.orgmode.org][list.orgmode.org]]，并负责将上游 GNU Emacs 的更改向后移植到 Org 的代码仓库中。他在邮件列表上和私下里也提供了极大的帮助，耐心地回答问题，并以专业的能力提供建议和解决方案。
+
+- Ihor Radchenko ::
+
+  Ihor 于 2024 年 12 月成为 Org 维护者，我非常感谢他同意承担这一角色。他在邮件列表上的积极响应、将 Org 改进为核心格式和工具生态系统的决心，以及他对所需战略性变革的清晰认识，使他成为 Org 社区的宝贵财富。
+
+我得到了众多用户的支持，显然不可能只列举其中几位而做到完全公平，但如果不在这本手册中提及上述几位，Org 的历史就不完整。
+
+当然，我也非常感谢 Carsten 在将 Org 的维护权交给我时给予的信任。正是他坚持不懈的支持，真正帮助我随着时间的推移对社区和代码都越来越有信心。
+
+** 贡献者名单
+:PROPERTIES:
+:UNNUMBERED: notoc
+:ALT_TITLE: List of Contributions
+:END:
+
+- Russell Adams 提出了抽屉的想法。
+
+- Thomas Baumann 编写了 =ol-bbdb.el= 和 =ol-mhe.el=。
+
+- Christophe Bataillon 创作了我们在 Org 模式网站上使用的精美独角兽徽标。
+
+- Alex Bochannek 提供了一个用于对时间戳进行舍入的补丁。
+
+- Jan Böcker 编写了 =ol-docview.el=。
+
+- Brad Bozarth 展示了如何将 RSS 订阅源数据拉取到 Org 文件中。
+
+- Tom Breton 编写了 =org-choose.el=。
+
+- Charles Cave 的建议催生了 Remember 模板的实现，即现在的捕获模板。
+
+- Timothy E Chapman 在 2020 年对 orgmode.org 网站进行了全面改版，并协助修复了各种错误。
+
+- Pavel Chalmoviansky 影响了议程对带有指定时间的条目的处理方式。
+
+- Gregory Chernov 提交补丁，为表格计算增加了对 Lisp 表达式的支持，并改进了 XEmacs 兼容性，特别是将 =nouline.el= 移植到了 XEmacs。
+
+- Sacha Chua 建议从 Planner 复制一些链接代码。
+
+- Baoqiu Cui 贡献了 DocBook 导出器。
+
+- Eddward DeVilla 提议并测试了复选框统计功能。他还提出了属性的概念，以及应该为它们提供一套 API。
+
+- Nick Dokos 追踪并找出了几个棘手的错误。
+
+- Kees Dullemond 过去常直接在 HTML 中编辑项目列表，从而启发了早期的部分开发工作，包括 HTML 导出。他还提出了缩窄宽表格列的需求。
+
+- Thomas\nbsp{}S.\nbsp{}Dye 在 Worg 上贡献了文档，并帮助将 Org Babel 文档整合进手册中。
+
+- Christian Egli 将文档转换为 Texinfo 格式，启发了议程功能，为 HTML 导出器添加了 CSS 格式化补丁，并编写了 =org-taskjuggler.el=。
+
+- David Emery 提供了一个补丁，用于在导出的 HTML 议程中支持自定义 CSS。
+
+- Nic Ferrier 贡献了 mailcap 和 XOXO 支持。
+
+- Miguel\nbsp{}A.\nbsp{}Figueroa-Villanueva 实现了层级复选框。
+
+- John Foerch 想出了如何在隐藏的大纲树中让增量搜索显示匹配项周围的上下文。
+
+- Raimar Finken 编写了 =org-git-line.el=。
+
+- Mikael Fornius 担任邮件列表版主。
+
+- Austin Frank 担任邮件列表版主。
+
+- Eric Fraga 通过提出想法和进行测试推动了 Beamer 导出的发展。
+
+- Barry Gidden 在手册由 Network Theory Ltd 出版成书之前对其进行了校对。
+
+- Niels Giesen 提出了自动归档 DONE 树的想法。
+
+- Nicolas Goaziou 重写了大部分普通列表代码。
+
+- Kai Grossjohann 指出了与其他软件包的按键绑定冲突。
+
+- Brian Gough（来自 Network Theory Ltd）将 Org 模式手册出版为书籍。
+
+- Bernt Hansen 推动了自动重复任务、任务状态变更记录和计时表的大部分支持工作。在我们开始采用 Git 版本控制系统时，他清晰的解释起到了关键作用。
+
+- Manuel Hermenegildo 贡献了各种想法、小修复和补丁。
+
+- Phil Jackson 编写了 =ol-irc.el=。
+
+- Scott Jaderholm 提出了脚注、控制折叠条目之间的空白以及用于属性的列视图。
+
+- Matt Jones 编写了 Android 版 MobileOrg。
+
+- Tokuya Kameshima 编写了 =org-wl.el= 和 =org-mew.el=。
+
+- Shidai Liu（“Leo”）提出了嵌入式 LaTeX 的需求并进行了测试。他还经常提供反馈和一些补丁。
+
+- Matt Lundin 提出了表格公式中的末行引用以及具名不可见锚点。他还在常见问题解答（FAQ）方面做了大量工作。
+
+- David Maus 编写了 =org-atom.el=，维护 Org 的问题清单文件，并且是邮件列表上的高产贡献者，提供了专业回复、小修复和补丁。
+
+- Jason\nbsp{}F.\nbsp{}McBrayer 建议将议程导出为 CSV 格式。
+
+- Kyle Meyer 协助搭建了 [[https://orgmode.org/list/][Org 邮件列表]] 的 [[https://public-inbox.org/][public-inbox]] 存档，并一直在修复许多错误。
+
+- Max Mikhanosha 提出了归类（Refile）的想法。
+
+- Dmitri Minaev 发送了一个补丁，用于按文件设置优先级上下限。
+
+- Stefan Monnier 提供了一个补丁，使 Emacs Lisp 编译器不再发出警告。
+
+- Richard Moreland 编写了 iPhone 版 MobileOrg。
+
+- Rick Moynihan 提议允许在单个文件中使用多个 TODO 序列，并支持快速将议程限制到某个子树。
+
+- Todd Neal 提供了用于链接到 Info 文件和 Elisp 表达式的补丁。
+
+- Greg Newman 将独角兽徽标重新设计为当前样式。
+
+- Tim O'Callaghan 提出了文件内链接、通用文件链接的搜索选项以及标签功能。
+
+- Osamu Okano 编写了 =orgcard2ref.pl=，一个用于生成纯文本版参考卡的 Perl 程序。
+
+- Takeshi Okano 将本手册和 David O'Toole 的教程翻译成了日文。
+
+- Oliver Oppitz 提议支持多状态 TODO 事项。
+
+- Scott Otterson 推动了链接描述文字等特性的引入。
+
+- Pete Phillips 在 TAGS 功能的开发过程中提供了帮助，并经常提供反馈。
+
+- Martin Pohlack 提供了将字符插入按每 20 个字符打包以便撤销的代码片段。
+
+- Ihor Radchenko 协助修复错误并改善了关于 Org 速度的用户体验。
+
+- T.\nbsp{}V.\nbsp{}Raman 报告了错误并提出了改进建议。
+
+- Matthias Rempe（Oelde）提供了想法、Windows 支持以及质量控制。
+
+- Paul Rivier 提供了具名脚注的基础实现。他还曾担任过一段时间的邮件列表版主。
+
+- Kevin Rogers 贡献了用于访问远程主机上 VM 文件的代码。
+
+- Frank Ruell 解开了 =keymapp nil= 错误之谜，即与 =allout.el= 的冲突。
+
+- Jason Riedy 通过大量补丁泛化了 Orgtbl 表格的发送-接收机制。
+
+- Philip Rooke 创建了 Org 参考卡，提供了大量反馈，并为 Org 文档制定和应用了规范。
+
+- Christian Schlauer 提出了用尖括号包裹链接等建议。
+
+- Paul Sexton 编写了 =org-ctags.el=。
+
+- Tom Shannon 的 =organizer-mode.el= 启发了链接到 VM/BBDB/Gnus 的功能。
+
+- Ilya Shlyakhter 提出了归档同级条目（Archive Sibling）、字面示例中的行号显示以及被引用代码行的远程高亮显示。
+
+- Stathis Sideris 编写了 =ditaa.jar= ASCII 转 PNG 转换器，该工具在某些操作系统中可作为软件包获取，也可从 [[https://github.com/stathissideris/ditaa]] 下载。
+
+- Daniel Sinder 提出了通过锁定子树实现内部归档的想法。
+
+- Dale Smith 提出了链接缩写。
+
+- James TD Smith 为许多实用调整和功能贡献了大量补丁。
+
+- Adam Spiers 请求添加全局链接命令，启发了链接扩展系统，添加了 Mairix 支持，并提出了映射 API。
+
+- Ulf Stegemann 创建了将特殊符号转换为 HTML、LaTeX、UTF-8、Latin-1 和 ASCII 的对照表。
+
+- Andy Stewart 为 =ol-w3m.el= 贡献了代码，用于复制 HTML 内容并将链接转换为 Org 语法。
+
+- David O'Toole 编写了 =org-publish.el= 并起草了手册中关于发布的章节。
+
+- Jambunathan\nbsp{}K.\nbsp{}贡献了 ODT 导出器。
+
+- Sebastien Vauban 报告了许多关于 LaTeX 和 Beamer 导出的问题，并在 Gnus 中启用了源代码高亮显示。
+
+- Stefan Vollmar 在马克斯·普朗克神经学研究所组织了一次录像演讲。他还启发了为 HTML 导出创建概念索引。
+
+- Jürgen Vollmer 贡献了在 HTML 输出中生成目录的代码。
+
+- Samuel Wales 提供了重要的反馈和错误报告。
+
+- Chris Wallace 提供了一个实现 =QUOTE= 块的补丁。
+
+- David Wainberg 提出了归档功能的建议，以及对链接系统的改进。
+
+- Carsten Wimmer 提出了一些修改建议，并协助修复了一个链接到 Gnus 的错误。
+
+- Roland Winkler 请求增加额外的按键绑定，以使 Org 能够在 TTY 上使用。
+
+- Piotr Zielinski 编写了 =org-mouse.el=，提出了议程块的概念，并贡献了各种想法和代码片段。
+
+- Marco Wahl 编写了 =ol-eww.el=。

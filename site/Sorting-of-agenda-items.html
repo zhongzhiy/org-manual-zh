@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>11.4.3 议程项的排序 (Org 手册)</title>
+<meta content="Sorting of agenda items (Org 手册)" name="description"/>
+<meta content="Sorting of agenda items (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Presentation-and-Sorting.html" rel="up" title="Presentation and Sorting"/>
+<link href="Filtering_002flimiting-agenda-items.html" rel="next" title="Filtering/limiting agenda items"/>
+<link href="Time_002dof_002dday-specifications.html" rel="prev" title="Time-of-day specifications"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+ul.mark-bullet {list-style-type: disc}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Sorting-of-agenda-items.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="subsection-level-extent" id="Sorting-of-agenda-items">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Filtering_002flimiting-agenda-items.html" rel="next">过滤/限制议程项</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Time_002dof_002dday-specifications.html" rel="prev">具体时间说明</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Presentation-and-Sorting.html" rel="up">展示与排序</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h4 class="subsection" id="g_t_8bae_7a0b_9879_7684_6392_5e8f"><span>11.4.3 议程项的排序<a class="copiable-link" href="#g_t_8bae_7a0b_9879_7684_6392_5e8f"> ¶</a></span></h4>
+<a class="index-entry-id" id="index-sorting_002c-of-agenda-items"></a>
+<a class="index-entry-id" id="index-priorities_002c-of-agenda-items"></a>
+<p>在将项目插入视图之前，会对它们进行排序。具体如何排序取决于视图的类型。
+</p>
+<ul class="itemize mark-bullet">
+<li><a class="index-entry-id" id="index-org_002dagenda_002dfiles-1"></a>
+对于每日/每周议程，每天的项目都会进行排序。默认顺序是首先收集所有包含明确具体时间说明的项目。这些条目会显示在列表开头，作为当天的 <em class="emph">日程安排</em>。之后，项目仍按类别分组，并依照 <code class="code">org-agenda-files</code> 给出的顺序排列。在每个类别内部，项目按紧急程度排序，紧急程度由优先级（参见 <a class="ref" href="Priorities.html">优先级</a>）派生，并对过期的计划时间（SCHEDULED）或截止时间（DEADLINE）项目额外加分。最低优先级计为 0 分，上一级计为 1000 分，依次以 1000 为步长递增，直到最高优先级，例如 ‘<samp class="samp">C</samp>’、‘<samp class="samp">B</samp>’、‘<samp class="samp">A</samp>’ 分别计为 0、1000 和 2000 分。
+
+</li><li>对于 TODO 列表，项目仍保持类别顺序，但在每个类别内部，排序依据紧急程度进行。用于排序的紧急程度派生自优先级标记，并根据项目距离其截止日期或计划日期的接近程度进行额外加分。
+
+</li><li>对于标签匹配，项目完全不进行排序，而是直接按照它们在议程文件中被找到的顺序出现。
+</li></ul>
+<a class="index-entry-id" id="index-org_002dagenda_002dsorting_002dstrategy"></a>
+<p>可以使用变量 <code class="code">org-agenda-sorting-strategy</code> 自定义排序方式，其中还可以包含基于条目预估工作量的条件（参见 <a class="ref" href="Effort-Estimates.html">工作量预估</a>）。
+</p>
+</div>
+<script defer="True" src="search.js"></script></body>
+</html>

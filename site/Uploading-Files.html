@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>14.2 上传文件 (Org 手册)</title>
+<meta content="Uploading Files (Org 手册)" name="description"/>
+<meta content="Uploading Files (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Publishing.html" rel="up" title="Publishing"/>
+<link href="Sample-Configuration.html" rel="next" title="Sample Configuration"/>
+<link href="Configuration.html" rel="prev" title="Configuration"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Uploading-Files.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="section-level-extent" id="Uploading-Files">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Sample-Configuration.html" rel="next">配置示例</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Configuration.html" rel="prev">配置</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Publishing.html" rel="up">发布</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h3 class="section" id="g_t_4e0a_4f20_6587_4ef6"><span>14.2 上传文件<a class="copiable-link" href="#g_t_4e0a_4f20_6587_4ef6"> ¶</a></span></h3>
+<a class="index-entry-id" id="index-rsync"></a>
+<a class="index-entry-id" id="index-unison"></a>
+<p>对于已经在使用 Rsync 或 Unison 等第三方同步工具的用户来说，不使用 Org 模式内置的远程发布功能或许更为合适，因为内置功能高度依赖 Tramp。Tramp 虽然非常有用且功能强大，但在传输多个文件时往往效率不高，而且在重度使用时已知会出现问题。
+</p>
+<p>专用同步工具具有多项优势。除了时间戳比较之外，它们还会进行内容以及权限/属性检查。因此，你可能更倾向于将网站发布到本地目录——甚至可能 <em class="emph">就地</em> 发布在 Org 文件所在目录——然后再使用 Unison 或 Rsync 与远程主机同步。
+</p>
+<p>例如，由于 Unison 可以配置要将哪些文件传输到特定的远程目标，它可以极大地简化项目发布定义。只需将所有文件保存在正确的位置，用 <code class="code">org-publish</code> 处理你的 Org 文件，其余的交给同步工具完成即可。在这种情况下，你不需要在项目定义中包含 JPG、CSS 或 PNG 等附件文件，因为第三方工具会负责同步它们。
+</p>
+<p>发布到本地目录也比发布到远程目录快得多，因此你可以更轻松地重新发布整个项目。如果你将 <code class="code">org-publish-use-timestamps-flag</code> 设置为 <code class="code">nil</code>，就能获得重新包含所有已更改外部文件的主要好处，例如通过 ‘<samp class="samp">INCLUDE</samp>’ 关键字包含的源码示例文件。Org 中的时间戳机制还不足以智能到检测被包含的文件是否已被修改。
+</p>
+</div>
+<script defer="True" src="search.js"></script></body>
+</html>

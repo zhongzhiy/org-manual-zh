@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>13.4 包含文件 (Org 手册)</title>
+<meta content="Include Files (Org 手册)" name="description"/>
+<meta content="Include Files (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Exporting.html" rel="up" title="Exporting"/>
+<link href="Macro-Replacement.html" rel="next" title="Macro Replacement"/>
+<link href="Table-of-Contents.html" rel="prev" title="Table of Contents"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Include-Files.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="section-level-extent" id="Include-Files">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Macro-Replacement.html" rel="next">宏替换</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Table-of-Contents.html" rel="prev">目录</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Exporting.html" rel="up">导出</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h3 class="section" id="g_t_5305_542b_6587_4ef6"><span>13.4 包含文件<a class="copiable-link" href="#g_t_5305_542b_6587_4ef6"> ¶</a></span></h3>
+<a class="index-entry-id" id="index-include-files_002c-during-export"></a>
+<a class="index-entry-id" id="index-export_002c-include-files"></a>
+<a class="index-entry-id" id="index-INCLUDE_002c-keyword"></a>
+<p><a class="ref" href="Advanced-Export-Configuration.html#Summary-of-the-export-process">在导出过程中</a>，你可以包含另一个文件的内容。例如，要包含你的 ‘<samp class="samp">.emacs</samp>’ 文件，可以使用：
+</p>
+<div class="example">
+<pre class="example-preformatted">#+INCLUDE: "~/.emacs" src emacs-lisp
+</pre></div>
+<p>include 关键字后面有三个位置参数，分别是：
+</p><ol class="enumerate">
+<li> 文件名，这是唯一必需的参数。Org 既不检查其正确性，也不会以任何方式验证其内容。
+</li><li> 用于包裹文件内容的块名称。当其为 ‘<samp class="samp">example</samp>’、‘<samp class="samp">export</samp>’ 或 ‘<samp class="samp">src</samp>’ 时，内容会由 <code class="code">org-escape-code-in-string</code> 进行转义。可以指定任意块名称，但如果块名称以 ‘<samp class="samp">:</samp>’ 开头，则必须加上引号，即 ‘<samp class="samp">":name"</samp>’。
+</li><li> 用于格式化内容的源代码语言。这同时适用于 ‘<samp class="samp">export</samp>’ 和 ‘<samp class="samp">src</samp>’ 块类型。
+</li></ol>
+<a class="index-entry-id" id="index-minlevel_002c-include"></a>
+<p>如果被包含的文件未指定任何标记语言，Org 会假定它采用 Org 格式并照常处理，但有少数例外。Org 会使被包含文件中的脚注标签（参见 <a class="ref" href="Creating-Footnotes.html">创建脚注</a>）仅作用于该文件局部。被包含文件的内容属于包含 ‘<samp class="samp">INCLUDE</samp>’ 关键字的同一结构（标题、列表项）。特别是，文件内的标题会成为当前章节的子标题。可以通过提供额外关键字参数 ‘<samp class="samp">:minlevel</samp>’ 来改变这一行为。它会将被包含文件中的标题移动为最低层级。例如，以下语法会使被包含的文件成为当前顶级标题的同级标题：
+</p>
+<div class="example">
+<pre class="example-preformatted">#+INCLUDE: "~/my-book/chapter2.org" :minlevel 1
+</pre></div>
+<a class="index-entry-id" id="index-lines_002c-include"></a>
+<p>仅包含文件部分内容时，可使用 ‘<samp class="samp">:lines</samp>’ 关键字的范围参数来指定。范围上限所在的行不会被包含。范围的起点和/或终点可以省略，以使用明显的默认值。
+</p>
+<table class="multitable">
+<tbody><tr><td>‘<samp class="samp">#+INCLUDE: "~/.emacs" :lines "5-10"</samp>’</td><td>包含第 5 到第 10 行，不含第 10 行</td></tr>
+<tr><td>‘<samp class="samp">#+INCLUDE: "~/.emacs" :lines "-10"</samp>’</td><td>包含第 1 到第 10 行，不含第 10 行</td></tr>
+<tr><td>‘<samp class="samp">#+INCLUDE: "~/.emacs" :lines "10-"</samp>’</td><td>包含从第 10 行到文件末尾</td></tr>
+</tbody>
+</table>
+<p>包含语法可以指定一个文件链接，以提取由 <code class="code">org-link-search</code><a class="footnote" href="#FOOT132" id="DOCF132"><sup>132</sup></a> 匹配的对象（参见 <a class="ref" href="Search-Options.html">文件链接中的搜索选项</a>）。‘<samp class="samp">:lines</samp>’ 关键字的行范围是相对于所请求元素的。因此，
+</p>
+<div class="example">
+<pre class="example-preformatted">#+INCLUDE: "./paper.org::*conclusion" :lines "1-20"
+</pre></div>
+<p>会包含名为 ‘<samp class="samp">conclusion</samp>’ 的标题的前 20 行。
+</p>
+<a class="index-entry-id" id="index-only_002dcontents_002c-include"></a>
+<p>若要仅提取所匹配对象的内容，请将 ‘<samp class="samp">:only-contents</samp>’ 属性设置为非 <code class="code">nil</code> 值。这会省略任何计划行或属性抽屉。例如，要包含自定义 ID 为 ‘<samp class="samp">theory</samp>’ 的标题正文，可以使用
+</p>
+<div class="example">
+<pre class="example-preformatted">#+INCLUDE: "./paper.org::#theory" :only-contents t
+</pre></div>
+<p>以下命令可用于跳转到被包含的文档：
+</p>
+<dl class="table">
+<dt><a class="index-entry-id" id="index-org_002dedit_002dspecial-1"></a>
+<a id="index-C_002dc-_0027-2"></a><span><kbd class="kbd">C-c '</kbd> (<code class="code">org-edit-special</code>)<a class="copiable-link" href="#index-C_002dc-_0027-2"> ¶</a></span></dt>
+<dd>
+<p>访问光标位置处的被包含文件。
+</p></dd>
+</dl>
+</div>
+<div class="footnotes-segment">
+<hr/>
+<h4 class="footnotes-heading">Footnotes</h4>
+<h5 class="footnote-body-heading"><a href="#DOCF132" id="FOOT132">(132)</a></h5>
+<p>请注意，<code class="code">org-link-search-must-match-exact-headline</code> 会被局部绑定为非 <code class="code">nil</code> 值。因此，<code class="code">org-link-search</code> 仅匹配标题和已命名元素。</p>
+</div>
+<hr/>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a href="Macro-Replacement.html">宏替换</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a href="Table-of-Contents.html">目录</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a href="Exporting.html">导出</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<script defer="True" src="search.js"></script></body>
+</html>

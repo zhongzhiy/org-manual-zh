@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>7.5.2 使用列视图 (Org 手册)</title>
+<meta content="Using column view (Org 手册)" name="description"/>
+<meta content="Using column view (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Column-View.html" rel="up" title="Column View"/>
+<link href="Capturing-column-view.html" rel="next" title="Capturing column view"/>
+<link href="Defining-columns.html" rel="prev" title="Defining columns"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+kbd.kbd {font-style: oblique}
+kbd.key {font-style: normal}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Using-column-view.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="subsection-level-extent" id="Using-column-view">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Capturing-column-view.html" rel="next">捕获列视图</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Defining-columns.html" rel="prev">定义列</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Column-View.html" rel="up">列视图</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h4 class="subsection" id="g_t_4f7f_7528_5217_89c6_56fe"><span>7.5.2 使用列视图<a class="copiable-link" href="#g_t_4f7f_7528_5217_89c6_56fe"> ¶</a></span></h4>
+<a class="anchor" id="Turning-column-view-on-or-off"></a><h4 class="subsubheading" id="g_t_5f00_542f_6216_5173_95ed_5217_89c6_56fe"><span>开启或关闭列视图<a class="copiable-link" href="#g_t_5f00_542f_6216_5173_95ed_5217_89c6_56fe"> ¶</a></span></h4>
+<dl class="table">
+<dt><a class="index-entry-id" id="index-org_002dcolumns"></a>
+<a class="index-entry-id" id="index-org_002dcolumns_002ddefault_002dformat"></a>
+<a id="index-C_002dc-C_002dx-C_002dc"></a><span><kbd class="kbd">C-c C-x C-c</kbd> (<code class="code">org-columns</code>)<a class="copiable-link" href="#index-C_002dc-C_002dx-C_002dc"> ¶</a></span></dt>
+<dd><p>开启列视图。如果光标位于文件中第一个标题之前，则会使用 ‘<samp class="samp">#+COLUMNS</samp>’ 定义为整个文件开启列视图。如果光标位于大纲内部某处，此命令会从光标所在位置沿层级向上搜索定义格式的 ‘<samp class="samp">COLUMNS</samp>’ 属性。找到后，将为以包含该 ‘<samp class="samp">COLUMNS</samp>’ 属性的条目为起点的子树建立列视图表格。如果未找到此类属性，则从 ‘<samp class="samp">#+COLUMNS</samp>’ 行或变量 <code class="code">org-columns-default-format</code> 获取格式，并为当前条目及其子树建立列视图。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-g"></a>
+<a class="index-entry-id" id="index-org_002dcolumns_002dredo"></a>
+<a id="index-r"></a><span>在列视图行上按 <kbd class="kbd">r</kbd> 或 <kbd class="kbd">g</kbd> (<code class="code">org-columns-redo</code>)<a class="copiable-link" href="#index-r"> ¶</a></span></dt>
+<dd><p>重新生成列视图，以包含缓冲区中最近所做的更改。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-C_002dc-C_002dc-10"></a>
+<a class="index-entry-id" id="index-org_002dcolumns_002dquit"></a>
+<a id="index-q-1"></a><span>在列视图行上按 <kbd class="kbd">C-c C-c</kbd> 或 <kbd class="kbd">q</kbd> (<code class="code">org-columns-quit</code>)<a class="copiable-link" href="#index-q-1"> ¶</a></span></dt>
+<dd><p>退出列视图。
+</p></dd>
+</dl>
+<a class="anchor" id="Editing-values"></a><h4 class="subsubheading" id="g_t_7f16_8f91_503c"><span>编辑值<a class="copiable-link" href="#g_t_7f16_8f91_503c"> ¶</a></span></h4>
+<dl class="table">
+<dt><kbd class="kbd"><kbd class="key">LEFT</kbd></kbd>，<kbd class="kbd"><kbd class="key">RIGHT</kbd></kbd>，<kbd class="kbd"><kbd class="key">UP</kbd></kbd>，<kbd class="kbd"><kbd class="key">DOWN</kbd></kbd></dt>
+<dd><p>在列视图的各个字段之间移动。
+</p>
+</dd>
+<dt><a id="index-1_002e_002e9_002c0"></a><span><kbd class="kbd">1..9,0</kbd><a class="copiable-link" href="#index-1_002e_002e9_002c0"> ¶</a></span></dt>
+<dd><p>直接选择第 N 个允许值，<kbd class="kbd">0</kbd> 选择第 10 个值。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-S_002dRIGHT-6"></a>
+<a class="index-entry-id" id="index-p"></a>
+<a class="index-entry-id" id="index-S_002dLEFT-6"></a>
+<a class="index-entry-id" id="index-org_002dcolumns_002dnext_002dallowed_002dvalue"></a>
+<a class="index-entry-id" id="index-org_002dcolumns_002dprevious_002dallowed_002dvalue"></a>
+<a id="index-n"></a><span><kbd class="kbd">n</kbd> 或 <kbd class="kbd">S-<kbd class="key">RIGHT</kbd></kbd>（<code class="code">org-columns-next-allowed-value</code>）与 <kbd class="kbd">p</kbd> 或 <kbd class="kbd">S-<kbd class="key">LEFT</kbd></kbd>（<code class="code">org-columns-previous-allowed-value</code>）<a class="copiable-link" href="#index-n"> ¶</a></span></dt>
+<dd><p>切换到该字段的下一个/上一个允许值。为此，你必须先为属性指定允许值。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dcolumns_002dedit_002dvalue"></a>
+<a id="index-e"></a><span><kbd class="kbd">e</kbd> (<code class="code">org-columns-edit-value</code>)<a class="copiable-link" href="#index-e"> ¶</a></span></dt>
+<dd><p>编辑光标所在处的属性。对于特殊属性，这会调用你通常用于更改该属性的同一界面。例如，编辑 ‘<samp class="samp">TAGS</samp>’ 属性时会弹出标签补全或快速选择界面。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dcolumns_002dtoggle_002dor_002dcolumns_002dquit"></a>
+<a id="index-C_002dc-C_002dc-11"></a><span><kbd class="kbd">C-c C-c</kbd> (<code class="code">org-columns-toggle-or-columns-quit</code>)<a class="copiable-link" href="#index-C_002dc-C_002dc-11"> ¶</a></span></dt>
+<dd><p>如果光标所在处有复选框，则切换其状态；否则退出列视图。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dcolumns_002dshow_002dvalue"></a>
+<a id="index-v"></a><span><kbd class="kbd">v</kbd> (<code class="code">org-columns-show-value</code>)<a class="copiable-link" href="#index-v"> ¶</a></span></dt>
+<dd><p>查看此属性的完整值。当列宽小于属性值的宽度时，这非常有用。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dcolumns_002dedit_002dallowed"></a>
+<a id="index-a"></a><span><kbd class="kbd">a</kbd> (<code class="code">org-columns-edit-allowed</code>)<a class="copiable-link" href="#index-a"> ¶</a></span></dt>
+<dd><p>编辑此属性的允许值列表。如果在层级结构中找到了该列表，修改后的值会保存在原处；如果未找到列表，新值将保存在当前列视图所包含的第一个条目中。
+</p></dd>
+</dl>
+<a class="anchor" id="Modifying-column-view-on_002dthe_002dfly"></a><h4 class="subsubheading" id="g_t_52a8_6001_4fee_6539_5217_89c6_56fe"><span>动态修改列视图<a class="copiable-link" href="#g_t_52a8_6001_4fee_6539_5217_89c6_56fe"> ¶</a></span></h4>
+<dl class="table">
+<dt><a class="index-entry-id" id="index-_003e"></a>
+<a class="index-entry-id" id="index-org_002dcolumns_002dnarrow"></a>
+<a class="index-entry-id" id="index-org_002dcolumns_002dwiden"></a>
+<a id="index-_003c"></a><span><kbd class="kbd">&lt;</kbd>（<code class="code">org-columns-narrow</code>）和 <kbd class="kbd">&gt;</kbd>（<code class="code">org-columns-widen</code>）<a class="copiable-link" href="#index-_003c"> ¶</a></span></dt>
+<dd><p>将列宽缩小/加宽一个字符。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dcolumns_002dnew"></a>
+<a id="index-S_002dM_002dRIGHT"></a><span><kbd class="kbd">S-M-<kbd class="key">RIGHT</kbd></kbd> (<code class="code">org-columns-new</code>)<a class="copiable-link" href="#index-S_002dM_002dRIGHT"> ¶</a></span></dt>
+<dd><p>在当前列左侧插入一个新列。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dcolumns_002ddelete"></a>
+<a id="index-S_002dM_002dLEFT"></a><span><kbd class="kbd">S-M-<kbd class="key">LEFT</kbd></kbd> (<code class="code">org-columns-delete</code>)<a class="copiable-link" href="#index-S_002dM_002dLEFT"> ¶</a></span></dt>
+<dd><p>删除当前列。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dcolumns_002dmove_002dleft"></a>
+<a id="index-M_002dLEFT-3"></a><span><kbd class="kbd">M-<kbd class="key">LEFT</kbd></kbd> (<code class="code">org-columns-move-left</code>)<a class="copiable-link" href="#index-M_002dLEFT-3"> ¶</a></span></dt>
+<dd><p>将当前列向左移动。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dcolumns_002dmove_002dright"></a>
+<a id="index-M_002dRIGHT-3"></a><span><kbd class="kbd">M-<kbd class="key">RIGHT</kbd></kbd> (<code class="code">org-columns-move-right</code>)<a class="copiable-link" href="#index-M_002dRIGHT-3"> ¶</a></span></dt>
+<dd><p>将当前列向右移动。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dcolumns_002dmove_002drow_002dup"></a>
+<a id="index-M_002dUP-4"></a><span><kbd class="kbd">M-<kbd class="key">UP</kbd></kbd> (<code class="code">org-columns-move-row-up</code>)<a class="copiable-link" href="#index-M_002dUP-4"> ¶</a></span></dt>
+<dd><p>将当前行向上移动。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dcolumns_002dmove_002drow_002ddown"></a>
+<a id="index-M_002dDOWN-4"></a><span><kbd class="kbd">M-<kbd class="key">DOWN</kbd></kbd> (<code class="code">org-columns-move-row-down</code>)<a class="copiable-link" href="#index-M_002dDOWN-4"> ¶</a></span></dt>
+<dd><p>将当前行向下移动。
+</p></dd>
+</dl>
+</div>
+<hr/>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a href="Capturing-column-view.html">捕获列视图</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a href="Defining-columns.html">定义列</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a href="Column-View.html">列视图</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<script defer="True" src="search.js"></script></body>
+</html>

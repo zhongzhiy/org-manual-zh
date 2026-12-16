@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>8.4.2 计时表 (Org 手册)</title>
+<meta content="The clock table (Org 手册)" name="description"/>
+<meta content="The clock table (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Clocking-Work-Time.html" rel="up" title="Clocking Work Time"/>
+<link href="Resolving-idle-time.html" rel="next" title="Resolving idle time"/>
+<link href="Clocking-commands.html" rel="prev" title="Clocking commands"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+kbd.key {font-style: normal}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/The-clock-table.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="subsection-level-extent" id="The-clock-table">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Resolving-idle-time.html" rel="next">处理空闲时间与连续计时</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Clocking-commands.html" rel="prev">计时命令</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Clocking-Work-Time.html" rel="up">为工作时间计时</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h4 class="subsection" id="g_t_8ba1_65f6_8868"><span>8.4.2 计时表<a class="copiable-link" href="#g_t_8ba1_65f6_8868"> ¶</a></span></h4>
+<a class="index-entry-id" id="index-clocktable_002c-dynamic-block"></a>
+<a class="index-entry-id" id="index-report_002c-of-clocked-time"></a>
+<p>Org 模式可以根据计时信息生成相当复杂的报告。此类报告被称为 <em class="emph">计时表</em> （clock table），因为它的格式是一个或多个 Org 表格。
+</p>
+<dl class="table">
+<dt><a class="index-entry-id" id="index-org_002dclock_002dreport"></a>
+<a id="index-C_002dc-C_002dx-x-1"></a><span><code class="code">org-clock-report</code><a class="copiable-link" href="#index-C_002dc-C_002dx-x-1"> ¶</a></span></dt>
+<dd><p>插入或更新计时表。当带有前缀参数调用时，跳转到当前文档中的第一个计时表并更新它。计时表包含已归档的子树。
+</p>
+<p>可以通过调用 <code class="code">org-dynamic-block-insert-dblock</code> （<kbd class="kbd">C-c C-x x</kbd>）并选择“clocktable”来调用此命令（参见 <a class="ref" href="Dynamic-Blocks.html">动态块</a>）。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-C_002dc-C_002dx-C_002du-1"></a>
+<a class="index-entry-id" id="index-org_002ddblock_002dupdate-1"></a>
+<a id="index-C_002dc-C_002dc-15"></a><span><kbd class="kbd">C-c C-c</kbd> 或 <kbd class="kbd">C-c C-x C-u</kbd> (<code class="code">org-dblock-update</code>)<a class="copiable-link" href="#index-C_002dc-C_002dc-15"> ¶</a></span></dt>
+<dd><p>更新光标位置（Point）处的动态块。光标位置必须位于动态块的 ‘<samp class="samp">BEGIN</samp>’ 行中。
+</p>
+</dd>
+<dt><a id="index-C_002du-C_002dc-C_002dx-C_002du-1"></a><span><kbd class="kbd">C-u C-c C-x C-u</kbd><a class="copiable-link" href="#index-C_002du-C_002dc-C_002dx-C_002du-1"> ¶</a></span></dt>
+<dd><p>更新所有动态块（参见 <a class="ref" href="Dynamic-Blocks.html">动态块</a>）。如果缓冲区中有多个计时表块，这非常有用。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-S_002dRIGHT-9"></a>
+<a class="index-entry-id" id="index-org_002dclocktable_002dtry_002dshift"></a>
+<a id="index-S_002dLEFT-9"></a><span><kbd class="kbd">S-<kbd class="key">LEFT</kbd></kbd>, <kbd class="kbd">S-<kbd class="key">RIGHT</kbd></kbd> (<code class="code">org-clocktable-try-shift</code>)<a class="copiable-link" href="#index-S_002dLEFT-9"> ¶</a></span></dt>
+<dd><p>移动当前的 ‘<samp class="samp">:block</samp>’ 时间区间并更新表格。执行此命令时，光标位置需要位于 ‘<samp class="samp">#+BEGIN: clocktable</samp>’ 行中。如果 ‘<samp class="samp">:block</samp>’ 为 ‘<samp class="samp">today</samp>’，则会移动为 ‘<samp class="samp">today-1</samp>’，依此类推。
+</p></dd>
+</dl>
+<p>下面是由 <code class="code">org-clock-report</code> 插入到缓冲区中的计时表框架示例：
+</p>
+<a class="index-entry-id" id="index-BEGIN-clocktable"></a>
+<div class="example">
+<pre class="example-preformatted">#+BEGIN: clocktable :maxlevel 2 :emphasize nil :scope file
+#+END:
+</pre></div>
+<a class="index-entry-id" id="index-org_002dclocktable_002ddefaults"></a>
+<p>‘<samp class="samp">#+BEGIN</samp>’ 行包含用于定义报告范围、结构和格式的选项。所有这些选项的默认值都可以在变量 <code class="code">org-clocktable-defaults</code> 中配置。
+</p>
+<p>首先是用于决定选择哪些计时条目的选项：
+</p>
+<dl class="table">
+<dt>‘<samp class="samp">:maxlevel</samp>’</dt>
+<dd><p>表格中列出时间的最大层级深度。更深层级的计时会累加到上一层级中。
+</p>
+</dd>
+<dt>‘<samp class="samp">:scope</samp>’</dt>
+<dd><p>要考虑的范围。可以是以下任意一种：
+</p>
+<table class="multitable">
+<tbody><tr><td>‘<samp class="samp">nil</samp>’</td><td>当前缓冲区或收窄（narrow）区域</td></tr>
+<tr><td>‘<samp class="samp">file</samp>’</td><td>整个当前缓冲区</td></tr>
+<tr><td>‘<samp class="samp">subtree</samp>’</td><td>计时表所在的子树</td></tr>
+<tr><td>‘<samp class="samp">treeN</samp>’</td><td>外围的第 N 级子树，例如 ‘<samp class="samp">tree3</samp>’</td></tr>
+<tr><td>‘<samp class="samp">tree</samp>’</td><td>外围的第 1 级子树</td></tr>
+<tr><td>‘<samp class="samp">agenda</samp>’</td><td>所有议程文件</td></tr>
+<tr><td>‘<samp class="samp">("file" ...)</samp>’</td><td>扫描这些文件</td></tr>
+<tr><td>‘<samp class="samp">FUNCTION</samp>’</td><td>扫描无参数调用 <var class="var">FUNCTION</var> 返回的文件</td></tr>
+<tr><td>‘<samp class="samp">file-with-archives</samp>’</td><td>当前文件及其归档文件</td></tr>
+<tr><td>‘<samp class="samp">agenda-with-archives</samp>’</td><td>所有议程文件，包括归档文件</td></tr>
+</tbody>
+</table>
+</dd>
+<dt>‘<samp class="samp">:block</samp>’</dt>
+<dd><p>要考虑的时间块。该时间块既可以绝对指定，也可以相对于当前时间指定，并且可以是以下任意格式：
+</p>
+<table class="multitable">
+<tbody><tr><td>‘<samp class="samp">2007-12-31</samp>’</td><td>2007 年除夕（12 月 31 日）</td></tr>
+<tr><td>‘<samp class="samp">2007-12</samp>’</td><td>2007 年 12 月</td></tr>
+<tr><td>‘<samp class="samp">2007-W50</samp>’</td><td>2007 年第 50 ISO 周</td></tr>
+<tr><td>‘<samp class="samp">2007-Q2</samp>’</td><td>2007 年第 2 季度</td></tr>
+<tr><td>‘<samp class="samp">2007</samp>’</td><td>2007 年</td></tr>
+<tr><td>‘<samp class="samp">today</samp>’, ‘<samp class="samp">yesterday</samp>’, ‘<samp class="samp">today-N</samp>’</td><td>相对日期</td></tr>
+<tr><td>‘<samp class="samp">thisweek</samp>’, ‘<samp class="samp">lastweek</samp>’, ‘<samp class="samp">thisweek-N</samp>’</td><td>相对周</td></tr>
+<tr><td>‘<samp class="samp">thismonth</samp>’, ‘<samp class="samp">lastmonth</samp>’, ‘<samp class="samp">thismonth-N</samp>’</td><td>相对月</td></tr>
+<tr><td>‘<samp class="samp">thisyear</samp>’, ‘<samp class="samp">lastyear</samp>’, ‘<samp class="samp">thisyear-N</samp>’</td><td>相对年</td></tr>
+<tr><td>‘<samp class="samp">untilnow</samp>’<a class="footnote" href="#FOOT79" id="DOCF79"><sup>79</sup></a></td><td>有史以来所有已计时的时间</td></tr>
+</tbody>
+</table>
+<a class="index-entry-id" id="index-org_002dclock_002ddisplay_002ddefault_002drange"></a>
+<p>未设置此选项时，Org 会回退到 <code class="code">org-clock-display-default-range</code> 中的值，该值默认为当年。
+</p>
+<p>使用 <kbd class="kbd">S-<kbd class="key">LEFT</kbd></kbd> 或 <kbd class="kbd">S-<kbd class="key">RIGHT</kbd></kbd> 来移动时间区间。
+</p>
+</dd>
+<dt>‘<samp class="samp">:tstart</samp>’</dt>
+<dd><p>指定从何时开始统计时间的时间字符串。也可以使用诸如 ‘<samp class="samp">"&lt;-2w&gt;"</samp>’ 的相对时间。有关相对时间语法，参见 <a class="ref" href="Matching-tags-and-properties.html">匹配标签与属性</a>。
+</p>
+</dd>
+<dt>‘<samp class="samp">:tend</samp>’</dt>
+<dd><p>指定在何时停止统计时间的时间字符串。也可以使用诸如 ‘<samp class="samp">"&lt;now&gt;"</samp>’ 的相对时间。有关相对时间语法，参见 <a class="ref" href="Matching-tags-and-properties.html">匹配标签与属性</a>。
+</p>
+</dd>
+<dt>‘<samp class="samp">:wstart</samp>’</dt>
+<dd><p>每周的起始日。默认为 1（周一）。
+</p>
+</dd>
+<dt>‘<samp class="samp">:mstart</samp>’</dt>
+<dd><p>每月的起始日。默认为 1（每月一日）。
+</p>
+</dd>
+<dt>‘<samp class="samp">:step</samp>’</dt>
+<dd><p>设置为 ‘<samp class="samp">day</samp>’、‘<samp class="samp">week</samp>’、‘<samp class="samp">semimonth</samp>’、‘<samp class="samp">month</samp>’、‘<samp class="samp">quarter</samp>’ 或 ‘<samp class="samp">year</samp>’，以将表格拆分为多个时段块。要使用此选项，必须同时提供 ‘<samp class="samp">:block</samp>’，或者 ‘<samp class="samp">:tstart</samp>’ 和 ‘<samp class="samp">:tend</samp>’。
+</p>
+</dd>
+<dt>‘<samp class="samp">:stepskip0</samp>’</dt>
+<dd><p>当为非 <code class="code">nil</code> 时，不显示时长为零的时段。
+</p>
+</dd>
+<dt>‘<samp class="samp">:fileskip0</samp>’</dt>
+<dd><p>当为非 <code class="code">nil</code> 时，不显示未贡献任何时长的那部分文件表格。
+</p>
+</dd>
+<dt>‘<samp class="samp">:match</samp>’</dt>
+<dd><p>用于选择应计入统计的条目的标签匹配表达式。有关匹配语法，参见 <a class="ref" href="Matching-tags-and-properties.html">匹配标签与属性</a>。
+</p></dd>
+</dl>
+<a class="index-entry-id" id="index-org_002dclocktable_002dwrite_002ddefault"></a>
+<p>接下来是决定表格格式的选项。这些选项由函数 <code class="code">org-clocktable-write-default</code> 解析，但你也可以使用 ‘<samp class="samp">:formatter</samp>’ 参数指定自己的函数。
+</p>
+<dl class="table">
+<dt>‘<samp class="samp">:emphasize</samp>’</dt>
+<dd><p>当为非 <code class="code">nil</code> 时，强调一级和二级条目。
+</p>
+</dd>
+<dt>‘<samp class="samp">:lang</samp>’</dt>
+<dd><p>用于诸如“Task”等描述性单元格的语言<a class="footnote" href="#FOOT80" id="DOCF80"><sup>80</sup></a>。
+</p>
+</dd>
+<dt>‘<samp class="samp">:link</samp>’</dt>
+<dd><p>将表格中的条目标题链接到其原始位置。
+</p>
+</dd>
+<dt>‘<samp class="samp">:narrow</samp>’</dt>
+<dd><p>用于限制 Org 表格中标题列宽度的整数。如果你写作 ‘<samp class="samp">50!</samp>’ 这样的形式，则在导出时也会缩短标题。
+</p>
+</dd>
+<dt>‘<samp class="samp">:indent</samp>’</dt>
+<dd><p>根据层级缩进每个标题字段。
+</p>
+</dd>
+<dt>‘<samp class="samp">:filetitle</samp>’</dt>
+<dd><p>如果文件包含 ‘<samp class="samp">#+title</samp>’，则在文件列中显示该标题。
+</p>
+</dd>
+<dt>‘<samp class="samp">:hidefiles</samp>’</dt>
+<dd><p>当使用多个文件生成表格时隐藏文件列。
+</p>
+</dd>
+<dt>‘<samp class="samp">:tcolumns</samp>’</dt>
+<dd><p>用于显示时间的列数。如果该值小于 ‘<samp class="samp">:maxlevel</samp>’，则更低层级的时间会被合并到同一列中。
+</p>
+</dd>
+<dt>‘<samp class="samp">:level</samp>’</dt>
+<dd><p>是否包含层级编号列？
+</p>
+</dd>
+<dt>‘<samp class="samp">:sort</samp>’</dt>
+<dd><p>一个包含待排序列和排序类型的点对（cons cell）。例如，‘<samp class="samp">:sort (1 . ?a)</samp>’ 按字母顺序对第一列进行排序。
+</p>
+</dd>
+<dt>‘<samp class="samp">:compact</samp>’</dt>
+<dd><p>‘<samp class="samp">:level nil :indent t :narrow 40! :tcolumns 1</samp>’ 的简写形式。除非显式指定了 ‘<samp class="samp">:narrow</samp>’，否则所有这些选项都会被覆盖。
+</p>
+</dd>
+<dt>‘<samp class="samp">:timestamp</samp>’</dt>
+<dd><p>当可用时显示条目的时间戳。按顺序查找 ‘<samp class="samp">SCHEDULED</samp>’、‘<samp class="samp">DEADLINE</samp>’、‘<samp class="samp">TIMESTAMP</samp>’ 和 ‘<samp class="samp">TIMESTAMP_IA</samp>’ 特殊属性（参见 <a class="ref" href="Special-Properties.html">特殊属性</a>）。
+</p>
+</dd>
+<dt>‘<samp class="samp">:tags</samp>’</dt>
+<dd><p>当此标志为非 <code class="code">nil</code> 时，显示标题的标签。
+</p>
+</dd>
+<dt>‘<samp class="samp">:properties</samp>’</dt>
+<dd><p>要在表格中显示的属性列表。每个属性各占一列。
+</p>
+</dd>
+<dt>‘<samp class="samp">:inherit-props</samp>’</dt>
+<dd><p>当此标志为非 <code class="code">nil</code> 时，‘<samp class="samp">:properties</samp>’ 的值会被继承。
+</p>
+</dd>
+<dt>‘<samp class="samp">:formula</samp>’</dt>
+<dd><p>要添加并求值的 ‘<samp class="samp">TBLFM</samp>’ 关键字内容。作为特例，‘<samp class="samp">:formula %</samp>’ 会添加一个显示时间百分比（%）的列。如果你在此处未指定公式，计时表下方任何现有的公式在更新后都会保留并被求值。
+</p>
+</dd>
+<dt>‘<samp class="samp">:formatter</samp>’</dt>
+<dd><p>用于格式化计时数据并将其插入缓冲区的函数。
+</p></dd>
+</dl>
+<p>要获取当前第 1 级子树在当天的计时汇总，你可以这样写：
+</p>
+<div class="example">
+<pre class="example-preformatted">#+BEGIN: clocktable :maxlevel 2 :block today :scope tree1 :link t
+#+END:
+</pre></div>
+<p>要使用特定的时间范围，你可以这样写<a class="footnote" href="#FOOT81" id="DOCF81"><sup>81</sup></a>
+</p>
+<div class="example">
+<pre class="example-preformatted">#+BEGIN: clocktable :tstart "&lt;2006-08-10 Thu 10:00&gt;"
+                    :tend "&lt;2006-08-10 Thu 12:00&gt;"
+#+END:
+</pre></div>
+<p>从一周前开始到此时此刻结束的时间范围可以写作
+</p>
+<div class="example">
+<pre class="example-preformatted">#+BEGIN: clocktable :tstart "&lt;-1w&gt;" :tend "&lt;now&gt;"
+#+END:
+</pre></div>
+<p>带有百分比（%）时间的当前子树汇总可以写作
+</p>
+<div class="example">
+<pre class="example-preformatted">#+BEGIN: clocktable :scope subtree :link t :formula %
+#+END:
+</pre></div>
+<p>上周所有计时内容的横向紧凑表示可以写作
+</p>
+<div class="example">
+<pre class="example-preformatted">#+BEGIN: clocktable :scope agenda :block lastweek :compact t
+#+END:
+</pre></div>
+</div>
+<div class="footnotes-segment">
+<hr/>
+<h4 class="footnotes-heading">Footnotes</h4>
+<h5 class="footnote-body-heading"><a href="#DOCF79" id="FOOT79">(79)</a></h5>
+<p>当使用 <code class="code">:step</code> 时，<code class="code">untilnow</code> 从 2003 年初开始计算，而不是从时间的起点开始。</p>
+<h5 class="footnote-body-heading"><a href="#DOCF80" id="FOOT80">(80)</a></h5>
+<p>可通过变量 <code class="code">org-clock-clocktable-language-setup</code> 设置各语言的术语。</p>
+<h5 class="footnote-body-heading"><a href="#DOCF81" id="FOOT81">(81)</a></h5>
+<p>请注意，所有参数都必须写在同一行中——此处换行仅是为了适应手册排版。</p>
+</div>
+<hr/>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a href="Resolving-idle-time.html">处理空闲时间与连续计时</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a href="Clocking-commands.html">计时命令</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a href="Clocking-Work-Time.html">为工作时间计时</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<script defer="True" src="search.js"></script></body>
+</html>

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>2.6 普通列表 (Org 手册)</title>
+<meta content="Plain Lists (Org 手册)" name="description"/>
+<meta content="Plain Lists (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Document-Structure.html" rel="up" title="Document Structure"/>
+<link href="Drawers.html" rel="next" title="Drawers"/>
+<link href="Sparse-Trees.html" rel="prev" title="Sparse Trees"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+kbd.key {font-style: normal}
+span:hover a.copiable-link {visibility: visible}
+ul.mark-bullet {list-style-type: disc}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Plain-Lists.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="section-level-extent" id="Plain-Lists">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Drawers.html" rel="next">抽屉</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Sparse-Trees.html" rel="prev">稀疏树</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Document-Structure.html" rel="up">文档结构</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h3 class="section" id="g_t_666e_901a_5217_8868"><span>2.6 普通列表<a class="copiable-link" href="#g_t_666e_901a_5217_8868"> ¶</a></span></h3>
+<a class="index-entry-id" id="index-plain-lists"></a>
+<a class="index-entry-id" id="index-lists_002c-plain"></a>
+<a class="index-entry-id" id="index-lists_002c-ordered"></a>
+<a class="index-entry-id" id="index-ordered-lists"></a>
+<p>在大纲树的条目内部，手动排版的列表可以提供额外的结构。它们还提供了一种创建复选框列表的方法（参见 <a class="ref" href="Checkboxes.html">复选框</a>）。Org 支持编辑此类列表，并且每个导出器（参见 <a class="ref" href="Exporting.html">导出</a>）都能够解析并格式化它们。
+</p>
+<p>Org 识别有序列表、无序列表和描述列表。
+</p>
+<ul class="itemize mark-bullet">
+<li><em class="emph">无序</em> 列表项以 ‘<samp class="samp">-</samp>’、‘<samp class="samp">+</samp>’ 或 ‘<samp class="samp">*</samp>’<a class="footnote" href="#FOOT9" id="DOCF9"><sup>9</sup></a> 作为项目符号开头。
+
+</li><li><a class="index-entry-id" id="index-org_002dplain_002dlist_002dordered_002ditem_002dterminator"></a>
+<a class="index-entry-id" id="index-org_002dalphabetical_002dlists"></a>
+<em class="emph">有序</em> 列表项以数字后跟句点或右括号开头<a class="footnote" href="#FOOT10" id="DOCF10"><sup>10</sup></a>，例如 ‘<samp class="samp">1.</samp>’ 或 ‘<samp class="samp">1)</samp>’<a class="footnote" href="#FOOT11" id="DOCF11"><sup>11</sup></a>。如果你希望列表从不同的数值开始——例如 20——则在该列表项的文本开头写上 ‘<samp class="samp">[@20]</samp>’<a class="footnote" href="#FOOT12" id="DOCF12"><sup>12</sup></a>。这些结构可以用于列表中的任意项，以强制指定特定的编号。
+
+</li><li><em class="emph">描述</em> 列表项是无序列表项，并包含分隔符 ‘<samp class="samp">::</samp>’ 来区分描述 <em class="emph">术语</em> 和描述文本。
+</li></ul>
+<p>属于同一列表的列表项在第一行必须具有相同的缩进。特别是，如果一个有序列表达到编号 ‘<samp class="samp">10.</samp>’，那么两位数的编号必须与列表中的其他编号左对齐书写。当遇到下一行缩进小于或等于某列表项项目符号/编号的行时，该列表项即告结束。
+</p>
+<p>当所有列表项都已结束时，即在任何缩进小于或等于顶层列表项缩进的行之前，列表结束。列表也会在两个空行之前结束。在这种情况下，所有列表项都会关闭。示例如下：
+</p>
+<div class="example">
+<pre class="example-preformatted">* Lord of the Rings
+My favorite scenes are (in this order)
+1. The attack of the Rohirrim
+2. Eowyn's fight with the witch king
+   + this was already my favorite scene in the book
+   + I really like Miranda Otto.
+3. Peter Jackson being shot by Legolas
+   - on DVD only
+   He makes a really funny face when it happens.
+8. [@8] &lt;favorite scenes 4 to 8 are skipped for brevity&gt;
+But in the end, no individual scenes matter but the film as a whole.
+Important actors in this film are:
+- Elijah Wood :: He plays Frodo
+- Sean Astin :: He plays Sam, Frodo's friend.  I still remember him
+     very well from his role as Mikey Walsh in /The Goonies/.
+</pre></div>
+<p>Org 通过调整填充（filling）和换行命令来正确处理这些列表，并正确导出它们（参见 <a class="ref" href="Exporting.html">导出</a>）。由于缩进决定了这些列表的结构，因此许多结构性元素（如 ‘<samp class="samp">#+BEGIN_</samp>’ 块）都可以通过缩进来表明它们属于特定的列表项。
+</p>
+<a class="index-entry-id" id="index-org_002dlist_002ddemote_002dmodify_002dbullet"></a>
+<a class="index-entry-id" id="index-org_002dlist_002dindent_002doffset"></a>
+<p>如果你发现为子列表使用与当前列表层级不同的项目符号能提高可读性，可以自定义变量 <code class="code">org-list-demote-modify-bullet</code>。若要在列表项与其子项之间获得更大的缩进差异，请自定义 <code class="code">org-list-indent-offset</code>。
+</p>
+<a class="index-entry-id" id="index-org_002dlist_002dautomatic_002drules"></a>
+<p>当光标位于列表项的第一行——即带有项目符号或编号的那一行——时，以下命令将作用于列表项。其中一些命令会自动应用规则以保持列表结构完整。如果其中某些行为妨碍了你，可以配置 <code class="code">org-list-automatic-rules</code> 来逐一禁用它们。
+</p>
+<dl class="table">
+<dt><a class="index-entry-id" id="index-TAB-2"></a>
+<a class="index-entry-id" id="index-org_002dcycle-2"></a>
+<a class="index-entry-id" id="index-org_002dcycle_002dinclude_002dplain_002dlists"></a>
+<a id="index-cycling_002c-in-plain-lists"></a><span><kbd class="kbd"><kbd class="key">TAB</kbd></kbd> (<code class="code">org-cycle</code>)<a class="copiable-link" href="#index-cycling_002c-in-plain-lists"> ¶</a></span></dt>
+<dd><p>列表项可以像标题层级一样被折叠。通常这仅在光标位于普通列表项上时有效。有关更多详情，请参阅变量 <code class="code">org-cycle-include-plain-lists</code>。如果此变量设置为 <code class="code">integrate</code>，普通列表项将被视为低层级标题。此时列表项的层级由项目符号/编号的缩进决定。不过，列表项始终隶属于真正的标题；两者的层级结构保持完全分离。在尚未输入文本的新列表项中，第一次按 <kbd class="kbd"><kbd class="key">TAB</kbd></kbd> 会将该列表项降级为前一项的子项。后续按 <kbd class="kbd"><kbd class="key">TAB</kbd></kbd> 会将列表项移动到列表中有意义的各层级，并最终使其回到初始位置。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dinsert_002ditem"></a>
+<a class="index-entry-id" id="index-org_002dmeta_002dreturn-1"></a>
+<a class="index-entry-id" id="index-org_002dM_002dRET_002dmay_002dsplit_002dline-1"></a>
+<a id="index-M_002dRET-1"></a><span><kbd class="kbd">M-<kbd class="key">RET</kbd></kbd> (<code class="code">org-insert-item</code>)<a class="copiable-link" href="#index-M_002dRET-1"> ¶</a></span></dt>
+<dd><p>在当前层级插入新的列表项。带有前缀参数时，强制插入一个新标题（参见 <a class="ref" href="Structure-Editing.html">结构编辑</a>）。如果在列表项中间使用此命令，该列表项会被 <em class="emph">拆分</em> 成两部分，第二部分成为新的列表项<a class="footnote" href="#FOOT13" id="DOCF13"><sup>13</sup></a>。如果在 <em class="emph">列表项正文之前</em> 执行此命令，则新列表项会创建在当前列表项 <em class="emph">之前</em>。
+</p>
+</dd>
+<dt><a id="index-M_002dS_002dRET-1"></a><span><kbd class="kbd">M-S-<kbd class="key">RET</kbd></kbd><a class="copiable-link" href="#index-M_002dS_002dRET-1"> ¶</a></span></dt>
+<dd><p>插入一个带复选框的新列表项（参见 <a class="ref" href="Checkboxes.html">复选框</a>）。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-S_002dDOWN"></a>
+<a class="index-entry-id" id="index-shift_002dselection_002dmode"></a>
+<a class="index-entry-id" id="index-org_002dsupport_002dshift_002dselect"></a>
+<a class="index-entry-id" id="index-org_002dlist_002duse_002dcircular_002dmotion"></a>
+<a id="index-S_002dUP"></a><span><kbd class="kbd">S-<kbd class="key">UP</kbd></kbd>, <kbd class="kbd">S-<kbd class="key">DOWN</kbd></kbd><a class="copiable-link" href="#index-S_002dUP"> ¶</a></span></dt>
+<dd><p>跳转到当前列表中的上一个/下一个列表项，但仅当 <code class="code">org-support-shift-select</code> 关闭时才有效<a class="footnote" href="#FOOT14" id="DOCF14"><sup>14</sup></a>。如果未关闭，你仍然可以使用段落跳转命令（如 <kbd class="kbd">C-<kbd class="key">UP</kbd></kbd> 和 <kbd class="kbd">C-<kbd class="key">DOWN</kbd></kbd>）来达到非常相似的效果。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-M_002dDOWN-1"></a>
+<a id="index-M_002dUP-1"></a><span><kbd class="kbd">M-<kbd class="key">UP</kbd></kbd>, <kbd class="kbd">M-<kbd class="key">DOWN</kbd></kbd><a class="copiable-link" href="#index-M_002dUP-1"> ¶</a></span></dt>
+<dd><p>将包含子项在内的整个列表项向上/向下移动<a class="footnote" href="#FOOT15" id="DOCF15"><sup>15</sup></a>，即与具有相同缩进的上一个/下一个列表项交换位置。如果列表是有序列表，会自动重新编号。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-M_002dRIGHT-1"></a>
+<a id="index-M_002dLEFT-1"></a><span><kbd class="kbd">M-<kbd class="key">LEFT</kbd></kbd>, <kbd class="kbd">M-<kbd class="key">RIGHT</kbd></kbd><a class="copiable-link" href="#index-M_002dLEFT-1"> ¶</a></span></dt>
+<dd><p>减少/增加单个列表项的缩进，保持子项不变。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-M_002dS_002dRIGHT-1"></a>
+<a id="index-M_002dS_002dLEFT-1"></a><span><kbd class="kbd">M-S-<kbd class="key">LEFT</kbd></kbd>, <kbd class="kbd">M-S-<kbd class="key">RIGHT</kbd></kbd><a class="copiable-link" href="#index-M_002dS_002dLEFT-1"> ¶</a></span></dt>
+<dd><p>减少/增加包含子项在内的列表项缩进。最初，列表项树是根据当前缩进选定的。当连续多次直接执行这些命令时，系统会继续使用最初选定的区域，即使新的缩进意味着不同的层级结构。要使用新的层级结构，只需移动光标打断该命令链即可。
+</p>
+<p>作为一种特殊情况，在列表的第一个列表项上使用此命令会移动整个列表。可以通过配置 <code class="code">org-list-automatic-rules</code> 来禁用此行为。列表的全局缩进对列表 <em class="emph">之后</em> 的文本没有影响。
+</p>
+</dd>
+<dt><a id="index-C_002dc-C_002dc"></a><span><kbd class="kbd">C-c C-c</kbd><a class="copiable-link" href="#index-C_002dc-C_002dc"> ¶</a></span></dt>
+<dd><p>如果列表项行中存在复选框（参见 <a class="ref" href="Checkboxes.html">复选框</a>），则切换复选框的状态。无论如何，都会验证整个列表中项目符号和缩进的一致性。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dplain_002dlist_002dordered_002ditem_002dterminator-1"></a>
+<a id="index-C_002dc-_002d"></a><span><kbd class="kbd">C-c -</kbd><a class="copiable-link" href="#index-C_002dc-_002d"> ¶</a></span></dt>
+<dd><p>在整个列表层级中循环切换不同的无序/有序项目符号（‘<samp class="samp">-</samp>’、‘<samp class="samp">+</samp>’、‘<samp class="samp">*</samp>’、‘<samp class="samp">1.</samp>’、‘<samp class="samp">1)</samp>’）或其子集，具体取决于 <code class="code">org-plain-list-ordered-item-terminator</code>、列表类型及其缩进。使用数字前缀参数 N 时，从该列表中选择第 N 个项目符号。如果调用时存在活动选区，所有行都会被转换为列表项。带有前缀参数时，所选文本会被转换为单个列表项。如果第一行已经是列表项，则会从列表中移除所有列表项标记。最后，即使没有活动选区，普通行也会被转换为列表项。
+</p>
+</dd>
+<dt><a id="index-C_002dc-_002a-1"></a><span><kbd class="kbd">C-c *</kbd><a class="copiable-link" href="#index-C_002dc-_002a-1"> ¶</a></span></dt>
+<dd><p>将普通列表项转换为标题——使其在当前位置成为一个子标题。详细说明参见 <a class="ref" href="Structure-Editing.html">结构编辑</a>。
+</p>
+</dd>
+<dt><a id="index-C_002dc-C_002d_002a"></a><span><kbd class="kbd">C-c C-*</kbd><a class="copiable-link" href="#index-C_002dc-C_002d_002a"> ¶</a></span></dt>
+<dd><p>将整个普通列表转换为当前标题的子树。复选框（参见 <a class="ref" href="Checkboxes.html">复选框</a>）在未选中或选中时会分别变为 ‘<samp class="samp">TODO</samp>’ 或 ‘<samp class="samp">DONE</samp>’ 关键字。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-S_002dLEFT"></a>
+<a class="index-entry-id" id="index-S_002dRIGHT"></a>
+<a id="index-org_002dsupport_002dshift_002dselect-1"></a><span><kbd class="kbd">S-<kbd class="key">LEFT</kbd></kbd>, <kbd class="kbd">S-<kbd class="key">RIGHT</kbd></kbd><a class="copiable-link" href="#index-org_002dsupport_002dshift_002dselect-1"> ¶</a></span></dt>
+<dd><p>当光标位于项目符号上或列表项行的任意位置时，此命令也会循环切换项目符号样式，具体细节取决于 <code class="code">org-support-shift-select</code>。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-sorting_002c-of-plain-list"></a>
+<a id="index-C_002dc-_005e-1"></a><span><kbd class="kbd">C-c ^</kbd><a class="copiable-link" href="#index-C_002dc-_005e-1"> ¶</a></span></dt>
+<dd><p>对普通列表进行排序。提示选择排序方式：按数字、按字母、按时间或按自定义函数。
+</p></dd>
+</dl>
+</div>
+<div class="footnotes-segment">
+<hr/>
+<h4 class="footnotes-heading">Footnotes</h4>
+<h5 class="footnote-body-heading"><a href="#DOCF9" id="FOOT9">(9)</a></h5>
+<p>使用 ‘<samp class="samp">*</samp>’ 作为列表符号时，必须将行缩进，以免被解析为标题。此外，当你隐藏前导星号以获得整洁的大纲视图时，以星号开头的普通列表项可能难以与真正的标题区分开来。简而言之：尽管支持使用 ‘<samp class="samp">*</samp>’，但最好不要将其用于普通列表项。</p>
+<h5 class="footnote-body-heading"><a href="#DOCF10" id="FOOT10">(10)</a></h5>
+<p>你可以通过配置 <code class="code">org-plain-list-ordered-item-terminator</code> 来过滤掉其中任意一种形式。</p>
+<h5 class="footnote-body-heading"><a href="#DOCF11" id="FOOT11">(11)</a></h5>
+<p>通过配置 <code class="code">org-list-allow-alphabetical</code>，你也可以使用 ‘<samp class="samp">a.</samp>’、‘<samp class="samp">A.</samp>’、‘<samp class="samp">a)</samp>’ 和 ‘<samp class="samp">A)</samp>’。为尽量减少与普通文本混淆，这些标识符仅限于单个字符。超过该限制后，列表符号会自动变为数字。</p>
+<h5 class="footnote-body-heading"><a href="#DOCF12" id="FOOT12">(12)</a></h5>
+<p>如果列表项中有复选框，该计数器标记必须放在复选框 <em class="emph">之前</em>。如果你启用了字母列表，还可以使用诸如 ‘<samp class="samp">[@b]</samp>’ 这样的计数器。</p>
+<h5 class="footnote-body-heading"><a href="#DOCF13" id="FOOT13">(13)</a></h5>
+<p>如果你不希望拆分列表项，请自定义变量 <code class="code">org-M-RET-may-split-line</code>。</p>
+<h5 class="footnote-body-heading"><a href="#DOCF14" id="FOOT14">(14)</a></h5>
+<p>如果你希望以这种方式在列表项间循环跳转，可以自定义 <code class="code">org-list-use-circular-motion</code>。</p>
+<h5 class="footnote-body-heading"><a href="#DOCF15" id="FOOT15">(15)</a></h5>
+<p>有关循环移动行为，请参阅 <code class="code">org-list-use-circular-motion</code>。</p>
+</div>
+<hr/>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a href="Drawers.html">抽屉</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a href="Sparse-Trees.html">稀疏树</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a href="Document-Structure.html">文档结构</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<script defer="True" src="search.js"></script></body>
+</html>

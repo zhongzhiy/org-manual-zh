@@ -1,0 +1,71 @@
+* GNU 自由文档许可证
+:PROPERTIES:
+:APPENDIX: t
+:DESCRIPTION: 本文档的许可协议。
+:ALT_TITLE: GNU Free Documentation License
+:END:
+
+本手册依据 GNU 自由文档许可证（GFDL）发布。依据 FSF 许可条款要求，下面保留权威英文许可证全文。
+
+#+include: fdl.org
+
+* 主题索引
+:PROPERTIES:
+:INDEX:    cp
+:DESCRIPTION: Org 概念与功能索引。
+:ALT_TITLE: Main Index
+:END:
+
+* 快捷键索引
+:PROPERTIES:
+:DESCRIPTION: 快捷键绑定及其说明位置索引。
+:INDEX:    ky
+:ALT_TITLE: Key Index
+:END:
+
+* 命令与函数索引
+:PROPERTIES:
+:DESCRIPTION: 命令名称及部分内部函数索引。
+:INDEX:    fn
+:ALT_TITLE: Command and Function Index
+:END:
+
+* 变量索引
+:PROPERTIES:
+:DESCRIPTION: 本手册提及的变量索引。
+:INDEX:    vr
+:ALT_TITLE: Variable Index
+:END:
+
+此处并非所有变量和样式（Face）的完整列表，仅收录本手册中提及的内容。如需更完整的列表，请使用 {{{kbd(M-x org-customize)}}} 并在配置树中逐项浏览。
+
+* Copying
+:PROPERTIES:
+:copying:  t
+:END:
+
+本手册适用于 Org {{{version}}} 版本。
+
+Copyright \copy 2004--2026 Free Software Foundation, Inc.
+
+#+begin_quote
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+#+end_quote
+
+* Export Setup                                                          :noexport:
+
+#+setupfile: doc-setup.org
+
+#+export_file_name: org.texi
+
+#+texinfo_dir_category: Emacs editing modes
+#+texinfo_dir_name: Org Mode: (org)
+#+texinfo_dir_desc: Outline-based notes management and organizer

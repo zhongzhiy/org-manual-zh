@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>13.9.11 HTML 导出中的数学公式排版 (Org 手册)</title>
+<meta content="Math formatting in HTML export (Org 手册)" name="description"/>
+<meta content="Math formatting in HTML export (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="HTML-Export.html" rel="up" title="HTML Export"/>
+<link href="Text-areas-in-HTML-export.html" rel="next" title="Text areas in HTML export"/>
+<link href="Images-in-HTML-export.html" rel="prev" title="Images in HTML export"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Math-formatting-in-HTML-export.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="subsection-level-extent" id="Math-formatting-in-HTML-export">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Text-areas-in-HTML-export.html" rel="next">HTML 导出中的文本域</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Images-in-HTML-export.html" rel="prev">HTML 导出中的图片</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="HTML-Export.html" rel="up">HTML 导出</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h4 class="subsection" id="HTML-_5bfc_51fa_4e2d_7684_6570_5b66_516c_5f0f_6392_7248"><span>13.9.11 HTML 导出中的数学公式排版<a class="copiable-link" href="#HTML-_5bfc_51fa_4e2d_7684_6570_5b66_516c_5f0f_6392_7248"> ¶</a></span></h4>
+<a class="index-entry-id" id="index-MathJax"></a>
+<a class="index-entry-id" id="index-dvipng"></a>
+<a class="index-entry-id" id="index-dvisvgm"></a>
+<a class="index-entry-id" id="index-ImageMagick"></a>
+<a class="index-entry-id" id="index-org_002dhtml_002dmathjax_002doptions-1"></a>
+<p>LaTeX 数学片段（参见 <a class="ref" href="LaTeX-fragments.html">LaTeX 片段</a>）可以通过两种不同方式在 HTML 页面上显示。默认方式是使用 <a class="uref" href="https://www.mathjax.org">MathJax</a>，它在 Org 中应当可以开箱即用<a class="footnote" href="#FOOT138" id="DOCF138"><sup>138</sup></a><a class="footnote" href="#FOOT139" id="DOCF139"><sup>139</sup></a>。部分 MathJax 选项可以通过 <code class="code">org-html-mathjax-options</code> 或在缓冲区中进行配置。例如，使用以下设置时，
+</p>
+<div class="example">
+<pre class="example-preformatted">#+HTML_MATHJAX: align: left indent: 5em tagside: left
+</pre></div>
+<p>公式编号标签会显示在左边距处，而公式距离左边距 5 个 em。
+</p>
+<p>要使用本地的 MathJax 副本，请使用 ‘<samp class="samp">path</samp>’ 选项：
+</p>
+<div class="example">
+<pre class="example-preformatted">#+HTML_MATHJAX: path:the/path/to/mathjax.js
+</pre></div>
+<a class="index-entry-id" id="index-org_002dhtml_002dmathjax_002dtemplate"></a>
+<p>所有受支持的变量请参阅 <code class="code">org-html-mathjax-options</code> 的文档字符串。MathJax 模板可通过 <code class="code">org-html-mathjax-template</code> 进行配置。
+</p>
+<p>如果你更喜欢，也可以要求将 LaTeX 片段处理成小图片插入到浏览器页面中。在 MathJax 出现之前，这是 Org 文件的默认处理方式。该方法要求你的系统上安装了 dvipng 程序、dvisvgm 或 ImageMagick 套件。你仍可通过以下设置来启用这种处理方式：
+</p>
+<div class="example">
+<pre class="example-preformatted">#+OPTIONS: tex:dvipng
+</pre></div>
+<div class="example">
+<pre class="example-preformatted">#+OPTIONS: tex:dvisvgm
+</pre></div>
+<p>或者
+</p>
+<div class="example">
+<pre class="example-preformatted">#+OPTIONS: tex:imagemagick
+</pre></div>
+</div>
+<div class="footnotes-segment">
+<hr/>
+<h4 class="footnotes-heading">Footnotes</h4>
+<h5 class="footnote-body-heading"><a href="#DOCF138" id="FOOT138">(138)</a></h5>
+<p>默认情况下，Org 会从 <a class="uref" href="https://www.jsdelivr.com/">jsDelivr</a> 加载 MathJax，这也是 <a class="uref" href="https://docs.mathjax.org/en/latest/web/start.html">Getting Started with MathJax Components</a> 中推荐的做法。</p>
+<h5 class="footnote-body-heading"><a href="#DOCF139" id="FOOT139">(139)</a></h5>
+<p>请注意，导出的公式是 HTML 文档的一部分，而诸如 ‘<samp class="samp">&lt;</samp>’、‘<samp class="samp">&gt;</samp>’ 或 ‘<samp class="samp">&amp;</samp>’ 等符号具有特殊含义。请参阅 <a class="uref" href="https://docs.mathjax.org/en/latest/input/tex/html.html#tex-and-latex-in-html-documents">HTML 文档中的 MathJax TeX 与 LaTeX</a>。</p>
+</div>
+<script defer="True" src="search.js"></script></body>
+</html>

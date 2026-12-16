@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>16.13 按键绑定与常用函数 (Org 手册)</title>
+<meta content="Key bindings and Useful Functions (Org 手册)" name="description"/>
+<meta content="Key bindings and Useful Functions (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Working-with-Source-Code.html" rel="up" title="Working with Source Code"/>
+<link href="Batch-Execution.html" rel="next" title="Batch Execution"/>
+<link href="Library-of-Babel.html" rel="prev" title="Library of Babel"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+kbd.kbd {font-style: oblique}
+kbd.key {font-style: normal}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Key-bindings-and-Useful-Functions.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="section-level-extent" id="Key-bindings-and-Useful-Functions">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Batch-Execution.html" rel="next">批处理执行</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Library-of-Babel.html" rel="prev">Babel 代码库</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Working-with-Source-Code.html" rel="up">处理源代码</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h3 class="section" id="g_t_6309_952e_7ed1_5b9a_4e0e_5e38_7528_51fd_6570"><span>16.13 按键绑定与常用函数<a class="copiable-link" href="#g_t_6309_952e_7ed1_5b9a_4e0e_5e38_7528_51fd_6570"> ¶</a></span></h3>
+<a class="index-entry-id" id="index-code-block_002c-key-bindings"></a>
+<p>许多常用的 Org 模式按键序列会根据上下文重新绑定。
+</p>
+<p>代码块中生效的按键绑定：
+</p>
+<a class="index-entry-id" id="index-C_002dc-C_002dc-18"></a>
+<a class="index-entry-id" id="index-org_002dbabel_002dexecute_002dsrc_002dblock-1"></a>
+<a class="index-entry-id" id="index-C_002dc-C_002do-4"></a>
+<a class="index-entry-id" id="index-org_002dbabel_002dopen_002dsrc_002dblock_002dresult"></a>
+<a class="index-entry-id" id="index-M_002dUP-6"></a>
+<a class="index-entry-id" id="index-org_002dbabel_002dload_002din_002dsession"></a>
+<a class="index-entry-id" id="index-M_002dDOWN-6"></a>
+<a class="index-entry-id" id="index-org_002dbabel_002dpop_002dto_002dsession"></a>
+<table class="multitable">
+<thead><tr><th width="20%">按键绑定</th><th width="55%">函数</th></tr></thead>
+<tbody><tr><td width="20%"><kbd class="kbd">C-c C-c</kbd></td><td width="55%"><code class="code">org-babel-execute-src-block</code></td></tr>
+<tr><td width="20%"><kbd class="kbd">C-c C-o</kbd></td><td width="55%"><code class="code">org-babel-open-src-block-result</code></td></tr>
+<tr><td width="20%"><kbd class="kbd">M-<kbd class="key">UP</kbd></kbd></td><td width="55%"><code class="code">org-babel-load-in-session</code></td></tr>
+<tr><td width="20%"><kbd class="kbd">M-<kbd class="key">DOWN</kbd></kbd></td><td width="55%"><code class="code">org-babel-pop-to-session</code></td></tr>
+</tbody>
+</table>
+<p>Org 模式缓冲区中生效的按键绑定：
+</p>
+<a class="index-entry-id" id="index-C_002dc-C_002dv-p"></a>
+<a class="index-entry-id" id="index-C_002dc-C_002dv-C_002dp"></a>
+<a class="index-entry-id" id="index-C_002dc-C_002dv-n"></a>
+<a class="index-entry-id" id="index-C_002dc-C_002dv-C_002dn"></a>
+<a class="index-entry-id" id="index-C_002dc-C_002dv-e-1"></a>
+<a class="index-entry-id" id="index-C_002dc-C_002dv-C_002de"></a>
+<a class="index-entry-id" id="index-C_002dc-C_002dv-o"></a>
+<a class="index-entry-id" id="index-C_002dc-C_002dv-C_002do"></a>
+<a class="index-entry-id" id="index-C_002dc-C_002dv-v-1"></a>
+<a class="index-entry-id" id="index-C_002dc-C_002dv-C_002dv-1"></a>
+<a class="index-entry-id" id="index-C_002dc-C_002dv-u"></a>
+<a class="index-entry-id" id="index-C_002dc-C_002dv-C_002du"></a>
+<a class="index-entry-id" id="index-C_002dc-C_002dv-g"></a>
+<a class="index-entry-id" id="index-C_002dc-C_002dv-C_002dg"></a>
+<a class="index-entry-id" id="index-C_002dc-C_002dv-r"></a>
+<a class="index-entry-id" id="index-C_002dc-C_002dv-C_002dr"></a>
+<a class="index-entry-id" id="index-C_002dc-C_002dv-b"></a>
+<a class="index-entry-id" id="index-C_002dc-C_002dv-C_002db"></a>
+<a class="index-entry-id" id="index-C_002dc-C_002dv-s"></a>
+<a class="index-entry-id" id="index-C_002dc-C_002dv-C_002ds"></a>
+<a class="index-entry-id" id="index-C_002dc-C_002dv-d"></a>
+<a class="index-entry-id" id="index-C_002dc-C_002dv-C_002dd"></a>
+<a class="index-entry-id" id="index-C_002dc-C_002dv-t-1"></a>
+<a class="index-entry-id" id="index-C_002dc-C_002dv-C_002dt"></a>
+<a class="index-entry-id" id="index-C_002dc-C_002dv-f-1"></a>
+<a class="index-entry-id" id="index-C_002dc-C_002dv-C_002df"></a>
+<a class="index-entry-id" id="index-C_002dc-C_002dv-c"></a>
+<a class="index-entry-id" id="index-C_002dc-C_002dv-C_002dc"></a>
+<a class="index-entry-id" id="index-C_002dc-C_002dv-j"></a>
+<a class="index-entry-id" id="index-C_002dc-C_002dv-C_002dj"></a>
+<a class="index-entry-id" id="index-C_002dc-C_002dv-l"></a>
+<a class="index-entry-id" id="index-C_002dc-C_002dv-C_002dl"></a>
+<a class="index-entry-id" id="index-C_002dc-C_002dv-i-1"></a>
+<a class="index-entry-id" id="index-C_002dc-C_002dv-C_002di"></a>
+<a class="index-entry-id" id="index-C_002dc-C_002dv-I"></a>
+<a class="index-entry-id" id="index-C_002dc-C_002dv-C_002dI"></a>
+<a class="index-entry-id" id="index-C_002dc-C_002dv-z"></a>
+<a class="index-entry-id" id="index-C_002dc-C_002dv-C_002dz"></a>
+<a class="index-entry-id" id="index-C_002dc-C_002dv-a"></a>
+<a class="index-entry-id" id="index-C_002dc-C_002dv-C_002da"></a>
+<a class="index-entry-id" id="index-C_002dc-C_002dv-h"></a>
+<a class="index-entry-id" id="index-C_002dc-C_002dv-C_002dh"></a>
+<a class="index-entry-id" id="index-C_002dc-C_002dv-x"></a>
+<a class="index-entry-id" id="index-C_002dc-C_002dv-C_002dx"></a>
+<a class="index-entry-id" id="index-org_002dbabel_002dprevious_002dsrc_002dblock"></a>
+<a class="index-entry-id" id="index-org_002dbabel_002dnext_002dsrc_002dblock"></a>
+<a class="index-entry-id" id="index-org_002dbabel_002dexecute_002dmaybe"></a>
+<a class="index-entry-id" id="index-org_002dbabel_002dopen_002dsrc_002dblock_002dresult-1"></a>
+<a class="index-entry-id" id="index-org_002dbabel_002dexpand_002dsrc_002dblock-1"></a>
+<a class="index-entry-id" id="index-org_002dbabel_002dgoto_002dsrc_002dblock_002dhead"></a>
+<a class="index-entry-id" id="index-org_002dbabel_002dgoto_002dnamed_002dsrc_002dblock"></a>
+<a class="index-entry-id" id="index-org_002dbabel_002dgoto_002dnamed_002dresult"></a>
+<a class="index-entry-id" id="index-org_002dbabel_002dexecute_002dbuffer"></a>
+<a class="index-entry-id" id="index-org_002dbabel_002dexecute_002dsubtree"></a>
+<a class="index-entry-id" id="index-org_002dbabel_002ddemarcate_002dblock"></a>
+<a class="index-entry-id" id="index-org_002dbabel_002dtangle-1"></a>
+<a class="index-entry-id" id="index-org_002dbabel_002dtangle_002dfile-1"></a>
+<a class="index-entry-id" id="index-org_002dbabel_002dcheck_002dsrc_002dblock"></a>
+<a class="index-entry-id" id="index-org_002dbabel_002dinsert_002dheader_002darg"></a>
+<a class="index-entry-id" id="index-org_002dbabel_002dload_002din_002dsession-1"></a>
+<a class="index-entry-id" id="index-org_002dbabel_002dlob_002dingest-1"></a>
+<a class="index-entry-id" id="index-org_002dbabel_002dview_002dsrc_002dblock_002dinfo"></a>
+<a class="index-entry-id" id="index-org_002dbabel_002dswitch_002dto_002dsession_002dwith_002dcode"></a>
+<a class="index-entry-id" id="index-org_002dbabel_002dsha1_002dhash"></a>
+<a class="index-entry-id" id="index-org_002dbabel_002ddescribe_002dbindings"></a>
+<a class="index-entry-id" id="index-org_002dbabel_002ddo_002dkey_002dsequence_002din_002dedit_002dbuffer"></a>
+<table class="multitable">
+<thead><tr><th width="45%">按键绑定</th><th width="55%">函数</th></tr></thead>
+<tbody><tr><td width="45%"><kbd class="kbd">C-c C-v p</kbd> 或 <kbd class="kbd">C-c C-v C-p</kbd></td><td width="55%"><code class="code">org-babel-previous-src-block</code></td></tr>
+<tr><td width="45%"><kbd class="kbd">C-c C-v n</kbd> 或 <kbd class="kbd">C-c C-v C-n</kbd></td><td width="55%"><code class="code">org-babel-next-src-block</code></td></tr>
+<tr><td width="45%"><kbd class="kbd">C-c C-v e</kbd> 或 <kbd class="kbd">C-c C-v C-e</kbd></td><td width="55%"><code class="code">org-babel-execute-maybe</code></td></tr>
+<tr><td width="45%"><kbd class="kbd">C-c C-v o</kbd> 或 <kbd class="kbd">C-c C-v C-o</kbd></td><td width="55%"><code class="code">org-babel-open-src-block-result</code></td></tr>
+<tr><td width="45%"><kbd class="kbd">C-c C-v v</kbd> 或 <kbd class="kbd">C-c C-v C-v</kbd></td><td width="55%"><code class="code">org-babel-expand-src-block</code></td></tr>
+<tr><td width="45%"><kbd class="kbd">C-c C-v u</kbd> 或 <kbd class="kbd">C-c C-v C-u</kbd></td><td width="55%"><code class="code">org-babel-goto-src-block-head</code></td></tr>
+<tr><td width="45%"><kbd class="kbd">C-c C-v g</kbd> 或 <kbd class="kbd">C-c C-v C-g</kbd></td><td width="55%"><code class="code">org-babel-goto-named-src-block</code></td></tr>
+<tr><td width="45%"><kbd class="kbd">C-c C-v r</kbd> 或 <kbd class="kbd">C-c C-v C-r</kbd></td><td width="55%"><code class="code">org-babel-goto-named-result</code></td></tr>
+<tr><td width="45%"><kbd class="kbd">C-c C-v b</kbd> 或 <kbd class="kbd">C-c C-v C-b</kbd></td><td width="55%"><code class="code">org-babel-execute-buffer</code></td></tr>
+<tr><td width="45%"><kbd class="kbd">C-c C-v s</kbd> 或 <kbd class="kbd">C-c C-v C-s</kbd></td><td width="55%"><code class="code">org-babel-execute-subtree</code></td></tr>
+<tr><td width="45%"><kbd class="kbd">C-c C-v d</kbd> 或 <kbd class="kbd">C-c C-v C-d</kbd></td><td width="55%"><code class="code">org-babel-demarcate-block</code></td></tr>
+<tr><td width="45%"><kbd class="kbd">C-c C-v t</kbd> 或 <kbd class="kbd">C-c C-v C-t</kbd></td><td width="55%"><code class="code">org-babel-tangle</code></td></tr>
+<tr><td width="45%"><kbd class="kbd">C-c C-v f</kbd> 或 <kbd class="kbd">C-c C-v C-f</kbd></td><td width="55%"><code class="code">org-babel-tangle-file</code></td></tr>
+<tr><td width="45%"><kbd class="kbd">C-c C-v c</kbd> 或 <kbd class="kbd">C-c C-v C-c</kbd></td><td width="55%"><code class="code">org-babel-check-src-block</code></td></tr>
+<tr><td width="45%"><kbd class="kbd">C-c C-v j</kbd> 或 <kbd class="kbd">C-c C-v C-j</kbd></td><td width="55%"><code class="code">org-babel-insert-header-arg</code></td></tr>
+<tr><td width="45%"><kbd class="kbd">C-c C-v l</kbd> 或 <kbd class="kbd">C-c C-v C-l</kbd></td><td width="55%"><code class="code">org-babel-load-in-session</code></td></tr>
+<tr><td width="45%"><kbd class="kbd">C-c C-v i</kbd> 或 <kbd class="kbd">C-c C-v C-i</kbd></td><td width="55%"><code class="code">org-babel-lob-ingest</code></td></tr>
+<tr><td width="45%"><kbd class="kbd">C-c C-v I</kbd> 或 <kbd class="kbd">C-c C-v C-I</kbd></td><td width="55%"><code class="code">org-babel-view-src-block-info</code></td></tr>
+<tr><td width="45%"><kbd class="kbd">C-c C-v z</kbd> 或 <kbd class="kbd">C-c C-v C-z</kbd></td><td width="55%"><code class="code">org-babel-switch-to-session-with-code</code></td></tr>
+<tr><td width="45%"><kbd class="kbd">C-c C-v a</kbd> 或 <kbd class="kbd">C-c C-v C-a</kbd></td><td width="55%"><code class="code">org-babel-sha1-hash</code></td></tr>
+<tr><td width="45%"><kbd class="kbd">C-c C-v h</kbd> 或 <kbd class="kbd">C-c C-v C-h</kbd></td><td width="55%"><code class="code">org-babel-describe-bindings</code></td></tr>
+<tr><td width="45%"><kbd class="kbd">C-c C-v x</kbd> 或 <kbd class="kbd">C-c C-v C-x</kbd></td><td width="55%"><code class="code">org-babel-do-key-sequence-in-edit-buffer</code></td></tr>
+</tbody>
+</table>
+</div>
+<hr/>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a href="Batch-Execution.html">批处理执行</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a href="Library-of-Babel.html">Babel 代码库</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a href="Working-with-Source-Code.html">处理源代码</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<script defer="True" src="search.js"></script></body>
+</html>

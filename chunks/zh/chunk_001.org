@@ -1,0 +1,327 @@
+* 简介
+:PROPERTIES:
+:DESCRIPTION: 入门指南。
+:ALT_TITLE: Introduction
+:END:
+#+cindex: introduction
+
+** 概述
+:PROPERTIES:
+:DESCRIPTION: 简要介绍 Org 的功能。
+:ALT_TITLE: Summary
+:END:
+#+cindex: summary
+
+Org 模式（Org mode）是 GNU Emacs 中的一个文档写作工具和待办事项列表管理器。它依托一种轻量级的纯文本标记语法，用于扩展名为 =.org= 的文件中。
+
+Emacs 对编写 Org 文件提供了最佳支持，但你也可以用任何文本编辑器查看、理解和修改这些文件。
+
+作为写作工具，Org 帮助你撰写结构化文档并提供导出功能。Org 文件还可用于文学编程（Literate programming）和可复现研究（Reproducible research）。作为待办事项列表管理器，Org 帮助你以灵活的方式组织任务，从日常需求到详细的项目规划皆可胜任，并支持进度记录、多视图查看任务以及导出议程等。
+
+Org 模式构建于大纲模式（Outline mode）之上，这使得保持大型文件内容井然有序成为可能。可见性循环和结构编辑功能可以帮助你高效地处理大纲树。内置的表格编辑器让创建表格变得十分轻松。类似 URL 的纯文本链接可以连接到网站、电子邮件、Usenet 消息、BBDB 条目以及与项目相关的任何文件。
+
+Org 围绕包含纯文本列表或项目信息的笔记文件来展开任务组织工作。项目规划和任务管理利用作为大纲节点一部分的元数据。基于这些数据，可以通过查询提取特定条目，从而创建动态的 /议程视图/，并且还能与 Emacs 的日历（Calendar）和日记（Diary）集成。Org 可用于实现多种不同的项目规划方案，例如 David Allen 的 GTD 系统。
+
+Org 文件可以作为单一来源的写作系统，导出为多种不同格式，如 HTML、LaTeX、Open Document 和 Markdown。新的导出后端既可以从现有后端派生，也可以从头定义。
+
+Org 文件可以包含代码块，这使 Org 格外适合撰写带有代码示例的技术文档。Org 代码块功能完备，可以就地求值，并将其结果捕获保存在文件中。这使得创建单文件的可复现研究汇编成为可能。
+
+Org 坚持化繁为简的原则。初次启动时，它给人的感觉就像一个直观易用的大纲工具。它不会强加复杂性，但在你需要时可以提供大量强大功能。Org 就像一个工具箱：许多用户实际只使用 Org 全部功能中非常个性化的一小部分，但他们知道，只要有需要，还有更多功能随时可用。
+
+所有这一切都基于纯粹的纯文本文件实现——这是最具可移植性且经得起时间考验的文件格式。Org 运行在 Emacs 中，而 Emacs 是移植最广泛的程序之一，因此 Org 模式在所有主流平台上都可以使用。
+
+#+cindex: FAQ
+Org 设有一个官方网站，提供最新版 Org 的下载链接，以及更多资料、常见问题解答（FAQ）、教程链接等。该网站位于 [[https://orgmode.org]]。
+
+#+cindex: print edition
+本手册的早期版本（7.3）曾由 Network Theory Ltd. 出版社以平装书形式出版，该出版社已于 2009 年停业。
+
+** 安装
+:PROPERTIES:
+:DESCRIPTION: 安装 Org。
+:ALT_TITLE: Installation
+:CUSTOM_ID: sec-installation
+:END:
+#+cindex: installation
+
+Org 已随 GNU Emacs 发行版一同提供，因此你通常不需要单独安装它。大多数用户只需激活 Org 即可开始探索其功能。
+
+如果出于某种原因你想在预装版本之上另行安装 Org，可以使用 Emacs 包管理系统，或克隆 Org 的 Git 仓库。我们 *强烈建议* 始终只使用一种安装方式。
+
+在预装版本之上安装 Org 时，请注意：Org 稳定版本旨在与最近三个稳定版本的 Emacs 完全兼容，但不保证兼容更早版本的 Emacs。
+
+部分 Org 组件还依赖于可通过软件包归档仓库获取的第三方包。Org 仅保证与这些第三方包的最新稳定版本兼容。
+
+*** 使用 Emacs 包管理系统
+:PROPERTIES:
+:UNNUMBERED: notoc
+:ALT_TITLE: Using Emacs packaging system
+:END:
+
+较新的 Emacs 发行版均内置包管理系统，可让你安装 Elisp 库。你可以通过 {{{kbd(M-x list-packages)}}} 打开“包菜单（package menu）”来安装 Org。参见 [[info:emacs::Package Menu][Package Menu]]。
+
+#+attr_texinfo: :tag Important
+#+begin_quote
+你必须在尚未访问过任何 =.org= 文件（即尚未加载任何 Org 内置函数）的 Emacs 会话中执行此操作。否则，自动加载（autoload）的 Org 函数会干扰安装过程。
+#+end_quote
+
+为避免受到内置 Org 模式的干扰，你可以使用命令行执行安装（需要 Emacs 30 或更高版本）：
+
+#+begin_src sh
+emacs -Q -batch -eval "(progn (package-refresh-contents) (package-upgrade 'org))"
+#+end_src
+
+这种做法的优势在于将升级过程与正在运行的 Emacs 会话隔离开来，从而确保不会发生版本冲突。
+
+*** 使用 Org 的 Git 仓库
+:PROPERTIES:
+:UNNUMBERED: notoc
+:ALT_TITLE: Using Org's Git repository
+:END:
+
+你可以按如下方式克隆 Org 的仓库并安装 Org：
+
+#+begin_example
+$ cd ~/src/
+$ git clone https://https.git.savannah.nongnu.org/git/org-mode.git
+$ # alternatively, you can use mirror
+$ # git clone https://git.sr.ht/~bzg/org-mode
+$ cd org-mode/
+$ make autoloads
+#+end_example
+
+请注意，在这种情况下，=make autoloads= 是必需的：它会在 =org-version.el= 中定义 Org 的版本，并在 =org-loaddefs.el= 中生成 Org 的自动加载定义。
+
+请确保在你的 Emacs 初始化文件中正确设置了加载路径（load path）：
+
+#+begin_src emacs-lisp
+(add-to-list 'load-path "~/src/org-mode/lisp")
+#+end_src
+
+你还可以使用 =make= 进行编译，使用 =make doc= 生成文档，使用 =make config= 创建本地配置，以及使用 =make install= 安装 Org。请运行 =make help= 获取完整的编译与安装选项列表。
+
+关于 Org 构建系统的更详细说明，请查阅 [[https://orgmode.org/worg/dev/org-build-system.html][Worg]] 上的 Org Build System 页面。
+
+*** 安装 Org 的社区贡献包
+:PROPERTIES:
+:UNNUMBERED: notoc
+:ALT_TITLE: Installing Org's contributed packages
+:END:
+
+Org 的仓库过去曾包含一个 =contrib/= 目录，用于存放由其他贡献者提供的附加组件。自 Org 9.5 起，该目录已移至专门的 org-contrib [[https://git.sr.ht/~bzg/org-contrib][仓库]]，你可以从 NonGNU ELPA 将其作为独立 [[https://elpa.nongnu.org/nongnu/org-contrib.html][软件包]] 安装。
+
+在 Org 仓库之外，还有许多非常有价值的软件包在独立维护。Worg 维护了一份 [[https://orgmode.org/worg/org-contrib/index.html][org-contrib 与外部软件包]] 列表；当然，该列表并不详尽。
+
+** 激活
+:PROPERTIES:
+:DESCRIPTION: 如何为特定缓冲区激活 Org。
+:ALT_TITLE: Activation
+:CUSTOM_ID: sec-activation
+:END:
+#+cindex: activation
+#+cindex: autoload
+#+cindex: ELPA
+#+cindex: global key bindings
+#+cindex: key bindings, global
+
+Org 模式缓冲区需要开启语法高亮（Font Lock）：这是 Emacs 的默认设置[fn:: 如果你没有全局开启 Font Lock，可以使用 =(add-hook 'org-mode-hook #'turn-on-font-lock)= 在 Org 缓冲区中开启它。]。
+
+Org 模式与某些其他 Elisp 软件包之间存在兼容性问题（参见 [[#sec-conflicts]]）。请花时间查看该列表。
+
+#+findex: org-agenda
+#+findex: org-capture
+#+findex: org-store-link
+为了获得更好的使用体验，~org-store-link~、~org-capture~ 和 ~org-agenda~ 这三个 Org 命令应当在 Emacs 的任何地方都能随时调用，而不仅限于 Org 缓冲区中。为此，你需要将它们绑定到全局可用的按键上，例如为用户预留的按键组合（参见 [[info:elisp::Key Binding Conventions]]）。以下是推荐的按键绑定；请在你的 [[info:emacs#Init File][个人初始化文件]] 中根据个人喜好修改这些按键。
+
+#+begin_src emacs-lisp
+(global-set-key (kbd "C-c l") #'org-store-link)
+(global-set-key (kbd "C-c a") #'org-agenda)
+(global-set-key (kbd "C-c c") #'org-capture)
+#+end_src
+
+#+cindex: Org mode, turning on
+扩展名为 =.org= 的文件默认使用 Org 模式。若要在没有 =.org= 扩展名的文件中开启 Org 模式，请让该文件的第一行如下所示：
+
+: MY PROJECTS    -*- mode: org; -*-
+
+#+vindex: org-insert-mode-line-in-empty-file
+#+texinfo: @noindent
+这样无论文件名是什么，都会为该缓冲区选择 Org 模式。另请参见变量 ~org-insert-mode-line-in-empty-file~。
+
+如果选区（Region）处于 /激活/ 状态，Org 中的许多命令都会作用于该选区。要利用这一特性，你需要开启 Transient Mark 模式（这是默认设置）。如果你不喜欢该模式，也可以通过鼠标拖选区域，或在移动光标位置（Point）前连按两次 {{{kbd(C-SPC)}}} 来创建一个激活选区。
+
+** 反馈
+:PROPERTIES:
+:DESCRIPTION: 错误报告、想法、补丁等。
+:ALT_TITLE: Feedback
+:END:
+#+cindex: feedback
+#+cindex: contact
+#+cindex: bug reports
+#+cindex: reporting a bug
+#+cindex: request a feature
+#+cindex: feature requests
+#+cindex: ideas
+#+cindex: maintainer
+#+cindex: author
+
+如果你在使用 Org 时遇到问题，或者对它有任何疑问、意见或想法，请发送电子邮件至 Org 邮件列表 [[mailto:emacs-orgmode@gnu.org]]。你可以通过 [[https://lists.gnu.org/mailman/listinfo/emacs-orgmode][此网页]] 订阅该邮件列表。如果你还不是邮件列表的成员，你的邮件将在版主审核通过后转发至列表[fn:: 请考虑订阅该邮件列表，以尽量减少邮件列表管理员的工作量。]。向本邮件列表发送消息时，请阅读并遵守 [[https://www.gnu.org/philosophy/kind-communication.html][GNU 友善沟通准则]]。请耐心等待最多一个月以获得回复；如果问题报告一直未收到回复，请再次跟进。
+
+#+findex: org-version
+#+findex: org-submit-bug-report
+提交错误报告前，请先尝试使用当前可用的最新版本的 Org 来复现该问题——如果你正在运行较旧的版本，该问题很有可能已经被修复了。如果问题依然存在，请准备一份错误报告，并提供尽可能多的信息，包括 Emacs 的版本信息（{{{kbd(M-x emacs-version)}}}）和 Org 的版本信息（{{{kbd(M-x org-version)}}}），以及 Emacs 初始化文件中与 Org 相关的设置。最简便的方法是使用以下命令：
+
+: M-x org-submit-bug-report <RET>
+
+#+texinfo: @noindent
+该命令会将所有这些信息填入一个 Emacs 邮件缓冲区，你只需补充问题描述即可。如果你不是在 Emacs 中直接发送邮件，请将该缓冲区中的内容复制并粘贴到你的邮件客户端中。
+
+有时你遇到的问题可能是由 Emacs 或 Org 模式配置中的错误引起的。在报告错误之前，先以最简配置启动 Emacs 并尝试复现问题会很有帮助。这样做通常能帮你判断问题是出在你的个人配置上，还是出在 Org 模式本身。你可以用类似下面的命令启动一个典型的最简会话：
+
+: $ emacs -Q -l /path/to/minimal-org.el
+
+不过，如果你使用的是随 Emacs 附带的 Org 模式，则无需最简配置文件。在这种情况下，只需以 =emacs -Q= 启动 Emacs 即可。=minimal-org.el= 配置文件的内容可以如下所示：
+
+#+begin_src emacs-lisp
+;;; Minimal setup to load latest `org-mode'.
+
+;; Activate debugging.
+(setq debug-on-error t
+      debug-on-signal nil
+      debug-on-quit nil)
+
+;; Add latest Org mode to load path.
+(add-to-list 'load-path (expand-file-name "/path/to/org-mode/lisp"))
+#+end_src
+
+如果你使用的是来自 Git 仓库的 Org 模式版本，可以使用 =make= 启动最简会话：
+
+: # Bare Emacs
+: make repro
+: # or pass extra arguments
+: make repro REPRO_ARGS="-l /path/to/minimal/config.el /tmp/bug.org"
+
+如果发生错误，提供一份“回溯信息（backtrace）”会非常有用——创建方法见下文。此外，附上一个小巧的示例文件往往也很有帮助，同时请清楚说明以下信息：
+
+1. 你具体执行了什么操作？
+2. 你原本期望发生什么？
+3. 实际发生了什么？
+
+#+cindex: performance
+#+cindex: profile
+#+cindex: slow
+#+cindex: slowdown
+#+cindex: laggy
+#+cindex: not responsive
+如果你遇到性能下降的问题，可以录制一份“性能分析报告（profile）”并分享到 Org 邮件列表。如何录制有用的性能分析报告，请参见下文说明。
+
+感谢你为改进这个程序所做的贡献。
+*** 如何创建有用的回溯信息
+:PROPERTIES:
+:UNNUMBERED: notoc
+:ALT_TITLE: How to create a useful backtrace
+:END:
+
+#+cindex: backtrace of an error
+如果使用 Org 时出现错误，且你无法理解错误提示的含义，你可能遇到了一个程序漏洞。在报告此类问题时，除了上文提到的信息外，最好的方式是附上一份回溯信息（backtrace）。它是内置调试器生成的关于错误发生位置及原因的信息。以下是生成有用回溯信息的方法：
+
+1. 重新加载所有 Org 模式 Lisp 文件的未编译版本。基于未编译代码生成的回溯信息包含的细节要丰富得多。为此，请运行：
+
+   : C-u M-x org-reload <RET>
+
+   #+texinfo: @noindent
+   或者通过菜单栏：Org \rarr Refresh/Reload \rarr Reload Org uncompiled。
+
+2. 然后，激活调试器：
+
+   : M-x toggle-debug-on-error <RET>
+
+   #+texinfo: @noindent
+   或者通过菜单栏：Options \rarr Enter Debugger on Error。
+
+3. 执行触发错误的操作，并记得记录你所采取的步骤。
+
+4. 触发错误后，屏幕上会出现一个 =*Backtrace*= 缓冲区。请将该缓冲区保存为一个文件——例如使用 {{{kbd(C-x C-w)}}}——然后将其附在你的错误报告中。
+
+*** 如何对 Org 进行性能分析
+:PROPERTIES:
+:UNNUMBERED: notoc
+:ALT_TITLE: How to profile Org performance
+:END:
+
+#+cindex: profiler
+有时，Org 会无明显原因地变慢。这种变慢通常是由第三方包与 Org 模式之间的交互引起的。然而，定位根本原因并不总是那么容易。
+
+Emacs 能够记录性能统计数据，随后可用于找出执行耗时最长的函数。要记录这些统计数据，可以使用性能分析器（profiler）。要使用 Emacs 性能分析器，我们建议按以下步骤操作：
+
+1. 确保当前没有正在运行的性能分析器：
+
+   : M-x profiler-stop <RET>
+
+2. 启动一个新的 CPU 性能分析会话：
+
+   : M-x profiler-start <RET> cpu <RET>
+
+3. 照常使用 Emacs，执行那些感觉变慢的操作。
+
+4. 显示并检查记录到的性能统计数据：
+
+   : M-x profiler-report <RET>
+
+   该命令会显示在调用 ~profiler-start~ 与 ~profiler-report~ 之间执行过的命令和函数的摘要，耗时最长的命令排在最上方。
+
+   在性能分析报告缓冲区中，可以使用 =<TAB>= 键折叠和展开行。展开后显示的子项即为被展开的父项所调用的函数和命令。
+
+   根本原因往往深埋在性能分析器的子项深处。你可以按 =B=（~profiler-report-render-reversed-calltree~）来快速揭示实际耗时最长的函数或命令。
+
+   按 =C=（~profiler-report-render-calltree~）可恢复原始视图。
+
+5. 如果你需要进一步的帮助，可以分享这些统计数据。
+
+   要保存数据，请执行：
+
+   : M-x profiler-report-write-profile <RET>
+   : /path/to/profile-file-to-be-saved <RET>
+
+   然后，你可以将保存的文件附在发往 Org 邮件列表的邮件中，并详细说明你是如何触发性能变慢的。
+
+   请注意，保存的统计数据仅包含函数名称及其执行耗时，不会记录任何私人数据。
+
+** 本手册使用的排版约定
+:PROPERTIES:
+:DESCRIPTION: 本手册使用的排版约定。
+:ALT_TITLE: Conventions
+:END:
+
+*** TODO 关键字、标签、属性等
+:PROPERTIES:
+:UNNUMBERED: notoc
+:ALT_TITLE: TODO keywords tags properties etc
+:END:
+
+Org 使用各种语法元素：TODO 关键字、标签、属性名、关键字、块等。在本手册中，我们遵循以下约定：
+
+#+attr_texinfo: :sep ,
+- =TODO=, =WAITING= ::
+
+  TODO 关键字一律以全大写形式书写，即使是用户自定义的也是如此。
+
+- =boss=, =ARCHIVE= ::
+
+  标签区分大小写。用户自定义的标签通常以小写书写；具有特殊含义的内置标签则按其在文档中应有的形式书写，通常为全大写。
+
+- =Release=, =PRIORITY= ::
+
+  用户自定义的属性首字母大写；具有特殊含义的内置属性以全大写形式书写。
+
+- =TITLE=, =BEGIN= ... =END= ::
+
+  关键字和块以大写形式书写以增强可读性，但在你自己的 Org 文件中也可以使用小写。
+
+*** 按键绑定与命令
+:PROPERTIES:
+:UNNUMBERED: notoc
+:ALT_TITLE: Key bindings and commands
+:END:
+
+本手册会同时列出访问功能所需的按键和对应的命令。Org 模式经常会根据上下文将同一个按键用于不同的功能。绑定到这类按键上的命令有一个通用名称，例如 ~org-metaright~。在本手册中，只要可能，我们都会给出该通用命令在内部实际调用的函数。例如，在“文档结构”一章中，{{{kbd(M-RIGHT)}}} 会被列为调用 ~org-do-demote~，而在“表格”一章中，它会被列为调用 ~org-table-move-column-right~。

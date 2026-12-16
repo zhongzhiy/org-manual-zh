@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>13.2 导出设置 (Org 手册)</title>
+<meta content="Export Settings (Org 手册)" name="description"/>
+<meta content="Export Settings (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Exporting.html" rel="up" title="Exporting"/>
+<link href="Table-of-Contents.html" rel="next" title="Table of Contents"/>
+<link href="The-Export-Dispatcher.html" rel="prev" title="The Export Dispatcher"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+kbd.kbd {font-style: oblique}
+kbd.key {font-style: normal}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Export-Settings.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="section-level-extent" id="Export-Settings">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Table-of-Contents.html" rel="next">目录</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="The-Export-Dispatcher.html" rel="prev">导出调度器</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Exporting.html" rel="up">导出</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h3 class="section" id="g_t_5bfc_51fa_8bbe_7f6e"><span>13.2 导出设置<a class="copiable-link" href="#g_t_5bfc_51fa_8bbe_7f6e"> ¶</a></span></h3>
+<a class="index-entry-id" id="index-options_002c-for-export"></a>
+<a class="index-entry-id" id="index-Export_002c-settings"></a>
+<a class="index-entry-id" id="index-OPTIONS_002c-keyword"></a>
+<p>导出选项可以通过以下方式设置：使用变量进行全局设置；通过缓冲区内设置将变量设为缓冲区局部变量以针对单个文件进行设置（参见 <a class="ref" href="In_002dbuffer-Settings.html">缓冲区内设置摘要</a>）；通过设置单个关键字，或使用 ‘<samp class="samp">OPTIONS</samp>’ 关键字以紧凑形式指定；或者通过设置属性针对某一棵树进行设置（参见 <a class="ref" href="Properties-and-Columns.html">属性与列</a>）。在更具体层级设置的选项会覆盖在更通用层级设置的选项。
+</p>
+<a class="index-entry-id" id="index-SETUPFILE_002c-keyword"></a>
+<p>缓冲区内设置可以出现在文件中的任何位置，既可以直接写入，也可以通过 ‘<samp class="samp">#+SETUPFILE: filename or URL</samp>’ 语法包含的文件间接引入。针对特定后端定制的选项关键字集合，可以在导出调度器（参见 <a class="ref" href="The-Export-Dispatcher.html">导出调度器</a>）中按 <kbd class="kbd">#</kbd> 使用 ‘<samp class="samp">Insert template</samp>’ 命令插入。若要逐个插入关键字，确保关键字拼写正确的好方法是输入 ‘<samp class="samp">#+</samp>’，然后使用 <kbd class="kbd">M-<kbd class="key">TAB</kbd></kbd><a class="footnote" href="#FOOT128" id="DOCF128"><sup>128</sup></a> 进行补全。
+</p>
+<p>适用于所有后端的导出关键字及其对应的全局变量包括：
+</p>
+<dl class="table">
+<dt><a class="index-entry-id" id="index-user_002dfull_002dname"></a>
+<a id="index-AUTHOR_002c-keyword"></a><span>‘<samp class="samp">AUTHOR</samp>’<a class="copiable-link" href="#index-AUTHOR_002c-keyword"> ¶</a></span></dt>
+<dd><p>文档作者（<code class="code">user-full-name</code>）。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dexpot_002dcreator_002dstring"></a>
+<a id="index-CREATOR_002c-keyword"></a><span>‘<samp class="samp">CREATOR</samp>’<a class="copiable-link" href="#index-CREATOR_002c-keyword"> ¶</a></span></dt>
+<dd><p>负责生成输出的实体（<code class="code">org-export-creator-string</code>）。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dexport_002ddate_002dtimestamp_002dformat"></a>
+<a id="index-DATE_002c-keyword"></a><span>‘<samp class="samp">DATE</samp>’<a class="copiable-link" href="#index-DATE_002c-keyword"> ¶</a></span></dt>
+<dd><p>日期或时间戳<a class="footnote" href="#FOOT129" id="DOCF129"><sup>129</sup></a>。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-user_002dmail_002daddress"></a>
+<a id="index-EMAIL_002c-keyword"></a><span>‘<samp class="samp">EMAIL</samp>’<a class="copiable-link" href="#index-EMAIL_002c-keyword"> ¶</a></span></dt>
+<dd><p>电子邮件地址（<code class="code">user-mail-address</code>）。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dexport_002ddefault_002dlanguage"></a>
+<a id="index-LANGUAGE_002c-keyword"></a><span>‘<samp class="samp">LANGUAGE</samp>’<a class="copiable-link" href="#index-LANGUAGE_002c-keyword"> ¶</a></span></dt>
+<dd><p>用于翻译某些字符串的语言（<code class="code">org-export-default-language</code>）。例如，使用 ‘<samp class="samp">#+LANGUAGE: fr</samp>’ 时，Org 会将 ‘<samp class="samp">Table of contents</samp>’ 翻译为法语 ‘<samp class="samp">Table des matières</samp>’<a class="footnote" href="#FOOT130" id="DOCF130"><sup>130</sup></a>。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dexport_002dselect_002dtags"></a>
+<a id="index-SELECT_005fTAGS_002c-keyword"></a><span>‘<samp class="samp">SELECT_TAGS</samp>’<a class="copiable-link" href="#index-SELECT_005fTAGS_002c-keyword"> ¶</a></span></dt>
+<dd><p>标签列表；如果存在这些标签，则选中对应内容进行导出。默认值为 <code class="code">org-export-select-tags</code> ‘<samp class="samp">("export")</samp>’。当一棵树带有 ‘<samp class="samp">export</samp>’ 标签时，Org 会选择该树及其子树进行导出，忽略所有不带有 ‘<samp class="samp">export</samp>’ 标签的其他部分。
+</p>
+<p>当使用 ‘<samp class="samp">export</samp>’ 标签进行选择性文件导出时，Org 不会导出出现在第一个标题之前的任何文本。
+</p>
+<p>请注意，不包含 ‘<samp class="samp">export</samp>’ 标签的文件将会导出其所有章节。
+</p>
+<p>要选择非默认标签进行导出，请自定义 <code class="code">org-export-select-tags</code>（全局），或在文档中添加 ‘<samp class="samp">#+SELECT_TAGS: tag1 tag2</samp>’。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dexport_002dexclude_002dtags"></a>
+<a id="index-EXCLUDE_005fTAGS_002c-keyword"></a><span>‘<samp class="samp">EXCLUDE_TAGS</samp>’<a class="copiable-link" href="#index-EXCLUDE_005fTAGS_002c-keyword"> ¶</a></span></dt>
+<dd><p>将被排除在导出之外的标签列表。默认值为 <code class="code">org-export-exclude-tags</code> ‘<samp class="samp">("noexport")</samp>’。当一棵树带有 ‘<samp class="samp">noexport</samp>’ 标签时，Org 会将该树及其子树排除在导出之外。
+</p>
+<p>带有 ‘<samp class="samp">noexport</samp>’ 标签的条目会无条件地被排除在导出之外，即使它们同时带有 ‘<samp class="samp">export</samp>’ 标签也是如此。即使某棵子树未被导出，Org 仍会执行其中包含的所有代码块。
+</p>
+<p>要选择非默认标签进行排除，请自定义 <code class="code">org-export-exclude-tags</code>（全局），或在文档中添加 ‘<samp class="samp">#+EXCLUDE_TAGS: tag1 tag2</samp>’。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-document-title"></a>
+<a id="index-TITLE_002c-keyword"></a><span>‘<samp class="samp">TITLE</samp>’<a class="copiable-link" href="#index-TITLE_002c-keyword"> ¶</a></span></dt>
+<dd><p>Org 显示此标题。对于较长的标题，请使用多行 ‘<samp class="samp">#+TITLE</samp>’。
+</p>
+</dd>
+<dt><a id="index-EXPORT_005fFILE_005fNAME_002c-keyword"></a><span>‘<samp class="samp">EXPORT_FILE_NAME</samp>’<a class="copiable-link" href="#index-EXPORT_005fFILE_005fNAME_002c-keyword"> ¶</a></span></dt>
+<dd><p>要生成的输出文件名。否则，Org 会根据缓冲区名称和后端格式对应的扩展名生成文件名。
+</p></dd>
+</dl>
+<p>‘<samp class="samp">OPTIONS</samp>’ 关键字是一种紧凑形式。要配置多个选项，请使用多行 ‘<samp class="samp">OPTIONS</samp>’。‘<samp class="samp">OPTIONS</samp>’ 识别以下参数。
+</p>
+<dl class="table">
+<dt><a id="index-org_002dexport_002dwith_002dsmart_002dquotes"></a><span><code class="code">'</code><a class="copiable-link" href="#index-org_002dexport_002dwith_002dsmart_002dquotes"> ¶</a></span></dt>
+<dd><p>切换智能引号（<code class="code">org-export-with-smart-quotes</code>）。启用后，根据所用语言的不同，Org 会将成对的双引号视为主要引号，将成对的单引号视为次要引号，并将单个单引号视为撇号。
+</p>
+</dd>
+<dt><a id="index-org_002dexport_002dwith_002demphasize"></a><span><code class="code">*</code><a class="copiable-link" href="#index-org_002dexport_002dwith_002demphasize"> ¶</a></span></dt>
+<dd><p>切换强调文本（<code class="code">org-export-with-emphasize</code>）。
+</p>
+</dd>
+<dt><a id="index-org_002dexport_002dwith_002dspecial_002dstrings"></a><span><code class="code">-</code><a class="copiable-link" href="#index-org_002dexport_002dwith_002dspecial_002dstrings"> ¶</a></span></dt>
+<dd><p>切换特殊字符串的转换（<code class="code">org-export-with-special-strings</code>）。
+</p>
+</dd>
+<dt><a id="index-org_002dexport_002dwith_002dfixed_002dwidth"></a><span><code class="code">:</code><a class="copiable-link" href="#index-org_002dexport_002dwith_002dfixed_002dwidth"> ¶</a></span></dt>
+<dd><p>切换固定宽度区块（<code class="code">org-export-with-fixed-width</code>）。
+</p>
+</dd>
+<dt><a id="index-org_002dexport_002dwith_002dtimestamps"></a><span><code class="code">&lt;</code><a class="copiable-link" href="#index-org_002dexport_002dwith_002dtimestamps"> ¶</a></span></dt>
+<dd><p>切换是否包含活动/非活动日期时间标记（<code class="code">org-export-with-timestamps</code>）。
+</p>
+</dd>
+<dt><a id="index-org_002dexport_002dpreserve_002dbreaks"></a><span><code class="code">\n</code><a class="copiable-link" href="#index-org_002dexport_002dpreserve_002dbreaks"> ¶</a></span></dt>
+<dd><p>切换是否保留换行符（<code class="code">org-export-preserve-breaks</code>）。
+</p>
+</dd>
+<dt><a id="index-org_002dexport_002dwith_002dsub_002dsuperscripts-1"></a><span><code class="code">^</code><a class="copiable-link" href="#index-org_002dexport_002dwith_002dsub_002dsuperscripts-1"> ¶</a></span></dt>
+<dd><p>切换类 TeX 的上下标语法。如果写成 ‘<samp class="samp">^:{}</samp>’，则会解析 ‘<samp class="samp">a_{b}</samp>’，而简单的 ‘<samp class="samp">a_b</samp>’ 会保持原样（<code class="code">org-export-with-sub-superscripts</code>）。
+</p>
+</dd>
+<dt><a id="index-org_002dexport_002dwith_002darchived_002dtrees-1"></a><span><code class="code">arch</code><a class="copiable-link" href="#index-org_002dexport_002dwith_002darchived_002dtrees-1"> ¶</a></span></dt>
+<dd><p>配置已归档树的导出方式。当设为 <code class="code">headline</code> 时，导出过程会跳过内容，仅处理标题（<code class="code">org-export-with-archived-trees</code>）。
+</p>
+</dd>
+<dt><a id="index-org_002dexport_002dwith_002dauthor"></a><span><code class="code">author</code><a class="copiable-link" href="#index-org_002dexport_002dwith_002dauthor"> ¶</a></span></dt>
+<dd><p>切换是否在导出文件中包含作者姓名（<code class="code">org-export-with-author</code>）。
+</p>
+</dd>
+<dt><a id="index-org_002dexport_002dexpand_002dlinks"></a><span><code class="code">expand-links</code><a class="copiable-link" href="#index-org_002dexport_002dexpand_002dlinks"> ¶</a></span></dt>
+<dd><p>切换是否展开文件路径中的环境变量（<code class="code">org-export-expand-links</code>）。
+</p>
+</dd>
+<dt><a id="index-org_002dexport_002dwith_002dbroken_002dlinks"></a><span><code class="code">broken-links</code><a class="copiable-link" href="#index-org_002dexport_002dwith_002dbroken_002dlinks"> ¶</a></span></dt>
+<dd><p>切换 Org 在遇到损坏的内部链接时是否继续导出。当设为 <code class="code">mark</code> 时，Org 会在输出中清晰标出有问题的链接（<code class="code">org-export-with-broken-links</code>）。
+</p>
+</dd>
+<dt><a id="index-org_002dexport_002dwith_002dclocks"></a><span><code class="code">c</code><a class="copiable-link" href="#index-org_002dexport_002dwith_002dclocks"> ¶</a></span></dt>
+<dd><p>切换是否包含 ‘<samp class="samp">CLOCK</samp>’ 关键字（<code class="code">org-export-with-clocks</code>）。
+</p>
+</dd>
+<dt><a id="index-org_002dexport_002dwith_002dcreator"></a><span><code class="code">creator</code><a class="copiable-link" href="#index-org_002dexport_002dwith_002dcreator"> ¶</a></span></dt>
+<dd><p>切换是否在导出文件中包含创建者信息（<code class="code">org-export-with-creator</code>）。
+</p>
+</dd>
+<dt><a id="index-org_002dexport_002dwith_002ddrawers"></a><span><code class="code">d</code><a class="copiable-link" href="#index-org_002dexport_002dwith_002ddrawers"> ¶</a></span></dt>
+<dd><p>切换是否包含抽屉，或者指定要包含的抽屉列表，或要排除的抽屉列表（<code class="code">org-export-with-drawers</code>）。
+</p>
+</dd>
+<dt><a id="index-org_002dexport_002dwith_002ddate"></a><span><code class="code">date</code><a class="copiable-link" href="#index-org_002dexport_002dwith_002ddate"> ¶</a></span></dt>
+<dd><p>切换是否在导出文件中包含日期（<code class="code">org-export-with-date</code>）。
+</p>
+</dd>
+<dt><a id="index-org_002dexport_002dwith_002dentities"></a><span><code class="code">e</code><a class="copiable-link" href="#index-org_002dexport_002dwith_002dentities"> ¶</a></span></dt>
+<dd><p>切换是否包含实体（<code class="code">org-export-with-entities</code>）。
+</p>
+</dd>
+<dt><a id="index-org_002dexport_002dwith_002demail"></a><span><code class="code">email</code><a class="copiable-link" href="#index-org_002dexport_002dwith_002demail"> ¶</a></span></dt>
+<dd><p>切换是否在导出文件中包含作者的电子邮件（<code class="code">org-export-with-email</code>）。
+</p>
+</dd>
+<dt><a id="index-org_002dexport_002dwith_002dfootnotes"></a><span><code class="code">f</code><a class="copiable-link" href="#index-org_002dexport_002dwith_002dfootnotes"> ¶</a></span></dt>
+<dd><p>切换是否包含脚注（<code class="code">org-export-with-footnotes</code>）。
+</p>
+</dd>
+<dt><a id="index-org_002dexport_002dheadline_002dlevels"></a><span><code class="code">H</code><a class="copiable-link" href="#index-org_002dexport_002dheadline_002dlevels"> ¶</a></span></dt>
+<dd><p>设置作为标题导出的最深标题层级（<code class="code">org-export-headline-levels</code>）。对于该层级的子级，标题会以不同方式处理。在大多数后端中，它们会变成列表项。
+</p>
+</dd>
+<dt><a id="index-org_002dexport_002dwith_002dinlinetasks"></a><span><code class="code">inline</code><a class="copiable-link" href="#index-org_002dexport_002dwith_002dinlinetasks"> ¶</a></span></dt>
+<dd><p>切换是否包含内联任务（<code class="code">org-export-with-inlinetasks</code>）。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-UNNUMBERED_002c-property"></a>
+<a id="index-org_002dexport_002dwith_002dsection_002dnumbers"></a><span><code class="code">num</code><a class="copiable-link" href="#index-org_002dexport_002dwith_002dsection_002dnumbers"> ¶</a></span></dt>
+<dd><p>切换章节编号（<code class="code">org-export-with-section-numbers</code>）。当设为数字 N 时，Org 仅对第 N 级及以上的标题进行编号。将 ‘<samp class="samp">UNNUMBERED</samp>’ 属性设为非 <code class="code">nil</code> 可完全禁用标题及其子标题的编号。此外，当值为 ‘<samp class="samp">notoc</samp>’ 时，该标题及其所有子标题也不会出现在目录中（参见 <a class="ref" href="Table-of-Contents.html">目录</a>）。
+</p>
+</dd>
+<dt><a id="index-org_002dexport_002dwith_002dplanning"></a><span><code class="code">p</code><a class="copiable-link" href="#index-org_002dexport_002dwith_002dplanning"> ¶</a></span></dt>
+<dd><p>切换计划信息的导出（<code class="code">org-export-with-planning</code>）。“计划信息”来自紧跟在标题之后、并包含以下任意关键字组合的行：‘<samp class="samp">SCHEDULED</samp>’、‘<samp class="samp">DEADLINE</samp>’ 或 ‘<samp class="samp">CLOSED</samp>’。
+</p>
+</dd>
+<dt><a id="index-org_002dexport_002dwith_002dpriority"></a><span><code class="code">pri</code><a class="copiable-link" href="#index-org_002dexport_002dwith_002dpriority"> ¶</a></span></dt>
+<dd><p>切换是否包含优先级标记（<code class="code">org-export-with-priority</code>）。
+</p>
+</dd>
+<dt><a id="index-org_002dexport_002dwith_002dproperties"></a><span><code class="code">prop</code><a class="copiable-link" href="#index-org_002dexport_002dwith_002dproperties"> ¶</a></span></dt>
+<dd><p>切换是否包含属性抽屉，或列出要包含的属性（<code class="code">org-export-with-properties</code>）。
+</p>
+</dd>
+<dt><a id="index-org_002dexport_002dwith_002dstatistics_002dcookies"></a><span><code class="code">stat</code><a class="copiable-link" href="#index-org_002dexport_002dwith_002dstatistics_002dcookies"> ¶</a></span></dt>
+<dd><p>切换是否包含统计标记（<code class="code">org-export-with-statistics-cookies</code>）。
+</p>
+</dd>
+<dt><a id="index-org_002dexport_002dwith_002dtags"></a><span><code class="code">tags</code><a class="copiable-link" href="#index-org_002dexport_002dwith_002dtags"> ¶</a></span></dt>
+<dd><p>切换是否包含标签，也可设为 <code class="code">not-in-toc</code>（<code class="code">org-export-with-tags</code>）。
+</p>
+</dd>
+<dt><a id="index-org_002dexport_002dwith_002dtasks"></a><span><code class="code">tasks</code><a class="copiable-link" href="#index-org_002dexport_002dwith_002dtasks"> ¶</a></span></dt>
+<dd><p>切换是否包含任务（待办事项）；或者设为 <code class="code">nil</code> 以移除所有任务；或设为 <code class="code">todo</code> 以移除已完成任务；或列出要保留的关键字（<code class="code">org-export-with-tasks</code>）。
+</p>
+</dd>
+<dt><a id="index-org_002dexport_002dwith_002dlatex-1"></a><span><code class="code">tex</code><a class="copiable-link" href="#index-org_002dexport_002dwith_002dlatex-1"> ¶</a></span></dt>
+<dd><p><code class="code">nil</code> 表示不导出；<code class="code">t</code> 表示导出；<code class="code">verbatim</code> 表示将所有内容保留为原样文本（<code class="code">org-export-with-latex</code>）。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dexport_002dtimestamp_002dfile"></a>
+<a id="index-org_002dexport_002dtime_002dstamp_002dfile"></a><span><code class="code">timestamp</code><a class="copiable-link" href="#index-org_002dexport_002dtime_002dstamp_002dfile"> ¶</a></span></dt>
+<dd><p>切换是否在导出文件中包含创建时间（<code class="code">org-export-timestamp-file</code>）。
+</p>
+</dd>
+<dt><a id="index-org_002dexport_002dwith_002dtitle"></a><span><code class="code">title</code><a class="copiable-link" href="#index-org_002dexport_002dwith_002dtitle"> ¶</a></span></dt>
+<dd><p>切换是否包含标题（<code class="code">org-export-with-title</code>）。
+</p>
+</dd>
+<dt><a id="index-org_002dexport_002dwith_002dtoc"></a><span><code class="code">toc</code><a class="copiable-link" href="#index-org_002dexport_002dwith_002dtoc"> ¶</a></span></dt>
+<dd><p>切换是否包含目录，或设置层级限制（<code class="code">org-export-with-toc</code>）。
+</p>
+</dd>
+<dt><a id="index-org_002dexport_002dwith_002dtodo_002dkeywords"></a><span><code class="code">todo</code><a class="copiable-link" href="#index-org_002dexport_002dwith_002dtodo_002dkeywords"> ¶</a></span></dt>
+<dd><p>切换是否在导出文本中包含 TODO 关键字（<code class="code">org-export-with-todo-keywords</code>）。
+</p>
+</dd>
+<dt><a id="index-org_002dexport_002dwith_002dtables"></a><span><code class="code">|</code><a class="copiable-link" href="#index-org_002dexport_002dwith_002dtables"> ¶</a></span></dt>
+<dd><p>切换是否包含表格（<code class="code">org-export-with-tables</code>）。
+</p></dd>
+</dl>
+<p>导出子树时，特殊的节点属性可以覆盖上述关键字。这些属性带有 ‘<samp class="samp">EXPORT_</samp>’ 前缀。例如，用于特定子树时，‘<samp class="samp">DATE</samp>’ 会变成 ‘<samp class="samp">EXPORT_DATE</samp>’。除 ‘<samp class="samp">SETUPFILE</samp>’ 外，上面列出的所有其他关键字都有对应的 ‘<samp class="samp">EXPORT_</samp>’ 属性。
+</p>
+<a class="index-entry-id" id="index-BIND_002c-keyword"></a>
+<a class="index-entry-id" id="index-org_002dexport_002dallow_002dbind_002dkeywords"></a>
+<p>如果 <code class="code">org-export-allow-bind-keywords</code> 为非 <code class="code">nil</code>，则可以使用 ‘<samp class="samp">BIND</samp>’ 关键字在导出期间将 Emacs 变量设为缓冲区局部变量。其语法为 ‘<samp class="samp">#+BIND: variable value</samp>’。这对于无法通过关键字修改的缓冲区内设置尤其有用。
+</p>
+</div>
+<div class="footnotes-segment">
+<hr/>
+<h4 class="footnotes-heading">Footnotes</h4>
+<h5 class="footnote-body-heading"><a href="#DOCF128" id="FOOT128">(128)</a></h5>
+<p>许多桌面环境会拦截 <kbd class="kbd">M-<kbd class="key">TAB</kbd></kbd> 用于切换窗口。请改用 <kbd class="kbd">C-M-i</kbd> 或 <kbd class="kbd"><kbd class="key">ESC</kbd> <kbd class="key">TAB</kbd></kbd>。</p>
+<h5 class="footnote-body-heading"><a href="#DOCF129" id="FOOT129">(129)</a></h5>
+<p>变量 <code class="code">org-export-date-timestamp-format</code> 定义了此时间戳的导出格式。</p>
+<h5 class="footnote-body-heading"><a href="#DOCF130" id="FOOT130">(130)</a></h5>
+<p>若要导出为 LaTeX 格式——或与 LaTeX 相关的格式（如 Beamer）——，还需要进一步配置 ‘<samp class="samp">org-latex-package-alist</samp>’ 变量。请参阅 <a class="ref" href="LaTeX-specific-export-settings.html">LaTeX 专用导出设置</a>。</p>
+</div>
+<hr/>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a href="Table-of-Contents.html">目录</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a href="The-Export-Dispatcher.html">导出调度器</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a href="Exporting.html">导出</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<script defer="True" src="search.js"></script></body>
+</html>

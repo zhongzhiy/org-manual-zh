@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>17.18.1 设置暂存区 (Org 手册)</title>
+<meta content="Setting up the staging area (Org 手册)" name="description"/>
+<meta content="Setting up the staging area (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Org-Mobile.html" rel="up" title="Org Mobile"/>
+<link href="Pushing-to-the-mobile-application.html" rel="next" title="Pushing to the mobile application"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Setting-up-the-staging-area.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="subsection-level-extent" id="Setting-up-the-staging-area">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Pushing-to-the-mobile-application.html" rel="next">推送到移动应用</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Org-Mobile.html" rel="up">移动端同步（Org Mobile）</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h4 class="subsection" id="g_t_8bbe_7f6e_6682_5b58_533a"><span>17.18.1 设置暂存区<a class="copiable-link" href="#g_t_8bbe_7f6e_6682_5b58_533a"> ¶</a></span></h4>
+<a class="index-entry-id" id="index-org_002dmobile_002ddirectory"></a>
+<p>移动应用需要访问服务器<a class="footnote" href="#FOOT167" id="DOCF167"><sup>167</sup></a>上的一个文件目录才能与 Emacs 交互。请通过
+<code class="code">org-mobile-directory</code> 变量指定其位置。如果可以在本地挂载该目录，只需将该变量设置为指向该目录即可：
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted">(setq org-mobile-directory "~/orgmobile/")
+</pre></div>
+<p>或者，通过使用 TRAMP（参见 <a data-manual="tramp" href="https://www.gnu.org/software/emacs/manual/html_node/tramp/index.html#Top">TRAMP 用户手册</a>），<code class="code">org-mobile-directory</code>
+也可以指向可通过例如 SSH、SCP 或 DAVS 访问的远程目录：
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted">(setq org-mobile-directory "/davs:user@remote.host:/org/webdav/")
+</pre></div>
+<a class="index-entry-id" id="index-org_002dmobile_002dencryption"></a>
+<p>如果使用公共服务器，请考虑对文件进行加密。Org 还要求在本地计算机上安装
+OpenSSL。要开启加密，请在移动应用和 Emacs 中设置相同的密码。在变量
+<code class="code">org-mobile-use-encryption</code> 中设置密码<a class="footnote" href="#FOOT168" id="DOCF168"><sup>168</sup></a>。请注意，即使移动应用加密了文件内容，文件名在本地计算机、服务器和移动设备的文件系统上仍然可见。
+</p>
+</div>
+<div class="footnotes-segment">
+<hr/>
+<h4 class="footnotes-heading">Footnotes</h4>
+<h5 class="footnote-body-heading"><a href="#DOCF167" id="FOOT167">(167)</a></h5>
+<p>对于用于托管文件的服务器，可以考虑使用 WebDAV 服务器，例如 <a class="uref" href="https://nextcloud.com">Nextcloud</a>。更多帮助请参阅这份 <a class="uref" href="https://orgmode.org/worg/org-faq.html#mobileorg_webdav">FAQ 条目</a>。</p>
+<h5 class="footnote-body-heading"><a href="#DOCF168" id="FOOT168">(168)</a></h5>
+<p>如果 Emacs 已配置为安全存储密码，请配置变量
+<code class="code">org-mobile-encryption-password</code>；请参阅该变量的文档字符串。</p>
+</div>
+<script defer="True" src="search.js"></script></body>
+</html>

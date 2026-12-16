@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>13.9.3 HTML 文档类型 (Org 手册)</title>
+<meta content="HTML doctypes (Org 手册)" name="description"/>
+<meta content="HTML doctypes (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="HTML-Export.html" rel="up" title="HTML Export"/>
+<link href="HTML-preamble-and-postamble.html" rel="next" title="HTML preamble and postamble"/>
+<link href="HTML-specific-export-settings.html" rel="prev" title="HTML specific export settings"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+ul.mark-bullet {list-style-type: disc}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/HTML-doctypes.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="subsection-level-extent" id="HTML-doctypes">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="HTML-preamble-and-postamble.html" rel="next">HTML 前导部分与后导部分</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="HTML-specific-export-settings.html" rel="prev">HTML 特定导出设置</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="HTML-Export.html" rel="up">HTML 导出</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h4 class="subsection" id="HTML-_6587_6863_7c7b_578b"><span>13.9.3 HTML 文档类型<a class="copiable-link" href="#HTML-_6587_6863_7c7b_578b"> ¶</a></span></h4>
+<p>Org 可以导出为多种 (X)HTML 变体。
+</p>
+<a class="index-entry-id" id="index-org_002dhtml_002ddoctype-1"></a>
+<a class="index-entry-id" id="index-org_002dhtml_002ddoctype_002dalist"></a>
+<p>设置 <code class="code">org-html-doctype</code> 变量以选择不同的 (X)HTML 变体。HTML 导出器会根据所选变体相应地调整 HTML 转换的语法。Org 内置了以下现成的变体：
+</p>
+<ul class="itemize mark-bullet">
+<li><code class="code">"html4-strict"</code>
+</li><li><code class="code">"html4-transitional"</code>
+</li><li><code class="code">"html4-frameset"</code>
+</li><li><code class="code">"xhtml-strict"</code>
+</li><li><code class="code">"xhtml-transitional"</code>
+</li><li><code class="code">"xhtml-frameset"</code>
+</li><li><code class="code">"xhtml-11"</code>
+</li><li><code class="code">"html5"</code>
+</li><li><code class="code">"xhtml5"</code>
+</li></ul>
+<p>详情请参阅变量 <code class="code">org-html-doctype-alist</code>。默认值为 <code class="code">"xhtml-strict"</code>。
+</p>
+<a class="index-entry-id" id="index-org_002dhtml_002dhtml5_002dfancy"></a>
+<a class="index-entry-id" id="index-HTML5_002c-export-new-elements"></a>
+<p>Org 的 HTML 导出器默认不启用 HTML5 标准引入的新块级元素。要启用它们，请将 <code class="code">org-html-html5-fancy</code> 设置为非 <code class="code">nil</code> 值。或者在文件中使用 ‘<samp class="samp">OPTIONS</samp>’ 行设置 ‘<samp class="samp">html5-fancy</samp>’。
+</p>
+<p>HTML5 文档可以包含任意 ‘<samp class="samp">#+BEGIN</samp>’ … ‘<samp class="samp">#+END</samp>’ 块。例如：
+</p>
+<div class="example">
+<pre class="example-preformatted">#+BEGIN_aside
+  Lorem ipsum
+#+END_aside
+</pre></div>
+<p>导出为：
+</p>
+<div class="example">
+<pre class="example-preformatted">&lt;aside&gt;
+  &lt;p&gt;Lorem ipsum&lt;/p&gt;
+&lt;/aside&gt;
+</pre></div>
+<p>而这段内容：
+</p>
+<div class="example">
+<pre class="example-preformatted">#+ATTR_HTML: :controls controls :width 350
+#+BEGIN_video
+#+HTML: &lt;source src="movie.mp4" type="video/mp4"&gt;
+#+HTML: &lt;source src="movie.ogg" type="video/ogg"&gt;
+Your browser does not support the video tag.
+#+END_video
+</pre></div>
+<p>导出为：
+</p>
+<div class="example">
+<pre class="example-preformatted">&lt;video controls="controls" width="350"&gt;
+  &lt;source src="movie.mp4" type="video/mp4"&gt;
+  &lt;source src="movie.ogg" type="video/ogg"&gt;
+  &lt;p&gt;Your browser does not support the video tag.&lt;/p&gt;
+&lt;/video&gt;
+</pre></div>
+<a class="index-entry-id" id="index-org_002dhtml_002dhtml5_002delements"></a>
+<p>当特殊块没有对应的 HTML5 元素时，HTML 导出器会回退到标准转换方式（参见 <code class="code">org-html-html5-elements</code>）。例如，‘<samp class="samp">#+BEGIN_lederhosen</samp>’ 会导出为 <code class="code">&lt;div class="lederhosen"&gt;</code>。
+</p>
+<p>特殊块中不能包含标题。若要让 HTML 导出器将标题及其内容包裹在 <code class="code">&lt;section&gt;</code> 或 <code class="code">&lt;article&gt;</code> 标签中，请为该标题设置 ‘<samp class="samp">HTML_CONTAINER</samp>’ 属性。
+</p>
+</div>
+<hr/>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a href="HTML-preamble-and-postamble.html">HTML 前导部分与后导部分</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a href="HTML-specific-export-settings.html">HTML 特定导出设置</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a href="HTML-Export.html">HTML 导出</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<script defer="True" src="search.js"></script></body>
+</html>

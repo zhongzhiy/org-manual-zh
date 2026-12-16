@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>A.5 添加导出后端 (Org 手册)</title>
+<meta content="Adding Export Backends (Org 手册)" name="description"/>
+<meta content="Adding Export Backends (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Hacking.html" rel="up" title="Hacking"/>
+<link href="Tables-in-Arbitrary-Syntax.html" rel="next" title="Tables in Arbitrary Syntax"/>
+<link href="Adding-Hyperlink-preview.html" rel="prev" title="Adding Hyperlink preview"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Adding-Export-Backends.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="appendixsec-level-extent" id="Adding-Export-Backends">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Tables-in-Arbitrary-Syntax.html" rel="next">任意语法中的表格</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Adding-Hyperlink-preview.html" rel="prev">添加超链接预览</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Hacking.html" rel="up">定制与扩展（Hacking）</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h3 class="appendixsec" id="g_t_6dfb_52a0_5bfc_51fa_540e_7aef"><span>A.5 添加导出后端<a class="copiable-link" href="#g_t_6dfb_52a0_5bfc_51fa_540e_7aef"> ¶</a></span></h3>
+<a class="index-entry-id" id="index-Export_002c-writing-backends"></a>
+<p>Org 的导出引擎使得编写新后端变得非常容易。构建该引擎的框架也使得从现有后端派生新后端十分简便。
+</p>
+<a class="index-entry-id" id="index-org_002dexport_002ddefine_002dbackend"></a>
+<a class="index-entry-id" id="index-org_002dexport_002ddefine_002dderived_002dbackend"></a>
+<p>导出引擎的两个主要入口函数是：<code class="code">org-export-define-backend</code> 和 <code class="code">org-export-define-derived-backend</code>。要深入理解这些函数，可以查看 ‘<samp class="samp">ox-latex.el</samp>’ 中从头定义新后端的示例，以及 ‘<samp class="samp">ox-beamer.el</samp>’ 中从现有引擎派生后端的示例。
+</p>
+<p>若要从头创建一个新后端，首先在一个由元素与导出函数组成的关联列表（alist）中将其名称设为符号。要使该后端在导出调度器中可见，请设置 <code class="code">:menu-entry</code> 关键字。对于专属于该后端的导出选项，请设置 <code class="code">:options-alist</code>。
+</p>
+<p>若要基于现有后端创建新后端，请将 <code class="code">:translate-alist</code> 设为导出函数的关联列表。该关联列表将替换父后端的对应函数。
+</p>
+<p>有关完整文档，请参见 <a class="uref" href="https://orgmode.org/worg/dev/org-export-reference.html">Worg 上的 Org 导出参考手册</a>。
+</p>
+</div>
+<script defer="True" src="search.js"></script></body>
+</html>

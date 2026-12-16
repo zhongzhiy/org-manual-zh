@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>13.14.9 Texinfo 导出中的普通列表 (Org 手册)</title>
+<meta content="Plain lists in Texinfo export (Org 手册)" name="description"/>
+<meta content="Plain lists in Texinfo export (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Texinfo-Export.html" rel="up" title="Texinfo Export"/>
+<link href="Tables-in-Texinfo-export.html" rel="next" title="Tables in Texinfo export"/>
+<link href="Quoting-Texinfo-code.html" rel="prev" title="Quoting Texinfo code"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Plain-lists-in-Texinfo-export.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="subsection-level-extent" id="Plain-lists-in-Texinfo-export">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Tables-in-Texinfo-export.html" rel="next">Texinfo 导出中的表格</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Quoting-Texinfo-code.html" rel="prev">引用 Texinfo 代码</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Texinfo-Export.html" rel="up">Texinfo 导出</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h4 class="subsection" id="Texinfo-_5bfc_51fa_4e2d_7684_666e_901a_5217_8868"><span>13.14.9 Texinfo 导出中的普通列表<a class="copiable-link" href="#Texinfo-_5bfc_51fa_4e2d_7684_666e_901a_5217_8868"> ¶</a></span></h4>
+<a class="index-entry-id" id="index-lettered-lists_002c-in-Texinfo-export"></a>
+<a class="index-entry-id" id="index-enum_002c-Texinfo-attribute"></a>
+<p>Texinfo 导出后端使用默认命令 ‘<samp class="samp">@itemize</samp>’ 来转换 Org 文件中的无序列表和有序列表。
+</p>
+<p>有序列表在导出为 Texinfo 格式时会进行编号。此类编号遵循列表第一项中的任何计数器（参见 <a class="ref" href="Plain-Lists.html">普通列表</a>）。‘<samp class="samp">:enum</samp>’ 属性还允许你从特定数字开始列表，或切换为字母列表，如下所示：
+</p>
+<div class="example">
+<pre class="example-preformatted">#+ATTR_TEXINFO: :enum A
+1. Alpha
+2. Bravo
+3. Charlie
+</pre></div>
+<a class="index-entry-id" id="index-ATTR_005fTEXINFO_002c-keyword"></a>
+<a class="index-entry-id" id="index-two_002dcolumn-tables_002c-in-Texinfo-export"></a>
+<a class="index-entry-id" id="index-table_002dtype_002c-Texinfo-attribute"></a>
+<p>Texinfo 导出后端默认使用命令 ‘<samp class="samp">@table</samp>’ 来转换 Org 文件中的描述列表，从而生成一个两列的表格。要更改此行为，请将 ‘<samp class="samp">:table-type</samp>’ 属性设置为 ‘<samp class="samp">ftable</samp>’ 或 ‘<samp class="samp">vtable</samp>’ 值。有关更多信息，请参见 <a data-manual="texinfo" href="https://www.gnu.org/software/texinfo/manual/texinfo/html_node/Two_002dcolumn-Tables.html#Two_002dcolumn-Tables">(texinfo)Two-column Tables</a>。
+</p>
+<a class="index-entry-id" id="index-org_002dtexinfo_002dtable_002ddefault_002dmarkup"></a>
+<a class="index-entry-id" id="index-indic_002c-Texinfo-attribute"></a>
+<p>Texinfo 导出后端默认还会根据存储在 <code class="code">org-texinfo-table-default-markup</code> 中的默认值应用文本高亮。要覆盖默认的高亮命令，请使用 ‘<samp class="samp">:indic</samp>’ 属性指定另一个命令。
+</p>
+<a class="index-entry-id" id="index-multiple-items-in-Texinfo-lists"></a>
+<a class="index-entry-id" id="index-sep_002c-Texinfo-attribute"></a>
+<p>Org 语法限制每个列表项只能有一个条目。不过，Texinfo 导出后端可以根据通过 ‘<samp class="samp">:sep</samp>’ 属性提供的任意文本来拆分该条目。拆分后的每一部分随后都会成为表格第一列中的一个新条目。
+</p>
+<p>下面的示例展示了上述所有属性：
+</p>
+<div class="example">
+<pre class="example-preformatted">#+ATTR_TEXINFO: :table-type vtable :sep , :indic asis
+- foo, bar :: This is the common text for variables foo and bar.
+</pre></div>
+<p>会变成
+</p>
+<div class="example">
+<pre class="example-preformatted">@vtable @asis
+@item foo
+@itemx bar
+This is the common text for variables foo and bar.
+@end table
+</pre></div>
+<p>‘<samp class="samp">:compact</samp>’ 属性是 ‘<samp class="samp">:sep</samp>’ 属性的替代方案，允许将每个条目写在其自己的行上。如果此属性为非 <code class="code">nil</code>，并且描述列表中的某一项没有正文而是紧跟着另一项，那么第二项会被转码为 ‘<samp class="samp">@itemx</samp>’。此示例会被转码为与上面相同的输出。
+</p>
+<div class="example">
+<pre class="example-preformatted">#+ATTR_TEXINFO: :table-type vtable :indic asis :compact t
+- foo ::
+- bar ::
+  This is the common text for variables foo and bar.
+</pre></div>
+<p>也可以通过 ‘<samp class="samp">compact-itemx</samp>’ 导出选项为文件中的所有列表启用对此紧凑语法的支持，或者通过变量 <code class="code">org-texinfo-compact-itemx</code> 进行全局启用。
+</p>
+<p>Texinfo 导出后端还支持两种编写 Texinfo 定义命令的方式（参见 <a data-manual="texinfo" href="https://www.gnu.org/software/texinfo/manual/texinfo/html_node/Definition-Commands.html#Definition-Commands">(texinfo)Definition Commands</a>）。其中一种使用描述列表，将在下文介绍；另一种则依赖于特殊块（参见 <a class="ref" href="Special-blocks-in-Texinfo-export.html">Texinfo 导出中的特殊块</a>）。
+</p>
+<p>Org 文件中描述列表里以 ‘<samp class="samp">Function:</samp>’ 或某些其他前缀开头的列表项，会使用 Texinfo 定义命令进行转换。即使同一列表中的其他项没有此类前缀，这也能正常工作；如有必要，单个描述列表会使用多个表格（如 ‘<samp class="samp">@vtable</samp>’）和定义命令（如 ‘<samp class="samp">@defun</samp>’）来转换。
+</p>
+<div class="example">
+<pre class="example-preformatted">- Function: org-texinfo-drawer drawer contents info ::
+  Transcode a DRAWER element from Org to Texinfo.
+</pre></div>
+<p>会变成
+</p>
+<div class="example">
+<pre class="example-preformatted">@defun org-texinfo-drawer drawer contents info ::
+  Transcode a DRAWER element from Org to Texinfo.
+@end defun
+</pre></div>
+<p>可识别的前缀包括 ‘<samp class="samp">Command:</samp>’、‘<samp class="samp">Function:</samp>’、‘<samp class="samp">Macro:</samp>’、‘<samp class="samp">Special Form:</samp>’、‘<samp class="samp">Variable:</samp>’ 和 ‘<samp class="samp">User Option:</samp>’。这些前缀与相应定义命令在 Info 文件中显示的前缀相同。例如，Org 文件中的 ‘<samp class="samp">Function:</samp>’ 项会被转换为 Texinfo 文件中的 ‘<samp class="samp">@defun</samp>’ 命令，继而在 Info 文件中被转换为以 ‘<samp class="samp">-- Function:</samp>’ 为前缀的定义。
+</p>
+<p>作为一种特殊情况，前缀 ‘<samp class="samp">Key:</samp>’ 也可以被识别。按键绑定并不存在对应的 Texinfo 定义命令，Info 文件中的输出也没有 ‘<samp class="samp">Key:</samp>’ 前缀。即便如此，该特殊情况仍受到支持，因为它提供了一种方便的简写形式，如下所示：
+</p>
+<div class="example">
+<pre class="example-preformatted">- Key: C-c C-c (do-something) ::
+  This command does something.
+
+- User Option: do-something-somehow ::
+  This option controls how exactly ~do-something~ does its thing.
+</pre></div>
+<p>会变成
+</p>
+<div class="example">
+<pre class="example-preformatted">@table @asis
+@item @kbd{C-c C-c} (@code{do-something})
+@kindex C-c C-c
+@findex do-something
+This command does something.
+@end table
+
+@defopt do-something-somehow
+This option controls how exactly @code{do-something} does its thing.
+@end defopt
+</pre></div>
+<p>如上所示，圆括号中的命令是可选的。
+</p>
+</div>
+<hr/>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a href="Tables-in-Texinfo-export.html">Texinfo 导出中的表格</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a href="Quoting-Texinfo-code.html">引用 Texinfo 代码</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a href="Texinfo-Export.html">Texinfo 导出</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<script defer="True" src="search.js"></script></body>
+</html>

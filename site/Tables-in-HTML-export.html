@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>13.9.9 HTML 导出中的表格 (Org 手册)</title>
+<meta content="Tables in HTML export (Org 手册)" name="description"/>
+<meta content="Tables in HTML export (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="HTML-Export.html" rel="up" title="HTML Export"/>
+<link href="Images-in-HTML-export.html" rel="next" title="Images in HTML export"/>
+<link href="Links-in-HTML-export.html" rel="prev" title="Links in HTML export"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Tables-in-HTML-export.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="subsection-level-extent" id="Tables-in-HTML-export">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Images-in-HTML-export.html" rel="next">HTML 导出中的图片</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Links-in-HTML-export.html" rel="prev">HTML 导出中的链接</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="HTML-Export.html" rel="up">HTML 导出</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h4 class="subsection" id="HTML-_5bfc_51fa_4e2d_7684_8868_683c"><span>13.9.9 HTML 导出中的表格<a class="copiable-link" href="#HTML-_5bfc_51fa_4e2d_7684_8868_683c"> ¶</a></span></h4>
+<a class="index-entry-id" id="index-tables_002c-in-HTML"></a>
+<a class="index-entry-id" id="index-org_002dexport_002dhtml_002dtable_002dtag"></a>
+<p>HTML 导出后端在将 Org 表格导出为 HTML 时会使用 <code class="code">org-html-table-default-attributes</code>。默认情况下，导出器不会绘制外框和单元格边框。若要为某个表格更改此设置，请在 Org 文件中的表格上方使用以下指令行：
+</p>
+<a class="index-entry-id" id="index-CAPTION_002c-keyword-1"></a>
+<a class="index-entry-id" id="index-ATTR_005fHTML_002c-keyword-1"></a>
+<div class="example">
+<pre class="example-preformatted">#+CAPTION: This is a table with lines around and between cells
+#+ATTR_HTML: :border 2 :rules all :frame border
+</pre></div>
+<p>请注意，在 HTML5 中表格属性已被弃用，取而代之的是 CSS。当文档类型设置为 HTML5 时（参见 <a class="ref" href="HTML-doctypes.html">HTML 文档类型</a>），Org 会忽略 <code class="code">org-html-table-default-attributes</code>。‘<samp class="samp">#+ATTR_HTML:</samp>’ 仍然有效，但不建议使用。
+</p>
+<p>HTML 导出后端在导出为 HTML 时会保留 Org 表格中的列组设置（参见 <a class="ref" href="Column-Groups.html">列组</a>）。
+</p>
+<p>用于定制 HTML 导出表格的其他选项如下：
+</p>
+<dl class="table">
+<dt><a id="index-org_002dhtml_002dtable_002dalign_002dindividual_002dfields"></a><span><code class="code">org-html-table-align-individual-fields</code><a class="copiable-link" href="#index-org_002dhtml_002dtable_002dalign_002dindividual_002dfields"> ¶</a></span></dt>
+<dd><p>设为非 <code class="code">nil</code> 时，会为每个表格字段附加用于对齐的样式属性。
+</p>
+</dd>
+<dt><a id="index-org_002dhtml_002dtable_002dcaption_002dabove"></a><span><code class="code">org-html-table-caption-above</code><a class="copiable-link" href="#index-org_002dhtml_002dtable_002dcaption_002dabove"> ¶</a></span></dt>
+<dd><p>设为非 <code class="code">nil</code> 时，将表格标题字符串置于表格开头。
+</p>
+</dd>
+<dt><a id="index-org_002dhtml_002dtable_002ddata_002dtags"></a><span><code class="code">org-html-table-data-tags</code><a class="copiable-link" href="#index-org_002dhtml_002dtable_002ddata_002dtags"> ¶</a></span></dt>
+<dd><p>表格数据字段的起始和结束标签。
+</p>
+</dd>
+<dt><a id="index-org_002dhtml_002dtable_002ddefault_002dattributes"></a><span><code class="code">org-html-table-default-attributes</code><a class="copiable-link" href="#index-org_002dhtml_002dtable_002ddefault_002dattributes"> ¶</a></span></dt>
+<dd><p>表格标签的默认属性及其值。
+</p>
+</dd>
+<dt><a id="index-org_002dhtml_002dtable_002dheader_002dtags"></a><span><code class="code">org-html-table-header-tags</code><a class="copiable-link" href="#index-org_002dhtml_002dtable_002dheader_002dtags"> ¶</a></span></dt>
+<dd><p>表格表头字段的起始和结束标签。
+</p>
+</dd>
+<dt><a id="index-org_002dhtml_002dtable_002drow_002dtags"></a><span><code class="code">org-html-table-row-tags</code><a class="copiable-link" href="#index-org_002dhtml_002dtable_002drow_002dtags"> ¶</a></span></dt>
+<dd><p>表格行的起始和结束标签。
+</p>
+</dd>
+<dt><a id="index-org_002dhtml_002dtable_002duse_002dheader_002dtags_002dfor_002dfirst_002dcolumn"></a><span><code class="code">org-html-table-use-header-tags-for-first-column</code><a class="copiable-link" href="#index-org_002dhtml_002dtable_002duse_002dheader_002dtags_002dfor_002dfirst_002dcolumn"> ¶</a></span></dt>
+<dd><p>设为非 <code class="code">nil</code> 时，使用表头标签来格式化表格的第一列。
+</p></dd>
+</dl>
+</div>
+<hr/>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a href="Images-in-HTML-export.html">HTML 导出中的图片</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a href="Links-in-HTML-export.html">HTML 导出中的链接</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a href="HTML-Export.html">HTML 导出</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<script defer="True" src="search.js"></script></body>
+</html>

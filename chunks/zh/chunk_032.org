@@ -1,0 +1,752 @@
+** Markdown 导出
+:PROPERTIES:
+:DESCRIPTION: 导出为 Markdown。
+:ALT_TITLE: Markdown Export
+:END:
+#+cindex: Markdown export
+
+Markdown 导出后端“md”将 Org 文件转换为 Markdown 格式，该格式定义于 https://daringfireball.net/projects/markdown/。这是由 John Gruber 和 Aaron Swartz 开发的原始 Markdown 规范。
+
+由于“md”后端构建在 HTML 后端之上（参见 [[#sec-html-export]]），它会将所有未在 Markdown 语法中定义的 Org 结构（例如表格）转换为 HTML。
+
+请注意，原始 Markdown 语法与其他常用的 Markdown 方言存在差异。详情请参见 https://en.wikipedia.org/wiki/Markdown。
+
+*** Markdown 导出命令
+:PROPERTIES:
+:UNNUMBERED: notoc
+:ALT_TITLE: Markdown export commands
+:END:
+
+- {{{kbd(C-c C-e m m)}}}（~org-md-export-to-markdown~） ::
+
+  #+kindex: C-c C-c m m
+  #+findex: org-md-export-to-markdown
+  导出为采用 Markdown 语法的文本文件。对于 =myfile.org= ，Org 会导出为 =myfile.md= ，且覆盖时不作警告。
+
+- {{{kbd(C-c C-e m M)}}}（~org-md-export-as-markdown~） ::
+
+  #+kindex: C-c C-c m M
+  #+findex: org-md-export-as-markdown
+  导出到临时缓冲区，不创建文件。
+
+- {{{kbd(C-c C-e m o)}}} ::
+
+  #+kindex: C-c C-e m o
+  导出为采用 Markdown 语法的文本文件，然后将其打开。
+
+*** 标题和分节结构
+:PROPERTIES:
+:UNNUMBERED: notoc
+:ALT_TITLE: Header and sectioning structure (1)
+:END:
+
+#+vindex: org-md-headline-style
+根据 ~org-md-headline-style~ 的设置，Markdown 导出可以生成 /atx/ 和 /setext/ 两种类型的标题。/setext/ 将标题层级限制为两级，而 /atx/ 将标题层级限制为六级。/mixed/ 会以 /setext/ 风格导出第一级和第二级标题，并将第三级到第六级标题导出为 /atx/ 风格的标题。超出这些限制后，导出后端会将标题转换为列表。要在绝对上限之前限制标题层级，参见 [[#sec-export-settings]]。
+
+** OpenDocument Text 导出
+:PROPERTIES:
+:DESCRIPTION: 导出为 OpenDocument Text。
+:ALT_TITLE: OpenDocument Text Export
+:END:
+#+cindex: ODT
+#+cindex: OpenDocument
+#+cindex: export, OpenDocument
+#+cindex: LibreOffice
+
+ODT 导出后端负责创建 OpenDocument Text（ODT）格式文档。此导出器创建的文档遵循 {{{cite(OpenDocument-v1.2 specification)}}}[fn:: 参见 [[https://docs.oasis-open.org/office/v1.2/OpenDocument-v1.2.html][办公应用开放文档格式（OpenDocument）1.2 版]]。]，并与 LibreOffice 3.4 兼容。
+
+*** ODT 导出的前置条件
+:PROPERTIES:
+:DESCRIPTION: 所需的软件包。
+:ALT_TITLE: Pre-requisites for ODT export
+:END:
+#+cindex: zip
+
+ODT 导出后端依赖 zip 程序来创建最终压缩的 ODT 输出文件。请检查本地是否安装有 =zip= 且可执行。若缺少该程序，导出将无法完成。
+
+*** ODT 导出命令
+:PROPERTIES:
+:DESCRIPTION: 调用导出。
+:ALT_TITLE: ODT export commands
+:CUSTOM_ID: sec-odt-export-commands
+:END:
+
+- {{{kbd(C-c C-e o o)}}}（~org-odt-export-to-odt~） ::
+
+  #+kindex: C-c C-e o o
+  #+findex: org-odt-export-to-odt
+  导出为 OpenDocument Text 文件。
+
+  #+cindex: @samp{EXPORT_FILE_NAME}, property
+  #+vindex: org-odt-preferred-output-format
+
+  如果指定了 ~org-odt-preferred-output-format~ ，ODT 导出后端会自动将导出的文件转换为该格式。
+
+  对于 =myfile.org= ，Org 会导出为 =myfile.odt= ，覆盖时不作警告。仅当选区（Region）处于激活状态时，ODT 导出后端才会导出选区。
+
+  如果选中的选区是一棵单独的子树，ODT 导出后端会将该子树的标题作为文档标题。顺带一提，{{{kbd(C-c @)}}} 可以选中当前子树。如果子树顶层条目拥有或继承了 =EXPORT_FILE_NAME= 属性，ODT 导出后端会将其用作文件名。
+
+- {{{kbd(C-c C-e o O)}}} ::
+
+  #+kindex: C-c C-e o O
+  导出为 OpenDocument Text 文件并打开生成的文件。
+
+  #+vindex: org-export-odt-preferred-output-format
+  如果指定了 ~org-export-odt-preferred-output-format~ ，则改为打开转换后的文件。参见 [[#sec-automatically-exporting-to-other-formats][自动导出为其他格式]]。
+
+*** ODT 专用导出设置
+:PROPERTIES:
+:DESCRIPTION: 配置选项。
+:ALT_TITLE: ODT specific export settings
+:END:
+
+ODT 导出后端提供了若干额外的关键字用于自定义 ODT 输出。设置这些关键字的方式与常规选项类似（参见 [[#sec-export-settings]]）。
+
+- =DESCRIPTION= ::
+
+  #+cindex: @samp{DESCRIPTION}, keyword
+  这是文档的描述信息，ODT 导出后端会将其作为文档元数据插入。对于较长的描述，可使用多个以 =DESCRIPTION= 为前缀的行。
+
+- =KEYWORDS= ::
+
+  #+cindex: @samp{KEYWORDS}, keyword
+  文档的关键字。ODT 导出后端会将描述连同作者姓名、关键字及相关文件元数据一起作为元数据插入输出文件中。如有需要，可使用多个 =KEYWORDS=。
+
+- =ODT_STYLES_FILE= ::
+
+  #+cindex: @samp{ODT_STYLES_FILE}, keyword
+  #+vindex: org-odt-styles-file
+  ODT 导出后端默认使用 ~org-odt-styles-file~ 。详情参见 [[#sec-applying-custom-styles]]。
+
+- =SUBTITLE= ::
+
+  #+cindex: @samp{SUBTITLE}, keyword
+  文档副标题。
+
+*** 扩展 ODT 导出
+:PROPERTIES:
+:DESCRIPTION: 生成 DOC、PDF 文件。
+:ALT_TITLE: Extending ODT export
+:CUSTOM_ID: sec-extending-odt-export
+:END:
+
+ODT 导出后端可以通过专用的 ODT 转换器进程生成除 ODT 之外的其他格式文档。其通用接口可配合常用转换器生成诸如 =doc= 等格式，或者将文档从一种格式（例如 =csv= ）转换为另一种格式（例如 =xls= ）。
+
+#+cindex: @file{unoconv}
+#+vindex: org-odt-convert-process
+将 ~org-odt-convert-process~ 变量自定义为指向 =unoconv= ，它是 ODT 首选的转换器。正常安装的 LibreOffice 通常已经附带了 =unoconv= 。或者，也可以在此处替换为其他转换器。参见 [[#sec-configuring-a-document-converter][配置文档转换器]]。
+
+**** 自动导出为其他格式
+:PROPERTIES:
+:UNNUMBERED: notoc
+:ALT_TITLE: Automatically exporting to other formats
+:CUSTOM_ID: sec-automatically-exporting-to-other-formats
+:END:
+
+#+vindex: org-odt-preferred-output-format
+如果 ODT 格式只是获取其他格式（例如 =doc= 、 =docx= 、 =rtf= 或 =pdf= 等）的中间步骤，可以扩展 ODT 导出后端以直接生成该格式。在 ~org-odt-preferred-output-format~ 变量中指定最终格式即可。这是一种扩展方式（参见 [[#sec-odt-export-commands]]）。
+
+**** 在文档格式之间转换
+:PROPERTIES:
+:UNNUMBERED: notoc
+:ALT_TITLE: Converting between document formats
+:END:
+
+Org 导出后端的设计使其能够与各类文本文档格式转换器互操作。新一代转换器（如 LibreOffice 和 Pandoc）可以同时处理数百种格式。Org 为已安装的任意转换器提供了一致的交互方式。下面是一些通用命令：
+
+- {{{kbd(M-x org-odt-convert)}}} ::
+
+  #+findex: org-odt-convert
+  将现有文档从一种格式转换为另一种格式。如果带有前缀参数，则会打开新生成的文件。
+
+*** 应用自定义样式
+:PROPERTIES:
+:DESCRIPTION: 为输出设置样式。
+:ALT_TITLE: Applying custom styles
+:CUSTOM_ID: sec-applying-custom-styles
+:END:
+#+cindex: styles, custom
+#+cindex: template, custom
+
+ODT 导出后端内置了许多 OpenDocument 样式（参见 [[#sec-working-with-opendocument-style-files][使用 OpenDocument 样式文件]]）。要扩展或进一步自定义这些内置样式表，既可以直接编辑样式表，也可以使用 LibreOffice 等应用程序来生成它们。这里的示例演示了如何使用 LibreOffice 创建样式。
+
+**** 应用自定义样式的简便方法
+:PROPERTIES:
+:UNNUMBERED: notoc
+:ALT_TITLE: Applying custom styles the easy way
+:END:
+
+1. 创建一个示例文件 =example.org= ，包含如下设置，并将其导出为 ODT 格式。
+
+   : #+OPTIONS: H:10 num:t
+
+2. 使用 LibreOffice 打开上述 =example.odt= 。使用 /Stylist/ （样式管理器）找到目标样式，这些样式通常带有“Org”前缀。打开其中一个样式进行修改，然后将其保存为 OpenDocument Text（ODT）或 OpenDocument Template（OTT）文件。
+
+3.
+   #+vindex: org-odt-styles-file
+   自定义变量 ~org-odt-styles-file~ 并使其指向新创建的文件。有关更多配置选项，参见 [[x-overriding-factory-styles][覆盖出厂样式]]。
+
+   #+cindex: @samp{ODT_STYLES_FILE}, keyword
+   要将某个 ODT 样式应用于特定文件，请按如下示例使用 =ODT_STYLES_FILE= 关键字：
+
+   : #+ODT_STYLES_FILE: "/path/to/example.ott"
+
+   #+texinfo: @noindent
+   或者
+
+   : #+ODT_STYLES_FILE: ("/path/to/file.ott" ("styles.xml" "image/hdr.png"))
+
+**** 使用第三方样式和模板
+:PROPERTIES:
+:UNNUMBERED: notoc
+:ALT_TITLE: Using third-party styles and templates
+:END:
+
+ODT 导出后端依赖许多模板和样式名称。使用第三方样式和模板可能会导致不匹配。从内置 ODT 模板和样式派生出来的模板似乎较少出现问题。
+
+*** ODT 导出中的链接
+:PROPERTIES:
+:DESCRIPTION: 处理和格式化链接。
+:ALT_TITLE: Links in ODT export
+:END:
+#+cindex: links, in ODT export
+
+ODT 导出器会为内部链接创建原生交叉引用，而为所有其他链接创建互联网风格的链接。
+
+对于没有描述文本、且指向常规未列表化大纲标题的链接，会被替换为交叉引用和该标题的节号。
+
+指向图片、表格等的 =\ref{label}= 风格引用，会被替换为交叉引用以及被标注对象的序号。参见 [[#sec-labels-and-captions-in-odt-export]]。
+
+*** ODT 导出中的表格
+:PROPERTIES:
+:DESCRIPTION: Org 表格的转换。
+:ALT_TITLE: Tables in ODT export
+:CUSTOM_ID: sec-tables-in-odt-export
+:END:
+
+#+cindex: tables, in ODT export
+
+ODT 导出后端支持原生 Org 模式表格（参见 [[#sec-tables]]）以及简单的 =table.el= 表格。不支持包含跨列或跨行单元格的复杂 =table.el= 表格，这类表格会从导出文档中被剔除。
+
+默认情况下，ODT 导出后端导出的表格带有顶部和底部边框，并用分隔线区分行组和列组（参见 [[#sec-column-groups]]）。所有表格都会按相同宽度排版。ODT 导出后端会遵循表格的对齐方式及列的相对宽度设置（参见 [[#sec-column-width-and-alignment]]）。
+
+注意，ODT 导出后端将列宽解释为加权比例，默认权重为 1。
+
+#+cindex: @samp{ATTR_ODT}, keyword
+在 =ATTR_ODT= 行上指定 =:rel-width= 属性可以控制表格的宽度。例如：
+
+#+begin_example
+,#+ATTR_ODT: :rel-width 50
+| Area/Month    |   Jan |   Feb |   Mar |   Sum |
+|---------------+-------+-------+-------+-------|
+| /             |     < |       |       |     < |
+| <l13>         |  <r5> |  <r5> |  <r5> |  <r6> |
+| North America |     1 |    21 |   926 |   948 |
+| Middle East   |     6 |    75 |   844 |   925 |
+| Asia Pacific  |     9 |    27 |   790 |   826 |
+|---------------+-------+-------+-------+-------|
+| Sum           |    16 |   123 |  2560 |  2699 |
+#+end_example
+
+导出后，上述表格将占据文本区域宽度的 50%。导出器按 13:5:5:5:6 的比例设置各列宽度。第一列左对齐，其余列右对齐。竖线分隔表头列和最后一列，横线分隔表头行和最后一行。
+
+如需更多自定义效果，可以创建自定义表格样式，并使用 =ATTR_ODT= 关键字将其与表格关联。参见 [[#sec-customizing-tables-in-odt-export][在 ODT 导出中自定义表格]]。
+
+*** ODT 导出中的图片
+:PROPERTIES:
+:DESCRIPTION: 插入图片。
+:ALT_TITLE: Images in ODT export
+:END:
+#+cindex: images, embedding in ODT
+#+cindex: embedding images in ODT
+
+**** 嵌入图片
+:PROPERTIES:
+:UNNUMBERED: notoc
+:ALT_TITLE: Embedding images
+:END:
+
+对于 Org 文件中没有描述文本的图片链接（如 =[[file:img.jpg]]= 或 =[[./img.jpg]]= ），ODT 导出后端会将其直接作为图片插入到最终输出中。以下任一示例均有效：
+
+: [[file:img.png]]
+
+: [[./img.png]]
+
+**** 嵌入可点击图片
+:PROPERTIES:
+:UNNUMBERED: notoc
+:ALT_TITLE: Embedding clickable images
+:END:
+
+要创建可点击图片，请提供一个链接，其描述文本是另一个指向图片文件的链接。例如，要嵌入图片 =org-mode-unicorn.png= ，使其在被点击时跳转到 https://orgmode.org 网站，请使用如下写法：
+
+: [[https://orgmode.org][./org-mode-unicorn.png]]
+
+**** 调整嵌入图片的尺寸与缩放
+:PROPERTIES:
+:UNNUMBERED: notoc
+:ALT_TITLE: Sizing and scaling of embedded images
+:END:
+
+#+cindex: @samp{ATTR_ODT}, keyword
+
+使用 =ATTR_ODT= 属性控制嵌入图片的尺寸和缩放比例。
+
+#+cindex: identify, ImageMagick
+#+vindex: org-odt-pixels-per-inch
+ODT 导出后端首先确定图片在最终文档中的尺寸，该尺寸以厘米为单位。随后，后端会查询图片文件以获取其像素尺寸。为此，后端会依赖 ImageMagick 的 identify 程序或 Emacs 的 ~create-image~ 和 ~image-size~ API。对于大文件或频繁的批处理操作，推荐使用 ImageMagick。接着，后端会利用 ~org-odt-pixels-per-inch~ 将像素尺寸换算为常见的 72 dpi 或 96 dpi。该参数的默认值保存在 ~display-pixels-per-inch~ 中，可根据输出设备的特性进行微调以获得更好的效果。下面是一些常见的图片缩放操作：
+
+- 显式指定图片尺寸 ::
+
+  要将 =img.png= 作为 10 厘米 x 10 厘米的图片嵌入，请按如下方式操作：
+
+  #+begin_example
+  ,#+ATTR_ODT: :width 10 :height 10
+  [[./img.png]]
+  #+end_example
+
+- 按比例缩放图片 ::
+
+  要以原尺寸的一半嵌入 =img.png= ，请按如下方式操作：
+
+  #+begin_example
+  ,#+ATTR_ODT: :scale 0.5
+  [[./img.png]]
+  #+end_example
+
+- 将图片缩放到指定宽度 ::
+
+  要在保持原始高宽比的同时将 =img.png= 嵌入为 10 厘米宽，请按如下方式操作：
+
+  #+begin_example
+  ,#+ATTR_ODT: :width 10
+  [[./img.png]]
+  #+end_example
+
+- 将图片缩放到指定高度 ::
+
+  要在保持原始高宽比的同时将 =img.png= 嵌入为 10 厘米高，请按如下方式操作：
+
+  #+begin_example
+  ,#+ATTR_ODT: :height 10
+  [[./img.png]]
+  #+end_example
+
+**** 图片锚定
+:PROPERTIES:
+:UNNUMBERED: notoc
+:ALT_TITLE: Anchoring of images
+:END:
+
+#+cindex: @samp{ATTR_ODT}, keyword
+ODT 导出后端可以将图片锚定为 =as-char= 、 =paragraph= 或 =page= 。使用 =ATTR_ODT= 行中的 =:anchor= 属性设置所需的锚定方式。
+
+要创建锚定到页面的图片：
+
+#+begin_example
+,#+ATTR_ODT: :anchor page
+[[./img.png]]
+#+end_example
+
+*** ODT 导出中的数学公式格式化
+:PROPERTIES:
+:DESCRIPTION: 格式化 @LaTeX{} 片段。
+:ALT_TITLE: Math formatting in ODT export
+:END:
+
+ODT 导出器对数学公式的处理提供了专门的支持。
+
+**** LaTeX 数学片段
+:PROPERTIES:
+:DESCRIPTION: 以 @LaTeX{} 格式嵌入。
+:ALT_TITLE: LaTeX math snippets
+:END:
+
+LaTeX 数学片段（参见 [[#sec-latex-fragments]]）可以通过以下方式之一嵌入到 ODT 文档中：
+
+- MathML ::
+
+  #+cindex: MathML
+  将下面这行添加到 Org 文件中。该选项按文件单独生效。
+
+  : #+OPTIONS: tex:t
+
+  启用此选项后，LaTeX 片段会先通过外部 LaTeX-to-MathML 转换程序转换为 MathML 片段，然后生成的 MathML 片段将作为 OpenDocument 公式嵌入到导出文档中。
+
+  #+vindex: org-latex-to-mathml-convert-command
+  #+vindex: org-latex-to-mathml-jar-file
+  你可以通过自定义变量 ~org-latex-to-mathml-convert-command~ 和 ~org-latex-to-mathml-jar-file~ 来指定 LaTeX-to-MathML 转换器。
+
+  如果你倾向于使用 MathToWeb[fn:: 参见 [[https://mathtoweb.sourceforge.io/][MathToWeb]]。] 作为转换器，可以按如下所示配置上述变量。
+
+  #+begin_src emacs-lisp
+  (setq org-latex-to-mathml-convert-command
+        "java -jar %j -unicode -force -df %o %I"
+        org-latex-to-mathml-jar-file
+        "/path/to/mathtoweb.jar")
+  #+end_src
+
+  #+texinfo: @noindent
+  或者，如果想改用 LaTeX​ML[fn:: 参见 [[https://dlmf.nist.gov/LaTeXML/]]。]，
+
+  #+begin_src emacs-lisp
+  (setq org-latex-to-mathml-convert-command
+        "latexmlmath %i --presentationmathml=%o")
+  #+end_src
+
+  要快速验证 LaTeX-to-MathML 转换器的可靠性，可使用以下命令：
+
+  - {{{kbd(M-x org-export-as-odf)}}} ::
+
+    将 LaTeX 数学片段转换为 OpenDocument 公式（ =.odf= ）文件。
+
+  - {{{kbd(M-x org-export-as-odf-and-open)}}} ::
+
+    将 LaTeX 数学片段转换为 OpenDocument 公式（ =.odf= ）文件，并用系统注册的应用程序打开该公式文件。
+
+- PNG 图片 ::
+
+  #+cindex: dvipng
+  #+cindex: dvisvgm
+  #+cindex: ImageMagick
+  将下面这行添加到 Org 文件中。该选项按文件单独生效。
+
+  : #+OPTIONS: tex:dvipng
+
+  : #+OPTIONS: tex:dvisvgm
+
+  #+texinfo: @noindent
+  或者
+
+  : #+OPTIONS: tex:imagemagick
+
+  在此选项下，LaTeX 片段会被处理为 PNG 或 SVG 图片，生成的图片会嵌入到导出文档中。此方法需要 dvipng、dvisvgm 或 ImageMagick 程序。
+
+**** MathML 与 OpenDocument 公式文件
+:PROPERTIES:
+:DESCRIPTION: 以原生格式嵌入。
+:ALT_TITLE: MathML and OpenDocument formula files
+:END:
+
+当在 ODT 文档中直接嵌入 LaTeX 数学片段不够可靠时，还可以尝试另一种方案：通过链接到公式的 MathML（ =.mml= ）源文件或 OpenDocument 公式（ =.odf= ）文件来嵌入公式，如下所示：
+
+: [[./equation.mml]]
+
+#+texinfo: @noindent
+或者
+
+: [[./equation.odf]]
+
+*** ODT 导出中的标签与题注
+:PROPERTIES:
+:DESCRIPTION: 渲染对象。
+:ALT_TITLE: Labels and captions in ODT export
+:CUSTOM_ID: sec-labels-and-captions-in-odt-export
+:END:
+
+ODT 格式根据对象的类型来处理标签和题注。行内图片、表格、LaTeX 片段和数学公式分别进行编号和添加题注。每个对象还会根据其在 Org 文件中首次出现的顺序获得一个唯一的序号，每个类别都有各自的编号序列。题注就是应用于这些对象的标签。
+
+#+begin_example
+,#+CAPTION: Bell curve
+,#+NAME:   fig:SED-HR4049
+[[./img/a.png]]
+#+end_example
+
+渲染后，它在导出文档中可能会显示如下：
+
+: Figure 2: Bell curve
+
+#+vindex: org-odt-category-map-alist
+要修改题注中的类别名称部分，请自定义 ~org-odt-category-map-alist~ 选项。例如，要使用字符串“Illustration”而非默认字符串“Figure”来标记嵌入图片，请使用以下设置：
+
+#+begin_src emacs-lisp
+(setq org-odt-category-map-alist
+      '(("__Figure__" "Illustration" "value" "Figure" org-odt--enumerable-image-p)))
+#+end_src
+
+经过上述修改后，前一个示例会变为：
+
+: Illustration 2: Bell curve
+
+*** ODT 导出中的原样示例
+:PROPERTIES:
+:DESCRIPTION: 用于代码块和示例块。
+:ALT_TITLE: Literal examples in ODT export
+:END:
+
+ODT 导出后端支持带完整语法着色的原样示例（参见 [[#sec-literal-examples]]）。在内部，ODT 导出后端依赖 =htmlfontify.el= 来生成漂亮代码清单所需的样式定义。自动生成的样式带有 =OrgSrc= 前缀，并继承 Emacs Font Lock 库为相应源语言使用的样式（Face）颜色。
+
+#+vindex: org-odt-fontify-srcblocks
+如需自定义语法着色样式，请自定义 ~org-odt-create-custom-styles-for-srcblocks~ 选项。
+
+#+vindex: org-odt-create-custom-styles-for-srcblocks
+要关闭原样示例的语法着色，请自定义 ~org-odt-fontify-srcblocks~ 选项。
+
+*** ODT 导出中的高级主题
+:PROPERTIES:
+:DESCRIPTION: 面向高级用户。
+:ALT_TITLE: Advanced topics in ODT export
+:END:
+
+ODT 导出后端具有丰富的功能，对高级用户和频繁使用 ODT 格式的用户十分有用。
+
+**** 配置文档转换器
+:PROPERTIES:
+:DESCRIPTION: 注册文档转换器。
+:UNNUMBERED: notoc
+:ALT_TITLE: Configuring a document converter
+:CUSTOM_ID: sec-configuring-a-document-converter
+:END:
+#+cindex: convert
+#+cindex: doc, docx, rtf
+#+cindex: converter
+
+ODT 导出后端几乎无需额外配置即可与常用转换器配合使用。参见 [[#sec-extending-odt-export]]。以下内容适用于不受支持的转换器或微调现有默认设置。
+
+- 注册转换器 ::
+
+  #+vindex: org-export-odt-convert-processes
+  将转换器的名称添加到 ~org-odt-convert-processes~ 变量中。注意，它还要求指定在命令行中调用该转换器的方式。详情请参见该变量的文档字符串。
+
+- 配置其能力 ::
+
+  #+vindex: org-export-odt-convert-capabilities
+  通过自定义变量 ~org-odt-convert-capabilities~ 来指定转换器能够处理哪些格式。配置新转换器时，可参考该变量默认值的条目。详情同样参见其文档字符串。
+
+- 选择转换器 ::
+
+  #+vindex: org-export-odt-convert-process
+  通过自定义 ~org-odt-convert-process~ 选项，将新添加的转换器选为首选转换器。
+
+**** 使用 OpenDocument 样式文件
+:PROPERTIES:
+:DESCRIPTION: 探索内部机制。
+:UNNUMBERED: notoc
+:ALT_TITLE: Working with OpenDocument style files
+:CUSTOM_ID: sec-working-with-opendocument-style-files
+:END:
+#+cindex: styles, custom
+#+cindex: template, custom
+
+本节探讨 ODT 导出器的内部机制，包括它生成带样式文档的方式，以及自动样式和自定义 OpenDocument 样式的使用。
+
+ODT 导出器依赖两个文件来生成输出。这两个文件随发行版捆绑在变量 ~org-odt-styles-dir~ 所指向的目录中。这两个文件是：
+
+- =OrgOdtStyles.xml= <<x-orgodtstyles-xml>> ::
+
+  该文件用于生成最终 ODT 文档的 =styles.xml= 文件。它会因以下目的而被修改：
+
+  1. 根据用户设置控制大纲编号；
+
+  2. 添加由 =htmlfontify.el= 生成的样式，用于代码块的语法着色。
+
+- =OrgOdtContentTemplate.xml= <<x-orgodtcontenttemplate-xml>> ::
+
+  该文件用于生成最终 ODT 文档的 =content.xml= 文件。Org 大纲的内容会被插入到该文件的 =<office:text>= ... =</office:text>= 元素之间。
+
+  除了作为最终 =content.xml= 的模板文件外，该文件还用于以下目的：
+
+  1. 它包含导出器所引用的表格格式化自动样式；
+
+  2. 它包含 =<text:sequence-decl>= ... =</text:sequence-decl>= 元素，用于控制表格、图片、公式及类似对象的编号。
+
+<<x-overriding-factory-styles>> 以下两个变量控制 ODT 导出器从何处获取自定义样式和内容模板文件。自定义这些变量可以覆盖导出器使用的出厂样式。
+
+- ~org-odt-styles-file~ ::
+
+  ODT 导出后端会将此变量指向的文件（如 =styles.xml= ）用于最终输出。它可以取以下值之一：
+
+  - =FILE.xml= ::
+
+    使用此文件替代默认的 =styles.xml=
+
+  - =FILE.odt= 或 =FILE.ott= ::
+
+    使用指定的 OpenDocument Text 或 Template 文件中包含的 =styles.xml=
+
+  - =FILE.odt= 或 =FILE.ott= 及部分包含文件 ::
+
+    使用指定的 OpenDocument Text 或 Template 文件中包含的 =styles.xml= 。此外，提取指定的成员文件并将其嵌入到最终的 ODT 文档中。
+
+    如果 =styles.xml= 文件引用了页眉和页脚图片等附加文件，请使用此选项。
+
+  - ~nil~ ::
+
+    使用默认的 =styles.xml= 。
+
+- ~org-odt-content-template-file~ ::
+
+  使用此变量指定最终输出中使用的空白 =content.xml= 。
+
+**** 创建一次性样式
+:PROPERTIES:
+:DESCRIPTION: 自定义样式、高亮文本……
+:UNNUMBERED: notoc
+:ALT_TITLE: Creating one-off styles
+:END:
+
+ODT 导出后端可以读取嵌入在 Org 文件中的原始 OpenDocument XML。这种直接格式化在一次性场景中非常有用。
+
+- 将 ODT 标签作为常规文本的一部分嵌入 ::
+
+  对于行内标记，将 OpenDocument 语法包裹在 =@@odt:...@@= 中。例如，要高亮显示一段文本，请按如下方式操作：
+
+  #+begin_example
+  @@odt:<text:span text:style-name="Highlight">This is highlighted
+  text</text:span>@@.  But this is regular text.
+  #+end_example
+
+  *提示*：要使上述示例生效，请编辑 =styles.xml= （参见 [[x-orgodtstyles-xml][出厂样式]]）并如下所示添加自定义的 /Highlight/ 样式：
+
+  #+begin_example
+  <style:style style:name="Highlight" style:family="text">
+    <style:text-properties fo:background-color="#ff0000"/>
+  </style:style>
+  #+end_example
+
+- 嵌入单行 OpenDocument XML ::
+
+  #+cindex: @samp{ODT}, keyword
+  ODT 导出后端可以在 Org 文件中使用 =#+ODT:= 读取单行选项。例如，强制分页：
+
+  #+begin_example
+  ,#+ODT: <text:p text:style-name="PageBreak"/>
+  #+end_example
+
+  *提示*：要使上述示例生效，请编辑你的 =styles.xml= （参见 [[x-orgodtstyles-xml][出厂样式]]）并如下所示添加自定义的 =PageBreak= 样式。
+
+  #+begin_example
+  <style:style style:name="PageBreak" style:family="paragraph"
+               style:parent-style-name="Text_20_body">
+    <style:paragraph-properties fo:break-before="page"/>
+  </style:style>
+  #+end_example
+
+- 嵌入 OpenDocument XML 块 ::
+
+  ODT 导出后端还可以读取用于 OpenDocument XML 的 ODT 导出块。此类块使用 =#+BEGIN_EXPORT odt= ... =#+END_EXPORT= 结构。
+
+  例如，要创建一个使用粗体文本的一次性段落，请按如下方式操作：
+
+  #+begin_example
+  ,#+BEGIN_EXPORT odt
+    <text:p text:style-name="Text_20_body_20_bold">
+    This paragraph is specially formatted and uses bold text.
+    </text:p>
+  ,#+END_EXPORT
+  #+end_example
+
+**** 在 ODT 导出中自定义表格
+:PROPERTIES:
+:DESCRIPTION: 定义表格模板。
+:UNNUMBERED: notoc
+:ALT_TITLE: Customizing tables in ODT export
+:CUSTOM_ID: sec-customizing-tables-in-odt-export
+:END:
+#+cindex: tables, in ODT export
+#+cindex: @samp{ATTR_ODT}, keyword
+
+通过 =#+ATTR_ODT= 行指定自定义表格样式，可以覆盖默认的表格格式。有关表格默认格式的讨论，参见 [[#sec-tables-in-odt-export]]。
+
+此功能紧密模仿了 OpenDocument-v1.2 规范[fn:: [[https://docs.oasis-open.org/office/v1.2/OpenDocument-v1.2.html][OpenDocument-v1.2 规范]]。]中定义表格模板的方式。
+
+#+vindex: org-odt-table-styles
+要快速预览此功能，请应用以下设置并导出随后的表格：
+
+#+begin_src emacs-lisp
+(setq org-export-odt-table-styles
+      (append org-export-odt-table-styles
+              '(("TableWithHeaderRowAndColumn" "Custom"
+                 ((use-first-row-styles . t)
+                  (use-first-column-styles . t)))
+                ("TableWithFirstRowandLastRow" "Custom"
+                 ((use-first-row-styles . t)
+                  (use-last-row-styles . t))))))
+#+end_src
+
+#+begin_example
+,#+ATTR_ODT: :style TableWithHeaderRowAndColumn
+| Name  | Phone | Age |
+| Peter |  1234 |  17 |
+| Anna  |  4321 |  25 |
+#+end_example
+
+上面的示例使用了 =Custom= 模板，并安装了两个表格样式 =TableWithHeaderRowAndColumn= 和 =TableWithFirstRowandLastRow= 。*重要*：生成上述模板所需的 OpenDocument 样式已预先定义，它们位于 =OrgOdtContentTemplate.xml= 中标记为 =Custom Table Template= 的部分（参见 [[x-orgodtcontenttemplate-xml][出厂样式]]）。要添加新模板，请在那里定义新样式。
+
+要使用此功能，请按以下步骤操作：
+
+1. 创建一个表格模板[fn:: 参见 OpenDocument-v1.2 规范的 =<table:table-template>= 元素。]。
+
+   表格模板是一组针对以下各类表格单元格的 =table-cell= 和 =paragraph= 样式：
+
+   - 正文（Body）
+   - 首列（First column）
+   - 末列（Last column）
+   - 首行（First row）
+   - 末行（Last row）
+   - 偶数行（Even row）
+   - 奇数行（Odd row）
+   - 偶数列（Even column）
+   - 奇数列（Odd Column）
+
+   上述样式的名称必须按照明确定义的约定，根据表格模板的名称来选取。
+
+   通过示例可以更好地说明该命名约定。对于名为 =Custom= 的表格模板，所需的样式名称列于下表中。
+
+   | 单元格类型 | 单元格样式                   | 段落样式                          |
+   |------------+------------------------------+-----------------------------------|
+   | 正文       | =CustomTableCell=            | =CustomTableParagraph=            |
+   | 首列       | =CustomFirstColumnTableCell= | =CustomFirstColumnTableParagraph= |
+   | 末列       | =CustomLastColumnTableCell=  | =CustomLastColumnTableParagraph=  |
+   | 首行       | =CustomFirstRowTableCell=    | =CustomFirstRowTableParagraph=    |
+   | 末行       | =CustomLastRowTableCell=     | =CustomLastRowTableParagraph=     |
+   | 偶数行     | =CustomEvenRowTableCell=     | =CustomEvenRowTableParagraph=     |
+   | 奇数行     | =CustomOddRowTableCell=      | =CustomOddRowTableParagraph=      |
+   | 偶数列     | =CustomEvenColumnTableCell=  | =CustomEvenColumnTableParagraph=  |
+   | 奇数列     | =CustomOddColumnTableCell=   | =CustomOddColumnTableParagraph=   |
+
+   要创建名为 =Custom= 的表格模板，请在内容模板文件的 =<office:automatic-styles>= ... =</office:automatic-styles>= 元素中定义上述样式（参见 [[x-orgodtcontenttemplate-xml][出厂样式]]）。
+
+2. 定义一个表格样式[fn:: 参见 OpenDocument-v1.2 规范中 =<table:table>= 元素的 =table:template-name= 、 =table:use-first-row-styles= 、 =table:use-last-row-styles= 、 =table:use-first-column-styles= 、 =table:use-last-column-styles= 、 =table:use-banding-rows-styles= 以及 =table:use-banding-column-styles= 属性。]。
+
+   #+vindex: org-odt-table-styles
+   要定义表格样式，请在变量 ~org-odt-table-styles~ 中为该样式创建一个条目，并指定以下内容：
+
+   - 在第（1）步中创建的表格模板名称，
+   - 该模板中需要启用的单元格样式集合。
+
+   例如，下面的条目基于同一个模板 =Custom= 定义了两种不同的表格样式 =TableWithHeaderRowAndColumn= 和 =TableWithFirstRowandLastRow= 。这些样式通过有选择地启用该模板中的各个单元格样式来实现其预期效果。
+
+   #+begin_src emacs-lisp
+   (setq org-export-odt-table-styles
+         (append org-export-odt-table-styles
+                 '(("TableWithHeaderRowAndColumn" "Custom"
+                    ((use-first-row-styles . t)
+                     (use-first-column-styles . t)))
+                   ("TableWithFirstRowandLastRow" "Custom"
+                    ((use-first-row-styles . t)
+                     (use-last-row-styles . t))))))
+   #+end_src
+
+3. 将表格与表格样式关联。
+
+   为此，请按如下所示在 =ATTR_ODT= 行中指定在第（2）步中创建的表格样式。
+
+   #+begin_example
+   ,#+ATTR_ODT: :style TableWithHeaderRowAndColumn
+   | Name  | Phone | Age |
+   | Peter |  1234 |  17 |
+   | Anna  |  4321 |  25 |
+   #+end_example
+
+**** 验证 OpenDocument XML
+:PROPERTIES:
+:DESCRIPTION: 调试损坏的 OpenDocument 文件。
+:UNNUMBERED: notoc
+:ALT_TITLE: Validating OpenDocument XML
+:END:
+
+有时由于 =.odt= 文件损坏，ODT 格式文件可能无法打开。要验证此类文件是否损坏，请对照 OpenDocument Relax NG Compact（RNC）语法模式对其进行验证。但首先必须使用 =zip= 解压 =.odt= 文件。注意 =.odt= 文件是 ZIP 归档文件：[[info:emacs::File Archives]]。ODT 文件的内容采用 XML 格式。有关 XML 文件验证以及模式敏感编辑的一般帮助，请参见：[[info:nxml-mode::Introduction]]。
+
+#+vindex: org-export-odt-schema-dir
+自定义 ~org-odt-schema-dir~ 以指向包含 OpenDocument RNC 文件和所需模式定位规则的目录。ODT 导出后端会自动更新 ~rng-schema-locating-files~ 。

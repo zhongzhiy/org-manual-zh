@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>15.2 引文导出处理器 (Org 手册)</title>
+<meta content="Citation export processors (Org 手册)" name="description"/>
+<meta content="Citation export processors (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Citation-handling.html" rel="up" title="Citation handling"/>
+<link href="Bibliography-printing.html" rel="next" title="Bibliography printing"/>
+<link href="Citations.html" rel="prev" title="Citations"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+ul.mark-bullet {list-style-type: disc}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Citation-export-processors.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="section-level-extent" id="Citation-export-processors">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Bibliography-printing.html" rel="next">打印参考文献</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Citations.html" rel="prev">引文</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Citation-handling.html" rel="up">引文处理</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h3 class="section" id="g_t_5f15_6587_5bfc_51fa_5904_7406_5668"><span>15.2 引文导出处理器<a class="copiable-link" href="#g_t_5f15_6587_5bfc_51fa_5904_7406_5668"> ¶</a></span></h3>
+<p>Org 目前包含以下导出处理器：
+</p>
+<ul class="itemize mark-bullet">
+<li>有两个处理器可以导出为多种格式，包括 ‘<samp class="samp">latex</samp>’（以及由此生成的 ‘<samp class="samp">pdf</samp>’）、‘<samp class="samp">html</samp>’、‘<samp class="samp">odt</samp>’ 和纯文本（UTF8）：
+
+<dl class="table">
+<dt>basic</dt>
+<dd><p>基础导出处理器，非常适合不要求向后兼容且格式需求最简的场景；
+</p>
+</dd>
+<dt>csl</dt>
+<dd><p>该导出处理器通过 <a class="uref" href="https://github.com/andras-simonyi/citeproc-el">citeproc-el</a> 使用以 <a class="uref" href="https://en.wikipedia.org/wiki/Citation_Style_Language">引文样式语言（Citation Style Language）</a> 编写的格式文件；
+</p></dd>
+</dl>
+</li><li>相比之下，另外三个处理器专门针对 LaTeX 及 LaTeX 衍生格式：
+
+<dl class="table">
+<dt>bibtex</dt>
+<dd><p>该导出处理器使用 BibTeX（与 LaTeX 配合使用的历史悠久的参考文献处理器），从而允许使用与该处理器兼容的数据和样式文件（包括大量出版商的样式）。它仅支持 LaTeX 的 ‘<samp class="samp">\cite</samp>’ 和 ‘<samp class="samp">\nocite</samp>’ 命令。
+</p>
+</dd>
+<dt>natbib</dt>
+<dd><p>与 ‘<samp class="samp">bibtex</samp>’ 处理器类似，但使用 LaTeX 宏包 ‘<samp class="samp">natbib</samp>’，从而支持比 LaTeX 的 ‘<samp class="samp">\cite</samp>’ 命令更多的样式变体。
+</p>
+</dd>
+<dt>biblatex</dt>
+<dd><p>该后端允许使用为 BibLaTeX 准备的数据和格式。BibLaTeX 是另一种用于 LaTeX 的参考文献处理器，克服了 BibTeX 的一些严重局限，但尚未（暂时？）被出版商广泛采用。
+</p></dd>
+</dl>
+</li></ul>
+<a class="index-entry-id" id="index-CITE_005fEXPORT_002c-keyword"></a>
+<p>‘<samp class="samp">CITE_EXPORT</samp>’ 关键字用于指定导出处理器、引文样式和参考文献样式；例如（所有参数均可选）
+</p>
+<div class="example">
+<pre class="example-preformatted">#+cite_export: [export processor name] [bibliography style] [default citation style]
+#+cite_export: basic author-year author
+</pre></div>
+<p>指定 ‘<samp class="samp">basic</samp>’ 导出处理器，引文以作者姓名形式插入，参考文献按作者姓名和年份索引；
+</p>
+<div class="example">
+<pre class="example-preformatted">#+cite_export: csl /some/path/to/vancouver-brackets.csl
+</pre></div>
+<p>指定 ‘<samp class="samp">csl</samp>’ 处理器和 CSL 样式，在此例中根据 ‘<samp class="samp">Vancouver</samp>’ 规范（许多医学期刊使用的样式）定义数字引文和数字参考文献，并采用将引文放在方括号中的排版变体；
+</p>
+<div class="example">
+<pre class="example-preformatted">#+cite_export: natbib kluwer
+</pre></div>
+<p>指定 ‘<samp class="samp">natbib</samp>’ 导出处理器，采用符合哈佛样式以及 Wolkers-Kluwer 出版商规范的标签引文样式；由于它依赖于你 LaTeX 安装环境中的 <code class="code">bibtex</code> 处理器，因此只能导出为 PDF。
+</p>
+<div class="example">
+<pre class="example-preformatted">#+cite_export: biblatex numeric,backend=bibtex
+</pre></div>
+<a class="index-entry-id" id="index-org_002dcite_002dbiblatex_002doptions"></a>
+<p>指定 ‘<samp class="samp">biblatex</samp>’ 导出处理器，采用默认的 ‘<samp class="samp">numeric</samp>’ 样式和 ‘<samp class="samp">bibtex</samp>’ 后端。务必先定义样式，然后再定义 ‘<samp class="samp">biblatex</samp>’ 宏包的其余加载时选项。或者，你也可以使用 ‘<samp class="samp">biblatex</samp>’ 宏包文档中记录的 <code class="code">key=val,key=val</code> 格式来指定选项：
+</p>
+<div class="example">
+<pre class="example-preformatted">#+cite_export: biblatex backend=bibtex,style=numeric
+</pre></div>
+<p>你的 Emacs 配置中的 <code class="code">org-cite-biblatex-options</code> 变量就使用这种格式。它只会导出为 PDF，因为它依赖于你 LaTeX 安装环境中的 <code class="code">biblatex</code> 处理器。
+</p>
+</div>
+<hr/>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a href="Bibliography-printing.html">打印参考文献</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a href="Citations.html">引文</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a href="Citation-handling.html">引文处理</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<script defer="True" src="search.js"></script></body>
+</html>

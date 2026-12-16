@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>13.10.5 LaTeX 导出中的表格 (Org 手册)</title>
+<meta content="Tables in LaTeX export (Org 手册)" name="description"/>
+<meta content="Tables in LaTeX export (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="LaTeX-Export.html" rel="up" title="LaTeX Export"/>
+<link href="Images-in-LaTeX-export.html" rel="next" title="Images in LaTeX export"/>
+<link href="Quoting-LaTeX-code.html" rel="prev" title="Quoting LaTeX code"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Tables-in-LaTeX-export.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="subsection-level-extent" id="Tables-in-LaTeX-export">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Images-in-LaTeX-export.html" rel="next">LaTeX 导出中的图像</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Quoting-LaTeX-code.html" rel="prev">引用原生 LaTeX 代码</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="LaTeX-Export.html" rel="up">LaTeX 导出</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h4 class="subsection" id="LaTeX-_5bfc_51fa_4e2d_7684_8868_683c"><span>13.10.5 LaTeX 导出中的表格<a class="copiable-link" href="#LaTeX-_5bfc_51fa_4e2d_7684_8868_683c"> ¶</a></span></h4>
+<a class="index-entry-id" id="index-tables_002c-in-LaTeX-export"></a>
+<p>LaTeX 导出后端可以为表格内容和布局传递多种 LaTeX 属性。除了指定标签（参见 <a class="ref" href="Internal-Links.html">内部链接</a>）和题注（参见 <a class="ref" href="Captions.html">题注</a>）之外，其他有效的 LaTeX 属性还包括：
+</p>
+<dl class="table">
+<dt><a id="index-org_002dlatex_002ddefault_002dtable_002dmode"></a><span>‘<samp class="samp">:mode</samp>’<a class="copiable-link" href="#index-org_002dlatex_002ddefault_002dtable_002dmode"> ¶</a></span></dt>
+<dd><p>LaTeX 导出后端会根据模式以不同方式包装表格，以便准确渲染数学符号。模式可以是 ‘<samp class="samp">table</samp>’、‘<samp class="samp">math</samp>’、‘<samp class="samp">inline-math</samp>’、‘<samp class="samp">verbatim</samp>’ 或 ‘<samp class="samp">tabbing</samp>’。
+</p>
+<p>对于 ‘<samp class="samp">math</samp>’ 或 ‘<samp class="samp">inline-math</samp>’ 模式，LaTeX 导出后端会将表格包装在数学环境中，但其中的每个单元格都按原样导出。对于 ‘<samp class="samp">tabbing</samp>’，则使用 LaTeX tabbing 环境，并使用正确的制表分隔符 ‘<samp class="samp">\&gt;</samp>’。LaTeX 导出后端从 <code class="code">org-latex-default-table-mode</code> 确定默认模式。LaTeX 导出后端会将相同模式的连续表格合并到同一个环境中。
+</p>
+</dd>
+<dt><a id="index-org_002dlatex_002ddefault_002dtable_002denvironment"></a><span>‘<samp class="samp">:environment</samp>’<a class="copiable-link" href="#index-org_002dlatex_002ddefault_002dtable_002denvironment"> ¶</a></span></dt>
+<dd><p>设置 LaTeX 导出后端在导出 Org 表格时使用的默认 LaTeX 表格环境。常见的 LaTeX 表格环境由以下宏包提供：tabularx、longtable、array、tabu 和 bmatrix。对于 tabularx 和 tabu 等宏包或任何较新的替代宏包，请将它们包含在 <code class="code">org-latex-packages-alist</code> 变量中，以便 LaTeX 导出后端能在转换后的 LaTeX 文件中插入相应的宏包加载头。如果需要在 LaTeX 片段预览中配置这些宏包，请查阅 <code class="code">org-latex-packages-alist</code> 变量的文档字符串。
+</p>
+</dd>
+<dt>‘<samp class="samp">:caption</samp>’</dt>
+<dd><p>使用 ‘<samp class="samp">CAPTION</samp>’ 关键字可为表格设置简单题注（参见 <a class="ref" href="Captions.html">题注</a>）。对于自定义题注，请使用 ‘<samp class="samp">:caption</samp>’ 属性，它接受原始 LaTeX 代码。‘<samp class="samp">:caption</samp>’ 的值会覆盖 ‘<samp class="samp">CAPTION</samp>’ 的值。
+</p>
+</dd>
+<dt>‘<samp class="samp">:float</samp>’, ‘<samp class="samp">:placement</samp>’</dt>
+<dd><p>默认情况下，LaTeX 中的表格环境不是浮动体。要使其成为浮动对象，请将 ‘<samp class="samp">:float</samp>’ 设为以下选项之一：‘<samp class="samp">t</samp>’（使用默认的 ‘<samp class="samp">table</samp>’ 环境）、‘<samp class="samp">sideways</samp>’（使用 ‘<samp class="samp">sidewaystable</samp>’ 环境）、‘<samp class="samp">multicolumn</samp>’（使用 ‘<samp class="samp">table*</samp>’ 环境使表格跨越多栏页面）以及 ‘<samp class="samp">nil</samp>’。除了这几个值之外，‘<samp class="samp">:float</samp>’ 还可以透传任意值，例如通过 ‘<samp class="samp">float</samp>’ LaTeX 宏包自定义的用户浮动体类型。
+</p>
+<p>LaTeX 浮动体还可以拥有额外的布局 ‘<samp class="samp">:placement</samp>’ 属性。这些是通常放在方括号中的 ‘<samp class="samp">[h t b p ! H]</samp>’ 位置权限。请注意，对于 ‘<samp class="samp">:float sideways</samp>’ 的表格，LaTeX 导出后端会忽略 ‘<samp class="samp">:placement</samp>’ 属性。
+</p>
+</dd>
+<dt>‘<samp class="samp">:align</samp>’, ‘<samp class="samp">:font</samp>’, ‘<samp class="samp">:width</samp>’</dt>
+<dd><p>LaTeX 导出后端将这三个属性用于常规表格，分别设置其对齐方式、字体和宽度。
+</p>
+</dd>
+<dt>‘<samp class="samp">:options</samp>’</dt>
+<dd><p>‘<samp class="samp">:options</samp>’ 属性允许添加一个包含各种表格选项列表的可选参数（在 LaTeX 导出中置于方括号内），因为某些表格环境（例如 tabularray LaTeX 宏包的 longtblr）提供了这种结构。例如：‘<samp class="samp">:options remark{Note}={note},remark{Source}={source}</samp>’。
+</p>
+</dd>
+<dt>‘<samp class="samp">:spread</samp>’</dt>
+<dd><p>当 ‘<samp class="samp">:spread</samp>’ 为非 <code class="code">nil</code> 值时，对于 tabu 和 longtabu 环境，LaTeX 导出后端会按 ‘<samp class="samp">:width</samp>’ 扩展或收缩表格。如果未设置 ‘<samp class="samp">:width</samp>’，‘<samp class="samp">:spread</samp>’ 不起作用。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dlatex_002dtables_002dcentered"></a>
+<a id="index-org_002dlatex_002dtables_002dbooktabs"></a><span>‘<samp class="samp">:booktabs</samp>’, ‘<samp class="samp">:center</samp>’, ‘<samp class="samp">:rmlines</samp>’<a class="copiable-link" href="#index-org_002dlatex_002dtables_002dbooktabs"> ¶</a></span></dt>
+<dd><p>这三个命令都是开关。‘<samp class="samp">:booktabs</samp>’ 为常规表格引入现代排版增强效果。除非你的文档类已经包含 ‘<samp class="samp">booktabs</samp>’ 宏包<a class="footnote" href="#FOOT143" id="DOCF143"><sup>143</sup></a>，否则需要通过 <code class="code">org-latex-packages-alist</code> 加载它。‘<samp class="samp">:center</samp>’ 用于将表格居中。‘<samp class="samp">:rmlines</samp>’ 仅针对 "table.el" 表格，删除除最顶行以外所有由 ASCII 字符构成的横线。
+</p>
+</dd>
+<dt>‘<samp class="samp">:math-prefix</samp>’, ‘<samp class="samp">:math-suffix</samp>’, ‘<samp class="samp">:math-arguments</samp>’</dt>
+<dd><p>LaTeX 导出后端会在数学环境中的表格之前插入 ‘<samp class="samp">:math-prefix</samp>’ 字符串值，在数学环境中的表格之后插入 ‘<samp class="samp">:math-suffix</samp>’ 字符串值，并在宏名与表格内容之间插入 ‘<samp class="samp">:math-arguments</samp>’ 字符串值。‘<samp class="samp">:math-arguments</samp>’ 适用于需要多个参数的矩阵宏，例如 ‘<samp class="samp">qbordermatrix</samp>’。
+</p></dd>
+</dl>
+<p>LaTeX 表格属性有助于针对各种场景格式化表格，例如矩阵乘积或跨多页显示：
+</p>
+<div class="example">
+<pre class="example-preformatted">#+ATTR_LATEX: :environment longtable :align l|lp{3cm}r|l
+| ... | ... |
+| ... | ... |
+
+#+ATTR_LATEX: :mode math :environment bmatrix :math-suffix \times
+| a | b |
+| c | d |
+#+ATTR_LATEX: :mode math :environment bmatrix
+| 1 | 2 |
+| 3 | 4 |
+</pre></div>
+<p>使用 LaTeX 命令 ‘<samp class="samp">\bicaption{HeadingA}{HeadingB}</samp>’ 设置题注：
+</p>
+<div class="example">
+<pre class="example-preformatted">#+ATTR_LATEX: :caption \bicaption{HeadingA}{HeadingB}
+| ... | ... |
+| ... | ... |
+</pre></div>
+<a class="index-entry-id" id="index-org_002dlatex_002dtable_002dscientific_002dnotation"></a>
+<a class="index-entry-id" id="index-org_002dlatex_002dpackages_002dalist-2"></a>
+<p>如果你的表格包含科学记数法数字，可以通过变量 <code class="code">org-latex-table-scientific-notation</code> 控制它们的显示方式。例如：
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted">(setq org-latex-table-scientific-notation "\\num{%se%s}")
+</pre></div>
+<p>会将你的数字打印为 <em class="math">m x 10^{exp}</em>，而不是使用工程格式 ‘<samp class="samp">m.mmmEnn</samp>’。<code class="code">org-latex-table-scientific-notation</code> 中的第一个字符串占位符（‘<samp class="samp">%s</samp>’）将被替换为尾数，第二个则替换为指数。<strong class="strong">注意</strong>，要使用上述示例，你需要将 <code class="code">siunitx</code> 宏包添加到 <code class="code">org-latex-packages-alist</code> 中。
+</p>
+</div>
+<div class="footnotes-segment">
+<hr/>
+<h4 class="footnotes-heading">Footnotes</h4>
+<h5 class="footnote-body-heading"><a href="#DOCF143" id="FOOT143">(143)</a></h5>
+<p>例如 <a class="uref" href="https://authors.acm.org/proceedings/production-information/preparing-your-article-with-latex">ACM 文章模板</a>。</p>
+</div>
+<hr/>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a href="Images-in-LaTeX-export.html">LaTeX 导出中的图像</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a href="Quoting-LaTeX-code.html">引用原生 LaTeX 代码</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a href="LaTeX-Export.html">LaTeX 导出</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<script defer="True" src="search.js"></script></body>
+</html>

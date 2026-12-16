@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>5.6 复选框 (Org 手册)</title>
+<meta content="Checkboxes (Org 手册)" name="description"/>
+<meta content="Checkboxes (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="TODO-Items.html" rel="up" title="TODO Items"/>
+<link href="Breaking-Down-Tasks.html" rel="prev" title="Breaking Down Tasks"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+kbd.key {font-style: normal}
+span:hover a.copiable-link {visibility: visible}
+ul.mark-bullet {list-style-type: disc}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Checkboxes.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="section-level-extent" id="Checkboxes">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Breaking-Down-Tasks.html" rel="prev">将任务拆分为子任务</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="TODO-Items.html" rel="up">待办事项</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h3 class="section" id="g_t_590d_9009_6846"><span>5.6 复选框<a class="copiable-link" href="#g_t_590d_9009_6846"> ¶</a></span></h3>
+<a class="index-entry-id" id="index-checkboxes"></a>
+<a class="index-entry-id" id="index-org_002dlist_002dautomatic_002drules-1"></a>
+<p>普通列表中的每一项<a class="footnote" href="#FOOT49" id="DOCF49"><sup>49</sup></a>（参见 <a class="ref" href="Plain-Lists.html">普通列表</a>）都可以通过以字符串 ‘<samp class="samp">[ ]</samp>’ 开头变成一个复选框。此功能与待办事项（参见 <a class="ref" href="TODO-Items.html">待办事项</a>）类似，但更为轻量。复选框不会包含在全局 TODO 列表中，因此非常适合用来将任务拆分为若干简单步骤。或者你也可以在购物清单中使用它们。
+</p>
+<p>下面是一个复选框列表的示例。
+</p>
+<div class="example">
+<pre class="example-preformatted">* TODO Organize party [2/4]
+  - [-] call people [1/3]
+    - [ ] Peter
+    - [X] Sarah
+    - [ ] Sam
+  - [X] order food
+  - [ ] think about what music to play
+  - [X] talk to the neighbors
+</pre></div>
+<a class="index-entry-id" id="index-statistics_002c-for-checkboxes"></a>
+<a class="index-entry-id" id="index-checkbox-statistics"></a>
+<a class="index-entry-id" id="index-COOKIE_005fDATA_002c-property-1"></a>
+<a class="index-entry-id" id="index-org_002dcheckbox_002dhierarchical_002dstatistics"></a>
+<p>第一行和第二行中的 ‘<samp class="samp">[2/4]</samp>’ 和 ‘<samp class="samp">[1/3]</samp>’ 是统计标记，用于指示此条目中有多少复选框已被勾选，以及复选框的总数。即使不展开已折叠的条目，这也能让你了解还剩多少复选框未完成。这些标记可以放在标题中，也可以放在普通列表项的（第一行）中。每个标记涵盖在结构上位于该标题/列表项正下方的直接子项中的复选框<a class="footnote" href="#FOOT50" id="DOCF50"><sup>50</sup></a>。你必须自己输入 ‘<samp class="samp">[/]</samp>’ 或 ‘<samp class="samp">[%]</samp>’ 来插入统计标记。使用 ‘<samp class="samp">[/]</samp>’ 可以得到如上例所示的“m 项中完成 n 项”（‘<samp class="samp">n out of m</samp>’）的结果。使用 ‘<samp class="samp">[%]</samp>’ 则可以得到已勾选复选框的百分比信息（在上例中将分别为 ‘<samp class="samp">[50%]</samp>’ 和 ‘<samp class="samp">[33%]</samp>’）。在标题中，标记既可以统计标题下方的复选框，也可以统计子项的 TODO 状态，它会显示最近一次发生变化的那一方。将属性 ‘<samp class="samp">COOKIE_DATA</samp>’ 设为 ‘<samp class="samp">checkbox</samp>’ 或 ‘<samp class="samp">todo</samp>’ 即可解决此问题。
+</p>
+<a class="index-entry-id" id="index-blocking_002c-of-checkboxes"></a>
+<a class="index-entry-id" id="index-checkbox-blocking"></a>
+<a class="index-entry-id" id="index-ORDERED_002c-property-1"></a>
+<p>如果当前标题具有 ‘<samp class="samp">ORDERED</samp>’ 属性，复选框就必须按顺序勾选；如果在上方仍有未勾选的复选框时试图勾选下面的复选框，将会抛出错误。
+</p>
+<p>一个复选框可以处于以下三种状态之一：
+</p><ol class="enumerate">
+<li> 未勾选 ‘<samp class="samp">[ ]</samp>’
+</li><li> 部分勾选 ‘<samp class="samp">[-]</samp>’
+</li><li> 已勾选 ‘<samp class="samp">[X]</samp>’
+</li></ol>
+<p>复选框以层级方式工作，因此如果某个复选框项下面还有作为复选框的子项，切换其中一个子复选框的状态会使父复选框反映出子项是全部未勾选、部分勾选还是全部已勾选。
+</p>
+<p>如果所有子复选框均未勾选，父复选框也处于未勾选状态。
+</p><div class="example">
+<pre class="example-preformatted">- [ ] call people
+  - [ ] Peter
+  - [ ] Sarah
+</pre></div>
+<p>如果部分而非全部子复选框已勾选，父复选框处于部分勾选状态。
+</p><div class="example">
+<pre class="example-preformatted">- [-] call people
+  - [X] Peter
+  - [ ] Sarah
+</pre></div>
+<p>如果所有子复选框均已勾选，父复选框也处于已勾选状态。
+</p><div class="example">
+<pre class="example-preformatted">- [X] call people
+  - [X] Peter
+  - [X] Sarah
+</pre></div>
+<p>以下命令可用于操作复选框：
+</p>
+<dl class="table">
+<dt><a class="index-entry-id" id="index-org_002dtoggle_002dcheckbox"></a>
+<a id="index-C_002dc-C_002dc-6"></a><span><kbd class="kbd">C-c C-c</kbd> (<code class="code">org-toggle-checkbox</code>)<a class="copiable-link" href="#index-C_002dc-C_002dc-6"> ¶</a></span></dt>
+<dd><p>切换光标位置（Point）处复选框的状态，或者——带前缀参数时——切换复选框的存在与否。带单重前缀参数时，添加一个空复选框或移除当前复选框<a class="footnote" href="#FOOT51" id="DOCF51"><sup>51</sup></a>。带双重前缀参数时，将其设为 ‘<samp class="samp">[-]</samp>’，该状态被视为一种中间状态。
+</p>
+</dd>
+<dt><a id="index-C_002dc-C_002dx-C_002db"></a><span><kbd class="kbd">C-c C-x C-b</kbd> (<code class="code">org-toggle-checkbox</code>)<a class="copiable-link" href="#index-C_002dc-C_002dx-C_002db"> ¶</a></span></dt>
+<dd><p>切换光标位置（Point）处复选框的状态，或者——带前缀参数时——切换复选框的存在与否。带双重前缀参数时，将其设为 ‘<samp class="samp">[-]</samp>’，该状态被视为一种中间状态。
+</p>
+<ul class="itemize mark-bullet">
+<li>如果存在激活的选区（Region），则切换选区内的第一个复选框，并将所有其余复选框设为与第一个相同的状态。带前缀参数时，为选区内的所有项添加或移除复选框。
+
+</li><li>如果光标位置（Point）位于标题上，则切换该标题与下一个标题之间区域内的复选框——即 <em class="emph">不是</em> 整个子树。
+
+</li><li>如果没有激活的选区（Region），则仅切换光标位置（Point）处的复选框。
+</li></ul>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dtoggle_002dradio_002dbutton"></a>
+<a class="index-entry-id" id="index-radio-button_002c-checkbox-as"></a>
+<a id="index-C_002dc-C_002dx-C_002dr"></a><span><kbd class="kbd">C-c C-x C-r</kbd> (<code class="code">org-toggle-radio-button</code>)<a class="copiable-link" href="#index-C_002dc-C_002dx-C_002dr"> ¶</a></span></dt>
+<dd><p>将光标位置（Point）处列表项的复选框作为单选按钮来切换复选框状态：当该复选框被开启时，同一层级上的所有其他复选框都会被关闭。带通用前缀参数时，切换复选框的存在与否。带双重前缀参数时，将其设为 ‘<samp class="samp">[-]</samp>’。
+</p>
+<a class="index-entry-id" id="index-org_002dlist_002dcheckbox_002dradio_002dmode"></a>
+<p>可以通过在列表正上方设置 ‘<samp class="samp">#+ATTR_ORG: :radio t</samp>’，或调用 <kbd class="kbd">M-x org-list-checkbox-radio-mode</kbd> 激活此次模式，从而让 <kbd class="kbd">C-c C-c</kbd> 将复选框视作单选按钮。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dinsert_002dtodo_002dheading-2"></a>
+<a id="index-M_002dS_002dRET-2"></a><span><kbd class="kbd">M-S-<kbd class="key">RET</kbd></kbd> (<code class="code">org-insert-todo-heading</code>)<a class="copiable-link" href="#index-M_002dS_002dRET-2"> ¶</a></span></dt>
+<dd><p>插入一个带有复选框的新项。仅当光标位置（Point）已经位于某个普通列表项中时有效（参见 <a class="ref" href="Plain-Lists.html">普通列表</a>）。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dtoggle_002dordered_002dproperty-1"></a>
+<a class="index-entry-id" id="index-org_002dtrack_002dordered_002dproperty_002dwith_002dtag-1"></a>
+<a id="index-C_002dc-C_002dx-o-1"></a><span><kbd class="kbd">C-c C-x o</kbd> (<code class="code">org-toggle-ordered-property</code>)<a class="copiable-link" href="#index-C_002dc-C_002dx-o-1"> ¶</a></span></dt>
+<dd><p>切换条目的 ‘<samp class="samp">ORDERED</samp>’ 属性，以切换是否必须按顺序勾选复选框。这里之所以使用属性来实现此行为，是因为它应该仅作用于当前条目，而不像标签那样会被继承。不过，如果你希望通过标签来 <em class="emph">追踪</em> 此属性的值以获得更好的可见性，请自定义 <code class="code">org-track-ordered-property-with-tag</code>。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dupdate_002dstatistics_002dcookies"></a>
+<a id="index-C_002dc-_0023"></a><span><kbd class="kbd">C-c #</kbd> (<code class="code">org-update-statistics-cookies</code>)<a class="copiable-link" href="#index-C_002dc-_0023"> ¶</a></span></dt>
+<dd><p>更新当前大纲条目中的统计标记。带 <kbd class="kbd">C-u</kbd> 前缀参数调用时，更新整个文件。如果你用 <kbd class="kbd">C-c C-c</kbd> 切换复选框或用 <kbd class="kbd">M-S-<kbd class="key">RET</kbd></kbd> 新建复选框，复选框统计标记会自动更新。更改 TODO 状态时，TODO 统计标记也会随之更新。如果你手动删除了复选框/条目或手动添加/修改了它们，请使用此命令使其恢复同步。
+</p></dd>
+</dl>
+</div>
+<div class="footnotes-segment">
+<hr/>
+<h4 class="footnotes-heading">Footnotes</h4>
+<h5 class="footnote-body-heading"><a href="#DOCF49" id="FOOT49">(49)</a></h5>
+<p>描述列表除外。但你可以通过相应修改 <code class="code">org-list-automatic-rules</code> 来允许这样做。</p>
+<h5 class="footnote-body-heading"><a href="#DOCF50" id="FOOT50">(50)</a></h5>
+<p>如果你希望这类标记统计其下方所有的复选框，而不仅仅限于直接子项，请设置变量 <code class="code">org-checkbox-hierarchical-statistics</code>。</p>
+<h5 class="footnote-body-heading"><a href="#DOCF51" id="FOOT51">(51)</a></h5>
+<p>在没有复选框的列表的 <em class="emph">第一</em> 项上使用 <kbd class="kbd">C-u C-c C-c</kbd> 会为列表其余各项添加复选框。</p>
+</div>
+<hr/>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a href="Breaking-Down-Tasks.html">将任务拆分为子任务</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a href="TODO-Items.html">待办事项</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<script defer="True" src="search.js"></script></body>
+</html>

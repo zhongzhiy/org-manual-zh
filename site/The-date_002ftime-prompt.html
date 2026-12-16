@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>8.2.1 日期/时间提示 (Org 手册)</title>
+<meta content="The date/time prompt (Org 手册)" name="description"/>
+<meta content="The date/time prompt (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Creating-Timestamps.html" rel="up" title="Creating Timestamps"/>
+<link href="Custom-time-format.html" rel="next" title="Custom time format"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+kbd.kbd {font-style: oblique}
+kbd.key {font-style: normal}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/The-date_002ftime-prompt.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="subsection-level-extent" id="The-date_002ftime-prompt">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Custom-time-format.html" rel="next">自定义时间格式</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Creating-Timestamps.html" rel="up">创建时间戳</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h4 class="subsection" id="g_t_65e5_671f_002f_65f6_95f4_63d0_793a"><span>8.2.1 日期/时间提示<a class="copiable-link" href="#g_t_65e5_671f_002f_65f6_95f4_63d0_793a"> ¶</a></span></h4>
+<a class="index-entry-id" id="index-date_002c-reading-in-minibuffer"></a>
+<a class="index-entry-id" id="index-time_002c-reading-in-minibuffer"></a>
+<a class="index-entry-id" id="index-org_002dread_002ddate_002dprefer_002dfuture"></a>
+<p>当 Org 模式提示输入日期/时间时，默认值会以默认的日期/时间格式显示，因此该提示看起来像是在要求特定格式。但实际上它接受多种格式的日期/时间信息。通常，信息应从字符串的开头写起。Org 模式会在其中查找任何可用信息，并从 <em class="emph">默认日期与时间</em> 中推导出你未指定的任何部分。默认值通常是当前日期和时间，但在修改现有时间戳或输入时间范围的第二个时间戳时，默认值取自缓冲区中的时间戳。在补全信息时，Org 模式假设大多数情况下你想输入的是未来的日期：如果你省略了月/年，且给定的日/月 <em class="emph">早于</em> 今天，它会假设你指的是未来的日期<a class="footnote" href="#FOOT62" id="DOCF62"><sup>62</sup></a>。如果日期已被自动推移到未来，时间提示会用 ‘<samp class="samp">(=&gt;F)</samp>’ 来表示。
+</p>
+<p>例如，假设今天是 <strong class="strong">2006 年 6 月 13 日</strong>。以下是对各种输入方式的解释，由 Org 模式补全的部分以 <strong class="strong">粗体</strong> 显示。
+</p>
+<table class="multitable">
+<tbody><tr><td>‘<samp class="samp">3-2-5</samp>’</td><td>⇒ 2003-02-05</td></tr>
+<tr><td>‘<samp class="samp">2/5/3</samp>’</td><td>⇒ 2003-02-05</td></tr>
+<tr><td>‘<samp class="samp">14</samp>’</td><td>⇒ <strong class="strong">2006</strong>-<strong class="strong">06</strong>-14</td></tr>
+<tr><td>‘<samp class="samp">12</samp>’</td><td>⇒ <strong class="strong">2006</strong>-<strong class="strong">07</strong>-12</td></tr>
+<tr><td>‘<samp class="samp">2/5</samp>’</td><td>⇒ <strong class="strong">2007</strong>-02-05</td></tr>
+<tr><td>‘<samp class="samp">Fri</samp>’</td><td>⇒ 最近的星期五（默认日期或之后）</td></tr>
+<tr><td>‘<samp class="samp">sep 15</samp>’</td><td>⇒ <strong class="strong">2006</strong>-09-15</td></tr>
+<tr><td>‘<samp class="samp">feb 15</samp>’</td><td>⇒ <strong class="strong">2007</strong>-02-15</td></tr>
+<tr><td>‘<samp class="samp">sep 12 9</samp>’</td><td>⇒ 2009-09-12</td></tr>
+<tr><td>‘<samp class="samp">12:45</samp>’</td><td>⇒ <strong class="strong">2006</strong>-<strong class="strong">06</strong>-<strong class="strong">13</strong> 12:45</td></tr>
+<tr><td>‘<samp class="samp">22 sept 0:34</samp>’</td><td>⇒ <strong class="strong">2006</strong>-09-22 0:34</td></tr>
+<tr><td>‘<samp class="samp">w4</samp>’</td><td>⇒ 当前 <strong class="strong">2006</strong> 年的 ISO 第 4 周</td></tr>
+<tr><td>‘<samp class="samp">2012 w4 fri</samp>’</td><td>⇒ 2012 年 ISO 第 4 周的星期五</td></tr>
+<tr><td>‘<samp class="samp">2012-w04-5</samp>’</td><td>⇒ 同上</td></tr>
+</tbody>
+</table>
+<p>此外，你还可以通过在输入的最开头给出以下内容来指定相对日期：一个加/减号、一个数字和一个字母—— ‘<samp class="samp">h</samp>’、‘<samp class="samp">d</samp>’、‘<samp class="samp">w</samp>’、‘<samp class="samp">m</samp>’ 或 ‘<samp class="samp">y</samp>’——分别表示小时、天、周、月或年的变化。使用 ‘<samp class="samp">h</samp>’ 时日期相对于当前时间，使用其他字母且只有一个加号或减号时，日期相对于今天的 00:00。如果使用双加号或双减号，则相对于默认日期。如果使用星期几名称的缩写代替单个字母，则日期为第 N 个这样的星期几，例如：
+</p>
+<table class="multitable">
+<tbody><tr><td>‘<samp class="samp">+0</samp>’</td><td>⇒ 今天</td></tr>
+<tr><td>‘<samp class="samp">.</samp>’</td><td>⇒ 今天</td></tr>
+<tr><td>‘<samp class="samp">+2h</samp>’</td><td>⇒ 从现在起两小时后</td></tr>
+<tr><td>‘<samp class="samp">+4d</samp>’</td><td>⇒ 从今天起四天后</td></tr>
+<tr><td>‘<samp class="samp">+4</samp>’</td><td>⇒ 与 +4d 相同</td></tr>
+<tr><td>‘<samp class="samp">+2w</samp>’</td><td>⇒ 从今天起两周后</td></tr>
+<tr><td>‘<samp class="samp">++5</samp>’</td><td>⇒ 从默认日期起五天后</td></tr>
+<tr><td>‘<samp class="samp">+2tue</samp>’</td><td>⇒ 从现在起的第二个星期二</td></tr>
+</tbody>
+</table>
+<a class="index-entry-id" id="index-parse_002dtime_002dmonths"></a>
+<a class="index-entry-id" id="index-parse_002dtime_002dweekdays"></a>
+<p>该函数能够识别英文月份和星期缩写。如果你想使用未缩写的名称和/或其他语言，请配置变量 <code class="code">parse-time-months</code> 和 <code class="code">parse-time-weekdays</code>。
+</p>
+<a class="index-entry-id" id="index-org_002dread_002ddate_002dforce_002dcompatible_002ddates"></a>
+<p>并非所有日期都能在给定的 Emacs 实现中表示。默认情况下，Org 模式会将日期强制限制在适用于所有 Emacs 实现的兼容范围 1970–2037 内。如果你想使用此范围之外的日期，请阅读变量 <code class="code">org-read-date-force-compatible-dates</code> 的文档字符串。
+</p>
+<p>你可以通过给出开始和结束时间，或者给出开始时间和持续时间（以 HH:MM 格式）来指定时间范围。在前一种情况下使用一个或两个连字符作为分隔符，在后一种情况下使用 ‘<samp class="samp">+</samp>’ 作为分隔符，例如：
+</p>
+<table class="multitable">
+<tbody><tr><td>‘<samp class="samp">11am-1:15pm</samp>’</td><td>⇒ 11:00-13:15</td></tr>
+<tr><td>‘<samp class="samp">11h-13h15</samp>’</td><td>⇒ 同上</td></tr>
+<tr><td>‘<samp class="samp">11am--1:15pm</samp>’</td><td>⇒ 同上</td></tr>
+<tr><td>‘<samp class="samp">11am+2:15</samp>’</td><td>⇒ 同上</td></tr>
+</tbody>
+</table>
+<a class="index-entry-id" id="index-calendar_002c-for-selecting-date"></a>
+<a class="index-entry-id" id="index-org_002dpopup_002dcalendar_002dfor_002ddate_002dprompt"></a>
+<p>在迷你缓冲区（Minibuffer）提示的同时，还会弹出一个日历<a class="footnote" href="#FOOT63" id="DOCF63"><sup>63</sup></a>。当你退出日期提示时——无论是通过点击日历中的日期，还是按 <kbd class="kbd"><kbd class="key">RET</kbd></kbd>——日历中所选的日期都会与提示中输入的信息结合起来。你可以完全在迷你缓冲区中控制该日历：
+</p>
+<a class="index-entry-id" id="index-_003c-1"></a>
+<a class="index-entry-id" id="index-_003e-1"></a>
+<a class="index-entry-id" id="index-M_002dv"></a>
+<a class="index-entry-id" id="index-C_002dv"></a>
+<a class="index-entry-id" id="index-mouse_002d1-1"></a>
+<a class="index-entry-id" id="index-S_002dRIGHT-8"></a>
+<a class="index-entry-id" id="index-S_002dLEFT-8"></a>
+<a class="index-entry-id" id="index-S_002dDOWN-5"></a>
+<a class="index-entry-id" id="index-S_002dUP-5"></a>
+<a class="index-entry-id" id="index-M_002dS_002dRIGHT-3"></a>
+<a class="index-entry-id" id="index-M_002dS_002dLEFT-3"></a>
+<a class="index-entry-id" id="index-RET-3"></a>
+<a class="index-entry-id" id="index-_002e"></a>
+<a class="index-entry-id" id="index-C_002d_002e"></a>
+<table class="multitable">
+<tbody><tr><td width="25%"><kbd class="kbd"><kbd class="key">RET</kbd></kbd></td><td width="55%">选择日历中光标位置（Point）处的日期。</td></tr>
+<tr><td width="25%"><kbd class="kbd">mouse-1</kbd></td><td width="55%">通过点击日期来选择它。</td></tr>
+<tr><td width="25%"><kbd class="kbd">S-<kbd class="key">RIGHT</kbd></kbd></td><td width="55%">向前一天。</td></tr>
+<tr><td width="25%"><kbd class="kbd">S-<kbd class="key">LEFT</kbd></kbd></td><td width="55%">向后一天。</td></tr>
+<tr><td width="25%"><kbd class="kbd">S-<kbd class="key">DOWN</kbd></kbd></td><td width="55%">向前一周。</td></tr>
+<tr><td width="25%"><kbd class="kbd">S-<kbd class="key">UP</kbd></kbd></td><td width="55%">向后一周。</td></tr>
+<tr><td width="25%"><kbd class="kbd">M-S-<kbd class="key">RIGHT</kbd></kbd></td><td width="55%">向前一个月。</td></tr>
+<tr><td width="25%"><kbd class="kbd">M-S-<kbd class="key">LEFT</kbd></kbd></td><td width="55%">向后一个月。</td></tr>
+<tr><td width="25%"><kbd class="kbd">&gt;</kbd></td><td width="55%">将日历向前滚动一个月。</td></tr>
+<tr><td width="25%"><kbd class="kbd">&lt;</kbd></td><td width="55%">将日历向后滚动一个月。</td></tr>
+<tr><td width="25%"><kbd class="kbd">M-v</kbd></td><td width="55%">将日历向前滚动 3 个月。</td></tr>
+<tr><td width="25%"><kbd class="kbd">C-v</kbd></td><td width="55%">将日历向后滚动 3 个月。</td></tr>
+<tr><td width="25%"><kbd class="kbd">C-.</kbd></td><td width="55%">选择今天的日期<a class="footnote" href="#FOOT64" id="DOCF64"><sup>64</sup></a></td></tr>
+</tbody>
+</table>
+<a class="index-entry-id" id="index-org_002dread_002ddate_002ddisplay_002dlive"></a>
+<p>日期/时间提示的操作看起来可能有些复杂，但我向你保证你会渐渐喜欢上它们，并且会开始对其他几乎所有输入日期/时间的方式感到厌烦。为了帮助你了解发生了什么，迷你缓冲区会实时显示对你当前输入的解释<a class="footnote" href="#FOOT65" id="DOCF65"><sup>65</sup></a>。
+</p>
+</div>
+<div class="footnotes-segment">
+<hr/>
+<h4 class="footnotes-heading">Footnotes</h4>
+<h5 class="footnote-body-heading"><a href="#DOCF62" id="FOOT62">(62)</a></h5>
+<p>请参阅变量 <code class="code">org-read-date-prefer-future</code>。你甚至可以将该变量设为符号 <code class="code">time</code>，使早于当前时间的时间点将日期顺延至明天。</p>
+<h5 class="footnote-body-heading"><a href="#DOCF63" id="FOOT63">(63)</a></h5>
+<p>如果你不需要/不想要这个日历，请配置变量 <code class="code">org-popup-calendar-for-date-prompt</code>。</p>
+<h5 class="footnote-body-heading"><a href="#DOCF64" id="FOOT64">(64)</a></h5>
+<p>你也可以使用日历命令 <kbd class="kbd">.</kbd> 跳转到今天的日期，但如果你正在为时间戳输入小时部分，<kbd class="kbd">.</kbd> 会在小时后面插入一个点号。相比之下，<kbd class="kbd">C-.</kbd> 始终会跳转到今天的日期。</p>
+<h5 class="footnote-body-heading"><a href="#DOCF65" id="FOOT65">(65)</a></h5>
+<p>如果你觉得这会分散注意力，可以通过 <code class="code">org-read-date-display-live</code> 关闭该显示。</p>
+</div>
+<hr/>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a href="Custom-time-format.html">自定义时间格式</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a href="Creating-Timestamps.html">创建时间戳</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<script defer="True" src="search.js"></script></body>
+</html>

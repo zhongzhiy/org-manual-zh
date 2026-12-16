@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>8.1 时间戳 (Org 手册)</title>
+<meta content="Timestamps (Org 手册)" name="description"/>
+<meta content="Timestamps (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Dates-and-Times.html" rel="up" title="Dates and Times"/>
+<link href="Creating-Timestamps.html" rel="next" title="Creating Timestamps"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Timestamps.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="section-level-extent" id="Timestamps">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Creating-Timestamps.html" rel="next">创建时间戳</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Dates-and-Times.html" rel="up">日期与时间</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h3 class="section" id="g_t_65f6_95f4_6233"><span>8.1 时间戳<a class="copiable-link" href="#g_t_65f6_95f4_6233"> ¶</a></span></h3>
+<a class="index-entry-id" id="index-timestamps"></a>
+<a class="index-entry-id" id="index-ranges_002c-time"></a>
+<a class="index-entry-id" id="index-date-stamps"></a>
+<a class="index-entry-id" id="index-deadlines"></a>
+<a class="index-entry-id" id="index-scheduling"></a>
+<p>时间戳是采用特定格式对日期（可能带有时间或时间范围）的指定，例如 ‘<samp class="samp">&lt;2003-09-16 Tue&gt;</samp>’、‘<samp class="samp">&lt;2003-09-16 Tue 09:39&gt;</samp>’ 或 ‘<samp class="samp">&lt;2003-09-16 Tue 12:00-12:30&gt;</samp>’<a class="footnote" href="#FOOT60" id="DOCF60"><sup>60</sup></a>。时间戳可以出现在 Org 树状条目的标题或正文中的任意位置。它的存在会使条目在议程（agenda）中的特定日期显示出来（参见 <a class="ref" href="Weekly_002fdaily-agenda.html">每周/每日议程</a>）。我们区分以下几种类型：
+</p>
+<dl class="table">
+<dt><a class="index-entry-id" id="index-appointment"></a>
+<a id="index-timestamp-1"></a><span>普通时间戳；事件；预约<a class="copiable-link" href="#index-timestamp-1"> ¶</a></span></dt>
+<dd><p>简单的时间戳只是为条目指定一个日期/时间。这就像在纸质日程本上写下一个预约或事件一样。在议程显示中，与普通时间戳关联的条目标题会准确地显示在该日期上。一个条目中可以有多个时间戳。
+</p>
+<div class="example">
+<pre class="example-preformatted">* Meet Peter at the movies
+  &lt;2006-11-01 Wed 19:15&gt;
+* Discussion on climate change
+  &lt;2006-11-02 Thu 10:00-12:00&gt;
+* My days off
+  &lt;2006-11-03 Fri&gt;
+  &lt;2006-11-06 Mon&gt;
+</pre></div>
+</dd>
+<dt><a id="index-timestamp_002c-with-repeater-interval"></a><span>带重复间隔的时间戳<a class="copiable-link" href="#index-timestamp_002c-with-repeater-interval"> ¶</a></span></dt>
+<dd><p>时间戳可以包含一个 <em class="emph">重复间隔</em>，表示它不仅适用于给定日期，还会在经过 N 小时（h）、天（d）、周（w）、月（m）或年（y）的特定间隔后一次又一次地生效。以下条目会每周三出现在议程中：
+</p>
+<div class="example">
+<pre class="example-preformatted">* Pick up Sam at school
+  &lt;2007-05-16 Wed 12:30 +1w&gt;
+</pre></div>
+</dd>
+<dt><a class="index-entry-id" id="index-sexp-timestamps"></a>
+<a id="index-diary-style-timestamps"></a><span>日记风格表达式条目<a class="copiable-link" href="#index-diary-style-timestamps"> ¶</a></span></dt>
+<dd>
+<a class="index-entry-id" id="index-org_002ddate"></a>
+<a class="index-entry-id" id="index-org_002danniversary"></a>
+<a class="index-entry-id" id="index-org_002dcyclic"></a>
+<a class="index-entry-id" id="index-org_002dblock"></a>
+<p>对于更复杂的日期指定，Org 模式支持使用 <a data-manual="emacs" href="https://www.gnu.org/software/emacs/manual/html_node/emacs/Special-Diary-Entries.html#Special-Diary-Entries">Emacs 日历宏包</a><a class="footnote" href="#FOOT61" id="DOCF61"><sup>61</sup></a> 中实现的特殊表达式日记条目。例如，带有可选时间的写法：
+</p>
+<div class="example">
+<pre class="example-preformatted">* 22:00-23:00 The nerd meeting on every 2nd Thursday of the month
+  &lt;%%(diary-float t 4 2) 22:00-23:00&gt;
+</pre></div>
+</dd>
+<dt><a id="index-time-range"></a><span>时间范围<a class="copiable-link" href="#index-time-range"> ¶</a></span></dt>
+<dd>
+<p>时间范围是指由 ‘<samp class="samp">-</samp>’ 连接两个时间单位的时间戳
+</p>
+<div class="example">
+<pre class="example-preformatted">* Discussion on climate change
+   &lt;2006-11-02 Thu 10:00-12:00&gt;
+</pre></div>
+</dd>
+<dt><a class="index-entry-id" id="index-timerange"></a>
+<a class="index-entry-id" id="index-date-range"></a>
+<a id="index-time-range-1"></a><span>时间/日期范围<a class="copiable-link" href="#index-time-range-1"> ¶</a></span></dt>
+<dd><p>由 ‘<samp class="samp">--</samp>’ 连接的两个时间戳表示一个范围。在议程中，标题会显示在范围的第一天和最后一天，以及任何正在显示且落在该范围内的日期上。第一个示例仅指定了范围的日期，而第二个示例则为每一天指定了一个时间范围。
+</p>
+<div class="example">
+<pre class="example-preformatted">** Meeting in Amsterdam
+   &lt;2004-08-23 Mon&gt;--&lt;2004-08-26 Thu&gt;
+** This weeks committee meetings
+   &lt;2004-08-23 Mon 10:00-11:00&gt;--&lt;2004-08-26 Thu 10:00-11:00&gt;
+</pre></div>
+</dd>
+<dt><a class="index-entry-id" id="index-inactive-timestamp"></a>
+<a id="index-timestamp_002c-inactive"></a><span>非活动时间戳<a class="copiable-link" href="#index-timestamp_002c-inactive"> ¶</a></span></dt>
+<dd><p>与普通时间戳完全相同，只是使用方括号而不是尖括号。这些时间戳之所以是“非活动”的，是因为它们 <em class="emph">不会</em> 触发条目在议程中显示。
+</p>
+<div class="example">
+<pre class="example-preformatted">* Gillian comes late for the fifth time
+  [2006-11-01 Wed]
+</pre></div>
+</dd>
+</dl>
+</div>
+<div class="footnotes-segment">
+<hr/>
+<h4 class="footnotes-heading">Footnotes</h4>
+<h5 class="footnote-body-heading"><a href="#DOCF60" id="FOOT60">(60)</a></h5>
+<p>Org 日期格式受标准 ISO 8601 日期/时间格式的启发。要使用其他格式，请参阅 <a class="ref" href="Custom-time-format.html">自定义时间格式</a>。当你自己输入日期时，星期几名称是可选的。不过，由 Org 插入或修改的任何日期都会加上星期几名称，以方便阅读。</p>
+<h5 class="footnote-body-heading"><a href="#DOCF61" id="FOOT61">(61)</a></h5>
+<p>在使用标准日记（diary）表达式函数时，你需要非常小心参数的顺序。该顺序令人头疼地依赖于变量 <code class="code">calendar-date-style</code>。例如，要指定 2005 年 12 月 1 日这一日期，根据设置不同，调用可能形如 ‘<samp class="samp">(diary-date 12 1 2005)</samp>’、‘<samp class="samp">(diary-date 1 12 2005)</samp>’ 或 ‘<samp class="samp">(diary-date 2005 12 1)</samp>’。这曾引起诸多困惑。Org 模式用户可以改用这些函数的专用版本，即 <code class="code">org-date</code>、<code class="code">org-anniversary</code>、<code class="code">org-cyclic</code> 和 <code class="code">org-block</code>。它们的工作方式与对应的 <code class="code">diary-</code> 函数完全相同，但在适用的情况下始终采用稳定的 ISO 参数顺序（年、月、日），不受 <code class="code">calendar-date-style</code> 的值影响。</p>
+</div>
+<hr/>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a href="Creating-Timestamps.html">创建时间戳</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a href="Dates-and-Times.html">日期与时间</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<script defer="True" src="search.js"></script></body>
+</html>

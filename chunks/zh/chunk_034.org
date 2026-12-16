@@ -1,0 +1,348 @@
+** iCalendar 导出
+:PROPERTIES:
+:DESCRIPTION: 导出为 iCalendar。
+:ALT_TITLE: iCalendar Export
+:END:
+#+cindex: iCalendar export
+
+Org 模式在互操作性方面的巨大成功，很大程度上归功于它能够轻松地将数据导出到外部应用程序或从外部应用程序导入数据。iCalendar 导出后端会从 Org 文件中提取日历数据，并将其导出为标准的 iCalendar 格式。
+
+#+vindex: icalendar-export-sexp-enumeration-days
+默认情况下，iCalendar 导出仅包含带有活动时间戳或日记 S 表达式的标题[fn:: 除某些内置类型（参见 ~icalendar-export-sexp-enumerate-all~）外，日记 S 表达式事件最多仅导出未来 ~icalendar-export-sexp-enumeration-days~ 天内的事件。]。
+
+#+vindex: org-agenda-default-appointment-duration
+如果时间戳包含时间但没有明确的结束时间（即时间范围），则默认情况下导出的事件持续时间为 2 小时，但这可以通过 ~org-agenda-default-appointment-duration~ 来覆盖。
+
+#+vindex: org-icalendar-include-todo
+iCalendar 导出后端还可以根据 ~org-icalendar-include-todo~ 变量的配置来包含待办事项条目。该后端将普通时间戳导出为 =VEVENT=，将待办事项导出为 =VTODO=，同时也会为非待办事项条目中的截止时间创建事件。
+
+#+vindex: org-icalendar-use-deadline
+#+vindex: org-icalendar-use-scheduled
+#+vindex: org-icalendar-todo-unscheduled-start
+该后端使用 Org 待办事项中的截止时间和计划日期来设置 iCalendar 待办条目的开始日期和到期日期。更多详情请参阅 ~org-icalendar-use-deadline~、~org-icalendar-use-scheduled~ 和 ~org-icalendar-todo-unscheduled-start~ 变量。
+
+#+vindex: org-icalendar-categories
+#+vindex: org-icalendar-alarm-time
+对于标题上的标签，iCalendar 导出后端会将其转换为 iCalendar 类别。要调整标签和 TODO 状态的继承方式，请配置变量 ~org-icalendar-categories~。要基于时间分配闹钟提醒，请配置 ~org-icalendar-alarm-time~ 变量。
+
+#+vindex: org-icalendar-store-UID
+#+cindex: @samp{ID}, property
+iCalendar 格式标准要求每个条目都有一个全局唯一标识符——即 UID。iCalendar 导出后端会在导出期间创建 UID。要在 Org 文件中保存 UID 的副本，请设置变量 ~org-icalendar-store-UID~。该后端会查找条目的 =ID= 属性，以便在后续导出时重用相同的 UID。
+
+由于单个 Org 条目可能会生成多个 iCalendar 条目——时间戳、截止时间、计划项目或待办事项——Org 会根据触发创建该 iCalendar 条目的 Org 条目部分，为 UID 添加前缀。添加前缀既能确保 UID 保持唯一，又能使同步程序追踪它们之间的关联。
+
+- {{{kbd(C-c C-e c f)}}} (~org-icalendar-export-to-ics~) ::
+
+  #+kindex: C-c C-e c f
+  #+findex: org-icalendar-export-to-ics
+  从当前 Org 缓冲区创建 iCalendar 条目，并使用 =.ics= 文件扩展名保存在同一目录中。
+
+- {{{kbd(C-c C-e c a)}}} (~org-icalendar-export-agenda-files~) ::
+
+  #+kindex: C-c C-e c a
+  #+findex: org-icalendar-export-agenda-files
+  从 ~org-agenda-files~ 中的 Org 文件创建 iCalendar 条目，并为每个 Org 文件分别保存到一个独立的 iCalendar 文件中。
+
+- {{{kbd(C-c C-e c c)}}} (~org-icalendar-combine-agenda-files~) ::
+
+  #+kindex: C-c C-e c c
+  #+findex: org-icalendar-combine-agenda-files
+  #+vindex: org-icalendar-combined-agenda-file
+  从 ~org-agenda-files~ 中的 Org 文件创建一个合并的 iCalendar 文件，并将其写入 ~org-icalendar-combined-agenda-file~ 指定的文件名中。
+
+#+cindex: @samp{SUMMARY}, property
+#+cindex: @samp{DESCRIPTION}, property
+#+cindex: @samp{LOCATION}, property
+#+cindex: @samp{TIMEZONE}, property
+#+cindex: @samp{CLASS}, property
+iCalendar 导出后端在导出时会包含 Org 条目中的 =SUMMARY=、=DESCRIPTION=、=LOCATION=、=TIMEZONE= 和 =CLASS= 属性。要强制后端继承 =LOCATION=、=TIMEZONE= 和 =CLASS= 属性，请配置 ~org-use-property-inheritance~ 变量。
+
+=SUMMARY=、=LOCATION= 和 =DESCRIPTION= 属性可以使用 =<PROPERTY>+= 语法定义多行摘要、地点或描述（参见 [[#sec-property-syntax]]）：
+
+: * Meeting at location with multi-line address
+: :PROPERTIES:
+: :LOCATION:  Someplace
+: :LOCATION+: Some Street 5
+: :LOCATION+: 12345 Small Town
+: :END:
+: <2024-01-08 Mon 14:20-15:00>
+
+#+vindex: org-icalendar-include-body
+当 Org 条目没有 =SUMMARY=、=DESCRIPTION=、=LOCATION= 和 =CLASS= 属性时，iCalendar 导出后端会从标题派生摘要，并从 Org 条目的正文派生描述。~org-icalendar-include-body~ 变量限制了转换为描述的内容的最大字符数。
+
+=TIMEZONE= 属性可用于为单个条目指定时区，并适用于任何带有时间戳信息的条目。时区应按照 IANA 时区数据库格式指定，例如 =Asia/Almaty=。或者，该属性值也可以为 =UTC=，以仅对该条目强制使用 UTC 时间。
+
+=CLASS= 属性可用于为单个条目指定可见性类别或访问限制，并适用于任何带有类别信息的条目。iCalendar 标准定义了三种可见性类别：
+- =PUBLIC= :: 该条目公开可见（这是默认值）。
+- =CONFIDENTIAL= :: 只有有限的一组客户端可以访问该事件。
+- =PRIVATE= :: 该条目只能由其所有者检索。
+服务器应将未知的类别属性视同 =PRIVATE= 处理。
+
+#+cindex: @samp{ICAL-TTL}, keyword
+#+vindex: org-icalendar-ttl
+导出的 iCalendar 文件可以建议客户端多久检查一次更新。此时间间隔可以通过 ~org-icalendar-ttl~ 变量进行全局设置，也可以通过 =ICAL-TTL= 关键字按文档单独设置。该选项应使用 iCalendar 的时间间隔表示法来设置；更多详情请参阅 ~org-icalendar-ttl~ 的文档字符串。
+
+导出为 iCalendar 格式的效果在很大程度上取决于目标应用程序的功能。有些应用程序比其他应用程序更加宽容。有关特定应用程序的建议，请参阅 Org 模式 FAQ。
+
+** 其他内置后端
+:PROPERTIES:
+:DESCRIPTION: 导出为 man 手册页。
+:ALT_TITLE: Other Built-in Backends
+:END:
+
+Org 包含的其他导出后端有：
+
+- =ox-man.el=：导出为 man 手册页。
+
+要激活此类后端，可以自定义 ~org-export-backends~，或者直接使用 =(require 'ox-man)= 加载。加载成功后，该后端会在导出调度器中添加新的快捷键（参见 [[#sec-the-export-dispatcher]]）。
+
+有关用法和配置详情，请参阅这些文件（例如 =ox-man.el=）中的注释部分。
+
+** 高级导出配置
+:PROPERTIES:
+:DESCRIPTION: 微调导出输出。
+:ALT_TITLE: Advanced Export Configuration
+:CUSTOM_ID: sec-advanced-export-configuration
+:END:
+
+*** 导出钩子
+:PROPERTIES:
+:UNNUMBERED: notoc
+:ALT_TITLE: Export hooks
+:CUSTOM_ID: sec-export-hooks
+:END:
+
+#+vindex: org-export-before-processing-hook
+#+vindex: org-export-before-processing-functions
+#+vindex: org-export-before-parsing-hook
+#+vindex: org-export-before-parsing-functions
+导出过程在实际导出开始之前会执行两个钩子。第一个钩子 ~org-export-before-processing-functions~ 在缓冲区中任何宏、Babel 代码和包含关键字展开之前运行。第二个钩子 ~org-export-before-parsing-functions~ 在缓冲区被解析之前运行。
+
+添加到这些钩子中的函数在调用时会传入单个参数：实际使用的导出后端（作为一个符号）。你可以用它们对文档进行大规模的结构修改。例如，你可以在导出期间像这样移除缓冲区中的每一个标题：
+
+#+begin_src emacs-lisp
+(defun my-headline-removal (backend)
+  "Remove all headlines in the current buffer.
+BACKEND is the export backend being used, as a symbol."
+  (org-map-entries
+   (lambda ()
+     (delete-region (point) (line-beginning-position 2))
+     ;; We need to tell `org-map-entries' to not skip over heading at
+     ;; point.  Otherwise, it would continue from _next_ heading.  See
+     ;; the docstring of `org-map-entries' for details.
+     (setq org-map-continue-from (point)))))
+
+(add-hook 'org-export-before-parsing-functions #'my-headline-removal)
+#+end_src
+
+*** 过滤器
+:PROPERTIES:
+:UNNUMBERED: notoc
+:ALT_TITLE: Filters
+:CUSTOM_ID: sec-filters
+:END:
+
+#+cindex: Filters, exporting
+过滤器（Filter）是针对给定后端的某些部分所应用的函数列表。过滤器中第一个函数的输出会传递给过滤器中的下一个函数。最终输出即为过滤器中最后一个函数的输出。
+
+Org 导出过程拥有许多过滤器集，分别适用于不同类型的对象、纯文本、解析树、导出选项以及最终输出格式。过滤器以元素类型或对象类型命名：~org-export-filter-TYPE-functions~，其中 {{{var(TYPE)}}} 是过滤器所针对的类型。有效的类型有：
+
+#+attr_texinfo: :columns 0.33 0.33 0.33
+| body                | bold               | babel-call       |
+| center-block        | clock              | code             |
+| diary-sexp          | drawer             | dynamic-block    |
+| entity              | example-block      | export-block     |
+| export-snippet      | final-output       | fixed-width      |
+| footnote-definition | footnote-reference | headline         |
+| horizontal-rule     | inline-babel-call  | inline-src-block |
+| inlinetask          | italic             | item             |
+| keyword             | latex-environment  | latex-fragment   |
+| line-break          | link               | node-property    |
+| options             | paragraph          | parse-tree       |
+| plain-list          | plain-text         | planning         |
+| property-drawer     | quote-block        | radio-target     |
+| section             | special-block      | src-block        |
+| statistics-cookie   | strike-through     | subscript        |
+| superscript         | table              | table-cell       |
+| table-row           | target             | timestamp        |
+| underline           | verbatim           | verse-block      |
+
+下面是一个示例过滤器，用于为 LaTeX 后端将 Org 缓冲区中的不间断空格 ~ ~ 替换为 =~=。
+
+#+begin_src emacs-lisp
+(defun my-latex-filter-nobreaks (text backend info)
+  "Ensure \" \" are properly handled in LaTeX export."
+  (when (org-export-derived-backend-p backend 'latex)
+    (replace-regexp-in-string " " "~" text)))
+
+(add-to-list 'org-export-filter-plain-text-functions
+             'my-latex-filter-nobreaks)
+#+end_src
+
+过滤器需要三个参数：要转换的代码、后端的名称，以及关于导出过程的一些可选信息。第三个参数可以安全地忽略。请注意这里使用了 ~org-export-derived-backend-p~ 谓词，用于检测 /latex/ 后端或任何衍生自 /latex/ 的其他后端（例如 /beamer/）。
+
+*** 为单个文件定义过滤器
+:PROPERTIES:
+:UNNUMBERED: notoc
+:ALT_TITLE: Defining filters for individual files
+:END:
+
+Org 导出不仅可以通过后端进行过滤，还可以通过 =BIND= 关键字针对特定文件进行过滤。下面是一个包含两个过滤器的示例；一个用于移除时间戳中的方括号/尖括号，另一个用于移除删除线文本。过滤器函数定义在同一个 Org 文件的代码块中，这对于调试来说是一个非常方便的位置。
+
+#+begin_example
+,#+BIND: org-export-filter-timestamp-functions (tmp-f-timestamp)
+,#+BIND: org-export-filter-strike-through-functions (tmp-f-strike-through)
+,#+BEGIN_SRC emacs-lisp :exports results :results none
+  (defun tmp-f-timestamp (s backend info)
+    (replace-regexp-in-string "&[lg]t;\\|[][]" "" s))
+  (defun tmp-f-strike-through (s backend info) "")
+,#+END_SRC
+#+end_example
+
+*** 导出流程概览
+:PROPERTIES:
+:UNNUMBERED: notoc
+:ALT_TITLE: Summary of the export process
+:CUSTOM_ID: sec-summary-of-the-export-process
+:END:
+
+#+findex: org-export-as
+Org 模式导出是一个多步骤过程，它在缓冲区的临时副本上运行。导出过程由 4 个主要步骤组成：
+
+1. 处理临时副本，对缓冲区文本进行必要的更改；
+
+2. 解析缓冲区，将纯 Org 标记语法转换为抽象语法树（AST）；
+
+3. 按照所选导出后端的规定，将 AST 转换为文本；
+
+4. 对生成的导出文本进行后处理。
+
+
+#+texinfo: @noindent
+处理源 Org 缓冲区的临时副本[fn:: 除非另有说明，导出过程的每一步都仅在缓冲区的可访问部分上操作。当选择子树导出时（参见 [[#sec-the-export-dispatcher]]），缓冲区会缩窄（narrow）到所选子树的正文，因此除导出关键字外，缓冲区的其余文本不会计入导出输出。]：
+
+1. 执行 ~org-export-before-processing-functions~ （参见 [[#sec-export-hooks][导出钩子]]）；
+
+2. 在整个缓冲区中展开 =#+include= 关键字（参见 [[#sec-include-files]]）；
+
+3. 移除整个缓冲区中被注释的子树（参见 [[#sec-comment-lines]]）；
+
+4. 在整个缓冲区中替换宏（参见 [[#sec-macro-replacement]]），除非 ~org-export-replace-macros~ 为 nil；
+
+5. 当 ~org-export-use-babel~ 为非 nil（默认）时，处理代码块：
+
+   - 保持已归档子树（参见 [[#sec-internal-archiving]]）内的代码块原样不变；
+
+   - 根据代码块头参数（参见 [[#sec-limit-code-block-evaluation][限制代码块求值]]）对所有其他代码块求值；
+
+   - 根据 =:exports= 头参数（参见 [[#sec-exporting-code-blocks]]）决定移除代码、求值结果、两者都移除或都不移除。
+
+
+#+texinfo: @noindent
+解析临时缓冲区，创建 AST：
+
+1. 执行 ~org-export-before-parsing-functions~ （参见 [[#sec-export-hooks][导出钩子]]）。这些钩子函数仍可修改缓冲区；
+
+2. 根据特定于子树的导出设置、缓冲区内关键字、=#+BIND= 关键字以及缓冲区局部和全局自定义来计算导出选项的值。整个缓冲区都会被纳入考量；
+
+3. 当 ~org-org-with-cite-processors~ 为非 nil（默认）时，确定有贡献的参考文献并将其记录到导出选项中（参见 [[#sec-citations]]）。整个缓冲区都会被纳入考量；
+
+4. 执行 ~org-export-filter-options-functions~；
+
+5. 解析临时缓冲区的可访问部分以生成 AST。AST 是一个嵌套列表，表示 Org 语法元素（更多详情参见 [[https://orgmode.org/worg/dev/org-element-api.html][Org Element API]]）：
+
+   : (org-data ...
+   :  (heading
+   :   (section
+   :    (paragraph (plain-text) (bold (plain-text))))
+   :   (heading)
+   :   (heading (section ...))))
+
+   在此之后，对临时缓冲区的修改将不再影响导出；Org 导出仅使用 AST 进行后续操作；
+
+6. 从 AST 中移除不导出的元素：
+
+   - 根据 =SELECT_TAGS= 和 =EXCLUDE_TAGS= 导出关键字以及 =task=、=inline=、=arch= 导出选项过滤标题（参见 [[#sec-export-settings]]）；
+
+   - 注释；
+
+   - 根据 =#+OPTIONS= 关键字（参见 [[#sec-export-settings]]）过滤计时、抽屉、固定宽度环境、脚注、LaTeX 环境与片段、节点属性、计划行、属性抽屉、统计信息饼干、时间戳等；
+
+   - 包含宽度和对齐标记的表格行，除非所选导出后端将 ~:with-special-rows~ 导出选项修改为非 nil（参见 [[#sec-column-width-and-alignment]]）；
+
+   - 包含重新计算标记的表格列（参见 [[#sec-advanced-features]]）。
+
+7. 根据 =expand-links= 导出选项（参见 [[#sec-export-settings]]），在文件链接 AST 节点中展开环境变量；
+
+8. 执行 ~org-export-filter-parse-tree-functions~。这些函数可以通过副作用修改 AST；
+
+9. 当 ~org-org-with-cite-processors~ 为非 nil（默认）时，按照所选引文导出处理器的规定替换引文 AST 节点和 =#+print_bibliography= 关键字 AST 节点（参见 [[#sec-citation-export-processors]]）。
+
+
+#+texinfo: @noindent
+通过深度优先遍历 AST 节点，将 AST 转换为文本：
+
+1. 按照所选导出后端中“转码器（transcoders）”的规定，将叶节点（无子节点）转换为文本[fn:: 请参阅 ~org-export-define-backend~ 和 ~org-export-define-derived-backend~ 文档字符串中关于转码器（transcoders）和 ~:translate-alist~ 的说明。]；
+
+2. 将转换后的节点传递给相应的导出过滤器（参见 [[#sec-filters][过滤器]]）；
+
+3. 拼接所有转换后的子节点以生成父节点的内容；
+
+4. 将带有子节点的节点转换为文本，将节点本身及其导出的内容传递给相应的转码器，然后再传递给导出过滤器（参见 [[#sec-filters][过滤器]]）。
+
+
+#+texinfo: @noindent
+对导出的文本进行后处理：
+
+  1. 按照导出后端的规定，对转换后的 AST 进行后处理。[fn:: 请参阅 ~org-export-define-backend~ 文档字符串中的 ~inner-template~。]此步骤通常会向导出的文本中添加生成的内容（例如目录）；
+
+  2. 执行 ~org-export-filter-body-functions~；
+
+  3. 除非选择了仅正文导出（参见 [[#sec-the-export-dispatcher]]），否则按照导出后端的规定，向最终文档添加必要的元数据。例如：文档作者/标题；HTML 页眉/页脚；LaTeX 导言区；
+
+  4. 当 ~org-org-with-cite-processors~ 为非 nil（默认）时，按照引文导出处理器的规定添加参考文献元数据；
+
+  5. 执行 ~org-export-filter-final-output-functions~。
+
+*** 扩展现有后端
+:PROPERTIES:
+:UNNUMBERED: notoc
+:ALT_TITLE: Extending an existing backend
+:END:
+
+对于某些元素，转换过程中的部分环节可以被扩展，以引入新的或经修订的翻译。HTML 导出后端就是这样扩展以支持 Markdown 格式的。这种扩展可以无缝工作，因此扩展后端未做过滤处理的任何部分都会交由原始后端处理。在 Org 所有的导出自定义方式中，扩展功能非常强大，因为它在解析器层面运行。
+
+在本例中，我们让 /ascii/ 后端显示代码块中使用的语言。同时，让它仅在某个属性为非 ~nil~ 时才显示，如下所示：
+
+: #+ATTR_ASCII: :language t
+
+然后，使用自定义的“my-ascii”后端扩展 ASCII 后端。
+
+#+begin_src emacs-lisp
+(defun my-ascii-src-block (src-block contents info)
+  "Transcode a SRC-BLOCK element from Org to ASCII.
+CONTENTS is nil.  INFO is a plist used as a communication
+channel."
+  (if (not (org-export-read-attribute :attr_ascii src-block :language))
+      (org-export-with-backend 'ascii src-block contents info)
+    (concat
+     (format ",--[ %s ]--\n%s`----"
+             (org-element-property :language src-block)
+             (replace-regexp-in-string
+              "^" "| "
+              (org-element-normalize-string
+               (org-export-format-code-default src-block info)))))))
+
+(org-export-define-derived-backend 'my-ascii 'ascii
+  :translate-alist '((src-block . my-ascii-src-block)))
+#+end_src
+
+~my-ascii-src-block~ 函数会查看当前元素上方的属性。如果该属性不为真，则交由 /ascii/ 后端处理。如果为真（本例中正是如此），它会在代码周围创建一个边框，并留出插入语言名称字符串的空间。最后一条表达式创建了这个新后端，它仅在翻译 ~src-block~ 类型的元素时才会起作用。
+
+要使用新定义的后端，请在 Org 缓冲区中求值以下表达式：
+
+#+begin_src emacs-lisp
+(org-export-to-buffer 'my-ascii "*Org MY-ASCII Export*")
+#+end_src
+
+接下来可以考虑进一步的步骤，例如添加交互式函数、在导出调度器菜单中自动安装条目以及其他对用户友好的改进。更多详情请参见 <https://orgmode.org/worg/dev/org-export-reference.html>。

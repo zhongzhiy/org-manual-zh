@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>16.3 使用头参数 (Org 手册)</title>
+<meta content="Using Header Arguments (Org 手册)" name="description"/>
+<meta content="Using Header Arguments (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Working-with-Source-Code.html" rel="up" title="Working with Source Code"/>
+<link href="Environment-of-a-Code-Block.html" rel="next" title="Environment of a Code Block"/>
+<link href="Structure-of-Code-Blocks.html" rel="prev" title="Structure of Code Blocks"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Using-Header-Arguments.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="section-level-extent" id="Using-Header-Arguments">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Environment-of-a-Code-Block.html" rel="next">代码块的环境</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Structure-of-Code-Blocks.html" rel="prev">代码块的结构</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Working-with-Source-Code.html" rel="up">处理源代码</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h3 class="section" id="g_t_4f7f_7528_5934_53c2_6570"><span>16.3 使用头参数<a class="copiable-link" href="#g_t_4f7f_7528_5934_53c2_6570"> ¶</a></span></h3>
+<p>Org 内置了许多适用于所有语言的通用头参数。随着特定语言支持的功能不断增加，也会为这些语言添加新的头参数。指定头参数时，以冒号开头，后接小写的参数名称。
+</p>
+<p>由于头参数可以通过多种方式设置，当出现重叠或冲突时，Org 会通过赋予局部设置更高优先级的方式来确定先后顺序。例如，函数调用中的头参数值会覆盖全局默认值中的头参数值。
+</p>
+<a class="anchor" id="System_002dwide-header-arguments"></a><h4 class="subheading" id="g_t_7cfb_7edf_7ea7_5934_53c2_6570"><span>系统级头参数<a class="copiable-link" href="#g_t_7cfb_7edf_7ea7_5934_53c2_6570"> ¶</a></span></h4>
+<a class="index-entry-id" id="index-org_002dbabel_002ddefault_002dheader_002dargs"></a>
+<a class="index-entry-id" id="index-org_002dbabel_002ddefault_002dheader_002dargs-1"></a>
+<p>可以通过自定义 <code class="code">org-babel-default-header-args</code> 变量来指定系统级的头参数默认值，该变量默认包含以下值：
+</p>
+<div class="example">
+<pre class="example-preformatted">:session    =&gt; "none"
+:results    =&gt; "replace"
+:exports    =&gt; "code"
+:cache      =&gt; "no"
+:noweb      =&gt; "no"
+:hlines     =&gt; "no"
+:tangle     =&gt; "no"
+</pre></div>
+<a class="index-entry-id" id="index-org_002dbabel_002ddefault_002dinline_002dheader_002dargs"></a>
+<p>行内代码块（参见 <a class="ref" href="Structure-of-Code-Blocks.html">代码块的结构</a>）使用的默认头参数略有不同，定义在 <code class="code">org-babel-default-inline-header-args</code> 中：
+</p>
+<div class="example">
+<pre class="example-preformatted">:session    =&gt; "none"
+:results    =&gt; "replace"
+:exports    =&gt; "results"
+:hlines     =&gt; "yes"
+</pre></div>
+<p>行内代码块与普通代码块在默认头参数上最显著的区别在于 ‘<samp class="samp">:exports</samp>’ 参数。对于行内代码块，默认导出的是求值结果，而非代码本身。
+</p>
+<p>与默认值不同，使用 Org 模式属性设置的头参数（参见 <a class="ref" href="#Header-arguments-in-Org-mode-properties">Org 模式属性中的头参数</a>）同时适用于普通代码块和行内代码块。
+</p>
+<p>下面的示例将 ‘<samp class="samp">:noweb</samp>’ 头参数设置为 ‘<samp class="samp">yes</samp>’，使 Org 默认展开 ‘<samp class="samp">:noweb</samp>’ 引用。
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted">(setq org-babel-default-header-args
+      (cons '(:noweb . "yes")
+            (assq-delete-all :noweb org-babel-default-header-args)))
+</pre></div>
+<a class="index-entry-id" id="index-language_002dspecific-default-header-arguments"></a>
+<a class="index-entry-id" id="index-default-header-arguments-per-language"></a>
+<p>通过自定义变量 <code class="code">org-babel-default-header-args:&lt;LANG&gt;</code>，可以为每种语言单独设置默认头参数，其中 <var class="var">&lt;LANG&gt;</var> 是语言名称。详情请参见位于 <a class="uref" href="https://orgmode.org/worg/org-contrib/babel/">https://orgmode.org/worg/org-contrib/babel/</a> 的各语言在线文档。
+</p>
+<a class="anchor" id="Header-arguments-in-Org-mode-properties"></a><h4 class="subheading" id="Org-_6a21_5f0f_5c5e_6027_4e2d_7684_5934_53c2_6570"><span>Org 模式属性中的头参数<a class="copiable-link" href="#Org-_6a21_5f0f_5c5e_6027_4e2d_7684_5934_53c2_6570"> ¶</a></span></h4>
+<p>若要设置适用于整个缓冲区的头参数，可在 Org 文件中的任意位置使用 ‘<samp class="samp">PROPERTY</samp>’ 关键字（参见 <a class="ref" href="Property-Syntax.html">属性语法</a>）。
+</p>
+<p>下面的示例使所有 R 代码块在同一个会话中执行。将 ‘<samp class="samp">:results</samp>’ 设置为 ‘<samp class="samp">silent</samp>’ 会忽略所有代码块（而不仅仅是 R 代码块）的执行结果；任何代码块都不会插入结果。
+</p>
+<div class="example">
+<pre class="example-preformatted">#+PROPERTY: header-args:R  :session *R*
+#+PROPERTY: header-args    :results silent
+</pre></div>
+<a class="index-entry-id" id="index-org_002duse_002dproperty_002dinheritance-1"></a>
+<p>通过 Org 属性抽屉（参见 <a class="ref" href="Property-Syntax.html">属性语法</a>）设置的头参数从当前子树层级向下生效。由于这些属性抽屉可以出现在文件层级的任何位置，Org 会使用最外层的调用或代码块来解析这些值，并忽略 <code class="code">org-use-property-inheritance</code> 的设置。
+</p>
+<p>在此示例中，该子树中所有代码块的 ‘<samp class="samp">:cache</samp>’ 默认值均为 ‘<samp class="samp">yes</samp>’。
+</p>
+<div class="example">
+<pre class="example-preformatted">* sample header
+  :PROPERTIES:
+  :header-args:    :cache yes
+  :END:
+</pre></div>
+<a class="index-entry-id" id="index-C_002dc-C_002dx-p-1"></a>
+<a class="index-entry-id" id="index-org_002dset_002dproperty-2"></a>
+<p>通过绑定到 <kbd class="kbd">C-c C-x p</kbd> 的 <code class="code">org-set-property</code> 函数定义的属性适用于所有已启用的语言。它们会覆盖 <code class="code">org-babel-default-header-args</code> 中设置的属性。
+</p>
+<a class="index-entry-id" id="index-language_002dspecific-header-arguments-properties"></a>
+<a class="index-entry-id" id="index-header-arguments-per-language"></a>
+<p>特定语言的头参数也可以从属性 ‘<samp class="samp">header-args:&lt;LANG&gt;</samp>’ 中读取，其中 <var class="var">&lt;LANG&gt;</var> 是语言标识符。例如，
+</p>
+<div class="example">
+<pre class="example-preformatted">* Heading
+  :PROPERTIES:
+  :header-args:clojure:    :session *clojure-1*
+  :header-args:R:          :session *R*
+  :END:
+** Subheading
+  :PROPERTIES:
+  :header-args:clojure:    :session *clojure-2*
+  :END:
+</pre></div>
+<p>会强制 ‘<samp class="samp">Heading</samp>’ 和 ‘<samp class="samp">Subheading</samp>’ 中的 Clojure 代码块使用各自独立的会话，但所有 R 代码块仍使用同一个会话。‘<samp class="samp">Subheading</samp>’ 中的代码块会继承 ‘<samp class="samp">Heading</samp>’ 中的设置。
+</p>
+<a class="anchor" id="Code-block-specific-header-arguments"></a><h4 class="subheading" id="g_t_4ee3_7801_5757_7279_5b9a_7684_5934_53c2_6570"><span>代码块特定的头参数<a class="copiable-link" href="#g_t_4ee3_7801_5757_7279_5b9a_7684_5934_53c2_6570"> ¶</a></span></h4>
+<p>头参数最常见的设置位置是在代码块层级，即写在 ‘<samp class="samp">#+BEGIN_SRC</samp>’ 这一行上。在此层级设置的参数优先于 <code class="code">org-babel-default-header-args</code> 变量中设置的参数，也优先于作为头参数属性设置的参数。
+</p>
+<p>在下面的示例中，将 ‘<samp class="samp">:results</samp>’ 设置为 ‘<samp class="samp">silent</samp>’ 会使其忽略代码执行的结果。将 ‘<samp class="samp">:exports</samp>’ 设置为 ‘<samp class="samp">code</samp>’ 则仅将代码块的主体导出到 HTML 或 LaTeX。
+</p>
+<div class="example">
+<pre class="example-preformatted">#+NAME: factorial
+#+BEGIN_SRC haskell :results silent :exports code :var n=0
+  fac 0 = 1
+  fac n = n * fac (n-1)
+#+END_SRC
+</pre></div>
+<p>在行内代码块中使用相同的头参数：
+</p>
+<div class="example">
+<pre class="example-preformatted">src_haskell[:exports both]{fac 5}
+</pre></div>
+<a class="index-entry-id" id="index-HEADER_002c-keyword"></a>
+<p>代码块头参数可以使用多行书写，在每一行前加上 ‘<samp class="samp">#+HEADER:</samp>’。请注意，Org 目前接受 ‘<samp class="samp">#+HEADER:</samp>’ 的复数拼写形式仅是为了向后兼容而提供的便利，将来可能会移除该支持。
+</p>
+<p>未命名代码块上的多行头参数：
+</p>
+<div class="example">
+<pre class="example-preformatted">#+HEADER: :var data1=1
+#+BEGIN_SRC emacs-lisp :var data2=2
+   (message "data1:%S, data2:%S" data1 data2)
+#+END_SRC
+
+#+RESULTS:
+: data1:1, data2:2
+</pre></div>
+<p>已命名代码块上的多行头参数：
+</p>
+<div class="example">
+<pre class="example-preformatted">#+NAME: named-block
+#+HEADER: :var data=2
+#+BEGIN_SRC emacs-lisp
+  (message "data:%S" data)
+#+END_SRC
+
+#+RESULTS: named-block
+  : data:2
+</pre></div>
+<a class="anchor" id="Header-arguments-in-function-calls"></a><h4 class="subheading" id="g_t_51fd_6570_8c03_7528_4e2d_7684_5934_53c2_6570"><span>函数调用中的头参数<a class="copiable-link" href="#g_t_51fd_6570_8c03_7528_4e2d_7684_5934_53c2_6570"> ¶</a></span></h4>
+<p>函数调用中的头参数最为具体，在发生重叠时会覆盖所有其他设置，具有最高优先级。下面展示了两个 ‘<samp class="samp">#+CALL:</samp>’ 示例。有关 ‘<samp class="samp">CALL</samp>’ 关键字的完整语法，请参见 <a class="ref" href="Evaluating-Code-Blocks.html">对代码块求值</a>。
+</p>
+<p>在此示例中，‘<samp class="samp">:exports results</samp>’ 头参数应用于 ‘<samp class="samp">#+CALL:</samp>’ 行的求值。
+</p>
+<div class="example">
+<pre class="example-preformatted">#+CALL: factorial(n=5) :exports results
+</pre></div>
+<p>在此示例中，‘<samp class="samp">:session special</samp>’ 头参数应用于 ‘<samp class="samp">factorial</samp>’ 代码块的求值。
+</p>
+<div class="example">
+<pre class="example-preformatted">#+CALL: factorial[:session special](n=5)
+</pre></div>
+</div>
+<hr/>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a href="Environment-of-a-Code-Block.html">代码块的环境</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a href="Structure-of-Code-Blocks.html">代码块的结构</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a href="Working-with-Source-Code.html">处理源代码</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<script defer="True" src="search.js"></script></body>
+</html>

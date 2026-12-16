@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>17.18.2 推送到移动应用 (Org 手册)</title>
+<meta content="Pushing to the mobile application (Org 手册)" name="description"/>
+<meta content="Pushing to the mobile application (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Org-Mobile.html" rel="up" title="Org Mobile"/>
+<link href="Pulling-from-the-mobile-application.html" rel="next" title="Pulling from the mobile application"/>
+<link href="Setting-up-the-staging-area.html" rel="prev" title="Setting up the staging area"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Pushing-to-the-mobile-application.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="subsection-level-extent" id="Pushing-to-the-mobile-application">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Pulling-from-the-mobile-application.html" rel="next">从移动应用拉取</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Setting-up-the-staging-area.html" rel="prev">设置暂存区</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Org-Mobile.html" rel="up">移动端同步（Org Mobile）</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h4 class="subsection" id="g_t_63a8_9001_5230_79fb_52a8_5e94_7528"><span>17.18.2 推送到移动应用<a class="copiable-link" href="#g_t_63a8_9001_5230_79fb_52a8_5e94_7528"> ¶</a></span></h4>
+<a class="index-entry-id" id="index-org_002dmobile_002dpush"></a>
+<a class="index-entry-id" id="index-org_002dmobile_002dfiles"></a>
+<p>命令 <code class="code">org-mobile-push</code> 会将 <code class="code">org-mobile-files</code> 中列出的文件复制到暂存区。这些文件包括议程文件（即
+<code class="code">org-agenda-files</code> 中列出的文件）。可以自定义 <code class="code">org-mobile-files</code> 以添加其他文件。文件名会以相对于
+<code class="code">org-directory</code> 的路径形式暂存，因此所有文件都应位于该目录中<a class="footnote" href="#FOOT169" id="DOCF169"><sup>169</sup></a>。
+</p>
+<p>推送操作会创建一个特殊的 Org 文件 ‘<samp class="samp">agendas.org</samp>’，其中包含用户定义的自定义议程视图<a class="footnote" href="#FOOT170" id="DOCF170"><sup>170</sup></a>。
+</p>
+<p>最后，Org 会写入文件 ‘<samp class="samp">index.org</samp>’，其中包含指向其他文件的链接。移动应用首先从服务器读取此文件，以确定需要为议程下载哪些其他文件。为了加快下载速度，它理应只读取校验和<a class="footnote" href="#FOOT171" id="DOCF171"><sup>171</sup></a>发生变化的文件。
+</p>
+</div>
+<div class="footnotes-segment">
+<hr/>
+<h4 class="footnotes-heading">Footnotes</h4>
+<h5 class="footnote-body-heading"><a href="#DOCF169" id="FOOT169">(169)</a></h5>
+<p><code class="code">org-directory</code>
+中的符号链接需要与其目标具有相同的名称。</p>
+<h5 class="footnote-body-heading"><a href="#DOCF170" id="FOOT170">(170)</a></h5>
+<p>在创建议程时，Org 模式会强制为所有引用的条目添加 ‘<samp class="samp">ID</samp>’ 属性，以便在 Org Mobile 将这些条目标记为需要进一步操作时能够唯一识别它们。为避免设置属性，可将变量 <code class="code">org-mobile-force-id-on-agenda-items</code> 配置为 <code class="code">nil</code>。此时，Org 模式会假定大纲路径是唯一的并以此为依据。</p>
+<h5 class="footnote-body-heading"><a href="#DOCF171" id="FOOT171">(171)</a></h5>
+<p>校验和会自动存储在文件
+‘<samp class="samp">checksums.dat</samp>’ 中。</p>
+</div>
+<script defer="True" src="search.js"></script></body>
+</html>

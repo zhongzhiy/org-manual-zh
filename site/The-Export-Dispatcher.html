@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>13.1 导出调度器 (Org 手册)</title>
+<meta content="The Export Dispatcher (Org 手册)" name="description"/>
+<meta content="The Export Dispatcher (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Exporting.html" rel="up" title="Exporting"/>
+<link href="Export-Settings.html" rel="next" title="Export Settings"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/The-Export-Dispatcher.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="section-level-extent" id="The-Export-Dispatcher">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Export-Settings.html" rel="next">导出设置</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Exporting.html" rel="up">导出</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h3 class="section" id="g_t_5bfc_51fa_8c03_5ea6_5668"><span>13.1 导出调度器<a class="copiable-link" href="#g_t_5bfc_51fa_8c03_5ea6_5668"> ¶</a></span></h3>
+<a class="index-entry-id" id="index-dispatcher_002c-for-export-commands"></a>
+<a class="index-entry-id" id="index-export_002c-dispatcher"></a>
+<p>导出调度器是 Org 导出的主界面。层级菜单会展示当前已配置的导出格式。各选项以直观的切换开关形式显示在同一屏幕上。
+</p>
+<a class="index-entry-id" id="index-org_002dexport_002ddispatch_002duse_002dexpert_002dui"></a>
+<p>Org 还为导出调度器提供了一个极简的提示界面。当变量 <code class="code">org-export-dispatch-use-expert-ui</code> 设为非 <code class="code">nil</code> 值时，Org 会在迷你缓冲区中显示提示。要切换回层级菜单，请按 <kbd class="kbd">?</kbd>。
+</p>
+<dl class="table">
+<dt><a class="index-entry-id" id="index-org_002dexport_002ddispatch"></a>
+<a id="index-C_002dc-C_002de"></a><span><kbd class="kbd">C-c C-e</kbd> (<code class="code">org-export-dispatch</code>)<a class="copiable-link" href="#index-C_002dc-C_002de"> ¶</a></span></dt>
+<dd>
+<p>调用导出调度器界面。选项会显示默认设置。使用 <kbd class="kbd">C-u</kbd> 前缀参数可以保留上一次导出的选项，包括任何子树选择。
+</p></dd>
+</dl>
+<p>默认情况下，Org 会导出整个缓冲区。如果 Org 缓冲区中存在活动选区，则 Org 只导出该选区。
+</p>
+<p>在调度器界面中，以下按键组合可以进一步改变导出的内容和导出方式。
+</p>
+<dl class="table">
+<dt><a id="index-C_002dc-C_002de-C_002da"></a><span><kbd class="kbd">C-a</kbd><a class="copiable-link" href="#index-C_002dc-C_002de-C_002da"> ¶</a></span></dt>
+<dd>
+<p>切换异步导出。异步导出会使用一个外部 Emacs 进程以及专门配置的初始化文件，在后台完成导出过程，而不会阻塞当前 Emacs。这在导出长文档时尤其有用。
+</p>
+<p>异步导出的输出保存在 <em class="emph">导出栈</em>（export stack）中。要查看此栈，请使用双重 <kbd class="kbd">C-u</kbd> 前缀参数调用导出调度器。如果已经在导出调度器菜单中，按 <kbd class="kbd">&amp;</kbd> 即可显示该栈。
+</p>
+<a class="index-entry-id" id="index-org_002dexport_002din_002dbackground"></a>
+<p>你可以通过设置 <code class="code">org-export-in-background</code> 将异步导出设为默认行为。
+</p>
+<a class="index-entry-id" id="index-org_002dexport_002dasync_002dinit_002dfile"></a>
+<p>你可以通过设置 <code class="code">org-export-async-init-file</code> 来指定后台进程使用的初始化文件。
+</p>
+</dd>
+<dt><a id="index-C_002dc-C_002de-C_002db"></a><span><kbd class="kbd">C-b</kbd><a class="copiable-link" href="#index-C_002dc-C_002de-C_002db"> ¶</a></span></dt>
+<dd>
+<p>切换仅正文导出。用于在导出时排除页眉和页脚。仅影响具有类似 HTML 中 ‘<samp class="samp">&lt;head&gt;...&lt;/head&gt;</samp>’ 区块的后端格式。
+</p>
+<a class="index-entry-id" id="index-org_002dexport_002dbody_002donly"></a>
+<p>要将仅正文导出设为默认行为，请自定义变量 <code class="code">org-export-body-only</code>。
+</p>
+</dd>
+<dt><a id="index-C_002dc-C_002de-C_002df"></a><span><kbd class="kbd">C-f</kbd><a class="copiable-link" href="#index-C_002dc-C_002de-C_002df"> ¶</a></span></dt>
+<dd>
+<p>切换强制发布导出。发布函数通常只发布已更改的文件（参见 <a class="ref" href="Triggering-Publication.html">触发发布</a>）。强制发布会使文件即使其时间戳未表明已更改时也被发布。
+</p>
+<a class="index-entry-id" id="index-org_002dexport_002dforce_002dpublishing"></a>
+<p>要将强制发布设为默认行为，请自定义变量 <code class="code">org-export-force-publishing</code>。（这与 <code class="code">org-publish-use-timestamps-flag</code> 类似，但仅影响导出调度器。）
+</p>
+</dd>
+<dt><a id="index-C_002dc-C_002de-C_002ds"></a><span><kbd class="kbd">C-s</kbd><a class="copiable-link" href="#index-C_002dc-C_002de-C_002ds"> ¶</a></span></dt>
+<dd>
+<p>切换子树导出。开启后，Org 仅导出从调用导出调度器时所在光标位置开始的子树。Org 会使用该子树的顶级标题作为文档标题。如果光标位置不在标题上，Org 会使用最近的外层标题。如果光标位置位于文档序言部分，Org 会报错并中止导出。
+</p>
+<a class="index-entry-id" id="index-org_002dexport_002dinitial_002dscope"></a>
+<p>要将子树导出设为默认行为，请自定义变量 <code class="code">org-export-initial-scope</code>。
+</p>
+</dd>
+<dt><a id="index-C_002dc-C_002de-C_002dv-1"></a><span><kbd class="kbd">C-v</kbd><a class="copiable-link" href="#index-C_002dc-C_002de-C_002dv-1"> ¶</a></span></dt>
+<dd>
+<p>切换仅可见部分导出。通过调整特定标题的可见性，这在仅导出 Org 文档的某些部分时非常有用。另见 <a class="ref" href="Sparse-Trees.html">稀疏树</a>。
+</p>
+<a class="index-entry-id" id="index-org_002dexport_002dvisible_002donly"></a>
+<p>要将仅可见部分导出设为默认行为，请自定义变量 <code class="code">org-export-visible-only</code>。
+</p></dd>
+</dl>
+</div>
+<hr/>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a href="Export-Settings.html">导出设置</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a href="Exporting.html">导出</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<script defer="True" src="search.js"></script></body>
+</html>

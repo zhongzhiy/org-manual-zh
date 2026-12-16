@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>13.15 iCalendar 导出 (Org 手册)</title>
+<meta content="iCalendar Export (Org 手册)" name="description"/>
+<meta content="iCalendar Export (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Exporting.html" rel="up" title="Exporting"/>
+<link href="Other-Built_002din-Backends.html" rel="next" title="Other Built-in Backends"/>
+<link href="Texinfo-Export.html" rel="prev" title="Texinfo Export"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/iCalendar-Export.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="section-level-extent" id="iCalendar-Export">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Other-Built_002din-Backends.html" rel="next">其他内置后端</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Texinfo-Export.html" rel="prev">Texinfo 导出</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Exporting.html" rel="up">导出</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h3 class="section" id="iCalendar-_5bfc_51fa"><span>13.15 iCalendar 导出<a class="copiable-link" href="#iCalendar-_5bfc_51fa"> ¶</a></span></h3>
+<a class="index-entry-id" id="index-iCalendar-export"></a>
+<p>Org 模式在互操作性方面的巨大成功，很大程度上归功于它能够轻松地将数据导出到外部应用程序或从外部应用程序导入数据。iCalendar 导出后端会从 Org 文件中提取日历数据，并将其导出为标准的 iCalendar 格式。
+</p>
+<a class="index-entry-id" id="index-icalendar_002dexport_002dsexp_002denumeration_002ddays"></a>
+<p>默认情况下，iCalendar 导出仅包含带有活动时间戳或日记 S 表达式的标题<a class="footnote" href="#FOOT151" id="DOCF151"><sup>151</sup></a>。
+</p>
+<a class="index-entry-id" id="index-org_002dagenda_002ddefault_002dappointment_002dduration"></a>
+<p>如果时间戳包含时间但没有明确的结束时间（即时间范围），则默认情况下导出的事件持续时间为 2 小时，但这可以通过 <code class="code">org-agenda-default-appointment-duration</code> 来覆盖。
+</p>
+<a class="index-entry-id" id="index-org_002dicalendar_002dinclude_002dtodo"></a>
+<p>iCalendar 导出后端还可以根据 <code class="code">org-icalendar-include-todo</code> 变量的配置来包含待办事项条目。该后端将普通时间戳导出为 ‘<samp class="samp">VEVENT</samp>’，将待办事项导出为 ‘<samp class="samp">VTODO</samp>’，同时也会为非待办事项条目中的截止时间创建事件。
+</p>
+<a class="index-entry-id" id="index-org_002dicalendar_002duse_002ddeadline"></a>
+<a class="index-entry-id" id="index-org_002dicalendar_002duse_002dscheduled"></a>
+<a class="index-entry-id" id="index-org_002dicalendar_002dtodo_002dunscheduled_002dstart"></a>
+<p>该后端使用 Org 待办事项中的截止时间和计划日期来设置 iCalendar 待办条目的开始日期和到期日期。更多详情请参阅 <code class="code">org-icalendar-use-deadline</code>、<code class="code">org-icalendar-use-scheduled</code> 和 <code class="code">org-icalendar-todo-unscheduled-start</code> 变量。
+</p>
+<a class="index-entry-id" id="index-org_002dicalendar_002dcategories"></a>
+<a class="index-entry-id" id="index-org_002dicalendar_002dalarm_002dtime"></a>
+<p>对于标题上的标签，iCalendar 导出后端会将其转换为 iCalendar 类别。要调整标签和 TODO 状态的继承方式，请配置变量 <code class="code">org-icalendar-categories</code>。要基于时间分配闹钟提醒，请配置 <code class="code">org-icalendar-alarm-time</code> 变量。
+</p>
+<a class="index-entry-id" id="index-org_002dicalendar_002dstore_002dUID"></a>
+<a class="index-entry-id" id="index-ID_002c-property-2"></a>
+<p>iCalendar 格式标准要求每个条目都有一个全局唯一标识符——即 UID。iCalendar 导出后端会在导出期间创建 UID。要在 Org 文件中保存 UID 的副本，请设置变量 <code class="code">org-icalendar-store-UID</code>。该后端会查找条目的 ‘<samp class="samp">ID</samp>’ 属性，以便在后续导出时重用相同的 UID。
+</p>
+<p>由于单个 Org 条目可能会生成多个 iCalendar 条目——时间戳、截止时间、计划项目或待办事项——Org 会根据触发创建该 iCalendar 条目的 Org 条目部分，为 UID 添加前缀。添加前缀既能确保 UID 保持唯一，又能使同步程序追踪它们之间的关联。
+</p>
+<dl class="table">
+<dt><a class="index-entry-id" id="index-org_002dicalendar_002dexport_002dto_002dics"></a>
+<a id="index-C_002dc-C_002de-c-f"></a><span><kbd class="kbd">C-c C-e c f</kbd> (<code class="code">org-icalendar-export-to-ics</code>)<a class="copiable-link" href="#index-C_002dc-C_002de-c-f"> ¶</a></span></dt>
+<dd><p>从当前 Org 缓冲区创建 iCalendar 条目，并使用 ‘<samp class="samp">.ics</samp>’ 文件扩展名保存在同一目录中。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dicalendar_002dexport_002dagenda_002dfiles"></a>
+<a id="index-C_002dc-C_002de-c-a"></a><span><kbd class="kbd">C-c C-e c a</kbd> (<code class="code">org-icalendar-export-agenda-files</code>)<a class="copiable-link" href="#index-C_002dc-C_002de-c-a"> ¶</a></span></dt>
+<dd><p>从 <code class="code">org-agenda-files</code> 中的 Org 文件创建 iCalendar 条目，并为每个 Org 文件分别保存到一个独立的 iCalendar 文件中。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dicalendar_002dcombine_002dagenda_002dfiles"></a>
+<a class="index-entry-id" id="index-org_002dicalendar_002dcombined_002dagenda_002dfile"></a>
+<a id="index-C_002dc-C_002de-c-c"></a><span><kbd class="kbd">C-c C-e c c</kbd> (<code class="code">org-icalendar-combine-agenda-files</code>)<a class="copiable-link" href="#index-C_002dc-C_002de-c-c"> ¶</a></span></dt>
+<dd><p>从 <code class="code">org-agenda-files</code> 中的 Org 文件创建一个合并的 iCalendar 文件，并将其写入 <code class="code">org-icalendar-combined-agenda-file</code> 指定的文件名中。
+</p></dd>
+</dl>
+<a class="index-entry-id" id="index-SUMMARY_002c-property"></a>
+<a class="index-entry-id" id="index-DESCRIPTION_002c-property-1"></a>
+<a class="index-entry-id" id="index-LOCATION_002c-property"></a>
+<a class="index-entry-id" id="index-TIMEZONE_002c-property"></a>
+<a class="index-entry-id" id="index-CLASS_002c-property"></a>
+<p>iCalendar 导出后端在导出时会包含 Org 条目中的 ‘<samp class="samp">SUMMARY</samp>’、‘<samp class="samp">DESCRIPTION</samp>’、‘<samp class="samp">LOCATION</samp>’、‘<samp class="samp">TIMEZONE</samp>’ 和 ‘<samp class="samp">CLASS</samp>’ 属性。要强制后端继承 ‘<samp class="samp">LOCATION</samp>’、‘<samp class="samp">TIMEZONE</samp>’ 和 ‘<samp class="samp">CLASS</samp>’ 属性，请配置 <code class="code">org-use-property-inheritance</code> 变量。
+</p>
+<p>‘<samp class="samp">SUMMARY</samp>’、‘<samp class="samp">LOCATION</samp>’ 和 ‘<samp class="samp">DESCRIPTION</samp>’ 属性可以使用 ‘<samp class="samp">&lt;PROPERTY&gt;+</samp>’ 语法定义多行摘要、地点或描述（参见 <a class="ref" href="Property-Syntax.html">属性语法</a>）：
+</p>
+<div class="example">
+<pre class="example-preformatted">* Meeting at location with multi-line address
+:PROPERTIES:
+:LOCATION:  Someplace
+:LOCATION+: Some Street 5
+:LOCATION+: 12345 Small Town
+:END:
+&lt;2024-01-08 Mon 14:20-15:00&gt;
+</pre></div>
+<a class="index-entry-id" id="index-org_002dicalendar_002dinclude_002dbody"></a>
+<p>当 Org 条目没有 ‘<samp class="samp">SUMMARY</samp>’、‘<samp class="samp">DESCRIPTION</samp>’、‘<samp class="samp">LOCATION</samp>’ 和 ‘<samp class="samp">CLASS</samp>’ 属性时，iCalendar 导出后端会从标题派生摘要，并从 Org 条目的正文派生描述。<code class="code">org-icalendar-include-body</code> 变量限制了转换为描述的内容的最大字符数。
+</p>
+<p>‘<samp class="samp">TIMEZONE</samp>’ 属性可用于为单个条目指定时区，并适用于任何带有时间戳信息的条目。时区应按照 IANA 时区数据库格式指定，例如 ‘<samp class="samp">Asia/Almaty</samp>’。或者，该属性值也可以为 ‘<samp class="samp">UTC</samp>’，以仅对该条目强制使用 UTC 时间。
+</p>
+<p>‘<samp class="samp">CLASS</samp>’ 属性可用于为单个条目指定可见性类别或访问限制，并适用于任何带有类别信息的条目。iCalendar 标准定义了三种可见性类别：
+</p><dl class="table">
+<dt>‘<samp class="samp">PUBLIC</samp>’</dt>
+<dd><p>该条目公开可见（这是默认值）。
+</p></dd>
+<dt>‘<samp class="samp">CONFIDENTIAL</samp>’</dt>
+<dd><p>只有有限的一组客户端可以访问该事件。
+</p></dd>
+<dt>‘<samp class="samp">PRIVATE</samp>’</dt>
+<dd><p>该条目只能由其所有者检索。
+</p></dd>
+</dl>
+<p>服务器应将未知的类别属性视同 ‘<samp class="samp">PRIVATE</samp>’ 处理。
+</p>
+<a class="index-entry-id" id="index-ICAL_002dTTL_002c-keyword"></a>
+<a class="index-entry-id" id="index-org_002dicalendar_002dttl"></a>
+<p>导出的 iCalendar 文件可以建议客户端多久检查一次更新。此时间间隔可以通过 <code class="code">org-icalendar-ttl</code> 变量进行全局设置，也可以通过 ‘<samp class="samp">ICAL-TTL</samp>’ 关键字按文档单独设置。该选项应使用 iCalendar 的时间间隔表示法来设置；更多详情请参阅 <code class="code">org-icalendar-ttl</code> 的文档字符串。
+</p>
+<p>导出为 iCalendar 格式的效果在很大程度上取决于目标应用程序的功能。有些应用程序比其他应用程序更加宽容。有关特定应用程序的建议，请参阅 Org 模式 FAQ。
+</p>
+</div>
+<div class="footnotes-segment">
+<hr/>
+<h4 class="footnotes-heading">Footnotes</h4>
+<h5 class="footnote-body-heading"><a href="#DOCF151" id="FOOT151">(151)</a></h5>
+<p>除某些内置类型（参见 <code class="code">icalendar-export-sexp-enumerate-all</code>）外，日记 S 表达式事件最多仅导出未来 <code class="code">icalendar-export-sexp-enumeration-days</code> 天内的事件。</p>
+</div>
+<hr/>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a href="Other-Built_002din-Backends.html">其他内置后端</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a href="Texinfo-Export.html">Texinfo 导出</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a href="Exporting.html">导出</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<script defer="True" src="search.js"></script></body>
+</html>

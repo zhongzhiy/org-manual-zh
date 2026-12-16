@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>11.3.3 匹配标签与属性 (Org 手册)</title>
+<meta content="Matching tags and properties (Org 手册)" name="description"/>
+<meta content="Matching tags and properties (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Built_002din-Agenda-Views.html" rel="up" title="Built-in Agenda Views"/>
+<link href="Search-view.html" rel="next" title="Search view"/>
+<link href="Global-TODO-list.html" rel="prev" title="Global TODO list"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+span.r {font-family: initial; font-weight: normal; font-style: normal}
+span:hover a.copiable-link {visibility: visible}
+ul.mark-bullet {list-style-type: disc}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Matching-tags-and-properties.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="subsection-level-extent" id="Matching-tags-and-properties">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Search-view.html" rel="next">搜索视图</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Global-TODO-list.html" rel="prev">全局 TODO 列表</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Built_002din-Agenda-Views.html" rel="up">内置议程视图</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h4 class="subsection" id="g_t_5339_914d_6807_7b7e_4e0e_5c5e_6027"><span>11.3.3 匹配标签与属性<a class="copiable-link" href="#g_t_5339_914d_6807_7b7e_4e0e_5c5e_6027"> ¶</a></span></h4>
+<a class="index-entry-id" id="index-matching_002c-of-tags"></a>
+<a class="index-entry-id" id="index-matching_002c-of-properties"></a>
+<a class="index-entry-id" id="index-tags-view"></a>
+<a class="index-entry-id" id="index-match-view"></a>
+<p>如果议程文件中的标题标有 <em class="emph">标签</em>（参见 <a class="ref" href="Tags.html">标签</a>）或具有属性（参见 <a class="ref" href="Properties-and-Columns.html">属性与列</a>），你可以根据这些元数据筛选标题并将它们收集到议程缓冲区中。此处描述的匹配语法同样适用于使用 <kbd class="kbd">C-c / m</kbd> 创建稀疏树。
+</p>
+<dl class="table">
+<dt><a class="index-entry-id" id="index-org_002dtags_002dview-2"></a>
+<a id="index-m-_0028Agenda-dispatcher_0029-2"></a><span><kbd class="kbd">M-x org-agenda m</kbd> (<code class="code">org-tags-view</code>)<a class="copiable-link" href="#index-m-_0028Agenda-dispatcher_0029-2"> ¶</a></span></dt>
+<dd><p>生成匹配给定标签集的所有标题列表。该命令会提示输入一个筛选条件，它是一个包含标签的布尔逻辑表达式，例如 ‘<samp class="samp">+work+urgent-withboss</samp>’ 或 ‘<samp class="samp">work|home</samp>’ （参见 <a class="ref" href="Tags.html">标签</a>）。如果你经常需要某项特定搜索，请为其定义一个自定义命令（参见 <a class="ref" href="Agenda-Dispatcher.html">议程调度器</a>）。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dtags_002dview-3"></a>
+<a class="index-entry-id" id="index-org_002dagenda_002dtags_002dtodo_002dhonor_002dignore_002doptions"></a>
+<a id="index-M-_0028Agenda-dispatcher_0029-2"></a><span><kbd class="kbd">M-x org-agenda M</kbd> (<code class="code">org-tags-view</code>)<a class="copiable-link" href="#index-M-_0028Agenda-dispatcher_0029-2"> ¶</a></span></dt>
+<dd><p>与 <kbd class="kbd">m</kbd> 类似，但仅选择同时也是 TODO 事项的标题。要排除已计划/有截止时间的事项，请参阅变量 <code class="code">org-agenda-tags-todo-honor-ignore-options</code>。将特定 TODO 关键字与标签匹配结合起来也是可以的，参见 <a class="ref" href="Tag-Searches.html">标签搜索</a>。
+</p></dd>
+</dl>
+<p>标签列表中可用的命令详见 <a class="ref" href="Agenda-Commands.html">议程缓冲区中的命令</a>。
+</p>
+<a class="index-entry-id" id="index-boolean-logic_002c-for-agenda-searches"></a>
+<p>搜索字符串可以使用布尔运算符 ‘<samp class="samp">&amp;</samp>’ 表示“与”（AND），使用 ‘<samp class="samp">|</samp>’ 表示“或”（OR）。‘<samp class="samp">&amp;</samp>’ 的结合优先级高于 ‘<samp class="samp">|</samp>’。目前尚未实现括号。搜索中的每个元素要么是一个标签、一个匹配标签的正则表达式，要么是一个类似 ‘<samp class="samp">PROPERTY OPERATOR VALUE</samp>’、带有比较运算符并访问属性值的表达式。每个元素前面都可以加上 ‘<samp class="samp">-</samp>’ 表示反向排除选择，而 ‘<samp class="samp">+</samp>’ 则是正向选择的语法糖。当存在 ‘<samp class="samp">+</samp>’ 或 ‘<samp class="samp">-</samp>’ 时，与运算符 ‘<samp class="samp">&amp;</samp>’ 是可选的。下面是一些仅使用标签的示例。
+</p>
+<dl class="table">
+<dt>‘<samp class="samp">+work-boss</samp>’</dt>
+<dd><p>选择带有 ‘<samp class="samp">work</samp>’ 标签的标题，但剔除同时带有 ‘<samp class="samp">boss</samp>’ 标签的标题。
+</p>
+</dd>
+<dt>‘<samp class="samp">work|laptop</samp>’</dt>
+<dd><p>选择带有 ‘<samp class="samp">work</samp>’ 或 ‘<samp class="samp">laptop</samp>’ 标签的行。
+</p>
+</dd>
+<dt>‘<samp class="samp">work|laptop+night</samp>’</dt>
+<dd><p>与前例类似，但要求带有 ‘<samp class="samp">laptop</samp>’ 的行同时带有 ‘<samp class="samp">night</samp>’ 标签。
+</p></dd>
+</dl>
+<a class="index-entry-id" id="index-regular-expressions_002c-with-tags-search"></a>
+<p>除了使用标签外，你还可以指定一个用花括号括起来的正则表达式（参见 <a class="ref" href="Regular-Expressions.html">正则表达式</a>）。例如，‘<samp class="samp">work+{^boss.*}</samp>’ 匹配包含 ‘<samp class="samp">:work:</samp>’ 标签以及任何以 ‘<samp class="samp">boss</samp>’ <em class="emph">开头</em> 的标签的标题。
+</p>
+<a class="index-entry-id" id="index-group-tags_002c-as-regular-expressions"></a>
+<p>组标签（参见 <a class="ref" href="Tag-Hierarchy.html">标签层级</a>）会被展开为正则表达式。例如，如果 ‘<samp class="samp">work</samp>’ 是组 ‘<samp class="samp">:work:lab:conf:</samp>’ 的组标签，那么搜索 ‘<samp class="samp">work</samp>’ 也会搜索 ‘<samp class="samp">{\(?:work\|lab\|conf\)}</samp>’，而搜索 ‘<samp class="samp">-work</samp>’ 则会搜索除带有该组中任一标签之外的所有标题（即 ‘<samp class="samp">-{\(?:work\|lab\|conf\)}</samp>’）。
+</p>
+<a class="index-entry-id" id="index-TODO-keyword-matching_002c-with-tags-search"></a>
+<a class="index-entry-id" id="index-level_002c-for-tags_002fproperty-match"></a>
+<a class="index-entry-id" id="index-category_002c-for-tags_002fproperty-match"></a>
+<a class="index-entry-id" id="index-org_002dodd_002dlevels_002donly"></a>
+<p>在匹配标签的同时，你还可以检查属性（参见 <a class="ref" href="Properties-and-Columns.html">属性与列</a>）。这些属性可以是真实属性，也可以是代表其他元数据的特殊属性（参见 <a class="ref" href="Special-Properties.html">特殊属性</a>）。例如，属性 ‘<samp class="samp">TODO</samp>’ 代表条目的 TODO 关键字。又如，属性 ‘<samp class="samp">LEVEL</samp>’ 代表条目的层级。因此，搜索 ‘<samp class="samp">+LEVEL=3+boss-TODO​="DONE"</samp>’ 会列出所有层级为三、带有 ‘<samp class="samp">boss</samp>’ 标签且 <em class="emph">未</em> 标记为 TODO 关键字 ‘<samp class="samp">DONE</samp>’ 的标题。在设置了 <code class="code">org-odd-levels-only</code> 的缓冲区中，‘<samp class="samp">LEVEL</samp>’ 并不计算星号的数量，而是 ‘<samp class="samp">LEVEL=2</samp>’ 对应 3 个星号，依此类推。
+</p>
+<p>下面是更多示例：
+</p>
+<dl class="table">
+<dt>‘<samp class="samp">work+TODO​="WAITING"</samp>’</dt>
+<dd><p>选择带有 ‘<samp class="samp">work</samp>’ 标签且带有特定 TODO 关键字 ‘<samp class="samp">WAITING</samp>’ 的 TODO 行。
+</p>
+</dd>
+<dt>‘<samp class="samp">work+TODO​="WAITING"|home+TODO​="WAITING"</samp>’</dt>
+<dd><p>工作和家里的等待中（waiting）任务。
+</p></dd>
+</dl>
+<p>匹配属性时，可以使用多种不同的运算符来测试属性值。下面是一个复杂的示例：
+</p>
+<div class="example">
+<pre class="example-preformatted">+work-boss+PRIORITY="A"+Coffee="unlimited"+Effort&lt;*2
+         +With={Sarah\|Denny}+SCHEDULED&gt;="&lt;2008-10-11&gt;"
+</pre></div>
+<a class="index-entry-id" id="index-operator_002c-for-property-search"></a>
+<p>比较的类型取决于比较值的写法：
+</p>
+<ul class="itemize mark-bullet">
+<li>如果比较值是纯数字，则进行数值比较，允许使用的运算符有 ‘<samp class="samp">&lt;</samp>’、‘<samp class="samp">=</samp>’、‘<samp class="samp">&gt;</samp>’、‘<samp class="samp">&lt;=</samp>’、‘<samp class="samp">&gt;=</samp>’ 和 ‘<samp class="samp">&lt;&gt;</samp>’。作为相等运算符 ‘<samp class="samp">=</samp>’ 的同义词，还有 ‘<samp class="samp">==</samp>’；‘<samp class="samp">!=</samp>’ 和 ‘<samp class="samp">/=</samp>’ 是不等运算符 ‘<samp class="samp">&lt;&gt;</samp>’ 的同义词。
+
+</li><li>如果比较值用双引号括起来，则进行字符串比较，允许使用的运算符相同。
+
+</li><li>如果比较值同时用双引号 <em class="emph">和</em> 尖括号括起来（如 ‘<samp class="samp">DEADLINE&lt;​="&lt;2008-12-24 18:30&gt;"</samp>’），则假定两个值都是标准 Org 方式的日期/时间规范，并据此进行比较。有效值还包括表示现在（包含时间）的 ‘<samp class="samp">"&lt;now&gt;"</samp>’，以及表示当天或明天 0:00（即不带时间规范）的 ‘<samp class="samp">"&lt;today&gt;"</samp>’ 和 ‘<samp class="samp">"&lt;tomorrow&gt;"</samp>’。你也可以使用诸如 ‘<samp class="samp">"&lt;+5d&gt;"</samp>’ 或 ‘<samp class="samp">"&lt;-2m&gt;"</samp>’ 这样的字符串，其中单位 ‘<samp class="samp">d</samp>’、‘<samp class="samp">w</samp>’、‘<samp class="samp">m</samp>’ 和 ‘<samp class="samp">y</samp>’ 分别表示天、周、月和年。
+
+</li><li>如果比较值用花括号括起来，则执行正则表达式匹配，其中 ‘<samp class="samp">=</samp>’ 表示正则表达式匹配该属性值，‘<samp class="samp">&lt;&gt;</samp>’ 表示不匹配。
+
+</li><li>所有运算符后面都可以可选地跟一个星号 ‘<samp class="samp">*</samp>’，例如 ‘<samp class="samp">&lt;*</samp>’、‘<samp class="samp">!=*</samp>’ 等。这种 <em class="emph">带星号运算符</em> 的工作方式与不带星号的常规运算符相同，区别在于它们仅匹配实际存在被测属性的标题。这对于在逻辑上会排除结果的搜索词（如不等运算符）最为有用。
+</li></ul>
+<p>因此，示例中的搜索字符串会查找带有 ‘<samp class="samp">work</samp>’ 标签但不带 ‘<samp class="samp">boss</samp>’ 标签的条目，同时这些条目还具有优先级值 ‘<samp class="samp">A</samp>’、值为 ‘<samp class="samp">unlimited</samp>’ 的 ‘<samp class="samp">Coffee</samp>’ 属性、数值小于 2 的 ‘<samp class="samp">EFFORT</samp>’ 属性、匹配正则表达式 ‘<samp class="samp">Sarah\|Denny</samp>’ 的 ‘<samp class="samp">With</samp>’ 属性，并且其计划时间在 2008 年 10 月 11 日或之后。
+</p>
+<p>请注意，对 ‘<samp class="samp">EFFORT</samp>’ 属性的测试使用了运算符 ‘<samp class="samp">&lt;*</samp>’，这样搜索结果将仅包含确实定义了 ‘<samp class="samp">EFFORT</samp>’ 属性且数值小于 2 的条目。如果使用常规的 ‘<samp class="samp">&lt;</samp>’ 运算符，搜索会将没有 ‘<samp class="samp">EFFORT</samp>’ 属性的条目视作工作量为零，从而也会将它们包含在结果中。
+</p>
+<p>在匹配属性时，你可以使用属性名中所有有效的字符。不过，在搜索字符串中使用属性名时，你必须用反斜杠对某些字符进行转义，具体来说就是所有不同于字母、数字和下划线的字符<a class="footnote" href="#FOOT97" id="DOCF97"><sup>97</sup></a>。例如，要搜索分别具有 ‘<samp class="samp">boss-prio</samp>’、‘<samp class="samp">boss:prio</samp>’ 或 ‘<samp class="samp">boss\prio</samp>’ 属性且值为 ‘<samp class="samp">C</samp>’ 的所有条目，请使用以下搜索字符串
+</p>
+<div class="example">
+<pre class="example-preformatted">boss\-prio="C"
+boss\:prio="C"
+boss\\prio="C"
+</pre></div>
+<p>你可以配置 Org 模式在搜索期间使用属性继承，但请注意，这可能会显著降低搜索速度。详情请参见 <a class="ref" href="Property-Inheritance.html">属性继承</a>。
+</p>
+<p>为了向后兼容，也为了加快输入速度，还有另一种在搜索中检查 TODO 状态的方法。为此，请用 ‘<samp class="samp">/</samp>’ 结束搜索字符串的标签/属性部分（其中可能包含多个用 ‘<samp class="samp">|</samp>’ 连接的项），然后专门为 TODO 关键字指定一个布尔表达式。其语法与标签语法类似，但应谨慎使用：例如，对多个 TODO 关键字的正向选择不能有意义地与布尔“与”（AND）结合。然而，与“与”结合的 <em class="emph">反向选择</em> 可以是有意义的。为了确保只检查实际带有任何 TODO 关键字的行（从而提升速度），请使用 <kbd class="kbd">M-x org-agenda M</kbd>，或者等效地在斜杠后的 TODO 部分以 ‘<samp class="samp">!</samp>’ 开头。使用 <kbd class="kbd">M-x org-agenda M</kbd> 或 ‘<samp class="samp">/!</samp>’ 不会匹配处于 DONE 状态的 TODO 关键字。示例：
+</p>
+<dl class="table">
+<dt>‘<samp class="samp">work/WAITING</samp>’</dt>
+<dd><p>与 ‘<samp class="samp">work+TODO​="WAITING"</samp>’ 相同。
+</p>
+</dd>
+<dt>‘<samp class="samp">work/!-WAITING-NEXT</samp>’</dt>
+<dd><p>选择带有 ‘<samp class="samp">work</samp>’ 标签且既不是 ‘<samp class="samp">WAITING</samp>’ 也不是 ‘<samp class="samp">NEXT</samp>’ 的 TODO 行。
+</p>
+</dd>
+<dt>‘<samp class="samp">work/!+WAITING|+NEXT</samp>’</dt>
+<dd><p>选择带有 ‘<samp class="samp">work</samp>’ 标签且为 ‘<samp class="samp">WAITING</samp>’ 或 ‘<samp class="samp">NEXT</samp>’ 的 TODO 行。
+</p></dd>
+</dl>
+</div>
+<div class="footnotes-segment">
+<hr/>
+<h4 class="footnotes-heading">Footnotes</h4>
+<h5 class="footnote-body-heading"><a href="#DOCF97" id="FOOT97">(97)</a></h5>
+<p>如果你用反斜杠对字母、数字或下划线进行转义，该反斜杠会被忽略。</p>
+</div>
+<hr/>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a href="Search-view.html">搜索视图</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a href="Global-TODO-list.html">全局 TODO 列表</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a href="Built_002din-Agenda-Views.html">内置议程视图</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<script defer="True" src="search.js"></script></body>
+</html>

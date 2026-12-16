@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>A.8 特殊议程视图 (Org 手册)</title>
+<meta content="Special Agenda Views (Org 手册)" name="description"/>
+<meta content="Special Agenda Views (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Hacking.html" rel="up" title="Hacking"/>
+<link href="Speeding-Up-Your-Agendas.html" rel="next" title="Speeding Up Your Agendas"/>
+<link href="Dynamic-Blocks.html" rel="prev" title="Dynamic Blocks"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Special-Agenda-Views.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="appendixsec-level-extent" id="Special-Agenda-Views">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Speeding-Up-Your-Agendas.html" rel="next">加速议程</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Dynamic-Blocks.html" rel="prev">动态块</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Hacking.html" rel="up">定制与扩展（Hacking）</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h3 class="appendixsec" id="g_t_7279_6b8a_8bae_7a0b_89c6_56fe"><span>A.8 特殊议程视图<a class="copiable-link" href="#g_t_7279_6b8a_8bae_7a0b_89c6_56fe"> ¶</a></span></h3>
+<a class="index-entry-id" id="index-agenda-views_002c-user_002ddefined"></a>
+<a class="index-entry-id" id="index-org_002dagenda_002dskip_002dfunction"></a>
+<a class="index-entry-id" id="index-org_002dagenda_002dskip_002dfunction_002dglobal"></a>
+<p>Org 提供了一个特殊的钩子来进一步筛选议程视图中的条目，支持的视图包括：<code class="code">agenda</code>、<code class="code">agenda*</code><a class="footnote" href="#FOOT177" id="DOCF177"><sup>177</sup></a>、<code class="code">todo</code>、<code class="code">alltodo</code>、<code class="code">tags</code>、<code class="code">tags-todo</code>、<code class="code">tags-tree</code>。你可以指定一个自定义函数，用来检测每个匹配条目是否包含在视图中。该函数还可以按需跳过任意范围的内容。
+</p>
+<p>若要为议程视图设置全局筛选条件，请使用 <code class="code">org-agenda-skip-function-global</code> 变量。Org 会将该全局条件与 <code class="code">org-agenda-skip-function</code> 结合用于自定义搜索。
+</p>
+<p>下面这个示例定义了一个函数，用于实现只显示处于 ‘<samp class="samp">waiting</samp>’ 状态的待办事项的自定义视图。手动操作需要多步搜索，而借助自定义视图可以按如下方式自动完成：
+</p>
+<p>这个自定义函数会在子树中搜索 ‘<samp class="samp">waiting</samp>’ 标签，并在匹配时返回 <code class="code">nil</code>；否则返回搜索应继续的位置。
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted">(defun my-skip-unless-waiting ()
+  "Skip trees that are not waiting"
+  (let ((subtree-end (save-excursion (org-end-of-subtree t))))
+    (if (re-search-forward ":waiting:" subtree-end t)
+        nil          ; tag found, do not skip
+      subtree-end))) ; tag not found, continue after end of subtree
+</pre></div>
+<p>要在自定义议程命令中使用这个自定义函数：
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted">(org-add-agenda-custom-command
+ '("b" todo "PROJECT"
+   ((org-agenda-skip-function 'my-skip-unless-waiting)
+    (org-agenda-overriding-header "Projects waiting for something: "))))
+</pre></div>
+<a class="index-entry-id" id="index-org_002dagenda_002doverriding_002dheader"></a>
+<p>请注意，这还将 <code class="code">org-agenda-overriding-header</code> 绑定为了一个更符合该议程视图语境的描述性标题字符串。
+</p>
+<a class="index-entry-id" id="index-org_002dodd_002dlevels_002donly-3"></a>
+<a class="index-entry-id" id="index-org_002dagenda_002dskip_002dfunction-1"></a>
+<a class="index-entry-id" id="index-org_002dagenda_002dskip_002dentry_002dif"></a>
+<a class="index-entry-id" id="index-org_002dagenda_002dskip_002dsubtree_002dif"></a>
+<p>在自定义搜索中通过限制层级来查找条目，这是在 Org 中创建自定义搜索的通用方法。若要包含所有层级，请使用 ‘<samp class="samp">LEVEL&gt;0</samp>’<a class="footnote" href="#FOOT178" id="DOCF178"><sup>178</sup></a>。接着，为了有选择地筛选匹配到的条目，可以使用 <code class="code">org-agenda-skip-function</code>，它也接受 Lisp 表达式，例如 <code class="code">org-agenda-skip-entry-if</code> 和 <code class="code">org-agenda-skip-subtree-if</code>。例如：
+</p>
+<dl class="table">
+<dt>‘<samp class="samp">(org-agenda-skip-entry-if 'scheduled)</samp>’</dt>
+<dd><p>如果当前条目已设置计划时间，则跳过。
+</p>
+</dd>
+<dt>‘<samp class="samp">(org-agenda-skip-entry-if 'notscheduled)</samp>’</dt>
+<dd><p>如果当前条目未设置计划时间，则跳过。
+</p>
+</dd>
+<dt>‘<samp class="samp">(org-agenda-skip-entry-if 'deadline)</samp>’</dt>
+<dd><p>如果当前条目已设置截止时间，则跳过。
+</p>
+</dd>
+<dt>‘<samp class="samp">(org-agenda-skip-entry-if 'scheduled 'deadline)</samp>’</dt>
+<dd><p>如果当前条目已设置截止时间或计划时间，则跳过。
+</p>
+</dd>
+<dt>‘<samp class="samp">(org-agenda-skip-entry-if 'todo '("TODO" "WAITING"))</samp>’</dt>
+<dd><p>如果当前条目的 TODO 关键字为 TODO 或 WAITING，则跳过。
+</p>
+</dd>
+<dt>‘<samp class="samp">(org-agenda-skip-entry-if 'todo 'done)</samp>’</dt>
+<dd><p>如果当前条目的 TODO 关键字表示 DONE 状态，则跳过。
+</p>
+</dd>
+<dt>‘<samp class="samp">(org-agenda-skip-entry-if 'timestamp)</samp>’</dt>
+<dd><p>如果当前条目包含任何时间戳（也可能是截止时间或计划时间），则跳过。
+</p>
+</dd>
+<dt>‘<samp class="samp">(org-agenda-skip-entry-if 'regexp "regular expression")</samp>’</dt>
+<dd><p>如果当前条目中匹配到该正则表达式，则跳过。
+</p>
+</dd>
+<dt>‘<samp class="samp">(org-agenda-skip-entry-if 'notregexp "regular expression")</samp>’</dt>
+<dd><p>除非当前条目中匹配到该正则表达式，否则跳过。
+</p>
+</dd>
+<dt>‘<samp class="samp">(org-agenda-skip-subtree-if 'regexp "regular expression")</samp>’</dt>
+<dd><p>与上面相同，但检查并跳过整个子树。
+</p></dd>
+</dl>
+<p>下面是不使用专门辅助函数来搜索 ‘<samp class="samp">waiting</samp>’ 的示例：
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted">(org-add-agenda-custom-command
+ '("b" todo "PROJECT"
+   ((org-agenda-skip-function '(org-agenda-skip-subtree-if
+                                'regexp ":waiting:"))
+    (org-agenda-overriding-header "Projects waiting for something: "))))
+</pre></div>
+</div>
+<div class="footnotes-segment">
+<hr/>
+<h4 class="footnotes-heading">Footnotes</h4>
+<h5 class="footnote-body-heading"><a href="#DOCF177" id="FOOT177">(177)</a></h5>
+<p><code class="code">agenda*</code> 视图与 <code class="code">agenda</code> 相同，但它只考虑 <em class="emph">预约</em>（appointments），即时间戳中带有 ‘<samp class="samp">[h]h:mm</samp>’ 时间说明的计划事项和截止事项。</p>
+<h5 class="footnote-body-heading"><a href="#DOCF178" id="FOOT178">(178)</a></h5>
+<p>请注意，启用 <code class="code">org-odd-levels-only</code> 时，层级编号对应的是大纲层级中的顺序，而不是星号的数量。</p>
+</div>
+<hr/>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a href="Speeding-Up-Your-Agendas.html">加速议程</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a href="Dynamic-Blocks.html">动态块</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a href="Hacking.html">定制与扩展（Hacking）</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<script defer="True" src="search.js"></script></body>
+</html>

@@ -1,0 +1,341 @@
+** 缓冲区内设置摘要
+:PROPERTIES:
+:DESCRIPTION: 关键字概览。
+:ALT_TITLE: In-buffer Settings
+:CUSTOM_ID: sec-in-buffer-settings
+:END:
+#+cindex: in-buffer settings
+#+cindex: special keywords
+
+缓冲区内设置以 =#+= 开头，后跟一个关键字、一个冒号、一个或多个空格，然后是对应各个设置的词。Org 允许在同一行中写入多个设置，也允许为同一关键字使用多行。本手册在各章节中分别介绍了这些设置，此处给出摘要汇总。
+
+#+cindex: refresh set-up
+按 {{{kbd(C-c C-c)}}} 可使缓冲区内设置的任何更改立即生效。在 Emacs 中关闭并重新打开该 Org 文件同样可以使更改生效。
+
+#+attr_texinfo: :sep ,
+- =#+ARCHIVE: %s_done::= ::
+
+  #+cindex: @samp{ARCHIVE}, keyword
+  #+vindex: org-archive-location
+  设置议程文件的归档位置。对应的变量为 ~org-archive-location~。
+
+- =#+CATEGORY= ::
+
+  #+cindex: @samp{CATEGORY}, keyword
+  设置议程文件的类别，该设置应用于整个文档。
+
+- =#+COLUMNS: %25ITEM ...= ::
+
+  #+cindex: @samp{COLUMNS}, property
+  设置列视图的默认格式。当在没有适用 =COLUMNS= 属性的位置调用列视图时，将应用此格式。
+
+- =#+CONSTANTS: name1=value1 ...= ::
+
+  #+cindex: @samp{CONSTANTS}, keyword
+  #+vindex: org-table-formula-constants
+  #+vindex: org-table-formula
+  为表格公式可使用的常量设置文件局部值。此行会设置局部变量 ~org-table-formula-constants-local~。该变量的全局版本为 ~org-table-formula-constants~。
+
+- =#+FILETAGS: :tag1:tag2:tag3:= ::
+
+  #+cindex: @samp{FILETAGS}, keyword
+  设置文件中所有条目（包括顶层条目）继承的标签。
+
+- =#+LINK: linkword replace= ::
+
+  #+cindex: @samp{LINK}, keyword
+  #+vindex: org-link-abbrev-alist
+  每一行指定一个链接的缩写。若要定义多个缩写，请使用多个 =LINK= 关键字，参见 [[#sec-link-abbreviations]]。对应的变量为 ~org-link-abbrev-alist~。
+
+- =#+PRIORITIES: highest lowest default= ::
+
+  #+cindex: @samp{PRIORITIES}, keyword
+  #+vindex: org-priority-highest
+  #+vindex: org-priority-lowest
+  #+vindex: org-priority-default
+  此行设置优先级的范围限制和默认值。这三个值必须同为字母 A--Z 或同为数字 0--64。最高优先级的 ASCII 码值必须小于最低优先级。
+
+- =#+PROPERTY: Property_Name Value= ::
+
+  #+cindex: @samp{PROPERTY}, keyword
+  此行设置当前缓冲区中条目的默认继承值，最常用于指定某属性的允许值。
+
+- =#+SETUPFILE: file= ::
+
+  #+cindex: @samp{SETUPFILE}, keyword
+  setup 文件（或指向此类文件的 URL）用于提供额外的缓冲区内设置。当 Org 打开主文件时，会加载该文件并解析其中的所有设置。如果指定了 URL，则会下载其内容并缓存在临时文件中。在设置行上按 {{{kbd(C-c C-c)}}} 会重新解析并重新加载该文件，同时重置临时文件缓存。
+
+  在常规导出过程中，Org 也会从 setup 文件中解析并加载 /缓冲区内设置/。Org 会将这些 /缓冲区内设置/ 视为包含在所在 Org 缓冲区中一样进行解析。setup 文件中的其余内容将被忽略。
+
+  要访问 setup 文件（非 URL），请在光标位于包含 setup 文件名的行上时使用 {{{kbd(C-c ')}}}。
+
+- =#+STARTUP:= ::
+
+  #+cindex: @samp{STARTUP}, keyword
+  Org 首次访问文件时使用的启动选项。
+
+  #+vindex: org-startup-folded
+  第一组选项用于处理大纲树的初始可见性。对应的全局默认设置变量为 ~org-startup-folded~，其默认值为 ~showeverything~。
+
+  | =overview=       | 仅显示顶层标题。   |
+  | =content=        | 显示所有标题。     |
+  | =showall=        | 不折叠任何条目。   |
+  | =show2levels=    | 显示 1-2 级标题。  |
+  | =show3levels=    | 显示 1-3 级标题。  |
+  | =show4levels=    | 显示 1-4 级标题。  |
+  | =show5levels=    | 显示 1-5 级标题。  |
+  | =showeverything= | 甚至显示抽屉内容。 |
+
+  #+vindex: org-startup-indented
+  动态虚拟缩进由变量 ~org-startup-indented~[fn:: 请注意，Org Indent 模式还会设置 ~wrap-prefix~ 属性，从而使 Visual Line 模式（或仅设置 ~word-wrap~）能够以正确的缩进折行长行（包括标题）。] 控制。
+
+  | =indent=   | 启动时开启 Org Indent 模式。 |
+  | =noindent= | 启动时关闭 Org Indent 模式。 |
+
+  #+vindex: org-startup-numerated
+  标题的动态虚拟编号由变量 ~org-startup-numerated~ 控制。
+
+  | =num=   | 启动时开启 Org num 模式。 |
+  | =nonum= | 启动时关闭 Org num 模式。 |
+
+  #+vindex: org-startup-align-all-tables
+  在访问文件时统一对齐表格。对应的变量为 ~org-startup-align-all-tables~，默认值为 ~nil~。
+
+  | =align=   | 对齐所有表格。     |
+  | =noalign= | 启动时不对齐表格。 |
+
+  #+vindex: org-startup-shrink-all-tables
+  根据宽度标记（width cookie）收缩表格列。对应的变量为 ~org-startup-shrink-all-tables~，默认值为 ~nil~。
+
+  #+vindex: org-startup-with-inline-images
+  访问文件时，可以自动显示内联图片。对应的变量为 ~org-startup-with-inline-images~，默认值为 ~nil~，以避免打开文件时产生延迟。
+
+  | =inlineimages=   | 显示内联图片。         |
+  | =noinlineimages= | 启动时不显示内联图片。 |
+
+  #+vindex: org-link-descriptive
+  Org 缓冲区中的方括号链接在显示时会隐藏链接路径和方括号。例如，=[[https://orgmode.org][Org Website]]= 默认显示为 "Org Website"，隐藏了链接本身而仅显示其描述。也可以选择完整显示链接。对应的变量为 ~org-link-descriptive~。
+
+  | =descriptivelinks= | 隐藏链接中的路径和方括号。 |
+  | =literallinks=     | 不隐藏任何内容。           |
+
+  #+vindex: org-log-done
+  #+vindex: org-log-note-clock-out
+  #+vindex: org-log-repeat
+  可以使用以下选项配置关闭和重新打开 TODO 事项以及计时区间的进度记录（参见变量 ~org-log-done~、~org-log-note-clock-out~ 和 ~org-log-repeat~）。
+
+  | =logdone=            | 当事项标记为完成时记录时间戳。         |
+  | =lognotedone=        | 标记为 DONE 时记录时间戳和备注。       |
+  | =nologdone=          | 事项标记为完成时不进行记录。           |
+  | =logrepeat=          | 重置重复事项时记录时间。               |
+  | =lognoterepeat=      | 重置重复事项时记录备注。               |
+  | =nologrepeat=        | 重置重复事项时不进行记录。             |
+  | =lognoteclock-out=   | 停止计时（clocking out）时记录备注。   |
+  | =nolognoteclock-out= | 停止计时（clocking out）时不记录备注。 |
+  | =logreschedule=      | 更改计划时间时记录时间戳。             |
+  | =lognotereschedule=  | 更改计划时间时记录备注。               |
+  | =nologreschedule=    | 更改计划日期时不进行记录。             |
+  | =logredeadline=      | 更改截止时间时记录时间戳。             |
+  | =lognoteredeadline=  | 更改截止时间时记录备注。               |
+  | =nologredeadline=    | 更改截止日期时不进行记录。             |
+  | =logrefile=          | 归类（Refile）时记录时间戳。           |
+  | =lognoterefile=      | 归类（Refile）时记录备注。             |
+  | =nologrefile=        | 归类（Refile）时不进行记录。           |
+
+  #+vindex: org-hide-leading-stars
+  #+vindex: org-odd-levels-only
+  以下是用于隐藏大纲标题前导星号以及缩进大纲的选项。对应的变量为 ~org-hide-leading-stars~ 和 ~org-odd-levels-only~，两者的默认设置均为 ~nil~（即表示 =showstars= 和 =oddeven=）。
+
+  | =hidestars= | 使标题开头除最后一个以外的所有星号不可见。 |
+  | =showstars= | 显示标题开头的所有星号。                   |
+  | =indent=    | 根据大纲层级进行虚拟缩进。                 |
+  | =noindent=  | 不根据大纲层级进行虚拟缩进。               |
+  | =odd=       | 仅允许奇数大纲层级（1, 3, ...）。          |
+  | =oddeven=   | 允许所有大纲层级。                         |
+
+  #+vindex: org-display-custom-times
+  #+vindex: org-timestamp-custom-formats
+  #+vindex: org-time-stamp-custom-formats
+  要开启在时间戳上覆盖自定义格式（变量 ~org-display-custom-times~ 和 ~org-timestamp-custom-formats~），请使用：
+
+  | =customtime= | 覆盖显示自定义时间格式。 |
+
+  #+vindex: constants-unit-system
+  以下选项影响表格电子表格（变量 ~constants-unit-system~）。
+
+  | =constcgs= | =constants.el= 应使用 c-g-s 单位制。 |
+  | =constSI=  | =constants.el= 应使用 SI 单位制。    |
+
+  #+vindex: org-footnote-define-inline
+  #+vindex: org-footnote-auto-label
+  #+vindex: org-footnote-auto-adjust
+  要影响脚注设置，请使用以下关键字。对应的变量为 ~org-footnote-define-inline~、~org-footnote-auto-label~ 和 ~org-footnote-auto-adjust~。
+
+  | =fninline=   | 内联定义脚注。                         |
+  | =fnnoinline= | 在单独的小节中定义脚注。               |
+  | =fnlocal=    | 在首次引用附近定义脚注，但不内联。     |
+  | =fnprompt=   | 提示输入脚注标签。                     |
+  | =fnauto=     | 自动创建形如 =[fn:1]= 的标签（默认）。 |
+  | =fnconfirm=  | 提供自动生成的标签供编辑或确认。       |
+  | =fnadjust=   | 自动对脚注重新编号并排序。             |
+  | =nofnadjust= | 不自动重新编号和排序。                 |
+  | =fnanon=     | 使用 ~org-footnote-new~ 创建匿名脚注。 |
+
+  #+vindex: org-hide-block-startup
+  #+vindex: org-hide-drawer-startup
+  要在启动时隐藏块或抽屉，请使用这些关键字。对应的变量为 ~org-hide-block-startup~ 和 ~org-hide-drawer-startup~。
+
+  | =hideblocks=    | 启动时隐藏所有 begin/end 块。 |
+  | =nohideblocks=  | 启动时不隐藏块。              |
+  | =hidedrawers=   | 启动时隐藏所有 begin/end 块。 |
+  | =nohidedrawers= | 启动时不隐藏块。              |
+
+
+  #+vindex: org-pretty-entities
+  实体以 UTF-8 字符显示由变量 ~org-pretty-entities~ 以及以下关键字控制
+
+  | =entitiespretty= | 尽可能将实体显示为 UTF-8 字符。 |
+  | =entitiesplain=  | 保持实体为纯文本。              |
+
+- =#+TAGS: TAG1(c1) TAG2(c2)= ::
+
+  #+cindex: @samp{TAGS}, keyword
+  #+vindex: org-tag-alist
+  这些行（允许有多行此类设置）指定此文件中的有效标签，以及（可选的）对应的 /快速标签选择/（fast tag selection）按键。对应的变量为 ~org-tag-alist~。
+
+- =#+TODO:=, =#+SEQ_TODO:=, =#+TYP_TODO:= ::
+
+  #+cindex: @samp{SEQ_TODO}, keyword
+  #+cindex: @samp{TODO}, keyword
+  #+cindex: @samp{TYP_TODO}, keyword
+  #+vindex: org-todo-keywords
+  这些行设置当前文件中的 TODO 关键字及其含义。对应的变量为 ~org-todo-keywords~。
+
+** 正则表达式
+:PROPERTIES:
+:DESCRIPTION: Elisp 正则表达式。
+:ALT_TITLE: Regular Expressions
+:CUSTOM_ID: sec-regular-expressions
+:END:
+#+cindex: regular expressions syntax
+#+cindex: regular expressions, in searches
+
+作为 Emacs 模式，Org 使用 Elisp 正则表达式进行搜索、匹配和过滤。Elisp 正则表达式的语法与某些常见标准略有不同。最显著的是，分支选择使用 =\|= 表示，匹配分组用 =\(...\)= 表示。例如，字符串 =home\|work= 匹配 =home= 或 =work=。
+
+更多信息请参见 [[info:emacs::Regexps][Emacs 中的正则表达式]]。
+
+** Org 语法
+:PROPERTIES:
+:DESCRIPTION: Org 语法的形式化描述。
+:ALT_TITLE: Org Syntax
+:CUSTOM_ID: sec-org-syntax
+:END:
+
+一份提供 Org 语法形式化描述的参考文档已作为 [[https://orgmode.org/worg/org-syntax.html][Worg 上的草稿]] 发布，最初由 Nicolas Goaziou 撰写。它定义了 Org 的核心内部概念，例如“标题”（headlines）、“小节”（sections）、“附属关键字”（affiliated keywords）、“（大型）元素”（(greater) elements）和“对象”（objects）。Org 文档的每一部分都属于上述类别之一。
+
+要探索 Org 缓冲区的抽象结构，请在缓冲区中运行：
+
+: M-: (org-element-parse-buffer) <RET>
+
+#+texinfo: @noindent
+它会输出一个列表，其中包含以抽象结构表示的缓冲区内容。导出引擎依赖此列表中存储的信息。大多数交互式命令——例如用于结构编辑的命令——也依赖周围上下文的语法含义。
+
+#+cindex: syntax checker
+#+cindex: linter
+#+findex: org-lint
+你可以使用以下命令检查文档的语法
+
+: M-x org-lint <RET>
+
+#+texinfo: @noindent
+它会运行一系列检查以查找常见错误，随后在一个专用缓冲区中显示它们的位置，以及描述和“可信度”（因为可能存在误报）。在该缓冲区中，你可以使用以下按键对报告进行操作：
+
+#+attr_texinfo: :columns 0.22 0.78
+| {{{kbd(C-j)}}}, {{{kbd(TAB)}}} | 显示出错行                   |
+| {{{kbd(RET)}}}                 | 将光标移至出错行             |
+| {{{kbd(g)}}}                   | 重新检查文档                 |
+| {{{kbd(h)}}}                   | 隐藏来自同一检查器的所有报告 |
+| {{{kbd(i)}}}                   | 并在后续所有检查中移除它们   |
+| {{{kbd(S)}}}                   | 按光标所在列对报告排序       |
+
+** 上下文相关文档
+:PROPERTIES:
+:DESCRIPTION: 阅读关于当前语法的文档。
+:ALT_TITLE: Documentation Access
+:END:
+#+cindex: documentation
+#+cindex: Info
+
+#+findex: org-info-find-node
+#+kindex: C-c C-x I
+在 Org 文件中按 {{{kbd(C-c C-x I)}}} 会尝试根据光标位置（Point）的语法打开 Org 手册中合适的章节。例如，在标题上使用它会显示“文档结构”章节。
+
+按 {{{kbd(q)}}} 可关闭 Info 窗口。
+
+** 转义字符
+:PROPERTIES:
+:DESCRIPTION: 防止 Org 解释你的文本。
+:ALT_TITLE: Escape Character
+:CUSTOM_ID: sec-escape-character
+:END:
+
+#+cindex: escape character
+#+cindex: zero width space
+有时你可能希望编写看起来像 Org 语法但实际上应作为纯文本阅读的文本。在某些情况下，Org 可以使用特定的转义字符，即宏（参见 [[#sec-macro-replacement]]）和链接（参见 [[#sec-link-format]]）中的反斜杠，或代码块和示例块（参见 [[#sec-literal-examples]]）中的逗号。不过在一般情况下，我们建议使用零宽空格（zero width space）。你可以通过以下任一方式插入零宽空格：
+
+: C-x 8 <RET> zero width space <RET>
+: C-x 8 <RET> 200B <RET>
+
+例如，为了在文档中原样写出 =[[1,2]]=，你可以改写为
+
+: [X[1,2]]
+
+其中 =X= 表示零宽空格字符。
+
+** 代码求值与安全问题
+:PROPERTIES:
+:DESCRIPTION: Org 文件会执行内联代码。
+:ALT_TITLE: Code Evaluation Security
+:CUSTOM_ID: sec-code-evaluation-security
+:END:
+
+与纯文本不同，运行代码带有风险。就风险而言，每个代码块都相当于一个可执行文件。因此，Org 默认设置了若干确认提示，旨在提醒普通用户避免意外运行不受信任的代码。
+
+对于不经常运行代码块或编写代码的用户，Org 的默认设置应该已经足够。不过，有些用户可能希望调整这些提示以减少干扰。为了权衡自动执行代码块的风险，下面提供了一些有关代码求值的详细信息。
+
+Org 会在以下情况下对代码求值：
+
+- /代码块/ ::
+
+  Org 在导出过程中会对 Org 文件中的代码块求值。Org 也会通过 {{{kbd(C-c C-c)}}} 组合键对代码块求值。导出或运行代码块的用户必须仅从受信任的来源加载文件。请谨慎自定义那些会移除或更改默认安全措施的变量。
+
+  #+attr_texinfo: :options org-confirm-babel-evaluate
+  #+begin_defopt
+  为 ~t~ 时，Org 在执行每个代码块前都会提示用户确认。为 ~nil~ 时，Org 会在不提示用户确认的情况下直接执行代码块。当此选项设置为自定义函数时，Org 会使用两个参数调用该函数：源代码语言和代码块正文。该自定义函数必须返回 ~t~ 或 ~nil~，以决定是否提示用户。可以通过此函数参数对每种源代码语言分别进行处理。
+  #+end_defopt
+
+  例如，下面展示如何在不提示确认的情况下执行 ditaa 代码块：
+
+  #+begin_src emacs-lisp
+  (defun my-org-confirm-babel-evaluate (lang body)
+    (not (string= lang "ditaa")))  ;don't ask for ditaa
+  (setq org-confirm-babel-evaluate #'my-org-confirm-babel-evaluate)
+  #+end_src
+
+- /打开 =shell= 和 =elisp= 链接/ ::
+
+  Org 有两种可以直接执行代码的链接类型（参见 [[#sec-external-links]]）。由于此类代码不可见，这些链接存在潜在风险。因此，Org 在遇到此类链接时会提示用户。对应的自定义变量为：
+
+  #+attr_texinfo: :options org-link-shell-confirm-function
+  #+begin_defopt
+  在执行 shell 链接前提示用户的函数。
+  #+end_defopt
+
+  #+attr_texinfo: :options org-link-elisp-confirm-function
+  #+begin_defopt
+  在执行 Emacs Lisp 链接前提示用户的函数。
+  #+end_defopt
+
+- /表格中的公式/ ::
+
+  表格中的公式（参见 [[#sec-the-spreadsheet]]）是代码，它们会由 Calc 解释器或 Emacs Lisp 解释器进行求值。

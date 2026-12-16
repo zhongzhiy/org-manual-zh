@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>11.7 导出议程视图 (Org 手册)</title>
+<meta content="Exporting Agenda Views (Org 手册)" name="description"/>
+<meta content="Exporting Agenda Views (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Agenda-Views.html" rel="up" title="Agenda Views"/>
+<link href="Agenda-Column-View.html" rel="next" title="Agenda Column View"/>
+<link href="Custom-Agenda-Views.html" rel="prev" title="Custom Agenda Views"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+span.r {font-family: initial; font-weight: normal; font-style: normal}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Exporting-Agenda-Views.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="section-level-extent" id="Exporting-Agenda-Views">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Agenda-Column-View.html" rel="next">在议程中使用列视图</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Custom-Agenda-Views.html" rel="prev">自定义议程视图</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Agenda-Views.html" rel="up">议程视图</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h3 class="section" id="g_t_5bfc_51fa_8bae_7a0b_89c6_56fe"><span>11.7 导出议程视图<a class="copiable-link" href="#g_t_5bfc_51fa_8bae_7a0b_89c6_56fe"> ¶</a></span></h3>
+<a class="index-entry-id" id="index-agenda-views_002c-exporting"></a>
+<p>当你不在电脑旁时，随身携带一份某些议程视图的打印版本会非常有用。Org 模式可以将自定义议程视图导出为纯文本、HTML<a class="footnote" href="#FOOT105" id="DOCF105"><sup>105</sup></a>、Postscript、PDF<a class="footnote" href="#FOOT106" id="DOCF106"><sup>106</sup></a> 和 iCalendar 文件。如果你只是偶尔需要这样做，可以使用以下命令：
+</p>
+<dl class="table">
+<dt><a class="index-entry-id" id="index-org_002dagenda_002dwrite"></a>
+<a class="index-entry-id" id="index-exporting-agenda-views"></a>
+<a class="index-entry-id" id="index-agenda-views_002c-exporting-1"></a>
+<a id="index-C_002dx-C_002dw"></a><span><kbd class="kbd">C-x C-w</kbd> (<code class="code">org-agenda-write</code>)<a class="copiable-link" href="#index-C_002dx-C_002dw"> ¶</a></span></dt>
+<dd>
+<a class="index-entry-id" id="index-org_002dagenda_002dexporter_002dsettings"></a>
+<p>将议程视图写入文件。
+</p></dd>
+</dl>
+<p>如果你需要频繁导出某些议程视图，可以将任意自定义议程命令与一个输出文件名列表关联起来<a class="footnote" href="#FOOT107" id="DOCF107"><sup>107</sup></a>。下面是一个示例：它首先为议程和全局 TODO 列表定义了自定义命令，以及要导出到的多个文件；然后我们再定义两个块议程命令，同样为它们指定文件名。文件名可以是相对于当前工作目录的相对路径，也可以是绝对路径。
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted">(setq org-agenda-custom-commands
+      '(("X" agenda "" nil ("agenda.html" "agenda.ps"))
+        ("Y" alltodo "" nil ("todo.html" "todo.txt" "todo.ps"))
+        ("h" "Agenda and Home-related tasks"
+         ((agenda "")
+          (tags-todo "home")
+          (tags "garden"))
+         nil
+         ("~/views/home.html"))
+        ("o" "Agenda and Office-related tasks"
+         ((agenda)
+          (tags-todo "work")
+          (tags "office"))
+         nil
+         ("~/views/office.ps" "~/calendars/office.ics"))))
+</pre></div>
+<p>文件名的扩展名决定了导出的类型。如果是 ‘<samp class="samp">.html</samp>’，Org 模式会使用 htmlize 软件包将缓冲区转换为 HTML 并保存到该文件名中。如果扩展名是 ‘<samp class="samp">.ps</samp>’，则会使用 <code class="code">ps-print-buffer-with-faces</code> 来生成 Postscript 输出。如果扩展名是 ‘<samp class="samp">.ics</samp>’，则会针对构建该议程所使用的所有文件运行 iCalendar 导出，并将导出限制为议程中列出的条目。任何其他扩展名都会生成纯 ASCII 文件。
+</p>
+<p>当你交互式地使用这些命令之一时，导出文件并 <em class="emph">不会</em> 被创建，因为这可能会产生过大的开销。相反，有一个专门的命令可以一步生成 <em class="emph">所有</em> 指定的文件：
+</p>
+<dl class="table">
+<dt><a class="index-entry-id" id="index-org_002dstore_002dagenda_002dviews"></a>
+<a id="index-e-_0028Agenda-dispatcher_0029"></a><span><kbd class="kbd">e</kbd> (<code class="code">org-store-agenda-views</code>)<a class="copiable-link" href="#index-e-_0028Agenda-dispatcher_0029"> ¶</a></span></dt>
+<dd><p>导出所有关联了导出文件名的议程视图。
+</p></dd>
+</dl>
+<p>你也可以使用自定义议程命令中的选项部分来为导出命令设置选项。例如：
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted">(setq org-agenda-custom-commands
+      '(("X" agenda ""
+         ((ps-number-of-columns 2)
+          (ps-landscape-mode t)
+          (org-agenda-prefix-format " [ ] ")
+          (org-agenda-with-colors nil)
+          (org-agenda-remove-tags t))
+         ("theagenda.ps"))))
+</pre></div>
+<a class="index-entry-id" id="index-org_002dagenda_002dexporter_002dsettings-1"></a>
+<p>该命令为 Postscript 导出器设置了两个选项，使其以横向格式按两栏打印——得到的页面可以裁成两半，然后用于纸质议程。其余设置修改了议程前缀，省略了类别和计划信息，改为包含一个用于勾选项目的复选框。我们还移除了标签以使行更紧凑，并且由于使用黑白打印机，我们不希望使用颜色。在 <code class="code">org-agenda-exporter-settings</code> 中指定的设置同样适用，例如：
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted">(setq org-agenda-exporter-settings
+      '((ps-number-of-columns 2)
+        (ps-landscape-mode t)
+        (org-agenda-add-entry-text-maxlines 5)
+        (htmlize-output-type 'css)))
+</pre></div>
+<p>但 <code class="code">org-agenda-custom-commands</code> 中的设置具有更高优先级。
+</p>
+<p>在命令行中你也可以使用：
+</p>
+<div class="example">
+<pre class="example-preformatted">emacs -eval (org-batch-store-agenda-views) -kill
+</pre></div>
+<p>或者，如果你需要修改某些参数<a class="footnote" href="#FOOT108" id="DOCF108"><sup>108</sup></a>
+</p>
+<div class="example">
+<pre class="example-preformatted">emacs -eval '(org-batch-store-agenda-views                      \
+              org-agenda-span (quote month)                     \
+              org-agenda-start-day "2007-11-01"                 \
+              org-agenda-include-diary nil                      \
+              org-agenda-files (quote ("~/org/project.org")))'  \
+      -kill
+</pre></div>
+<p>它会创建一个仅限于文件 ‘<samp class="samp">~/org/project.org</samp>’、不含日记条目且时间跨度为 30 天的议程视图。
+</p>
+<p>你还可以以允许其他程序进一步处理的方式提取议程信息。更多信息参见 <a class="ref" href="Extracting-Agenda-Information.html">提取议程信息</a>。
+</p>
+</div>
+<div class="footnotes-segment">
+<hr/>
+<h4 class="footnotes-heading">Footnotes</h4>
+<h5 class="footnote-body-heading"><a href="#DOCF105" id="FOOT105">(105)</a></h5>
+<p>对于 HTML 导出，你需要从 <a class="uref" href="https://elpa.nongnu.org/">NonGNU ELPA</a> 或 <a class="uref" href="https://github.com/hniksic/emacs-htmlize">Hrvoje Nikšić 的代码仓库</a> 安装 Hrvoje Nikšić 的 ‘<samp class="samp">htmlize.el</samp>’ 作为 Emacs 软件包。</p>
+<h5 class="footnote-body-heading"><a href="#DOCF106" id="FOOT106">(106)</a></h5>
+<p>要生成 PDF 输出，系统上必须安装 Ghostscript 的 ps2pdf 实用程序。选择 PDF 文件时也会生成 PostScript 文件。</p>
+<h5 class="footnote-body-heading"><a href="#DOCF107" id="FOOT107">(107)</a></h5>
+<p>如果你还想保存每周议程或全局 TODO 列表之类的标准视图，则需要为它们定义自定义命令，以便能够指定文件名。</p>
+<h5 class="footnote-body-heading"><a href="#DOCF108" id="FOOT108">(108)</a></h5>
+<p>引号转义方式取决于你所使用的系统，示例请查阅 FAQ。</p>
+</div>
+<hr/>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a href="Agenda-Column-View.html">在议程中使用列视图</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a href="Custom-Agenda-Views.html">自定义议程视图</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a href="Agenda-Views.html">议程视图</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<script defer="True" src="search.js"></script></body>
+</html>

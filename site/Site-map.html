@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>14.1.7 生成站点地图 (Org 手册)</title>
+<meta content="Site map (Org 手册)" name="description"/>
+<meta content="Site map (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Configuration.html" rel="up" title="Configuration"/>
+<link href="Generating-an-index.html" rel="next" title="Generating an index"/>
+<link href="Publishing-links.html" rel="prev" title="Publishing links"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Site-map.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="subsection-level-extent" id="Site-map">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">下一页：</span><span class="nav-link"><a accesskey="n" href="Generating-an-index.html" rel="next">生成索引</a></span></span>, <span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Publishing-links.html" rel="prev">发布链接</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Configuration.html" rel="up">配置</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h4 class="subsection" id="g_t_751f_6210_7ad9_70b9_5730_56fe"><span>14.1.7 生成站点地图<a class="copiable-link" href="#g_t_751f_6210_7ad9_70b9_5730_56fe"> ¶</a></span></h4>
+<a class="index-entry-id" id="index-sitemap_002c-of-published-pages"></a>
+<a class="index-entry-id" id="index-org_002dpublish_002dproject_002dalist-2"></a>
+<p>以下属性可用于控制给定项目的文件地图的发布。
+</p>
+<dl class="table">
+<dt><code class="code">:auto-sitemap</code></dt>
+<dd><p>非 <code class="code">nil</code> 时，在执行 <code class="code">org-publish-current-project</code> 或 <code class="code">org-publish-all</code> 期间发布站点地图。
+</p>
+</dd>
+<dt><code class="code">:sitemap-filename</code></dt>
+<dd><p>站点地图输出的文件名。默认为 ‘<samp class="samp">sitemap.org</samp>’，发布后会变为 ‘<samp class="samp">sitemap.html</samp>’。
+</p>
+</dd>
+<dt><code class="code">:sitemap-title</code></dt>
+<dd><p>站点地图页面的标题。默认为文件名。
+</p>
+</dd>
+<dt><code class="code">:sitemap-style</code></dt>
+<dd><p>可以是 <code class="code">list</code>（站点地图仅为所涉及文件标题的分项列表）或 <code class="code">tree</code>（在站点地图中反映源文件的目录结构）。默认为 <code class="code">tree</code>。
+</p>
+</dd>
+<dt><a class="index-entry-id" id="index-org_002dpublish_002dfind_002dproperty"></a>
+<a class="index-entry-id" id="index-org_002dpublish_002dfind_002dtitle"></a>
+<a id="index-org_002dpublish_002dfind_002ddate"></a><span><code class="code">:sitemap-format-entry</code><a class="copiable-link" href="#index-org_002dpublish_002dfind_002ddate"> ¶</a></span></dt>
+<dd><p>通过此选项可以指定站点地图中条目的格式化方式。它是一个接收三个参数的函数：相对于项目基础目录的文件或目录名、站点地图样式以及当前项目。它应当返回一个字符串。默认值会将文件名转换为链接，并使用文档标题作为描述。对于特定的格式化需求，可以使用 <code class="code">org-publish-find-date</code>、<code class="code">org-publish-find-title</code> 和 <code class="code">org-publish-find-property</code> 来获取已发布文档的附加信息。
+</p>
+</dd>
+<dt><code class="code">:sitemap-function</code></dt>
+<dd><p>用于生成站点地图的插件函数。它接收两个参数：站点地图的标题，以及以嵌套列表表示的项目所涉及文件和目录的表示形式，该列表可以使用 <code class="code">org-list-to-generic</code>、<code class="code">org-list-to-subtree</code> 等进一步转换。默认值会生成指向项目中所有文件的普通链接列表。
+</p>
+</dd>
+<dt><code class="code">:sitemap-sort-folders</code></dt>
+<dd><p>文件夹在站点地图中出现的位置。将其设为 <code class="code">first</code>（默认）或 <code class="code">last</code> 可分别将文件夹显示在最前或最后。设为 <code class="code">ignore</code> 时则完全忽略文件夹。任何其他值都会将文件和文件夹混合排列。当站点地图样式为 <code class="code">tree</code> 时，此变量无效。
+</p>
+</dd>
+<dt><code class="code">:sitemap-sort-files</code></dt>
+<dd><p>站点地图中文件的排序方式。将其设为 <code class="code">alphabetically</code>（默认）、<code class="code">chronologically</code> 或 <code class="code">anti-chronologically</code>。<code class="code">chronologically</code> 按日期从旧到新排序，而 <code class="code">anti-chronologically</code> 按日期从新到旧排序。<code class="code">alphabetically</code> 按字母顺序对文件进行排序。文件的日期通过 <code class="code">org-publish-find-date</code> 获取。
+</p>
+</dd>
+<dt><code class="code">:sitemap-ignore-case</code></dt>
+<dd><p>排序是否区分大小写？默认为 <code class="code">nil</code>。
+</p></dd>
+</dl>
+</div>
+<script defer="True" src="search.js"></script></body>
+</html>

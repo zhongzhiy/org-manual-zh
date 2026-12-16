@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<!-- 本手册适用于 Org 9.8 版本。
+
+Copyright © 2004-2026 Free Software Foundation, Inc.
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with the Front-Cover Texts being "A GNU Manual,"
+and with the Back-Cover Texts as in (a) below.  A copy of the license
+is included in the section entitled "GNU Free Documentation License."
+
+(a) The FSF's Back-Cover Text is: "You have the freedom to copy and
+modify this GNU manual."
+ -->
+<title>11.8 在议程中使用列视图 (Org 手册)</title>
+<meta content="Agenda Column View (Org 手册)" name="description"/>
+<meta content="Agenda Column View (Org 手册)" name="keywords"/>
+<meta content="document" name="resource-type"/>
+<meta content="global" name="distribution"/>
+<meta content="makeinfo" name="Generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="index.html" rel="start" title="Top"/>
+<link href="Variable-Index.html" rel="index" title="Variable Index"/>
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents"/>
+<link href="Agenda-Views.html" rel="up" title="Agenda Views"/>
+<link href="Exporting-Agenda-Views.html" rel="prev" title="Exporting Agenda Views"/>
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+<link href="manual.css" rel="stylesheet" type="text/css"/>
+</head>
+<body lang="zh-CN"><header id="org-zh-topbar">
+<div class="topbar-left">
+<a class="topbar-brand" href="index.html">Org 9.8 中文手册</a>
+<a class="topbar-link" href="index.html#SEC_Contents">目录</a>
+<a class="topbar-link" href="Main-Index.html">主题索引</a>
+<a class="topbar-link" href="Key-Index.html">快捷键</a>
+<a class="topbar-link" href="Command-and-Function-Index.html">命令函数</a>
+<a class="topbar-link" href="Variable-Index.html">变量</a>
+</div>
+<div class="topbar-right">
+<div id="org-zh-search-wrap">
+<input aria-label="搜索手册章节" autocomplete="off" id="org-zh-search" placeholder="搜索章节（支持中英文，按 / 聚焦）" type="search"/>
+<div id="org-zh-search-results"></div>
+</div>
+<a class="topbar-orig" href="https://orgmode.org/manual/Agenda-Column-View.html" rel="noopener noreferrer" target="_blank">英文原文 ↗</a>
+</div>
+</header>
+<div class="section-level-extent" id="Agenda-Column-View">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">上一页：</span><span class="nav-link"><a accesskey="p" href="Exporting-Agenda-Views.html" rel="prev">导出议程视图</a></span></span>, <span class="nav-button"><span class="nav-label">上一级：</span><span class="nav-link"><a accesskey="u" href="Agenda-Views.html" rel="up">议程视图</a></span></span><span class="nav-button">   </span><span class="nav-button">[<a href="index.html#SEC_Contents" rel="contents" title="目录">目录</a>]</span><span class="nav-button">[<a href="Variable-Index.html" rel="index" title="索引">索引</a>]</span></p>
+<hr/>
+<h3 class="section" id="g_t_5728_8bae_7a0b_4e2d_4f7f_7528_5217_89c6_56fe"><span>11.8 在议程中使用列视图<a class="copiable-link" href="#g_t_5728_8bae_7a0b_4e2d_4f7f_7528_5217_89c6_56fe"> ¶</a></span></h3>
+<a class="index-entry-id" id="index-column-view_002c-in-agenda"></a>
+<a class="index-entry-id" id="index-agenda_002c-column-view"></a>
+<p>列视图（参见 <a class="ref" href="Column-View.html">列视图</a>）通常用于查看和编辑嵌入在 Org 文件层级结构中的属性。在按特定条件收集条目的议程中使用列视图也会非常有用。
+</p>
+<dl class="table">
+<dt><a class="index-entry-id" id="index-org_002dagenda_002dcolumns-1"></a>
+<a id="index-C_002dc-C_002dx-C_002dc-2"></a><span><kbd class="kbd">C-c C-x C-c</kbd> (<code class="code">org-agenda-columns</code>)<a class="copiable-link" href="#index-C_002dc-C_002dx-C_002dc-2"> ¶</a></span></dt>
+<dd>
+<p>在议程中开启列视图。
+</p></dd>
+</dl>
+<p>为了理解如何正确使用此功能，务必认识到议程中的条目已不再处于它们原本的大纲环境中。这会导致以下问题：
+</p>
+<ol class="enumerate">
+<li> <a class="index-entry-id" id="index-org_002dcolumns_002ddefault_002dformat_002dfor_002dagenda"></a>
+<a class="index-entry-id" id="index-org_002dcolumns_002ddefault_002dformat-3"></a>
+Org 需要决定使用哪种列格式。由于议程中的条目是从不同文件中收集的，而不同文件可能具有不同的列格式，因此这是一个颇为复杂的问题。Org 首先检查 <code class="code">org-overriding-columns-format</code> 当前是否已设置，如果已设置，则从中获取格式。你只应在自定义议程命令的 <em class="emph">本地设置部分</em>（参见 <a class="ref" href="Custom-Agenda-Views.html">自定义议程视图</a>）中设置此变量，使其仅对该特定议程视图有效。如果不存在这样的绑定，Org 会依次检查 <code class="code">org-columns-default-format-for-agenda</code>、与议程中第一个条目关联的格式（通过属性或该缓冲区中的 ‘<samp class="samp">#+COLUMNS</samp>’ 设置），以及最后的 <code class="code">org-columns-default-format</code>。
+
+</li><li> <a class="index-entry-id" id="index-CLOCKSUM_002c-special-property-1"></a>
+如果任何一列定义了汇总类型（参见 <a class="ref" href="Column-attributes.html">列属性</a>），在议程中开启列视图会访问所有相关的议程文件，并确保该属性的计算结果是最新的。对于特殊属性 ‘<samp class="samp">CLOCKSUM</samp>’ 也是如此。随后 Org 会对议程中显示的值求和。在每日/每周议程中，总和覆盖单日；在所有其他视图中，则覆盖整个块。
+
+<p>务必认识到，议程可能会显示 <em class="emph">两次</em> 同一个条目——例如同时作为计划时间（scheduled）和截止时间（deadline）——并且还可能显示来自同一层级结构的两个条目（例如一个 <em class="emph">父级</em> 及其 <em class="emph">子级</em>）。在这些情况下，议程中的求和会导致不正确的结果，因为某些值会被重复计算。
+</p>
+</li><li> 当议程中的列视图显示 ‘<samp class="samp">CLOCKSUM</samp>’ 属性时，它始终表示该项目的全部已计时时间。因此，即使在每日/每周议程中，列视图里列出的计时总和（clocksum）也可能源自当前视图之外的时间。这样做的好处在于，你可以将这些值与列出任务计划总工作量的列进行比较——这是议程中列视图的主要应用之一。如果你想了解所显示时间段内的计时信息，请使用计时表模式（在议程中按 <kbd class="kbd">R</kbd>）。
+
+</li><li> <a class="index-entry-id" id="index-CLOCKSUM_005fT_002c-special-property-1"></a>
+当议程中的列视图显示 ‘<samp class="samp">CLOCKSUM_T</samp>’ 属性时，它始终表示该项目今日的已计时时间。因此，即使在每周议程中，列视图里列出的计时总和也仅源自今日。这使你可以将今天在某项任务上花费的时间，与已经花费的总时间（通过 ‘<samp class="samp">CLOCKSUM</samp>’）以及该任务的计划总工作量进行比较。
+</li></ol>
+</div>
+<script defer="True" src="search.js"></script></body>
+</html>
