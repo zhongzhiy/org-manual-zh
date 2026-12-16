@@ -1,0 +1,201 @@
+/* Org 9.8 中文手册 A4 打印/PDF 样式表 */
+
+@page {
+  size: A4;
+  margin: 18mm 16mm 18mm 16mm;
+  @bottom-center {
+    content: "Org 9.8 官方手册中文版 · 第 " counter(page) " 页";
+    font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-size: 8.5pt;
+    color: #64748b;
+  }
+}
+
+@page :first {
+  @bottom-center { content: none; }
+}
+
+html, body {
+  font-size: 10pt;
+  line-height: 1.65;
+  color: #1f2328;
+  background: #ffffff;
+  font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  margin: 0;
+  padding: 0;
+  max-width: none;
+  border: none;
+}
+
+code, samp, kbd, tt, pre {
+  font-family: "Noto Sans Mono CJK SC", "Maple Mono NF CN", ui-monospace, Menlo, Consolas, monospace;
+}
+
+code, samp {
+  font-size: 0.88em;
+  background-color: #f6f8fa;
+  padding: 0.08em 0.25em;
+  border-radius: 2px;
+}
+
+pre code, pre samp {
+  background-color: transparent;
+  padding: 0;
+}
+
+kbd.kbd {
+  font-style: normal;
+  font-size: 0.88em;
+  background-color: #f3f4f6;
+  border: 0.6pt solid #cbd5e1;
+  border-radius: 2.5px;
+  padding: 0.03em 0.28em;
+}
+kbd.key { font-style: normal; }
+
+/* Cover block */
+#pdf-cover {
+  break-after: page;
+  page-break-after: always;
+  padding: 48mm 10mm 20mm;
+  border-bottom: 2pt solid #2f5d3a;
+}
+#pdf-cover .cover-kicker {
+  font-size: 10pt;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #2f5d3a;
+  margin-bottom: 8mm;
+}
+#pdf-cover .cover-title {
+  font-size: 26pt;
+  font-weight: 700;
+  color: #111827;
+  line-height: 1.25;
+  margin: 0 0 4mm;
+  border: none;
+  padding: 0;
+}
+#pdf-cover .cover-subtitle {
+  font-size: 13pt;
+  color: #4b5563;
+  margin: 0 0 18mm;
+}
+#pdf-cover .cover-meta {
+  font-size: 10pt;
+  color: #374151;
+  line-height: 1.9;
+  border-top: 1pt solid #e5e7eb;
+  padding-top: 6mm;
+}
+#pdf-cover .cover-meta p {
+  margin: 1.5mm 0;
+}
+
+/* Headings */
+h1, h2, h3, h4, h5, h6 {
+  color: #111827;
+  font-weight: 600;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+h1.top { font-size: 18pt; margin: 0 0 6pt; }
+h2.chapter, h2.appendix, h2.unnumbered {
+  font-size: 15.5pt;
+  margin: 0 0 8pt;
+  padding-bottom: 4pt;
+  border-bottom: 1.2pt solid #cbd5e1;
+  break-before: page;
+  page-break-before: always;
+}
+h2.contents-heading {
+  font-size: 15pt;
+  margin: 0 0 8pt;
+  padding-bottom: 4pt;
+  border-bottom: 1.2pt solid #cbd5e1;
+  break-before: page;
+  page-break-before: always;
+}
+h3 { font-size: 12.5pt; margin: 12pt 0 5pt; }
+h4 { font-size: 11pt; margin: 10pt 0 4pt; }
+h5, h6 { font-size: 10pt; margin: 8pt 0 3pt; }
+
+p { margin: 5pt 0; orphans: 2; widows: 2; }
+hr { border: 0; border-top: 0.8pt solid #e5e7eb; margin: 10pt 0; }
+
+blockquote {
+  margin: 6pt 0 6pt 14pt;
+  padding-left: 8pt;
+  border-left: 2pt solid #d5bb7d;
+  color: #374151;
+  font-style: normal;
+  break-inside: avoid;
+}
+var { font-style: italic; }
+
+ul, ol { margin: 4pt 0 4pt 16pt; padding: 0; }
+li { margin: 2.5pt 0; }
+dl { margin: 6pt 0; }
+dt { margin: 5pt 0 1.5pt; font-weight: 600; break-after: avoid; }
+dd { margin: 2pt 0 6pt 16pt; }
+
+/* Code & examples: wrap cleanly inside A4 margins */
+div[class*="example"], div[class*="lisp"], div[class*="display"], pre {
+  margin: 6pt 0;
+}
+pre, pre[class^="example"], pre[class^="lisp"], pre[class^="display"] {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  font-size: 8.5pt;
+  line-height: 1.45;
+  padding: 6pt 8pt;
+  border-radius: 3px;
+  border: 0.6pt solid #e5dcc5;
+  background: #faf7f0;
+}
+pre[class="display"], pre.display-preformatted {
+  background: #f3f7fc;
+  border-color: #c8daf0;
+}
+
+/* Tables */
+table {
+  width: auto;
+  max-width: 100%;
+  margin: 7pt 0;
+  border-collapse: collapse;
+  font-size: 9pt;
+}
+td, th {
+  padding: 3pt 5pt;
+  line-height: 1.45;
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+tr { break-inside: avoid; page-break-inside: avoid; }
+table[border="1"], .multitable { border: 0.8pt solid #95b0d8; }
+table[border="1"] td, table[border="1"] th, .multitable td, .multitable th {
+  border: 0.6pt solid #cbd5e1;
+}
+.multitable th { background: #f3f7fc; font-weight: 600; }
+
+/* Links & TOC */
+a[href] { color: #005090; text-decoration: none; }
+.contents ul { list-style: none; margin-left: 0; font-weight: 600; }
+.contents ul ul { margin-left: 14pt; font-weight: normal; }
+ul.toc-numbered-mark { list-style: none; }
+
+/* Indices */
+table[class*="printindex"] { width: 100%; border: none; font-size: 8.8pt; }
+table[class*="printindex"] td, table[class*="printindex"] th { border: none; padding: 1.5pt 4pt; }
+th.index-letter-header-printindex {
+  font-size: 10.5pt;
+  color: #005090;
+  padding-top: 6pt;
+  border-bottom: 0.6pt solid #e2e8f0;
+}
+
+/* Hide web-only navigation and pilcrow icons */
+.nav-panel, a.copiable-link, ul.mini-toc { display: none !important; }

@@ -1,8 +1,11 @@
-.PHONY: all build validate assemble texi html verify serve clean
+.PHONY: all build validate assemble texi html pdf verify serve clean
 
 all: build
 
 build: validate assemble texi html verify
+
+pdf: texi assets/pdf.css scripts/build_pdf.py
+	python3 scripts/build_pdf.py
 
 validate:
 	@python3 -c 'import json, subprocess, sys; m=json.load(open("chunks/manifest.json")); errs=sum(subprocess.run(["python3","scripts/validate_chunk.py","chunks/en/"+x["file"],"chunks/zh/"+x["file"]]).returncode!=0 for x in m); sys.exit(1 if errs else 0)'
